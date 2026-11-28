@@ -41,3 +41,7 @@ my own account is being labelled at 55-60%
 Many people when creating their account, do ont keep a custom username and go on with random one(like me), so not entirely a bot thing, while many people do use custom name(and are less liekly to be bot), i would still look into it again.
 
 
+_______________
+
+Phase - 6
+site:reddit.com "username" - this gives all the comments and posts of an user, can be used to find user history.(HAVE NOT IMPLEMENTED FOR NOW, WILL DO IN FUTURE)
