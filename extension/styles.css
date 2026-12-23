@@ -94,6 +94,10 @@
   box-shadow: 0 1px 4px rgba(239, 68, 68, 0.45);
 }
 
+.rbi-tier-unknown {
+  background: #71717a !important;
+}
+
 .rbi-high-bot {
   animation: rbi-pulse 2s infinite ease-in-out;
 }

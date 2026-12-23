@@ -1,5 +1,7 @@
 # Technical Report 07: Dormancy Calibration, Coordination Forensics, and False Positive Remediation
 
+> **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 This report details the architectural enhancements implemented in Phase 5 to eliminate false positive score drift on authentic human accounts, fix the sample-truncation dormancy defect, re-calibrate username priors, expand the network coordination detection engine, and introduce the Organic Human Shield.
 
 ---

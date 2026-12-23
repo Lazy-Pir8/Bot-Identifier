@@ -228,8 +228,8 @@ async def score_network(username: str, comments: list[dict]) -> NetworkScoreDeta
                                 f"Reciprocal echo-chamber: Mutual validation pattern detected with u/{top_replier}"
                             )
 
-    except Exception:
-        pass
+    except aiosqlite.Error as e:
+        detail.notes.append(f"Network layer unavailable: {e}")
 
     # ── Final composite weighted score for S_network ──────────────────
     detail.final_score = min(

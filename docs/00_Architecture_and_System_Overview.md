@@ -1,9 +1,11 @@
 # System Architecture & Technical Design Overview
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Version:* 2.0  
 > *Status:* Production Ready  
-> *Module Index:* [Index](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/00_Architecture_and_System_Overview.md) | [01 Data Pipeline](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md) | [02 Dynamic Weighting](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/02_Context_Aware_Dynamic_Weighting_Engine.md) | [03 Behavioral Forensics](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/03_Four_Layer_Behavioral_Forensics.md) | [04 Evidence Hierarchy](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | [05 Extension UI](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/05_Browser_Extension_and_DOM_Architecture.md) | [06 Benchmark Validation](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/06_Benchmark_Methodology_and_Validation.md)
+> *Module Index:* [Index](00_Architecture_and_System_Overview.md) | [01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md) | [02 Dynamic Weighting](02_Context_Aware_Dynamic_Weighting_Engine.md) | [03 Behavioral Forensics](03_Four_Layer_Behavioral_Forensics.md) | [04 Evidence Hierarchy](04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | [05 Extension UI](05_Browser_Extension_and_DOM_Architecture.md) | [06 Benchmark Validation](06_Benchmark_Methodology_and_Validation.md)
 
 ---
 
@@ -94,12 +96,12 @@ To provide deep technical clarity without information overload, this documentati
 
 | Report | Document Title | Primary Focus & System Covered |
 |---|---|---|
-| **[01](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md)** | **Data Pipeline & Multi-Archive OSINT** | API ingestion, Arctic Shift & PullPush fallbacks, post recovery, SQLite WAL storage. |
-| **[02](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/02_Context_Aware_Dynamic_Weighting_Engine.md)** | **Context-Aware Dynamic Weighting Engine** | Mathematical formulation, Linguistic Decoupling, anomaly boosts, normalization proofs. |
-| **[03](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/03_Four_Layer_Behavioral_Forensics.md)** | **Four-Layer Behavioral Forensics** | Algorithmic analysis of Metadata, Temporal Dynamics, Text Forensics, and Network Graph. |
-| **[04](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md)** | **Three-Tier Evidence Hierarchy & Latency** | Deterministic vs Watchlist vs Forensics, $O(1)$ RAM registry, $<1\text{ms}$ query optimization. |
-| **[05](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/05_Browser_Extension_and_DOM_Architecture.md)** | **Browser Extension & DOM Integration** | Chrome MV3 content script, single-badge UI, continuous 7-tier color gradient, DOM scraper. |
-| **[06](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/06_Benchmark_Methodology_and_Validation.md)** | **Benchmark Methodology & Real-World Validation** | 15 ground-truth accounts, edge-case bots (`tippr`, `r2tg_bot`), 100% precision audit. |
+| **[01](01_Data_Pipeline_and_Multi_Archive_OSINT.md)** | **Data Pipeline & Multi-Archive OSINT** | API ingestion, Arctic Shift & PullPush fallbacks, post recovery, SQLite WAL storage. |
+| **[02](02_Context_Aware_Dynamic_Weighting_Engine.md)** | **Context-Aware Dynamic Weighting Engine** | Mathematical formulation, Linguistic Decoupling, anomaly boosts, normalization proofs. |
+| **[03](03_Four_Layer_Behavioral_Forensics.md)** | **Four-Layer Behavioral Forensics** | Algorithmic analysis of Metadata, Temporal Dynamics, Text Forensics, and Network Graph. |
+| **[04](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)** | **Three-Tier Evidence Hierarchy & Latency** | Deterministic vs Watchlist vs Forensics, $O(1)$ RAM registry, $<1\text{ms}$ query optimization. |
+| **[05](05_Browser_Extension_and_DOM_Architecture.md)** | **Browser Extension & DOM Integration** | Chrome MV3 content script, single-badge UI, continuous 7-tier color gradient, DOM scraper. |
+| **[06](06_Benchmark_Methodology_and_Validation.md)** | **Benchmark Methodology & Real-World Validation** | 15 ground-truth accounts, edge-case bots (`tippr`, `r2tg_bot`), 100% precision audit. |
 
 ---
 
@@ -107,7 +109,7 @@ To provide deep technical clarity without information overload, this documentati
 
 ### Decision 1: Local HTTP API Server vs. Pure In-Browser Client
 - *Alternative Considered:* Running all feature extraction and API calls directly inside the browser extension content script.
-- *Rationale for Decision:* Browser extensions face CORS limitations, severe memory constraints, lack SQLite persistence, and cannot easily maintain long-lived connection pools to Reddit/OSINT endpoints. By running a lightweight local daemon ([`server.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/server.py)), the extension acts strictly as a lightweight DOM renderer, while heavy natural language processing, regex compilations, and asynchronous archive fetching run in Python.
+- *Rationale for Decision:* Browser extensions face CORS limitations, severe memory constraints, lack SQLite persistence, and cannot easily maintain long-lived connection pools to Reddit/OSINT endpoints. By running a lightweight local daemon ([`server.py`](../src/server.py)), the extension acts strictly as a lightweight DOM renderer, while heavy natural language processing, regex compilations, and asynchronous archive fetching run in Python.
 
 ### Decision 2: Tri-Source OSINT Recovery vs. Reliance on Official Reddit API
 - *Alternative Considered:* Relying solely on official Reddit OAuth2 / AsyncPRAW.
@@ -119,10 +121,10 @@ To provide deep technical clarity without information overload, this documentati
 
 ### Decision 4: In-Memory O(1) Watchlist Registry vs. Database Lookup
 - *Alternative Considered:* Querying SQLite for every single username encountered on a Reddit page.
-- *Rationale for Decision:* Reddit threads frequently contain 200+ comments. Repeated SQLite queries create disk I/O bottlenecks and introduce visible lag (10–15 seconds). Pre-loading known community bots and validated humans into a memory hash map ([`_WATCHLIST_MAP`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/server.py#L35)) enables $O(1)$ sub-millisecond evaluation for instant UI badge rendering.
+- *Rationale for Decision:* Reddit threads frequently contain 200+ comments. Repeated SQLite queries create disk I/O bottlenecks and introduce visible lag (10–15 seconds). Pre-loading known community bots and validated humans into a memory hash map ([`_WATCHLIST_MAP`](../src/server.py#L35)) enables $O(1)$ sub-millisecond evaluation for instant UI badge rendering.
 
 ---
 
 > [!TIP]
-> **Next Step:** To explore how data is ingested, cached, and recovered from public archives when profiles are hidden, proceed to **[01 Data Pipeline & Multi-Archive OSINT](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md)**.
+> **Next Step:** To explore how data is ingested, cached, and recovered from public archives when profiles are hidden, proceed to **[01 Data Pipeline & Multi-Archive OSINT](01_Data_Pipeline_and_Multi_Archive_OSINT.md)**.
 

@@ -9,12 +9,16 @@ Scores a user based on WHEN they post:
 
 Returns S_temporal in [0.0, 1.0] — higher = more bot-like.
 """
+import datetime
 import math
 from dataclasses import dataclass, field
 from collections import Counter
 
 import numpy as np
 
+
+# An hour-of-day gap only says something about sleep if we saw several days.
+MIN_SPAN_FOR_SLEEP_HOURS = 72
 
 KARMA_FARM_SUBREDDITS = {
     "freekarma4u", "karma4free", "freekarma4all", "boostmykarma",
@@ -44,6 +48,8 @@ class TemporalScoreDetail:
     final_score: float = 0.0
     notes: list[str] = field(default_factory=list)
     sample_size: int = 0
+    sleep_confirmed: bool = False       # a daily rest gap seen over several days
+    iat_measured: bool = False          # enough close-together comments to judge pacing
 
 
 def _shannon_entropy(counts: list[int]) -> float:
@@ -68,6 +74,13 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     """
     detail = TemporalScoreDetail()
 
+    # On-page comments have no known posting time; a made-up one would distort
+    # every measurement below.
+    comments = [
+        c for c in comments
+        if (c.get("created_utc") or 0) > 0 and c.get("subreddit") != "current_page"
+    ]
+
     if len(comments) < 3:
         detail.notes.append("Too few comments for temporal analysis (<3)")
         return detail  # all scores remain 0
@@ -80,7 +93,6 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     # Max entropy = log2(24) ≈ 4.58 (perfectly uniform = bot-like)
     hour_buckets = [0] * 24
     for ts in timestamps:
-        import datetime
         hour = datetime.datetime.fromtimestamp(ts, datetime.UTC).hour
         hour_buckets[hour] += 1
 
@@ -101,8 +113,17 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
             current_gap = 0
     max_sleep_window = min(max_sleep_window, 24)
 
+    observed_hours = (timestamps[-1] - timestamps[0]) / 3600
+
     # Biological sleep window confirmation (human defense)
-    if max_sleep_window >= 6 and detail.sample_size >= 8:
+    if max_sleep_window >= 6 and observed_hours < MIN_SPAN_FOR_SLEEP_HOURS:
+        # e.g. 40 comments in one hour leaves a "23h gap" that is not sleep
+        detail.circadian_score = 0.0
+        detail.notes.append(
+            f"Activity covers only {observed_hours:.1f}h, too short to judge a sleep pattern"
+        )
+    elif max_sleep_window >= 6 and detail.sample_size >= 8:
+        detail.sleep_confirmed = True
         # A biological sleep window of 6+ hours confirms human daily rest
         detail.circadian_score = min(detail.circadian_score * 0.35, 0.25)
         detail.notes.append(
@@ -131,6 +152,7 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
         # Filter out long gaps (>6 hours) which are normal sleep/work breaks
         active_iats = iats[iats < 21600]
         if len(active_iats) >= 4:
+            detail.iat_measured = True
             mean_iat = float(np.mean(active_iats))
             std_iat = float(np.std(active_iats))
             # Coefficient of variation: low CV = suspiciously regular

@@ -13,12 +13,14 @@ Run: python -m src.cli --help
 """
 import asyncio
 import json
+import re
 import sys
 import time
 from pathlib import Path
 
 import click
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 from rich.panel import Panel
 from rich.prompt import Prompt, Confirm
@@ -52,7 +54,7 @@ def _score_to_color(score: float) -> str:
 
 
 def _label_color(label: str) -> str:
-    return {"BOT": "#ff1744", "SUSPECT": "#eab308", "HUMAN": "#10b981"}.get(label, "dim")
+    return {"BOT": "#ff1744", "SUSPECT": "#eab308", "HUMAN": "#10b981"}.get(label, "#71717a")
 
 
 def _score_bar(score: float, width: int = 16) -> str:
@@ -95,7 +97,8 @@ def monitor(subreddits: str | None):
 @cli.command()
 @click.argument("username")
 @click.option("--json-out", "-j", is_flag=True, help="Output raw JSON")
-def scan(username: str, json_out: bool):
+@click.option("--no-watchlist", is_flag=True, help="Analyse behaviour even if the account is on the watchlist")
+def scan(username: str, json_out: bool, no_watchlist: bool):
     """Analyze a single Reddit username and print the full report."""
     has_credentials = (
         bool(settings.REDDIT_CLIENT_ID)
@@ -109,11 +112,18 @@ def scan(username: str, json_out: bool):
     async def _run():
         await db.init_db()
         from src.models.bot_classifier import analyze_user
-        console.print(f"[cyan]Analyzing u/{username}...[/cyan]")
-        result = await analyze_user(username)
-        return result
+        from src.collectors.reddit_collector import close_shared_session
+        if not json_out:
+            console.print(f"[cyan]Analyzing u/{username}...[/cyan]")
+        try:
+            return await analyze_user(username, bypass_watchlist=no_watchlist)
+        finally:
+            await close_shared_session()
 
-    result = asyncio.run(_run())
+    try:
+        result = asyncio.run(_run())
+    except ValueError as e:
+        raise click.BadParameter(str(e))
 
     if json_out:
         print(json.dumps({
@@ -125,6 +135,10 @@ def scan(username: str, json_out: bool):
             "score_linguistic": result.score_linguistic,
             "score_network": result.score_network,
             "history_hidden": result.history_hidden,
+            "evidence_tier": result.evidence_tier,
+            "evidence_items": result.evidence_items,
+            "fetch_error": result.fetch_error,
+            "verdict_summary": result.verdict_summary,
             "notes": result.all_notes,
         }, indent=2))
         return
@@ -134,7 +148,8 @@ def scan(username: str, json_out: bool):
     console.print(Panel(
         f"[bold]Scan Report: u/{result.username}[/bold]\n"
         f"Label:      [{label_color}][bold]{result.label}[/bold][/{label_color}]\n"
-        f"Bot Score:  {_score_bar(result.bot_score)}\n"
+        + (f"{escape(result.verdict_summary)}\n" if result.verdict_summary else "")
+        + ("" if result.label == "UNKNOWN" else f"Bot Score:  {_score_bar(result.bot_score)}\n") +
         f"\n"
         f"[bold]Layer Breakdown:[/bold]\n"
         f"  S_meta       (username, age, karma):    {_score_bar(result.score_meta)}\n"
@@ -144,7 +159,7 @@ def scan(username: str, json_out: bool):
         + (f"\n[yellow]⚠ History hidden — limited temporal/network data[/yellow]\n"
            if result.history_hidden else "")
         + ("\n[bold]Signals detected:[/bold]\n"
-           + "\n".join(f"  • {n}" for n in result.all_notes[:8])
+           + "\n".join(f"  • {escape(n)}" for n in result.all_notes[:8])
            if result.all_notes else "\n[dim]No specific bot signals detected.[/dim]"),
         border_style=label_color,
         title=f"[bold]Reddit Bot Identifier[/bold]",
@@ -155,20 +170,17 @@ def scan(username: str, json_out: bool):
 @cli.command("list-bots")
 @click.option("--limit", "-n", default=30, help="Number of results to show")
 @click.option("--label", "-l", default=None,
-              type=click.Choice(["BOT", "SUSPECT", "HUMAN"], case_sensitive=False),
+              type=click.Choice(["BOT", "SUSPECT", "HUMAN", "UNKNOWN"], case_sensitive=False),
               help="Filter by label")
 def list_bots(limit: int, label: str | None):
-    """List all BOTs and SUSPECTs in the database."""
+    """List analyzed accounts. Without --label: BOTs and SUSPECTs."""
     async def _run():
         await db.init_db()
-        return await db.list_bots(limit=limit)
+        return await db.list_bots(limit=limit, label=label)
     bots = asyncio.run(_run())
 
-    if label:
-        bots = [b for b in bots if b["label"] == label.upper()]
-
     if not bots:
-        console.print("[dim]No bots found in database yet. Run[/dim] [bold]botid monitor[/bold] [dim]to start.[/dim]")
+        console.print("[dim]No matching accounts in the database yet. Run[/dim] [bold]botid scan[/bold] [dim]or[/dim] [bold]botid monitor[/bold][dim].[/dim]")
         return
 
     table = Table(
@@ -234,11 +246,17 @@ def stats():
               help="Phrase match type")
 def add_phrase(phrase: str, phrase_type: str):
     """Add a new phrase to the bot phrase database."""
+    if phrase_type == "pattern":
+        try:
+            re.compile(phrase)
+        except re.error as e:
+            raise click.BadParameter(f"Invalid regular expression: {e}")
+
     async def _run():
         await db.init_db()
         await db.add_phrase(phrase, phrase_type)
     asyncio.run(_run())
-    console.print(f"[green]✓ Added [{phrase_type}] phrase: \"{phrase}\"[/green]")
+    console.print(f"[green]✓ Added {phrase_type} phrase: \"{escape(phrase)}\"[/green]")
 
 
 # ─── botid serve ─────────────────────────────────────────────────────────────
@@ -251,14 +269,31 @@ def serve(host: str, port: int):
     start_server(host=host, port=port)
 
 
+# ─── botid build-archive ─────────────────────────────────────────────────────
+@cli.command("build-archive")
+def build_archive():
+    """Download the comment histories the offline benchmark needs (about 1.2 GB)."""
+    from src.build_archive import build
+    try:
+        accounts, added = build()
+    except ImportError:
+        raise click.ClickException('duckdb is required: pip install -e ".[research]"')
+    console.print(f"[green]✓ {accounts} accounts, {added} new comments in {settings.ARCHIVE_DB_PATH}[/green]")
+
+
 # ─── botid benchmark ─────────────────────────────────────────────────────────
 @cli.command("benchmark")
-@click.option("--dataset", "-d", default=None, help="Path to custom benchmark dataset JSON")
-def benchmark(dataset: str | None):
-    """Run benchmark evaluation on the ground-truth bot dataset."""
-    from src.benchmark import run_benchmark, BENCHMARK_FILE
-    ds_path = Path(dataset) if dataset else BENCHMARK_FILE
-    asyncio.run(run_benchmark(ds_path))
+@click.option("--dataset", "-d", default=None, help="Dataset JSON (default: data/benchmark_v2.json)")
+@click.option("--split", default="all", type=click.Choice(["all", "dev", "test"]),
+              help="Tune on dev only. Use test for final numbers.")
+@click.option("--blind", is_flag=True, help="Hide usernames and any line mentioning a bot")
+@click.option("--with-watchlist", is_flag=True,
+              help="Leave the watchlist on. Tests the lookup, not the detector.")
+def benchmark(dataset: str | None, split: str, blind: bool, with_watchlist: bool):
+    """Measure the detector on labelled accounts."""
+    from src.benchmark import run_benchmark, BENCHMARK_V2_FILE
+    ds_path = Path(dataset) if dataset else BENCHMARK_V2_FILE
+    asyncio.run(run_benchmark(ds_path, use_watchlist=with_watchlist, split=split, blind=blind))
 
 
 # ─── botid audit ─────────────────────────────────────────────────────────────
@@ -291,7 +326,6 @@ def add_benchmark_cmd(username: str, label: str, category: str, notes: str):
 @click.option("--limit", "-n", default=25, help="Maximum number of commenters to scan")
 def scan_page(target: str, limit: int):
     """Scan all commenters on a Reddit post URL or submission ID."""
-    import re
     import requests
 
     # Extract submission id if full URL is given
@@ -341,13 +375,14 @@ def scan_page(target: str, limit: int):
     async def _analyze_all():
         await db.init_db()
         from src.models.bot_classifier import analyze_user
+        from src.collectors.reddit_collector import close_shared_session
         results = []
         for a in authors:
             try:
-                res = await analyze_user(a)
-                results.append(res)
-            except Exception:
-                pass
+                results.append(await analyze_user(a))
+            except Exception as e:
+                console.print(f"[red]u/{a}: analysis failed ({escape(str(e))})[/red]")
+        await close_shared_session()
         return results
 
     results = asyncio.run(_analyze_all())
@@ -371,11 +406,11 @@ def scan_page(target: str, limit: int):
         table.add_row(
             f"u/{res.username}",
             f"[{lc}][bold]{res.label}[/bold][/{lc}]",
-            _score_bar(res.bot_score, width=10),
+            "—" if res.label == "UNKNOWN" else _score_bar(res.bot_score, width=10),
             f"{res.score_meta:.2f}",
             f"{res.score_temporal:.2f}",
             f"{res.score_linguistic:.2f}",
-            res.all_notes[0] if res.all_notes else "Clean profile",
+            escape(res.all_notes[0]) if res.all_notes else "—",
         )
 
     console.print(table)

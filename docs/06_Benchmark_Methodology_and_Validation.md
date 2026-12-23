@@ -1,19 +1,21 @@
 # Benchmark Methodology & Real-World Validation
 
+> **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 06 | *Status:* Production Ready  
-> *Navigation:* [← 05 Extension UI](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/05_Browser_Extension_and_DOM_Architecture.md) | **06 Benchmark Validation** | [Overview Index →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/00_Architecture_and_System_Overview.md)
+> *Navigation:* [← 05 Extension UI](05_Browser_Extension_and_DOM_Architecture.md) | **06 Benchmark Validation** | [Overview Index →](00_Architecture_and_System_Overview.md)
 
 ---
 
 ## 1. Overview & Evaluation Goals
 
-To measure algorithmic progress objectively and prevent regression, the Reddit Bot Identifier is evaluated against a curated, versioned ground-truth dataset ([`data/benchmark_dataset.json`](file:///home/lazy_pirate/projects/reddit-bot-identifier/data/benchmark_dataset.json)).
+To measure algorithmic progress objectively and prevent regression, the Reddit Bot Identifier is evaluated against a curated, versioned ground-truth dataset ([`data/benchmark_dataset.json`](../data/benchmark_dataset.json)).
 
 The primary evaluation goals are:
 1. **Zero False Positive Rate (FPR $\le 0.05$):** Real humans must not be flagged as bots. In social platforms, falsely labeling a genuine user degrades trust.
 2. **Detection of Camouflaged Bots:** Unofficial bots that lack standard `"I am a bot"` disclaimers (e.g. crypto tipping bots, telegram cross-posters) must be identified through behavioral patterns alone.
-3. **Continuous Regression Testing:** Automated execution via `botid benchmark` stores timestamped metric runs into [`data/benchmark_history.json`](file:///home/lazy_pirate/projects/reddit-bot-identifier/data/benchmark_history.json).
+3. **Continuous Regression Testing:** Automated execution via `botid benchmark` stores timestamped metric runs into [`data/benchmark_history.json`](../data/benchmark_history.json).
 
 ---
 
@@ -103,7 +105,7 @@ flowchart TD
 ```
 
 #### How the Updated Engine Resolves `r2tg_bot`:
-1. **Dual-Entity Ingestion:** As documented in [01 Data Pipeline](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md), the collector now fetches both `comments` AND `submissions`.
+1. **Dual-Entity Ingestion:** As documented in [01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md), the collector now fetches both `comments` AND `submissions`.
 2. **Title & Selftext Analysis:** Post titles are ingested into the textual timeline. The text forensics engine identifies automated repost templates and Telegram handle patterns (`t.me/...`).
 3. **Superhuman Burst Velocity:** Ingested post timestamps reveal batch submission bursts of $\ge 15\text{ submissions}$ across dozens of subreddits in under 5 minutes.
 4. **Final Result:** Classified as **`BOT`** with a score of **$0.99$**.
@@ -112,7 +114,7 @@ flowchart TD
 
 ## 4. Quantitative Benchmark Performance Metrics
 
-Running the benchmark test suite via [`src/benchmark.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/benchmark.py):
+Running the benchmark test suite via [`src/benchmark.py`](../src/benchmark.py):
 
 ```bash
 python -m src.benchmark
@@ -188,5 +190,5 @@ pytest tests/
 ---
 
 > [!TIP]
-> **Documentation Complete:** Return to the **[Overview Index](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/00_Architecture_and_System_Overview.md)** to navigate across any module of the Reddit Bot Identifier documentation suite.
+> **Documentation Complete:** Return to the **[Overview Index](00_Architecture_and_System_Overview.md)** to navigate across any module of the Reddit Bot Identifier documentation suite.
 

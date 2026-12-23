@@ -1,8 +1,10 @@
 # Four-Layer Behavioral Forensics
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 03 | *Status:* Production Ready  
-> *Navigation:* [← 02 Dynamic Weighting](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/02_Context_Aware_Dynamic_Weighting_Engine.md) | **03 Four-Layer Forensics** | [04 Evidence Hierarchy →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md)
+> *Navigation:* [← 02 Dynamic Weighting](02_Context_Aware_Dynamic_Weighting_Engine.md) | **03 Four-Layer Forensics** | [04 Evidence Hierarchy →](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)
 
 ---
 
@@ -25,7 +27,7 @@ Each layer maps observed artifacts into a normalized suspicion interval $[0.0, 1
 
 ## 2. Layer 1: Account Metadata Forensics ($S_{\text{meta}}$)
 
-Implemented in [`src/features/metadata_extractor.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/features/metadata_extractor.py), Layer 1 extracts persistent account identity traits.
+Implemented in [`src/features/metadata_extractor.py`](../src/features/metadata_extractor.py), Layer 1 extracts persistent account identity traits.
 
 ```python
 detail.final_score = (
@@ -67,7 +69,7 @@ detail.final_score = (
 
 ## 3. Layer 2: Temporal & Activity Dynamics ($S_{\text{temporal}}$)
 
-Implemented in [`src/features/temporal_analyzer.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/features/temporal_analyzer.py), Layer 2 models the chronological distribution of timestamps across an account's history.
+Implemented in [`src/features/temporal_analyzer.py`](../src/features/temporal_analyzer.py), Layer 2 models the chronological distribution of timestamps across an account's history.
 
 ```mermaid
 flowchart LR
@@ -118,12 +120,12 @@ flowchart LR
 
 ## 4. Layer 3: Linguistic & Stylometric Forensics ($S_{\text{linguistic}}$)
 
-Implemented in [`src/features/text_forensics.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/features/text_forensics.py), Layer 3 performs text analysis on comment bodies and submission titles/selftext.
+Implemented in [`src/features/text_forensics.py`](../src/features/text_forensics.py), Layer 3 performs text analysis on comment bodies and submission titles/selftext.
 
 ### Key Sub-Metrics & Algorithmic Rules:
 
 1. **Jaro-Winkler Curated Phrase Matching:**
-   - Evaluates strings against the curated repository in [`data/bot_phrases.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/data/bot_phrases.py).
+   - Evaluates strings against the curated repository in [`data/bot_phrases.py`](../data/bot_phrases.py).
    - Exact phrases require Jaro-Winkler similarity $\ge 0.92$ (e.g. *"I am a bot, and this action was performed automatically"*).
    - Fuzzy phrases require similarity $\ge 0.88$ (e.g. *"beep boop", "good bot", "bad bot", "tip sent via"*).
    - Regular expression pattern strings detect tip bot commands, image recognition transcripts, and cross-post headers.
@@ -160,7 +162,7 @@ Implemented in [`src/features/text_forensics.py`](file:///home/lazy_pirate/proje
 
 ## 5. Layer 4: Network & Coordination Graph ($S_{\text{network}}$)
 
-Implemented in [`src/features/network_mapper.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/features/network_mapper.py), Layer 4 models relational behavior across threads.
+Implemented in [`src/features/network_mapper.py`](../src/features/network_mapper.py), Layer 4 models relational behavior across threads.
 
 ```python
 detail.final_score = (
@@ -188,5 +190,5 @@ detail.final_score = (
 ---
 
 > [!TIP]
-> **Next Step:** To learn how these forensic layers interact with deterministic disclaimers and the $O(1)$ fast-path registry, proceed to **[04 Three-Tier Evidence Hierarchy & Latency](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md)**.
+> **Next Step:** To learn how these forensic layers interact with deterministic disclaimers and the $O(1)$ fast-path registry, proceed to **[04 Three-Tier Evidence Hierarchy & Latency](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)**.
 

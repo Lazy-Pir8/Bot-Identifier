@@ -1,8 +1,10 @@
 # Three-Tier Evidence Hierarchy & Latency Optimization
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 04 | *Status:* Production Ready  
-> *Navigation:* [← 03 Four-Layer Forensics](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/03_Four_Layer_Behavioral_Forensics.md) | **04 Evidence Hierarchy & Latency** | [05 Extension UI →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/05_Browser_Extension_and_DOM_Architecture.md)
+> *Navigation:* [← 03 Four-Layer Forensics](03_Four_Layer_Behavioral_Forensics.md) | **04 Evidence Hierarchy & Latency** | [05 Extension UI →](05_Browser_Extension_and_DOM_Architecture.md)
 
 ---
 
@@ -55,7 +57,7 @@ graph TD
 To achieve instant visual badge rendering, the server and extension implement three complementary optimizations:
 
 ### A. O(1) In-Memory Watchlist Registry
-On startup in [`src/server.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/server.py#L35-L36), all verified bots and human controls from SQLite are loaded into a Python dictionary (`_WATCHLIST_MAP`):
+On startup in [`src/server.py`](../src/server.py#L35-L36), all verified bots and human controls from SQLite are loaded into a Python dictionary (`_WATCHLIST_MAP`):
 
 ```python
 # Server initialization
@@ -72,7 +74,7 @@ This transforms repetitive checks on high-frequency bots (`AutoModerator`, `Save
 ### B. Batching with Concurrent Worker Coroutines
 The browser extension aggregates all unparsed usernames into a single JSON batch payload sent to `/api/scan-users`. 
 
-Inside [`src/server.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/server.py#L148-L240):
+Inside [`src/server.py`](../src/server.py#L148-L240):
 1. The batch (up to 50 users) is partitioned into immediate cache/watchlist hits and network cache misses.
 2. Uncached users are processed concurrently using `asyncio.gather()` with throttled worker pools.
 3. The browser receives the combined dictionary in a single round-trip, preventing connection exhaustion.
@@ -99,7 +101,7 @@ Investigation revealed the root cause:
 - These rigid vetoes bypassed the weighted scoring engine entirely, wiping out nuance and producing identical scores for a simple reminder bot and a hostile state-sponsored propaganda ring.
 
 ### The Solution: Non-Linear Bayesian Boost Calibration
-In [`src/models/bot_classifier.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/models/bot_classifier.py#L360-L393), rigid hardcoded assignments were replaced with a **probabilistic Bayesian boost curve**:
+In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L360-L393), rigid hardcoded assignments were replaced with a **probabilistic Bayesian boost curve**:
 
 $$\text{Score}_{\text{calibrated}} = \text{Score}_{\text{raw}} + (1.0 - \text{Score}_{\text{raw}}) \times \beta$$
 
@@ -120,5 +122,5 @@ This restores continuous probabilistic behavior across the spectrum while guaran
 ---
 
 > [!TIP]
-> **Next Step:** To see how these scores and evidence tiers are rendered in the browser UI, proceed to **[05 Browser Extension & DOM Architecture](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/05_Browser_Extension_and_DOM_Architecture.md)**.
+> **Next Step:** To see how these scores and evidence tiers are rendered in the browser UI, proceed to **[05 Browser Extension & DOM Architecture](05_Browser_Extension_and_DOM_Architecture.md)**.
 

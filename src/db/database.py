@@ -31,7 +31,7 @@ async def init_db() -> None:
                 username        TEXT PRIMARY KEY,
                 first_seen      REAL NOT NULL,           -- unix timestamp
                 last_analyzed   REAL,
-                label           TEXT DEFAULT 'UNKNOWN',  -- HUMAN / SUSPECT / BOT
+                label           TEXT DEFAULT 'UNKNOWN',  -- HUMAN / SUSPECT / BOT / UNKNOWN
                 bot_score       REAL DEFAULT 0.0,
                 score_meta      REAL,
                 score_temporal  REAL,
@@ -42,7 +42,7 @@ async def init_db() -> None:
                 link_karma      INTEGER,
                 is_hidden       INTEGER DEFAULT 0,       -- 1 if history was inaccessible
                 analysis_count  INTEGER DEFAULT 0,
-                notes           TEXT                     -- JSON blob of extra signals
+                notes           TEXT                     -- JSON: the explanation shown to the user
             );
 
             -- ── Comments table ──────────────────────────────────────────
@@ -76,7 +76,6 @@ async def init_db() -> None:
                 trigger_comment TEXT                     -- comment that triggered this
             );
 
-            -- ── Bot phrases (dynamic, from DB) ───────────────────────────
             -- ── Bot phrases (dynamic, from DB) ───────────────────────────
             CREATE TABLE IF NOT EXISTS bot_phrases (
                 id              INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -142,18 +141,21 @@ async def get_user(username: str) -> Optional[dict]:
             return dict(row) if row else None
 
 
-async def list_bots(limit: int = 50) -> list[dict]:
-    """Return the top N users labeled as BOT, ordered by score descending."""
+async def list_bots(limit: int = 50, label: Optional[str] = None) -> list[dict]:
+    """Return the top N users by score. Without a label: BOT and SUSPECT."""
+    labels = [label.upper()] if label else ["BOT", "SUSPECT"]
     async with aiosqlite.connect(DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
-            """SELECT username, bot_score, label, last_analyzed, comment_karma,
-                      link_karma, account_created, analysis_count
+            f"""SELECT username, bot_score, label, last_analyzed, comment_karma,
+                      link_karma, account_created, analysis_count,
+                      score_meta, score_temporal, score_linguistic, score_network
                FROM users
-               WHERE label IN ('BOT', 'SUSPECT')
+               WHERE label IN ({",".join("?" * len(labels))})
+                 AND last_analyzed IS NOT NULL
                ORDER BY bot_score DESC
                LIMIT ?""",
-            (limit,),
+            (*labels, limit),
         ) as cursor:
             rows = await cursor.fetchall()
             return [dict(r) for r in rows]
@@ -255,7 +257,7 @@ async def add_phrase(phrase: str, phrase_type: str = "exact") -> None:
     async with aiosqlite.connect(DB_PATH) as db:
         await db.execute(
             "INSERT OR IGNORE INTO bot_phrases (phrase, phrase_type, added_at) VALUES (?, ?, ?)",
-            (phrase.lower().strip(), phrase_type, time.time()),
+            (phrase.strip() if phrase_type == "pattern" else phrase.lower().strip(), phrase_type, time.time()),
         )
         await db.commit()
 

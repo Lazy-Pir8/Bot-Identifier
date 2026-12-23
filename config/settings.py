@@ -31,6 +31,12 @@ class Settings:
     BOT_THRESHOLD: float = float(os.getenv("BOT_SCORE_THRESHOLD", "0.65"))
     SUSPECT_THRESHOLD: float = float(os.getenv("SUSPECT_SCORE_THRESHOLD", "0.40"))
 
+    # Fewer items than this (comments + posts) gives UNKNOWN instead of a verdict
+    MIN_EVIDENCE_ITEMS: int = int(os.getenv("MIN_EVIDENCE_ITEMS", "5"))
+
+    # ── Local archive (offline copy of histories, see docs/09) ──────
+    ARCHIVE_DB_PATH: str = os.getenv("ARCHIVE_DB_PATH", "./data/archive.sqlite")
+
     # ── Monitoring ──────────────────────────────────────────────────
     MONITOR_SUBREDDITS: str = os.getenv("MONITOR_SUBREDDITS", "all")
     MAX_COMMENT_HISTORY: int = int(os.getenv("MAX_COMMENT_HISTORY", "100"))

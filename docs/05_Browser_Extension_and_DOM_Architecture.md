@@ -1,8 +1,10 @@
 # Browser Extension & DOM Architecture
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 05 | *Status:* Production Ready  
-> *Navigation:* [← 04 Evidence Hierarchy](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | **05 Extension UI** | [06 Benchmark Validation →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/06_Benchmark_Methodology_and_Validation.md)
+> *Navigation:* [← 04 Evidence Hierarchy](04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | **05 Extension UI** | [06 Benchmark Validation →](06_Benchmark_Methodology_and_Validation.md)
 
 ---
 
@@ -36,7 +38,7 @@ graph TD
     Validator --> BatchQueue["Pending Batch Queue (Debounced)"]
 ```
 
-### Targeted DOM Selectors ([`extension/content.js`](file:///home/lazy_pirate/projects/reddit-bot-identifier/extension/content.js#L274-L290)):
+### Targeted DOM Selectors ([`extension/content.js`](../extension/content.js#L274-L290)):
 ```javascript
 const selectors = [
   '[slot="authorName"]:not([data-rbi-checked])',                     // Shreddit comments & posts
@@ -56,7 +58,7 @@ const selectors = [
 
 Reddit's DOM contains user links in avatars, badges, comment body mentions (e.g. *"talk to u/someone"*), and navigation menus. Naive DOM scanners produce multiple badges across a single comment or tag user mentions inside quote blocks.
 
-To solve this, every candidate element passes through [`isValidAuthorElement(el, username)`](file:///home/lazy_pirate/projects/reddit-bot-identifier/extension/content.js#L181-L228):
+To solve this, every candidate element passes through [`isValidAuthorElement(el, username)`](../extension/content.js#L181-L228):
 
 ```javascript
 function isValidAuthorElement(el, username) {
@@ -121,7 +123,7 @@ The current interface streamlines the display to a **single percentage pill**:
 
 ## 5. Continuous 7-Tier Color Gradient Spectrum
 
-To convey nuanced probability without arbitrary black-and-white binning, scores are mapped to a continuous 7-tier chromatic spectrum ([`extension/styles.css`](file:///home/lazy_pirate/projects/reddit-bot-identifier/extension/styles.css#L31-L86)):
+To convey nuanced probability without arbitrary black-and-white binning, scores are mapped to a continuous 7-tier chromatic spectrum ([`extension/styles.css`](../extension/styles.css#L31-L86)):
 
 ```
   0% ─────────── 30% ─────────── 60% ─────────── 85% ─────────── 100%
@@ -146,7 +148,7 @@ To convey nuanced probability without arbitrary black-and-white binning, scores 
 A common issue in modern web extensions is tooltip clipping: when a tooltip is appended inside a deeply nested comment component with `overflow: hidden`, the card gets cut off by the container edge.
 
 ### The Singleton Body-Anchored Architecture
-The extension utilizes a single persistent tooltip element attached directly to `document.body` ([`extension/content.js`](file:///home/lazy_pirate/projects/reddit-bot-identifier/extension/content.js#L19-L94)):
+The extension utilizes a single persistent tooltip element attached directly to `document.body` ([`extension/content.js`](../extension/content.js#L19-L94)):
 
 ```javascript
 // Singleton attached to document.body
@@ -177,7 +179,7 @@ When a user hovers over a badge, `showTooltip(badgeEl, data)` dynamically calcul
 
 When an account has their Reddit profile history set to private, traditional API lookups fail. However, the comment the user just posted is **plainly visible right on the page**.
 
-The content script extracts this visible text via [`extractCommentBody(element)`](file:///home/lazy_pirate/projects/reddit-bot-identifier/extension/content.js#L109-L132) across:
+The content script extracts this visible text via [`extractCommentBody(element)`](../extension/content.js#L109-L132) across:
 - Shreddit slots: `[slot="comment"]` and `div[id*="-comment-rtjson-content"]`
 - React test IDs: `div[data-testid="comment-body"]`
 - Old Reddit markdown: `div.usertext-body, div.md`
@@ -187,5 +189,5 @@ This extracted body is packaged into the batch payload and sent to the API serve
 ---
 
 > [!TIP]
-> **Next Step:** To inspect the real-world validation results, edge-case bot analyses, and quantitative benchmark scores, proceed to **[06 Benchmark Methodology & Real-World Validation](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/06_Benchmark_Methodology_and_Validation.md)**.
+> **Next Step:** To inspect the real-world validation results, edge-case bot analyses, and quantitative benchmark scores, proceed to **[06 Benchmark Methodology & Real-World Validation](06_Benchmark_Methodology_and_Validation.md)**.
 

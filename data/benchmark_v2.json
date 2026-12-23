@@ -1,0 +1,2036 @@
+{
+ "description": "Bot vs human accounts, histories from open-index/arctic comments 2014-06-01 to 2014-06-11. See docs/09.",
+ "version": "2.0",
+ "label_method": "Bots: on a published bot list and confirmed by reading sampled comments. Humans: random accounts with 20+ comments in the window, plus people found on a bot list because of their name; all confirmed by reading sampled comments. Humans are listed by key only.",
+ "excluded_as_uncertain": {
+  "slickwom-bot": "persona, may be written by a person",
+  "yes_it_is_weird": "mostly '#', purpose unclear",
+  "tara1": "moderator, possibly a person using templates",
+  "Ric_Flair_Bot": "moderator templates, may be a shared human account",
+  "historymodbot": "moderator templates, may be a shared human account"
+ },
+ "accounts": [
+  {
+   "key": "00f57e6eeab72419",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "techobot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0294c94a811ec4ce",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "CAH_BLACK_BOT",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0833ed67d973d21d",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "CreepySmileBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "09aa46db50c91cc5",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "memedad-transcriber",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "09ba0d083d40fd28",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "rSGSpolice",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0aca5a7f230d7f06",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "CaptionBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0b48c685ec8e0a1a",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "qznc_bot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0df9b6c4303672c6",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "serendipitybot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "10dbc8dac1ffff3d",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "LinkFixerBotSnr",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "11017f7c4564a9e3",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "GabenCoinTipBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "12cdc7818bc4621f",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "gfy_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "148d6a9fd5a9e5d7",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "classybot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "1fd96ba31253d0f2",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "moderator-bot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "2080f59adeb160be",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "KarmaConspiracy_Bot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "2284d5918677678d",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "YOGSbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "23f4f959534d5e4f",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "last_cakeday_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "28789c8e98d2b912",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "VerseBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "293567cec3702ee1",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "GunnitBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "2a809c6c740edabf",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "PleaseRespectTables",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "2f723bedc9965ea3",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "dogetipbot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "316d08830bc79d20",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "hwsbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "3b071e3d6bfa7dee",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "roger_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "41385969f33dc2a1",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "NoSobStoryBot2",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "456c53e2a9b37944",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "AtheismModBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "4639249c1f72b6e5",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "__bot__",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "46aa3951b3959ca6",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "autourbanbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "4a961c0b26ab2be7",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "SuchModBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "4bdd3a47d6a72869",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "autowikibot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "4c47026847ddc9a7",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "vertcointipbot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "4dd208b2e3ebce32",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "havoc_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "5c2071e3c0a4eb76",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "StreetFightMirrorBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "5e83ee969316a7ef",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "redditbots",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "69b97c67b91aee33",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "godwin_finder",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "6db9001e93b927f9",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "chromabot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "771a416d609e8353",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "rhiever-bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "7a42377d9efc5a3e",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "PlaylisterBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "7a7f703f0108b893",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "FrontpageWatch",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "7c326b94c80b90db",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "NoSleepAutoMod",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "7dc5c5eae17ac949",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "ChristianityBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "7ec8b64fd80800ab",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "SRScreenshot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8cfc3e64491a54b0",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "Twitch2YouTube",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8e73966aac5e2ad7",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "request_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8fac82e94fe70d7b",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "jerkbot-3hunna",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "909f4453cb4008ce",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "RealtechPostBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "9b98f2e67da73796",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "BeetusBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "9d29440efb32342d",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "TweetPoster",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "a1f719d22bcc07d4",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "cRedditBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ac2a35ae178e4d2c",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "NightMirrorMoon",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ad16c506ecb48b11",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "test_bot0x00",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ad8ea1f1c290e13c",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "topredditbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "aedfc71bbc877dee",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "JiffyBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "b0968f76b2c0d4dc",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "CHART_BOT",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "b283719dc23f4099",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "gracefulcharitybot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "b50c30daaa0fe03f",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "Link_Demobilizer",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ba26016ab03a34a2",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "okc_rating_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "bcecdc7a0627689a",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "reddtipbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "bea57ef93e1163b2",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "ICouldntCareLessBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "c3c725fa72f4f764",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "xkcd_transcriber",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "c475737f62a126d6",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "MultiFunctionBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "c4be8f9186fe5ecd",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "HCE_Replacement_Bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ca4c1045673585db",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "JotBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "d25283c0350f86e4",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "rarchives",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "d40a6368799f9859",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "DogeWordCloudBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "d4a43c877a1223c3",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "haiku_robot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "d596b650b328acfd",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "fedoratips",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "d5a73de19195af3d",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "changetip",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "dbe471db97493aa7",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "ttumblrbots",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "dd31c2afecd596c5",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "imgurtranscriber",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "de1f1449b84b8872",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "ShadowBanCheckBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "e401119382362774",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "totes_meta_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ee580c0133246a08",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "CompileBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "eea175215f25444b",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "GooglePlusBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "f674420c37acc853",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "r_PictureGame",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "fb3d1ef6064629b8",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "DeltaBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "ffb57d0d9c0d977b",
+   "expected_label": "BOT",
+   "category": "bot_not_declared",
+   "username": "RemindMeBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "05af6b93018f4f2d",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "asmrspambot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "094d14b372407f23",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "Website_Mirror_Bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "0c1cd79a9111e12f",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "hit_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "1ca8e6b64da67316",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "ADHDbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "3555dee6bda99a08",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "astro-bot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "368f92379db3b7c3",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "MovieGuide",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "417f2c90be71620b",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "raddit-bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "444f12e4c81a6430",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "Handy_Related_Sub",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "49a8350e196f78a5",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "LocationBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "5ee3ea0d774b7b91",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "WritingPromptsBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8530077bde6872dc",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "nba_gif_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8ccb19925dd98efa",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "PornOverlord",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "8e1e13a20c89125a",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "bitofnewsbot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "92228189f5b1de94",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "ApiContraption",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "9481f0de7cf22223",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "PhoenixBot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "9dd56457d739e22d",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "GameDealsBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "c11dad31da54aaa3",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "AutoModerator",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "c5887db9a2002ed7",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "expired_link_bot",
+   "split": "dev",
+   "bot_type": "automated"
+  },
+  {
+   "key": "cfe36f81e52ad4a5",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "fa_mirror",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "e51804862fb1fdfc",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "CPTModBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "e9cca098666348f0",
+   "expected_label": "BOT",
+   "category": "bot_self_declared",
+   "username": "ShadowBannedBot",
+   "split": "test",
+   "bot_type": "automated"
+  },
+  {
+   "key": "099846c3018edba2",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "dev"
+  },
+  {
+   "key": "16d18c4c964a3147",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "dev"
+  },
+  {
+   "key": "59c14b8293e303eb",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "dev"
+  },
+  {
+   "key": "6257c5e7c8069003",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "test"
+  },
+  {
+   "key": "c18e52c25486d62f",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "test"
+  },
+  {
+   "key": "c1a610142365efdb",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "dev"
+  },
+  {
+   "key": "c1dbbf08e6c0a682",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "dev"
+  },
+  {
+   "key": "e75ca7f99176a164",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "test"
+  },
+  {
+   "key": "f3685edf5894f677",
+   "expected_label": "HUMAN",
+   "category": "human_with_bot_name",
+   "split": "test"
+  },
+  {
+   "key": "004719fc139cb9ed",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "00da6fb46298f611",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "018b6fd357170efe",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "020d75ce90beef55",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "021f0a845b011ec5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "03efbae85e53770e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "05c2d41dac34d70e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "05dbe90188346de2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "07318b9d6bf70120",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "0817882080cfb34c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "08c0d44326b4e254",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "098e6ebd389cec97",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "09e834cc5abda2fa",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "0a9f960dbcdc66fe",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "0f6c32dacb63b4af",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "0fc5d98041c72623",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "0ffc329542f49bf4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "107d3175dd6277e2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "12d5a393c058ef5a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "12ed7821b3c78bd2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "13bcfb215170e990",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "16326c89b2e43d7d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "1669507ad92b7a62",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "19394a8e8ce0d252",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "1d57649f43384e5b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "1dd615e931e0e25b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "1ee748471033ccfc",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "1fbbabeb07c1777f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "216c099ae58934d8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "21a2aeaf5e9373ba",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "21dfc5570e624bc5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "2314fb6022763b7c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "242a4b05f2fad9af",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "26c1eb27b0ea4cb5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "2a271e3250cbe25a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "2c1a710502c9ab05",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "2c40d16895f5d71e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "2cc871d002a57439",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "2dc1ae6c1acd3179",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "303157f6c58a8a4a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "303c5f38ab94fcba",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "312c6ed982302f3c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "320b2c59c69d9ee9",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "345d394fc4a4abfb",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "3628b6cb1077587d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "36436696f47ed281",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "3902a79f49853370",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "39de86bf526ac0cb",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "3acf5df44b1d288f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "3b02547230d92e87",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "3d7408649245a86d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "408b2dddbd04a50d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "40bb15f977ddeff5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "41692da750e81d41",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "43ae82dd88f24d86",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "4758e6d52edf3de2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "47aa177b69f85450",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "49afaaf7dee21ba8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "4ac02576443b7740",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "4c9a67d0a7906e7f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "4cb1f22bb659e0f1",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "544212614afa19aa",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "55cae7babfe9a79e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "5725c82d75a04d83",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5a55f702a496d663",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5ab244e4022d433e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5c8ccd55d82a68ec",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5cd0e0a22243ada8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5d31224d760e7d7b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "5d35ab0093446a9b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "5dc2cadfcaa08a9e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "63745771e5fcaf3f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "664ba85bed690a8f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "68781edb6f46161b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "6920244a882dfa4d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "696ec6f245d5d4ad",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "6970f714386fa963",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "69c4caf444b31457",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "6f6ac3491fa606e2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "71a070040df07de9",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "75ae7fcb5475822e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "79975d4ab6aa34ad",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "7bcb72ec4c134aab",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "7c53cd50c18b1574",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "7dba1f2e44c0dad5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "8157ddfdaa2eb5e1",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "817e0c59cdab78f0",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "84acf80ee65f9d4e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "851998c99d4d884e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "85561d59d99c03cc",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "85cbe0b36356da22",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "8778a4d45b4c60f7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "88978978b9f95edd",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "88bf55e6b4de9541",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "88da9ecade677c6d",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "89c677ca0d8e9966",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "8c83803f9d9d21da",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "8dec7999e8bfa83f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "8e5c9542b8f9cb9b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "900bb4d435a95454",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "92502f7e3d6707d4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "9315bb2c231a629c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "932fc3bb5390fbc2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "93b6974b1d5d1ff5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "93db9674efb97703",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "950ece6b292e17a7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9699709a61900d35",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "96f1ed19a4e47a9e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9820ca969b08526b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "985df8bf9ac0af9e",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9ad8979969c4ca48",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9d65864404f41461",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9e08f2db17d8bd0f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9f7580d25c5caa7f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "9f7b0d8d01352f8c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "9fa4955ec9b93581",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "9fc97f97e2561e63",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "a01b060a6b5ed760",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "a093a923dd4f0c45",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "a4031d9973852c0c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "a727499b3c83ec1f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "a9054c43b267daf5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "a9263050d87be773",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "aa3c871344152543",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "ae6a31e752bbe7f7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b0d607f1cdeb44b3",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "b0fe9fbef149f5a7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "b23ca01d9889d9cb",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "b2b2de018bc50a01",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b2b42db19a84fe02",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b2be5a9e8c89ab61",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "b3c4881e9bc9fb8c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b4f773e2847965ee",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b72a4008cd77648a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "b745a4eff2873dbf",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "bc3e34f766793883",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "bc6a12c882c12f3f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "bfa2b5d00b6b9fb7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "c0194f554209e7c0",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "c4558b3b6484553a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "c45b1d23b3951784",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "c5b9cb9a0bf2eb50",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "c7fda99e886f65a8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "c8dcc5bc66b83367",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "cb55f648ff0fedea",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "cc155736b3b91cdf",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "cce23f3bc07cb85a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "cd7138711ac04836",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "ceb06c5700cd3f43",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "cf365755e75461ca",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d0435721e33298e0",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d080a9de9f133787",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d12969e7b405f11b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d174910f1cc34915",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d220f70f93ef7b69",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d39b8f0f13d5f9d8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d42878bd9b733bc1",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d62a2b2ed50cbc54",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d849f46bc8871b71",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d87f90741aaea594",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d9027e5062e3ff93",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "d93c9539b6a989e2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "d9e44d8a556b1361",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "db18351c983999f8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "dc14d644e89f5de5",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "de0da75a3faa43b9",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "de794181de7510a4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e0404ab36de62214",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "e23539055dfefee4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e24e2975de9f2e70",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e256439a29f165a7",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "e28f45650c921e92",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e2b9b5ca9508370a",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e359fcaaa04779d1",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e4b65e4fc6ee2d6b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e5030a72e1cd2389",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e5116a16ec3d2c1c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e5e0bae8a0db1f16",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e841f65d972214f6",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e93937411f020011",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e95ec451b65d39a3",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e98d5c083ccc1ac8",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "e9fa8450aa398627",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "eae7a4b25648afd1",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "f06ceefdb8804621",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f1d860518473e94b",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f421f7706a5d8886",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f43891746b84e218",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f7a65034382d8e8f",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f8d6d0b9e66d40a4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f9b2de5fc6a62fa2",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "f9f81ff1fa8e6515",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "fa6ac83f54fd421c",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "fa7f311853520bb4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "fc70b0b98478b6ba",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "fd3b8ecb344180c4",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "fd62ae7d27604f89",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "fde53a8772926a46",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "dev"
+  },
+  {
+   "key": "ff035ed78921bd48",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  },
+  {
+   "key": "ff1c73bf0c022bdf",
+   "expected_label": "HUMAN",
+   "category": "random_human",
+   "split": "test"
+  }
+ ]
+}

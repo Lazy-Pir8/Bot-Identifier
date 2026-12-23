@@ -9,16 +9,25 @@ Also:
   - Applies the label (HUMAN / SUSPECT / BOT) based on thresholds
   - Persists results to the database
   - Handles the case where comment history is fully hidden (weight redistribution)
+  - Returns UNKNOWN instead of a verdict when there is too little to go on
 """
+import hashlib
+import json
 import time
 from dataclasses import dataclass, field
 from typing import Optional
 
 from config.settings import settings
-from src.collectors.reddit_collector import RedditorProfile
+from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.features.metadata_extractor import score_metadata, MetaScoreDetail
 from src.features.temporal_analyzer import score_temporal, TemporalScoreDetail
-from src.features.text_forensics import score_linguistics, LinguisticScoreDetail
+from src.features.text_forensics import (
+    LinguisticScoreDetail,
+    has_bot_disclaimer,
+    score_linguistics,
+    self_identifies_as_bot,
+    set_custom_phrases,
+)
 from src.features.network_mapper import score_network, NetworkScoreDetail
 from src.db import database as db
 
@@ -27,7 +36,7 @@ from src.db import database as db
 class BotAnalysisResult:
     username: str
     bot_score: float           # [0.0, 1.0]
-    label: str                 # HUMAN / SUSPECT / BOT
+    label: str                 # HUMAN / SUSPECT / BOT / UNKNOWN
     score_meta: float
     score_temporal: float
     score_linguistic: float
@@ -46,6 +55,8 @@ class BotAnalysisResult:
     verdict_summary: str = ""
     primary_factor: str = ""
     specific_reasons: list[str] = field(default_factory=list)
+    evidence_items: int = 0            # comments + posts the verdict is based on
+    fetch_error: Optional[str] = None  # set when history could not be retrieved
 
     @property
     def all_notes(self) -> list[str]:
@@ -99,7 +110,7 @@ def _build_score_explanation(
         ]
         candidates.sort(key=lambda x: x[1], reverse=True)
         if label == "HUMAN":
-            primary_factor = "Organic Human Behavioral Profile"
+            primary_factor = "No strong automation signals"
         else:
             primary_factor = candidates[0][0]
 
@@ -109,18 +120,18 @@ def _build_score_explanation(
         specific_reasons.append(
             "24/7 Superhuman Activity: Active across almost all 24 hours with no biological sleep trough (rest gap < 4h)."
         )
-    elif temporal_detail.circadian_score < 0.82 and temporal_detail.sample_size >= 4:
+    elif temporal_detail.sleep_confirmed:
         specific_reasons.append(
-            "Natural Circadian Rest: Clear biological sleep cycle detected with normal daily resting periods."
+            "Daily Rest Gap: A gap of 6+ hours at the same time of day across several days, consistent with sleep."
         )
 
     if temporal_detail.iat_score >= 0.65:
         specific_reasons.append(
             "Mechanical Pacing: Comment intervals follow rigid timer regularity (low variance, scripted scheduler)."
         )
-    elif temporal_detail.sample_size >= 5 and temporal_detail.iat_score < 0.35:
+    elif temporal_detail.iat_measured and temporal_detail.iat_score < 0.30:
         specific_reasons.append(
-            "Organic Typing Cadence: Variable, natural pauses between posts typical of human reading and composition."
+            "Irregular Pacing: Time between posts varies, with no sign of a fixed timer."
         )
 
     if temporal_detail.burst_score >= 0.60:
@@ -143,7 +154,7 @@ def _build_score_explanation(
         )
     elif temporal_detail.sample_size >= 5 and temporal_detail.monomania_score < 0.40 and temporal_detail.propaganda_risk_score < 0.40:
         specific_reasons.append(
-            "Diverse Community Interaction: Organic participation across multiple balanced discussion topics."
+            "Varied Communities: Activity is not concentrated in a single subreddit."
         )
 
     # --- Linguistic & Phrasing Reasons ---
@@ -159,10 +170,6 @@ def _build_score_explanation(
     if linguistic_detail.llm_tone_score >= 0.30:
         specific_reasons.append(
             "Stylometric LLM Markers: Repetitive diplomatic hedging, formal bulleting, or customer-service tone."
-        )
-    elif len(specific_reasons) < 2 and label == "HUMAN":
-        specific_reasons.append(
-            "Authentic Natural Voice: Conversational English with natural emotional expression and grammatical variety."
         )
 
     # --- Metadata & Account Origins ---
@@ -209,22 +216,22 @@ def _build_score_explanation(
     # 3. Verdict Summary
     if label == "BOT":
         if evidence_tier == "TIER_1_DETERMINISTIC":
-            verdict_summary = "Confirmed Automated Bot: Self-identifying automated bot disclaimer or superhuman multi-subreddit execution velocity."
+            verdict_summary = "Confirmed Automated Bot: Self-identifying automated bot disclaimer or posting speed across subreddits beyond human ability."
         elif evidence_tier == "TIER_2_COMMUNITY_WATCHLIST":
             verdict_summary = "Community Verified Bot: Confirmed automated service, financial tipping utility, or moderation bot registered in public watchlists."
         elif temporal_detail.shift_pattern_score >= 0.65:
-            verdict_summary = "Automated Bot Profile: Superhuman 24/7 continuous operation without biological sleep troughs, driven by mechanical interval pacing."
+            verdict_summary = "Automated Bot Profile: Active around the clock with no daily rest gap."
         elif temporal_detail.monomania_score >= 0.65:
-            verdict_summary = "Automated / Agenda Operation: Hyper-concentrated topical monomania with rigid posting intervals and algorithmic account traits."
+            verdict_summary = "Automated Bot Profile: Activity concentrated in a single community, together with other automation signals."
         else:
-            verdict_summary = f"Automated Bot Score ({int(bot_score * 100)}%): Primary driver is {primary_factor.lower()} with distinct non-human behavioral anomalies."
+            verdict_summary = f"Automated Bot Score ({round(bot_score * 100)}%): Primary driver is {primary_factor.lower()} with distinct non-human behavioral anomalies."
     elif label == "SUSPECT":
-        verdict_summary = f"Suspicious Activity ({int(bot_score * 100)}%): Displays mixed signals — conversational text paired with anomalous posting cadence or account history gaps."
+        verdict_summary = f"Suspicious Activity ({round(bot_score * 100)}%): Some automation signals were found, but not enough to call it a bot. Strongest signal: {primary_factor.lower()}."
     else:
         if evidence_tier == "TIER_2_COMMUNITY_WATCHLIST":
             verdict_summary = "Verified Authentic Account: Confirmed genuine human user in audited benchmark records."
         else:
-            verdict_summary = f"Authentic Human Profile ({int(bot_score * 100)}%): Organic conversational phrasing, natural biological sleep schedule, and healthy topic diversity."
+            verdict_summary = f"Likely Human ({round(bot_score * 100)}%): No strong automation signals in the history we could see."
 
     return verdict_summary, primary_factor, specific_reasons
 
@@ -367,186 +374,189 @@ def compute_dynamic_weights(
     return round(w_meta, 4), round(w_temporal, 4), round(w_linguistic, 4), round(w_network, 4), dynamic_notes
 
 
+def _onpage_id(username: str, body: str) -> str:
+    """Stable id for an on-page comment whose real id is unknown."""
+    return "onpage_" + hashlib.sha1(f"{username.lower()}\n{body.strip()}".encode()).hexdigest()[:16]
+
+
+def explanation_to_json(result: BotAnalysisResult) -> str:
+    """The explanation as stored in users.notes, so later reads show the real reasons."""
+    return json.dumps({
+        "evidence_tier": result.evidence_tier,
+        "verdict_summary": result.verdict_summary,
+        "primary_factor": result.primary_factor,
+        "specific_reasons": result.specific_reasons,
+        "dynamic_weights": result.dynamic_weights,
+        "evidence_items": result.evidence_items,
+    })
+
+
+def watchlist_result(username: str, entry: dict) -> BotAnalysisResult:
+    """Tier 2 result. No behaviour was measured, so the layer scores stay at 0."""
+    label = entry["list_type"].upper()
+    note = entry.get("notes") or f"Listed as {label}"
+    return BotAnalysisResult(
+        username=username,
+        bot_score=float(entry["score"]),
+        label=label,
+        evidence_tier="TIER_2_COMMUNITY_WATCHLIST",
+        score_meta=0.0, score_temporal=0.0, score_linguistic=0.0, score_network=0.0,
+        custom_notes=[note],
+        verdict_summary=f"On the watchlist as {label}. Behaviour was not analysed.",
+        primary_factor="Watchlist entry",
+        specific_reasons=[f"Watchlist category: {entry.get('category') or 'uncategorised'}", note],
+    )
+
+
+def disclaimer_result(username: str, body: str) -> BotAnalysisResult:
+    """Tier 1 result: the visible comment carries a full bot disclaimer."""
+    reason = "The comment on this page contains a full automated-account disclaimer"
+    return BotAnalysisResult(
+        username=username,
+        bot_score=0.98,
+        label="BOT",
+        evidence_tier="TIER_1_DETERMINISTIC",
+        score_meta=0.0, score_temporal=0.0, score_linguistic=0.0, score_network=0.0,
+        trigger_comment=body,
+        custom_notes=[reason],
+        verdict_summary="Self-declared bot. Behaviour was not analysed.",
+        primary_factor="Bot disclaimer in comment",
+        specific_reasons=[reason],
+        evidence_items=1,
+    )
+
+
+async def save_result(
+    result: BotAnalysisResult,
+    profile: Optional[RedditorProfile] = None,
+    detail: Optional[dict] = None,
+) -> None:
+    """Persist a result of any tier."""
+    fields = {}
+    if profile is not None:
+        fields = {
+            "account_created": profile.created_utc or None,
+            "comment_karma": profile.comment_karma,
+            "link_karma": profile.link_karma,
+        }
+    measured = result.evidence_tier == "TIER_3_BEHAVIORAL_FORENSICS" or profile is not None
+    scores = {
+        "meta": result.score_meta, "temporal": result.score_temporal,
+        "linguistic": result.score_linguistic, "network": result.score_network,
+    }
+    await db.upsert_user(
+        result.username,
+        label=result.label,
+        bot_score=result.bot_score,
+        **{f"score_{k}": (v if measured else None) for k, v in scores.items()},
+        last_analyzed=result.analyzed_at,
+        is_hidden=int(result.history_hidden),
+        notes=explanation_to_json(result),
+        analysis_count=await _increment_analysis_count(result.username),
+        **fields,
+    )
+    await db.log_analysis(
+        username=result.username,
+        bot_score=result.bot_score,
+        label=result.label,
+        scores=scores,
+        detail={"notes": result.all_notes, "tier": result.evidence_tier, **(detail or {})},
+        trigger_comment=result.trigger_comment[:200] if result.trigger_comment else None,
+    )
+
+
+async def _save_onpage_comment(username: str, body: str, comment_id: str, is_bot: bool = False) -> None:
+    """Store a visible comment. Its posting time is unknown, so it is saved as 0."""
+    await db.save_comment(
+        comment_id=comment_id, username=username, subreddit="current_page",
+        body=body, created_utc=0.0, score=1, is_bot_phrase=is_bot,
+    )
+
+
 async def analyze_user(
     username: str,
     trigger_comment_body: Optional[str] = None,
     trigger_comment_id: Optional[str] = None,
     bypass_watchlist: bool = False,
+    profile: Optional[RedditorProfile] = None,
 ) -> BotAnalysisResult:
     """
-    Full 3-Tier Evidence Pipeline:
-      Tier 1: Deterministic Ground Truth (Disclaimers, superhuman burst)
-      Tier 2: Community Consensus & Watchlists (Instant O(1) resolution)
-      Tier 3: Multi-Layer Behavioral Forensics (Meta, Temporal, Linguistic, Network)
+    Full pipeline:
+      Tier 2: watchlist lookup (skipped with bypass_watchlist=True)
+      Tier 1: full bot disclaimer in the visible comment
+      Tier 3: behavioural forensics on the account's history
+    Returns UNKNOWN when there is too little history for Tier 3.
+    Pass a profile to analyse a given history instead of fetching one.
     """
-    clean_username = username.replace("u/", "").strip()
+    username = clean_username(username)
+    comment_id = normalize_thing_id(trigger_comment_id)
+    if trigger_comment_body and not comment_id:
+        comment_id = _onpage_id(username, trigger_comment_body)
 
-    # ── Tier 2: Check Community Watchlist Registry (O(1) Instant Resolution) ──
+    # ── Tier 2: Community Watchlist ───────────────────────────────────────────
     if not bypass_watchlist:
-        wl_entry = await db.get_watchlist_entry(clean_username)
-        if wl_entry:
-            wl_label = wl_entry["list_type"].upper()
-            wl_score = float(wl_entry["score"])
-            meta_s = 0.20 if wl_label == "BOT" else 0.04
-            temp_s = 0.85 if wl_label == "BOT" else 0.10
-            ling_s = 0.90 if wl_label == "BOT" else 0.04
-            is_bot = (wl_label == "BOT")
-            v_summary = "Community Verified Bot: Confirmed automated utility, financial tipping tool, or moderation bot registered in public community watchlists." if is_bot else "Verified Authentic Account: Confirmed genuine human user in audited benchmark records."
-            p_factor = "Verified Community Watchlist Registry"
-            s_reasons = [
-                f"Tier 2 Watchlist: Verified {wl_entry.get('category', 'community')} account",
-                wl_entry.get("notes") or ("Confirmed automated bot" if is_bot else "Confirmed authentic human user"),
-                "Deterministic classification based on verified community consensus",
-            ]
-            result = BotAnalysisResult(
-                username=clean_username,
-                bot_score=wl_score,
-                label=wl_label,
-                evidence_tier="TIER_2_COMMUNITY_WATCHLIST",
-                score_meta=meta_s,
-                score_temporal=temp_s,
-                score_linguistic=ling_s,
-                score_network=0.0,
-                meta_detail=MetaScoreDetail(final_score=meta_s),
-                temporal_detail=TemporalScoreDetail(final_score=temp_s),
-                linguistic_detail=LinguisticScoreDetail(final_score=ling_s),
-                network_detail=NetworkScoreDetail(final_score=0.0),
-                history_hidden=False,
-                trigger_comment=trigger_comment_body,
-                custom_notes=[
-                    f"Tier 2: Community verified watchlist ({wl_entry.get('category', 'registry')})",
-                    wl_entry.get("notes") or ("Confirmed automated bot" if wl_label == "BOT" else "Confirmed human account")
-                ],
-                verdict_summary=v_summary,
-                primary_factor=p_factor,
-                specific_reasons=s_reasons,
-            )
-            # Store visible comment if provided
-            if trigger_comment_body:
-                await db.save_comment(
-                    comment_id=trigger_comment_id or f"live_{int(time.time()*1000)}",
-                    username=clean_username,
-                    subreddit="current_page",
-                    body=trigger_comment_body,
-                    created_utc=time.time(),
-                    score=1,
-                    is_bot_phrase=(wl_label == "BOT"),
-                )
-            await db.upsert_user(
-                clean_username,
-                label=wl_label,
-                bot_score=wl_score,
-                score_meta=result.score_meta,
-                score_temporal=result.score_temporal,
-                score_linguistic=result.score_linguistic,
-                score_network=result.score_network,
-                last_analyzed=time.time(),
-                is_hidden=0,
-            )
+        entry = await db.get_watchlist_entry(username)
+        if entry:
+            result = watchlist_result(username, entry)
+            result.trigger_comment = trigger_comment_body
+            await save_result(result)
             return result
 
-    # ── Tier 1 Fast-Path: On-Page Visible Comment Bot Disclaimer Check ─────────
+    # ── Tier 1: Visible comment carries a bot disclaimer ──────────────────────
+    if has_bot_disclaimer(trigger_comment_body):
+        result = disclaimer_result(username, trigger_comment_body)
+        await _save_onpage_comment(username, trigger_comment_body, comment_id, is_bot=True)
+        await save_result(result)
+        return result
+
+    # ── Step 1: Fetch profile from API / public archives ──────────────────────
+    if profile is None:
+        profile = await db_or_api_profile(username)
+
+    # ── Step 2: Merge fetched history, stored comments and the visible comment ─
+    # Every item is keyed by its bare Reddit id, so nothing is counted twice.
+    db_comments = await db.get_user_comments(username, limit=200)
+    merged: dict[str, dict] = {}
+    for c in [*profile.recent_comments, *profile.recent_posts, *db_comments]:
+        key = normalize_thing_id(c.get("id")) or c.get("id")
+        # An on-page copy (no posting time) may duplicate a fetched comment
+        if c.get("subreddit") == "current_page" and any(
+            m["body"].strip() == (c.get("body") or "").strip() for m in merged.values()
+        ):
+            continue
+        merged.setdefault(key, {**c, "id": key})
+
     if trigger_comment_body:
-        norm_trigger = trigger_comment_body.lower()
-        if "i am a bot" in norm_trigger or "performed automatically" in norm_trigger:
-            v_summary = "Deterministic Bot: Explicit automated bot disclaimer detected directly in comment text on current page."
-            p_factor = "Deterministic Bot Disclaimer"
-            s_reasons = [
-                "Definitive 'I am a bot' or 'performed automatically' declaration in comment text",
-                "Automated system notification formatting",
-                "Bypasses probabilistic weighting due to explicit self-identification",
-            ]
-            result = BotAnalysisResult(
-                username=clean_username,
-                bot_score=0.98,
-                label="BOT",
-                evidence_tier="TIER_1_DETERMINISTIC",
-                score_meta=0.25,
-                score_temporal=0.85,
-                score_linguistic=1.0,
-                score_network=0.0,
-                meta_detail=MetaScoreDetail(final_score=0.25),
-                temporal_detail=TemporalScoreDetail(final_score=0.85),
-                linguistic_detail=LinguisticScoreDetail(final_score=1.0, phrase_score=1.0),
-                network_detail=NetworkScoreDetail(final_score=0.0),
-                history_hidden=False,
-                trigger_comment=trigger_comment_body,
-                custom_notes=["Tier 1: Definitive automated bot disclaimer detected in on-page comment"],
-                verdict_summary=v_summary,
-                primary_factor=p_factor,
-                specific_reasons=s_reasons,
-            )
-            await db.save_comment(
-                comment_id=trigger_comment_id or f"live_{int(time.time()*1000)}",
-                username=clean_username,
-                subreddit="current_page",
-                body=trigger_comment_body,
-                created_utc=time.time(),
-                score=1,
-                is_bot_phrase=True,
-            )
-            await db.upsert_user(clean_username, label="BOT", bot_score=0.98, is_hidden=0)
-            return result
+        already_known = comment_id in merged or any(
+            m["body"].strip() == trigger_comment_body.strip() for m in merged.values()
+        )
+        if not already_known:
+            merged[comment_id] = {
+                "id": comment_id, "body": trigger_comment_body,
+                "subreddit": "current_page", "created_utc": 0.0, "score": 1,
+                "permalink": "", "submission_id": "", "parent_id": "",
+            }
+            await _save_onpage_comment(username, trigger_comment_body, comment_id)
 
-    # ── Step 1: Fetch Profile from API / Public Archives ──────────────────────
-    profile: RedditorProfile = await db_or_api_profile(clean_username)
-
-    # ── Step 2: Merge with DB Comments + Recovered Posts + Current On-Page Visible Comment
-    db_comments = await db.get_user_comments(clean_username, limit=200)
-    api_comment_ids = {c["id"] for c in profile.recent_comments}
-    merged_comments = profile.recent_comments + [
-        c for c in db_comments if c["id"] not in api_comment_ids
-    ]
-
-    # Merge posts retrieved from profile / OSINT archives
-    known_ids = {c["id"] for c in merged_comments}
-    for p in profile.recent_posts:
-        if p["id"] not in known_ids:
-            merged_comments.append(p)
-            known_ids.add(p["id"])
+    # Newest first; the visible comment (unknown time) leads
+    merged_comments = sorted(
+        merged.values(), key=lambda c: c.get("created_utc") or float("inf"), reverse=True
+    )
+    evidence_items = len(merged_comments)
 
     custom_notes: list[str] = []
     if profile.history_recovered_via_osint:
         custom_notes.append(
-            f"OSINT Recovery: {len(profile.recent_comments)} comments & {len(profile.recent_posts)} posts retrieved via public archives ({profile.archive_source or 'multi-archive'})"
+            f"History source: {profile.archive_source} ({len(profile.recent_comments)} comments, "
+            f"{len(profile.recent_posts)} posts)"
         )
 
-    # Crucial: If current page has a visible comment, ensure it's in merged_comments
-    if trigger_comment_body:
-        cid = trigger_comment_id or f"onpage_{int(time.time()*1000)}"
-        if cid not in known_ids:
-            merged_comments.insert(0, {
-                "id": cid,
-                "body": trigger_comment_body,
-                "subreddit": "current_page",
-                "created_utc": time.time(),
-                "score": 1,
-                "permalink": "",
-                "submission_id": "",
-                "parent_id": "",
-            })
-            known_ids.add(cid)
-            await db.save_comment(
-                comment_id=cid,
-                username=clean_username,
-                subreddit="current_page",
-                body=trigger_comment_body,
-                created_utc=time.time(),
-                score=1,
-            )
-
     # ── Step 3: Run Tier 3 Feature Layers ─────────────────────────────────────
-    last_seen = max(
-        (c["created_utc"] for c in merged_comments), default=None
-    )
-    meta_detail = score_metadata(profile, last_seen_utc=last_seen)
+    set_custom_phrases(await db.get_db_phrases())
+    meta_detail = score_metadata(profile)
     temporal_detail = score_temporal(merged_comments)
-    linguistic_detail = score_linguistics(
-        merged_comments,
-        new_comment_body=trigger_comment_body,
-        new_comment_id=trigger_comment_id,
-    )
-    network_detail = await score_network(clean_username, merged_comments)
+    linguistic_detail = score_linguistics(merged_comments)
+    network_detail = await score_network(username, merged_comments)
 
     # ── Step 4: Context-Aware Dynamic Weight Redistribution ───────────────────
     w_meta, w_temporal, w_linguistic, w_network, dyn_notes = compute_dynamic_weights(
@@ -555,7 +565,7 @@ async def analyze_user(
         linguistic_detail=linguistic_detail,
         network_detail=network_detail,
         history_hidden=profile.history_hidden,
-        comment_count=len(merged_comments),
+        comment_count=evidence_items,
     )
     custom_notes.extend(dyn_notes)
 
@@ -570,10 +580,7 @@ async def analyze_user(
     # ── Tier 1 Deterministic Verification & Bayesian Boosts ───────────────────
     evidence_tier = "TIER_3_BEHAVIORAL_FORENSICS"
 
-    has_self_identified_bot = any(
-        "i am a bot" in m.phrase.lower() or "performed automatically" in m.phrase.lower()
-        for m in linguistic_detail.matches
-    )
+    is_self_identified = self_identifies_as_bot([c.get("body") or "" for c in merged_comments])
     is_superhuman_burst = (
         temporal_detail.burst_score >= 1.0 and temporal_detail.dispersion_score >= 0.8
     )
@@ -583,10 +590,10 @@ async def analyze_user(
     )
 
     boost_factor = 0.0
-    if has_self_identified_bot:
+    if is_self_identified:
         boost_factor = max(boost_factor, 0.85)
         evidence_tier = "TIER_1_DETERMINISTIC"
-        meta_detail.notes.append("Tier 1: Definitive automated bot disclaimer in comments")
+        meta_detail.notes.append("Tier 1: Account repeatedly declares itself a bot in its comments")
     if is_superhuman_burst:
         boost_factor = max(boost_factor, 0.80)
         evidence_tier = "TIER_1_DETERMINISTIC"
@@ -600,33 +607,35 @@ async def analyze_user(
     if boost_factor > 0:
         bot_score = raw_score + (1.0 - raw_score) * boost_factor
     else:
-        # ── Human Organic Shield / Dampener ───────────────────────────────────
-        # Protect authentic human accounts from false positive noise accumulation.
-        # If an account exhibits clear organic human signatures:
-        # 1. Natural linguistic score (no bot phrases, low template repetition)
-        # 2. Natural circadian rhythm (no 24/7 continuous operation)
-        # 3. No superhuman bursts or rapid dispersion
-        # 4. No explicit bot username or link syndication
-        is_organic_human = (
+        # ── Low-signal cap ────────────────────────────────────────────────────
+        # Keeps weak signals from adding up against ordinary users. It must not
+        # apply when any layer found strong evidence of automation.
+        no_automation_signals = (
             linguistic_detail.final_score <= 0.20
             and linguistic_detail.phrase_score == 0.0
-            and getattr(linguistic_detail, "template_score", 0.0) < 0.35
+            and linguistic_detail.template_score < 0.35
             and temporal_detail.shift_pattern_score == 0.0
             and temporal_detail.burst_score < 0.60
+            and temporal_detail.iat_score < 0.65
+            and temporal_detail.dispersion_score < 0.80
             and meta_detail.username_score < 0.80
-            and getattr(network_detail, "syndication_score", 0.0) < 0.60
+            and network_detail.syndication_score < 0.60
         )
-        if is_organic_human:
-            bot_score = min(bot_score, 0.20)
-            custom_notes.append(
-                "Organic human shield: Verified biological sleep pattern, natural vocabulary, and organic posting cadence"
-            )
+        if no_automation_signals and bot_score > 0.20:
+            bot_score = 0.20
+            custom_notes.append("Score capped at 20%: no strong automation signal in any layer")
 
     bot_score = round(min(max(bot_score, 0.0), 1.0), 4)
     label = _apply_label(bot_score)
 
+    too_little = (
+        evidence_items < settings.MIN_EVIDENCE_ITEMS and evidence_tier != "TIER_1_DETERMINISTIC"
+    )
+    if too_little:
+        label = "UNKNOWN"
+
     result = BotAnalysisResult(
-        username=clean_username,
+        username=username,
         bot_score=bot_score,
         label=label,
         evidence_tier=evidence_tier,
@@ -648,73 +657,57 @@ async def analyze_user(
             "linguistic": w_linguistic,
             "network": w_network,
         },
+        evidence_items=evidence_items,
+        fetch_error=profile.fetch_error,
     )
 
-    v_summary, p_factor, s_reasons = _build_score_explanation(
-        username=clean_username,
-        bot_score=bot_score,
-        label=label,
-        evidence_tier=evidence_tier,
-        meta_detail=meta_detail,
-        temporal_detail=temporal_detail,
-        linguistic_detail=linguistic_detail,
-        network_detail=network_detail,
-        dynamic_weights=result.dynamic_weights or {},
-        custom_notes=custom_notes,
-    )
-    result.verdict_summary = v_summary
-    result.primary_factor = p_factor
-    result.specific_reasons = s_reasons
+    if too_little:
+        result.verdict_summary = (
+            f"Not enough data: {evidence_items} item(s) found, "
+            f"at least {settings.MIN_EVIDENCE_ITEMS} needed for a verdict."
+        )
+        result.primary_factor = "Insufficient data"
+        result.specific_reasons = (
+            ["History sources did not respond, so this may work later"]
+            + [f"Source failed: {e}" for e in profile.source_errors]
+            if profile.fetch_error == "sources_unavailable"
+            else ["Too few public comments or posts were found for this account"]
+        )
+    else:
+        result.verdict_summary, result.primary_factor, result.specific_reasons = _build_score_explanation(
+            username=username,
+            bot_score=bot_score,
+            label=label,
+            evidence_tier=evidence_tier,
+            meta_detail=meta_detail,
+            temporal_detail=temporal_detail,
+            linguistic_detail=linguistic_detail,
+            network_detail=network_detail,
+            dynamic_weights=result.dynamic_weights,
+            custom_notes=custom_notes,
+        )
 
     # ── Step 5: Persist to DB ──────────────────────────────────────────
-    await db.upsert_user(
-        username,
-        label=label,
-        bot_score=bot_score,
-        score_meta=result.score_meta,
-        score_temporal=result.score_temporal,
-        score_linguistic=result.score_linguistic,
-        score_network=result.score_network,
-        last_analyzed=time.time(),
-        account_created=profile.created_utc,
-        comment_karma=profile.comment_karma,
-        link_karma=profile.link_karma,
-        is_hidden=int(profile.history_hidden),
-        analysis_count=await _increment_analysis_count(username),
-    )
-    await db.log_analysis(
-        username=username,
-        bot_score=bot_score,
-        label=label,
-        scores={
-            "meta": result.score_meta,
-            "temporal": result.score_temporal,
-            "linguistic": result.score_linguistic,
-            "network": result.score_network,
-        },
-        detail={
-            "notes": result.all_notes,
-            "history_hidden": profile.history_hidden,
-            "comment_count_api": len(profile.recent_comments),
-            "comment_count_db": len(db_comments),
-            "phrase_matches": [
-                {"phrase": m.phrase, "type": m.match_type, "sim": m.similarity}
-                for m in linguistic_detail.matches
-            ],
-        },
-        trigger_comment=trigger_comment_body[:200] if trigger_comment_body else None,
-    )
-
+    await save_result(result, profile, detail={
+        "history_hidden": profile.history_hidden,
+        "fetch_error": profile.fetch_error,
+        "source_errors": profile.source_errors,
+        "comment_count_api": len(profile.recent_comments),
+        "comment_count_db": len(db_comments),
+        "phrase_matches": [
+            {"phrase": m.phrase, "type": m.match_type, "sim": m.similarity}
+            for m in linguistic_detail.matches
+        ],
+    })
     return result
 
 
 async def db_or_api_profile(username: str) -> RedditorProfile:
-    """Try Reddit API; if error, return a stub profile from DB data."""
+    """Fetch the profile and history from whichever source answers."""
     from src.collectors.reddit_collector import fetch_redditor_profile
-    profile = await fetch_redditor_profile(username, settings.MAX_COMMENT_HISTORY)
-    return profile
+    return await fetch_redditor_profile(username, settings.MAX_COMMENT_HISTORY)
 
 
 async def _increment_analysis_count(username: str) -> int:
     user = await db.get_user(username)
-    return (user.get("analysis_count", 0) + 1) if user else 1
+    return (user.get("analysis_count") or 0) + 1 if user else 1

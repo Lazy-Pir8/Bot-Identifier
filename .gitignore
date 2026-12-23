@@ -70,3 +70,6 @@ logs/*.log
 *~
 .DS_Store
 
+
+# Third-party datasets, kept local
+data/external/

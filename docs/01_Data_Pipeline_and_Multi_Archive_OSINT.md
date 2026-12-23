@@ -1,8 +1,10 @@
 # Data Pipeline & Multi-Archive OSINT Recovery
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 01 | *Status:* Production Ready  
-> *Navigation:* [← Overview](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/00_Architecture_and_System_Overview.md) | **01 Data Pipeline** | [02 Dynamic Weighting →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/02_Context_Aware_Dynamic_Weighting_Engine.md)
+> *Navigation:* [← Overview](00_Architecture_and_System_Overview.md) | **01 Data Pipeline** | [02 Dynamic Weighting →](02_Context_Aware_Dynamic_Weighting_Engine.md)
 
 ---
 
@@ -19,7 +21,7 @@ To conduct robust forensic analysis of any Reddit account, an engine must inspec
 
 ## 2. Multi-Archive Tri-Source Fallback Pipeline
 
-To guarantee data availability, the Reddit Bot Identifier implements a multi-tiered ingestion engine in [`src/collectors/reddit_collector.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/collectors/reddit_collector.py#L67-L174). When a user profile is fetched, the system follows a resilient fallback hierarchy:
+To guarantee data availability, the Reddit Bot Identifier implements a multi-tiered ingestion engine in [`src/collectors/reddit_collector.py`](../src/collectors/reddit_collector.py#L67-L174). When a user profile is fetched, the system follows a resilient fallback hierarchy:
 
 ```mermaid
 sequenceDiagram
@@ -90,7 +92,7 @@ profile.recent_posts = posts
 ```
 
 ### De-duplication and Synthesis
-In [`src/models/bot_classifier.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/models/bot_classifier.py#L284-L327), comments and posts are merged into a unified timeline:
+In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L284-L327), comments and posts are merged into a unified timeline:
 1. Historical comments from the local SQLite database are retrieved.
 2. Posts are transformed into standard textual records where `body = title + "\n" + selftext`.
 3. An active set of observed IDs (`known_ids`) prevents duplicate analysis across archive sources.
@@ -119,7 +121,7 @@ To guarantee low latency and prevent redundant external API requests, data persi
 [Network OSINT Pipeline] ──(1-3 seconds)───► Compute, Upsert SQLite, Update RAM Cache
 ```
 
-### SQLite Database Design ([`src/db/database.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/db/database.py))
+### SQLite Database Design ([`src/db/database.py`](../src/db/database.py))
 The local database utilizes **SQLite in WAL (Write-Ahead Logging) mode**, allowing non-blocking concurrent reads by the API server while background comment stream monitors perform write transactions:
 
 ```sql
@@ -152,5 +154,5 @@ Rather than failing or producing a false-positive classification, the pipeline p
 ---
 
 > [!TIP]
-> **Next Step:** To examine the mathematical mechanics of how weights shift when analyzing different account profiles, proceed to **[02 Context-Aware Dynamic Weighting Engine](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/02_Context_Aware_Dynamic_Weighting_Engine.md)**.
+> **Next Step:** To examine the mathematical mechanics of how weights shift when analyzing different account profiles, proceed to **[02 Context-Aware Dynamic Weighting Engine](02_Context_Aware_Dynamic_Weighting_Engine.md)**.
 

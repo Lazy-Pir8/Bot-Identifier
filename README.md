@@ -6,7 +6,9 @@
 
 A real-time Reddit bot detection and monitoring engine. It can monitor live pages on reddit, specific users/subreddits and from their behaviour identify whether the user is a human or a bot. It creates a score on a 0-100 scale where a higher score means BOT. The score is calculated using a multi-factor behavioural algorithm along with some pre-determined constraints.
 
-It doesn't require any API keys or credentials, as it uses Reddit API for data lookup and falls back to Third Party Sources (e.g. Arctic Shift and PullPush) which provide public stream/archive without any credentials.
+It doesn't require any API keys or credentials, as it falls back to third party sources (Arctic Shift and PullPush) that provide public archives without credentials.
+
+> **Status, 2026-12-23:** this is a research study: can a bot be told from a human on Reddit, and how accurately? All three keyless live sources (Reddit public JSON, Arctic Shift, PullPush) failed when last checked, so live scans mostly return UNKNOWN. The offline benchmark works. See [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
 ---
 
@@ -14,6 +16,7 @@ It doesn't require any API keys or credentials, as it uses Reddit API for data l
 
 Detailed architectural, mathematical, and design reports are available in the [`docs/`](docs/) directory:
 
+- **[Where We Are](docs/STATUS.md): current state, decisions and next steps. Start here.**
 - [Architecture and System Overview](docs/00_Architecture_and_System_Overview.md): Core design decisions, system components, and data flow.
 - [Data Pipeline and Multi-Archive OSINT](docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md): Dual-entity ingestion, public archive fallback strategies, and local caching.
 - [Context-Aware Dynamic Weighting Engine](docs/02_Context_Aware_Dynamic_Weighting_Engine.md): Dynamic weight rebalancing, linguistic decoupling for LLMs, and unity normalization.
@@ -22,6 +25,11 @@ Detailed architectural, mathematical, and design reports are available in the [`
 - [Browser Extension and DOM Architecture](docs/05_Browser_Extension_and_DOM_Architecture.md): Chromium extension structure, DOM observer, single-badge UI, and hover cards.
 - [Benchmark Methodology and Validation](docs/06_Benchmark_Methodology_and_Validation.md): Ground-truth dataset, evaluation framework, and performance metrics across bot archetypes.
 - [Dormancy Calibration and Coordination Forensics](docs/07_Dormancy_Calibration_and_Coordination_Forensics.md): Remediation of sample truncation dormancy false positives, username recalibration, biological sleep trough confirmation, domain syndication, and the Organic Human Shield.
+- [V1 Audit and V2 Research Log](docs/08_V1_Audit_and_V2_Research_Log.md): Faults found in V1, and a log of every V2 experiment and decision. Where it disagrees with docs 00 to 07, it is the current one.
+- [Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md): Which history sources work, how the benchmark was built, results and limits.
+- [Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md): What we count as a bot, first measurements, and the plan to measure human and bot interaction.
+- [Research Evidence](docs/11_Research_Evidence.md): Datasets, experiments, earlier studies and news, kept for a future paper.
+- [Signals and Weights](docs/12_Signals_and_Weights.md): What we measure, how well each signal works, and the design of the new scoring.
 
 ---
 
@@ -34,10 +42,14 @@ reddit-bot-identifier/
 │   └── settings.py              # Environment configuration loader
 ├── data/
 │   ├── __init__.py
-│   ├── bot_phrases.py           # 56 exact, 15 fuzzy, and 20 regex bot signatures
-│   ├── benchmark_dataset.json   # 15 ground-truth benchmark accounts
+│   ├── bot_phrases.py           # Exact, fuzzy and regex bot phrases
+│   ├── watchlists.json          # Known bots and humans
+│   ├── benchmark_v2.json        # 305 labelled accounts, offline
+│   ├── bot_candidates.csv       # Names from public bot lists, mostly unverified
+│   ├── benchmark_dataset.json   # 15 V1 accounts, live
 │   └── benchmark_history.json   # Historical benchmark evaluation logs
 ├── docs/                        # Technical documentation suite
+│   ├── STATUS.md                # Current state and next steps
 │   ├── 00_Architecture_and_System_Overview.md
 │   ├── 01_Data_Pipeline_and_Multi_Archive_OSINT.md
 │   ├── 02_Context_Aware_Dynamic_Weighting_Engine.md
@@ -46,6 +58,11 @@ reddit-bot-identifier/
 │   ├── 05_Browser_Extension_and_DOM_Architecture.md
 │   ├── 06_Benchmark_Methodology_and_Validation.md
 │   ├── 07_Dormancy_Calibration_and_Coordination_Forensics.md
+│   ├── 08_V1_Audit_and_V2_Research_Log.md
+│   ├── 09_Data_Sources_and_Benchmark_V2.md
+│   ├── 10_Definition_and_Dead_Internet_Plan.md
+│   ├── 11_Research_Evidence.md
+│   ├── 12_Signals_and_Weights.md
 │   ├── Benchmark Methodology & Real World Validation.md
 │   ├── Bot Behavior Patterns & Indentification.md
 │   ├── Bot Identifer Architecture & Design.md
@@ -60,7 +77,8 @@ reddit-bot-identifier/
 │   ├── __init__.py
 │   ├── collectors/
 │   │   ├── __init__.py
-│   │   └── reddit_collector.py  # Multi-source collector (Reddit API + Arctic Shift + PullPush)
+│   │   ├── reddit_collector.py  # Live sources: Reddit, Arctic Shift, PullPush
+│   │   └── local_archive.py     # Offline history store
 │   ├── features/
 │   │   ├── __init__.py
 │   │   ├── metadata_extractor.py  # Layer 1 (S_meta): Username regex, dormancy, karma ratios
@@ -75,11 +93,21 @@ reddit-bot-identifier/
 │   │   └── database.py          # Asynchronous SQLite storage layer
 │   ├── monitor.py               # Live subreddit comment stream monitor
 │   ├── server.py                # Local REST API server for extension communication
+│   ├── build_archive.py         # Downloads the benchmark's comment histories
 │   ├── benchmark.py             # Evaluation harness for testing classifier accuracy
 │   └── cli.py                   # Command-line interface
+├── scripts/
+│   ├── baselines.py             # Simple rules to compare the detector with
+│   ├── ai_writing_stress.py     # Does AI-like writing alone flag real people?
+│   ├── signal_strength.py       # How well each signal works alone
+│   ├── variety.py               # Subreddit variety of bots, humans and influence accounts
+│   ├── population_2014.py       # Known bots across 12.2 million comments
+│   └── influence_accounts.py    # Runs the detector on Reddit's 2018 list
 ├── tests/
 │   ├── __init__.py
-│   └── test_features.py         # Automated test suite (29 unit tests)
+│   ├── conftest.py              # Keeps tests off the real database
+│   ├── test_features.py         # Feature unit tests
+│   └── test_v2_regressions.py   # One test or more per docs/08 fault
 ├── logs/                        # Application logs
 ├── .env.example                 # Configuration template
 ├── .gitignore                   # Ignored files and local databases
@@ -109,6 +137,9 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 - **BOT**: Score >= 0.65
 - **SUSPECT**: 0.40 <= Score < 0.65
 - **HUMAN**: Score < 0.40
+- **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. This is not a verdict.
+
+Humans who spam are still HUMAN. The definition of a bot is being refined in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).
 
 ---
 
@@ -168,20 +199,20 @@ When Reddit accounts hide their comment or post history:
 
 ---
 
-## Ground-Truth Benchmark Performance
+## Benchmark Results
 
-The system is tested against a curated dataset of 15 accounts representing diverse operational profiles:
+305 accounts from June 2014 (96 bots, 209 humans), watchlist off:
 
-| Metric | Score | Detail |
-| :--- | :---: | :--- |
-| **Accuracy** | **100.0%** | 15 / 15 accounts correctly classified |
-| **Precision** | **100.0%** | Zero false bot flags |
-| **Recall (Sensitivity)** | **100.0%** | All automated bots identified |
-| **Specificity** | **100.0%** | Human accounts accurately cleared |
-| **False Positive Rate** | **0.0%** | No legitimate humans wrongly flagged |
-| **F1 Score** | **1.000** | Balanced harmonic mean |
+| | Normal | Usernames and "bot" lines hidden |
+| :--- | :---: | :---: |
+| Bots found (BOT) | 87.5% | 61.7% |
+| Humans wrongly called BOT | 1.0% | 0.0% |
 
-The dataset includes official utility bots, entertainment bots, crypto tip bots without disclaimers (`tippr`), automated cross-posting services (`r2tg_bot`), high-karma community figures, and regular human contributors.
+- These are openly automated bots from public lists. **The result does not apply to hidden or language-model bots.**
+- One simple rule (30% of comments start with the same 3 tokens) matches the full detector here, but most accounts it flags on the whole population are people.
+- The 100% accuracy reported for V1 was not valid, because the watchlist contained every test account.
+
+Method, confidence intervals and limits: [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
 ---
 
@@ -202,7 +233,7 @@ pip install -e .
 
 ### 2. Environment Configuration (Optional)
 
-The application functions out of the box using public archive endpoints without credentials. If you wish to use official Reddit API access:
+Keys are optional, but live scans currently need them because the keyless sources are down. To use the official Reddit API:
 
 ```bash
 cp .env.example .env
@@ -229,6 +260,9 @@ python -m src.cli scan AutoModerator
 
 # Output raw JSON for automated processing
 python -m src.cli scan AutoModerator --json-out
+
+# Skip the watchlist and run the detector itself
+python -m src.cli scan AutoModerator --no-watchlist
 ```
 
 ### Forensic Audit
@@ -241,8 +275,13 @@ python -m src.cli audit tippr
 ### Run Benchmark Suite
 
 ```bash
-# Test the classifier against the 15 ground-truth accounts
-python -m src.cli benchmark
+# Once: download the comment histories (about 1.2 GB of traffic, 10 MB kept)
+pip install -e ".[research]"
+python -m src.cli build-archive
+
+python -m src.cli benchmark                # all 305 accounts
+python -m src.cli benchmark --split dev    # the half to tune on
+python -m src.cli benchmark --blind        # hide usernames and lines that mention a bot
 ```
 
 ### Start Local API Server
@@ -309,6 +348,7 @@ The repository includes a Chromium browser extension in the [`extension/`](exten
   - `60% - 74%`: Orange (`#f97316`)
   - `75% - 85%`: Red-Orange (`#f43f5e`)
   - `86% - 100%`: Bright Red (`#ff1744`)
+  - `?`: Grey, not enough data
 - **Hover Menu**: Hovering over a badge displays a floating details card. This card explains the exact basis of the score, including:
   - Overall verdict summary and primary driver
   - Specific behavioral observations (e.g. sleep window duration, interval regularity, subreddit concentration, template phrasing)

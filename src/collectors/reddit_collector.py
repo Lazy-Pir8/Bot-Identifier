@@ -9,12 +9,18 @@ Responsibilities:
   - Fetch up to N recent comments from a user (returns [] if hidden/banned)
   - Stream live comments from specified subreddits in real-time
 
-Fallback strategy for hidden histories:
-  - Reddit API (AsyncPRAW) is attempted first
-  - If result is empty or raises NotFound/Forbidden, we return what we have
-    from our own DB (captured live comments we've seen from that user)
+History sources, in order:
+  1. Reddit API (AsyncPRAW), only if credentials are configured
+  2. Public sources: Reddit public JSON, Arctic Shift, PullPush
+  3. Local archive file (offline, may be years old)
+
+A source that fails is different from a source that answers "no history".
+Both are recorded on the profile so the caller never mistakes an outage
+for a clean account.
 """
 import asyncio
+import logging
+import re
 import time
 from dataclasses import dataclass, field
 from typing import AsyncIterator, Optional
@@ -24,23 +30,58 @@ import asyncpraw
 import asyncpraw.exceptions
 
 from config.settings import settings
+from src.collectors import local_archive
+
+logger = logging.getLogger(__name__)
+
+_USERNAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,30}$")
+_FULLNAME_RE = re.compile(r"t[13]_([a-z0-9]+)", re.IGNORECASE)
+
+
+def clean_username(raw: str) -> str:
+    """Strip a leading u/, /u/ or /user/ and validate. Raises ValueError if invalid."""
+    name = re.sub(r"^/?(?:u|user)/", "", raw.strip(), flags=re.IGNORECASE).strip("/ ")
+    if not _USERNAME_RE.match(name):
+        raise ValueError(f"Invalid Reddit username: {raw!r}")
+    return name
+
+
+def normalize_thing_id(raw: Optional[str]) -> Optional[str]:
+    """
+    Reduce a Reddit id to its bare form, so 't1_abc', 'thing_t1_abc' and 'abc'
+    all compare equal. Returns None if it does not look like a Reddit id.
+    """
+    if not raw:
+        return None
+    m = _FULLNAME_RE.search(raw)
+    if m:
+        return m.group(1).lower()
+    return raw.lower() if re.fullmatch(r"[a-z0-9]{4,10}", raw, re.IGNORECASE) else None
+
+
+def has_api_credentials() -> bool:
+    return bool(settings.REDDIT_CLIENT_ID) and settings.REDDIT_CLIENT_ID not in (
+        "your_client_id_here",
+        "your_client_id_from_under_the_app_name",
+    )
 
 
 @dataclass
 class RedditorProfile:
     username: str
-    created_utc: float = 0.0          # account creation timestamp
-    comment_karma: int = 0
-    link_karma: int = 0
+    created_utc: float = 0.0          # account creation timestamp, 0.0 = unknown
+    comment_karma: Optional[int] = None  # None = unknown
+    link_karma: Optional[int] = None     # None = unknown
     is_suspended: bool = False
     is_mod: bool = False
-    has_verified_email: bool = False
+    has_verified_email: Optional[bool] = None  # None = unknown
     history_hidden: bool = False       # True if Reddit hid their history
     history_recovered_via_osint: bool = False  # True if recovered via OSINT/archives
     recent_comments: list[dict] = field(default_factory=list)
     recent_posts: list[dict] = field(default_factory=list)
     archive_source: Optional[str] = None
     fetch_error: Optional[str] = None
+    source_errors: list[str] = field(default_factory=list)  # one entry per failed source
 
 
 @dataclass
@@ -73,13 +114,7 @@ async def fetch_redditor_profile(
     Handles suspended, shadowbanned, or history-hidden accounts gracefully.
     """
     profile = RedditorProfile(username=username)
-    has_credentials = (
-        bool(settings.REDDIT_CLIENT_ID)
-        and settings.REDDIT_CLIENT_ID != "your_client_id_here"
-        and settings.REDDIT_CLIENT_ID != "your_client_id_from_under_the_app_name"
-    )
-
-    if not has_credentials:
+    if not has_api_credentials():
         return await _fetch_from_public_archives(username, max_comments)
 
     reddit = _make_reddit()
@@ -92,7 +127,7 @@ async def fetch_redditor_profile(
         profile.comment_karma = getattr(redditor, "comment_karma", 0)
         profile.link_karma = getattr(redditor, "link_karma", 0)
         profile.is_suspended = getattr(redditor, "is_suspended", False)
-        profile.has_verified_email = getattr(redditor, "has_verified_email", False)
+        profile.has_verified_email = getattr(redditor, "has_verified_email", None)
 
         # Try fetching comment history
         comments = []
@@ -126,7 +161,7 @@ async def fetch_redditor_profile(
                     "created_utc": sub.created_utc,
                     "score": sub.score,
                     "permalink": sub.permalink,
-                    "submission_id": sub.id,
+                    "submission_id": f"t3_{sub.id}",
                     "parent_id": "",
                     "is_post": True,
                 })
@@ -144,6 +179,9 @@ async def fetch_redditor_profile(
                 profile.archive_source = archive_profile.archive_source
                 profile.history_recovered_via_osint = True
                 profile.history_hidden = False
+            else:
+                profile.fetch_error = archive_profile.fetch_error
+                profile.source_errors = archive_profile.source_errors
 
     except asyncpraw.exceptions.InvalidURL:
         profile.fetch_error = "invalid_username"
@@ -174,9 +212,7 @@ async def fetch_redditor_profile(
     return profile
 
 
-ARCHIVE_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-}
+ARCHIVE_HEADERS = {"User-Agent": settings.REDDIT_USER_AGENT}
 
 _SHARED_SESSION: Optional[aiohttp.ClientSession] = None
 
@@ -189,241 +225,162 @@ async def get_shared_session() -> aiohttp.ClientSession:
     return _SHARED_SESSION
 
 
-async def _fetch_from_arctic_shift(session, username: str, max_comments: int = 100) -> list[dict]:
-    """Fetch comments from Arctic Shift public archive."""
-    url = f"https://arctic-shift.photon-reddit.com/api/comments/search?author={username}&limit={max_comments}"
-    async with session.get(url, headers=ARCHIVE_HEADERS, timeout=aiohttp.ClientTimeout(total=3.5)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            raw_comments = payload.get("data", [])
-            return [
-                {
-                    "id": c.get("id", ""),
-                    "body": c.get("body", ""),
-                    "subreddit": c.get("subreddit", ""),
-                    "created_utc": float(c.get("created_utc", 0.0)),
-                    "score": int(c.get("score", 0)),
-                    "permalink": c.get("permalink", ""),
-                    "submission_id": c.get("link_id", ""),
-                    "parent_id": c.get("parent_id", ""),
-                }
-                for c in raw_comments
-                if c.get("body")
-            ]
-    return []
+async def close_shared_session() -> None:
+    global _SHARED_SESSION
+    if _SHARED_SESSION is not None and not _SHARED_SESSION.closed:
+        await _SHARED_SESSION.close()
+    _SHARED_SESSION = None
 
 
-async def _fetch_posts_from_arctic_shift(session, username: str, max_posts: int = 50) -> list[dict]:
-    """Fetch posts/submissions from Arctic Shift public archive."""
-    url = f"https://arctic-shift.photon-reddit.com/api/posts/search?author={username}&limit={max_posts}"
-    async with session.get(url, headers=ARCHIVE_HEADERS, timeout=aiohttp.ClientTimeout(total=3.5)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            raw_posts = payload.get("data", [])
-            return [
-                {
-                    "id": p.get("id", ""),
-                    "title": p.get("title", ""),
-                    "body": f"{p.get('title', '')}\n{p.get('selftext', '')}".strip() if p.get('selftext') else p.get('title', ''),
-                    "subreddit": p.get("subreddit", ""),
-                    "created_utc": float(p.get("created_utc", 0.0)),
-                    "score": int(p.get("score", 0)),
-                    "permalink": p.get("permalink", ""),
-                    "submission_id": p.get("id", ""),
-                    "parent_id": "",
-                    "is_post": True,
-                }
-                for p in raw_posts
-                if p.get("title") or p.get("selftext")
-            ]
-    return []
+class SourceError(Exception):
+    """A history source failed to answer. Not the same as answering 'no history'."""
 
 
-async def _fetch_from_pullpush(session, username: str, max_comments: int = 100) -> list[dict]:
-    """Fetch comments from Pullpush public archive (fallback source)."""
-    url = f"https://api.pullpush.io/reddit/search/comment/?author={username}&size={max_comments}"
-    async with session.get(url, headers=ARCHIVE_HEADERS, timeout=aiohttp.ClientTimeout(total=3.5)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            raw_comments = payload.get("data", [])
-            return [
-                {
-                    "id": c.get("id", ""),
-                    "body": c.get("body", ""),
-                    "subreddit": c.get("subreddit", ""),
-                    "created_utc": float(c.get("created_utc", 0.0)),
-                    "score": int(c.get("score", 0)),
-                    "permalink": c.get("permalink", ""),
-                    "submission_id": c.get("link_id", ""),
-                    "parent_id": c.get("parent_id", ""),
-                }
-                for c in raw_comments
-                if c.get("body")
-            ]
-    return []
+# A source that has just failed is skipped for a while, so that one dead archive
+# does not add its full timeout to every user on a page.
+SOURCE_COOLDOWN_SECONDS = 120
+_source_down_until: dict[str, float] = {}
 
 
-async def _fetch_posts_from_pullpush(session, username: str, max_posts: int = 50) -> list[dict]:
-    """Fetch posts/submissions from Pullpush public archive."""
-    url = f"https://api.pullpush.io/reddit/search/submission/?author={username}&size={max_posts}"
-    async with session.get(url, headers=ARCHIVE_HEADERS, timeout=aiohttp.ClientTimeout(total=3.5)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            raw_posts = payload.get("data", [])
-            return [
-                {
-                    "id": p.get("id", ""),
-                    "title": p.get("title", ""),
-                    "body": f"{p.get('title', '')}\n{p.get('selftext', '')}".strip() if p.get('selftext') else p.get('title', ''),
-                    "subreddit": p.get("subreddit", ""),
-                    "created_utc": float(p.get("created_utc", 0.0)),
-                    "score": int(p.get("score", 0)),
-                    "permalink": p.get("permalink", ""),
-                    "submission_id": p.get("id", ""),
-                    "parent_id": "",
-                    "is_post": True,
-                }
-                for p in raw_posts
-                if p.get("title") or p.get("selftext")
-            ]
-    return []
+async def _get_json(session, source: str, url: str, params: dict, timeout: float) -> dict:
+    """GET a JSON object. Raises SourceError on any failure. 404 means no such user."""
+    if time.monotonic() < _source_down_until.get(source, 0.0):
+        raise SourceError("skipped after a recent failure")
+    try:
+        async with session.get(
+            url, params=params, headers=ARCHIVE_HEADERS,
+            timeout=aiohttp.ClientTimeout(total=timeout),
+        ) as resp:
+            if resp.status == 404:
+                return {}
+            if resp.status != 200:
+                raise SourceError(f"HTTP {resp.status}")
+            payload = await resp.json(content_type=None)
+            if not isinstance(payload, dict) or payload.get("error"):
+                raise SourceError("unexpected response")
+            return payload
+    except SourceError:
+        _source_down_until[source] = time.monotonic() + SOURCE_COOLDOWN_SECONDS
+        raise
+    except Exception as e:
+        _source_down_until[source] = time.monotonic() + SOURCE_COOLDOWN_SECONDS
+        raise SourceError(type(e).__name__) from e
 
 
-async def _fetch_from_reddit_public_json(session, username: str, max_comments: int = 100) -> list[dict]:
-    """Fetch comments directly from Reddit unauthenticated public JSON."""
-    url = f"https://www.reddit.com/user/{username}/comments.json?limit={min(max_comments, 100)}"
-    headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+def _to_comment(c: dict) -> dict:
+    return {
+        "id": c.get("id", ""),
+        "body": c.get("body", ""),
+        "subreddit": c.get("subreddit", ""),
+        "created_utc": float(c.get("created_utc") or 0.0),
+        "score": int(c.get("score") or 0),
+        "permalink": c.get("permalink", ""),
+        "submission_id": c.get("link_id", ""),
+        "parent_id": c.get("parent_id", ""),
     }
-    async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=2.0)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            children = payload.get("data", {}).get("children", [])
-            return [
-                {
-                    "id": c.get("data", {}).get("id", ""),
-                    "body": c.get("data", {}).get("body", ""),
-                    "subreddit": c.get("data", {}).get("subreddit", ""),
-                    "created_utc": float(c.get("data", {}).get("created_utc", 0.0)),
-                    "score": int(c.get("data", {}).get("score", 0)),
-                    "permalink": c.get("data", {}).get("permalink", ""),
-                    "submission_id": c.get("data", {}).get("link_id", ""),
-                    "parent_id": c.get("data", {}).get("parent_id", ""),
-                }
-                for c in children
-                if c.get("data", {}).get("body")
-            ]
-    return []
 
 
-async def _fetch_posts_from_reddit_public_json(session, username: str, max_posts: int = 50) -> list[dict]:
-    """Fetch posts directly from Reddit unauthenticated public JSON."""
-    url = f"https://www.reddit.com/user/{username}/submitted.json?limit={min(max_posts, 100)}"
-    headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+def _to_post(p: dict) -> dict:
+    title, selftext = p.get("title", ""), p.get("selftext", "")
+    return {
+        "id": p.get("id", ""),
+        "title": title,
+        "body": f"{title}\n{selftext}".strip(),
+        "subreddit": p.get("subreddit", ""),
+        "created_utc": float(p.get("created_utc") or 0.0),
+        "score": int(p.get("score") or 0),
+        "permalink": p.get("permalink", ""),
+        "submission_id": f"t3_{p.get('id', '')}",
+        "parent_id": "",
+        "is_post": True,
     }
-    async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=2.0)) as resp:
-        if resp.status == 200:
-            payload = await resp.json()
-            children = payload.get("data", {}).get("children", [])
-            return [
-                {
-                    "id": c.get("data", {}).get("id", ""),
-                    "title": c.get("data", {}).get("title", ""),
-                    "body": f"{c.get('data', {}).get('title', '')}\n{c.get('data', {}).get('selftext', '')}".strip() if c.get('data', {}).get('selftext') else c.get('data', {}).get('title', ''),
-                    "subreddit": c.get("data", {}).get("subreddit", ""),
-                    "created_utc": float(c.get("data", {}).get("created_utc", 0.0)),
-                    "score": int(c.get("data", {}).get("score", 0)),
-                    "permalink": c.get("data", {}).get("permalink", ""),
-                    "submission_id": c.get("data", {}).get("id", ""),
-                    "parent_id": "",
-                    "is_post": True,
-                }
-                for c in children
-                if c.get("data", {}).get("title") or c.get("data", {}).get("selftext")
-            ]
-    return []
+
+
+async def _from_reddit_json(session, kind: str, username: str, limit: int) -> list[dict]:
+    page = "comments" if kind == "comments" else "submitted"
+    payload = await _get_json(
+        session, "Reddit Public JSON",
+        f"https://www.reddit.com/user/{username}/{page}.json",
+        {"limit": min(limit, 100)}, timeout=2.0,
+    )
+    return [c.get("data") or {} for c in (payload.get("data") or {}).get("children", [])]
+
+
+async def _from_arctic_shift(session, kind: str, username: str, limit: int) -> list[dict]:
+    payload = await _get_json(
+        session, "Arctic Shift",
+        f"https://arctic-shift.photon-reddit.com/api/{kind}/search",
+        {"author": username, "limit": min(limit, 100)}, timeout=6.0,
+    )
+    return payload.get("data") or []
+
+
+async def _from_pullpush(session, kind: str, username: str, limit: int) -> list[dict]:
+    path = "comment" if kind == "comments" else "submission"
+    payload = await _get_json(
+        session, "PullPush",
+        f"https://api.pullpush.io/reddit/search/{path}/",
+        {"author": username, "size": min(limit, 100)}, timeout=6.0,
+    )
+    return payload.get("data") or []
+
+
+_PUBLIC_SOURCES = (
+    ("Reddit Public JSON", _from_reddit_json),
+    ("Arctic Shift", _from_arctic_shift),
+    ("PullPush", _from_pullpush),
+)
+
+
+async def _fetch_kind(session, kind: str, username: str, limit: int):
+    """Try each public source in turn. Returns (items, source name, errors)."""
+    errors: list[str] = []
+    for name, fetch in _PUBLIC_SOURCES:
+        try:
+            raw = await fetch(session, kind, username, limit)
+        except SourceError as e:
+            errors.append(f"{name}: {e}")
+            continue
+        if kind == "comments":
+            items = [_to_comment(c) for c in raw if c.get("body")]
+        else:
+            items = [_to_post(p) for p in raw if p.get("title") or p.get("selftext")]
+        if items:
+            return items, name, errors
+    return [], None, errors
 
 
 async def _fetch_from_public_archives(username: str, max_comments: int = 100) -> RedditorProfile:
     """
-    Multi-source fast OSINT fetcher:
-    Tries fast public Reddit JSON first (~200ms), falling back to Arctic Shift & PullPush.
-    Executes comments and posts fetches in parallel to cut latency in half.
+    Fetch history without API credentials. Comments and posts are requested in
+    parallel. Account age, karma and email status are not available this way and
+    stay unknown; they are never estimated.
     """
     profile = RedditorProfile(username=username)
     session = await get_shared_session()
 
-    async def _get_comments():
-        # Fast-path 1: Direct Reddit Public JSON (150-250ms)
-        try:
-            res = await _fetch_from_reddit_public_json(session, username, max_comments)
-            if res:
-                return res, "Reddit Public JSON"
-        except Exception:
-            pass
-        # Fallback 2: Arctic Shift
-        try:
-            res = await _fetch_from_arctic_shift(session, username, max_comments)
-            if res:
-                return res, "Arctic Shift"
-        except Exception:
-            pass
-        # Fallback 3: Pullpush
-        try:
-            res = await _fetch_from_pullpush(session, username, max_comments)
-            if res:
-                return res, "Pullpush"
-        except Exception:
-            pass
-        return [], None
-
-    async def _get_posts():
-        # Fast-path 1: Direct Reddit Public JSON (150-250ms)
-        try:
-            res = await _fetch_posts_from_reddit_public_json(session, username, max_comments // 2)
-            if res:
-                return res
-        except Exception:
-            pass
-        # Fallback 2: Arctic Shift Posts
-        try:
-            res = await _fetch_posts_from_arctic_shift(session, username, max_comments // 2)
-            if res:
-                return res
-        except Exception:
-            pass
-        # Fallback 3: Pullpush Posts
-        try:
-            res = await _fetch_posts_from_pullpush(session, username, max_comments // 2)
-            if res:
-                return res
-        except Exception:
-            pass
-        return []
-
-    # Run comment and post gathering concurrently
-    (comments_res, archive_source), posts_res = await asyncio.gather(
-        _get_comments(),
-        _get_posts(),
-        return_exceptions=False,
+    (comments, c_source, c_errors), (posts, p_source, p_errors) = await asyncio.gather(
+        _fetch_kind(session, "comments", username, max_comments),
+        _fetch_kind(session, "posts", username, max(max_comments // 2, 1)),
     )
+    profile.source_errors = sorted(set(c_errors + p_errors))
 
-    profile.recent_comments = comments_res
-    profile.recent_posts = posts_res
-    profile.archive_source = archive_source
+    if not comments and not posts:
+        comments = local_archive.get_user_history(username, max_comments)
+        if comments:
+            c_source = "Local archive"
 
-    all_items = comments_res + posts_res
-    if all_items:
-        profile.created_utc = min(c["created_utc"] for c in all_items) - 86400 * 30
-        profile.comment_karma = sum(max(c.get("score", 0), 0) for c in comments_res)
-        profile.link_karma = sum(max(p.get("score", 0), 0) for p in posts_res)
+    profile.recent_comments = comments
+    profile.recent_posts = posts
+    profile.archive_source = c_source or p_source
+
+    if comments or posts:
         profile.history_recovered_via_osint = True
-        profile.history_hidden = False  # Successfully unhidden via OSINT!
     else:
         profile.history_hidden = True
-        profile.fetch_error = "no_comments_available_from_any_source"
-
+        profile.fetch_error = (
+            "sources_unavailable" if profile.source_errors else "no_history_found"
+        )
     return profile
 
 
@@ -435,16 +392,12 @@ async def stream_subreddit_comments(
     Yields LiveComment objects in real-time.
     Uses AsyncPRAW if configured; otherwise seamlessly streams from Arctic Shift.
     """
-    has_credentials = (
-        bool(settings.REDDIT_CLIENT_ID)
-        and settings.REDDIT_CLIENT_ID != "your_client_id_here"
-        and settings.REDDIT_CLIENT_ID != "your_client_id_from_under_the_app_name"
-    )
+    names = [s.strip() for s in subreddits.split(",") if s.strip()] or ["all"]
 
-    if has_credentials:
+    if has_api_credentials():
         try:
             reddit = _make_reddit()
-            subreddit = await reddit.subreddit(subreddits)
+            subreddit = await reddit.subreddit("+".join(names))
             async for comment in subreddit.stream.comments(
                 skip_existing=skip_existing, pause_after=0
             ):
@@ -467,47 +420,53 @@ async def stream_subreddit_comments(
                 )
             await reddit.close()
             return
-        except Exception:
-            pass  # Fall back to Arctic Shift below
+        except Exception as e:
+            logger.warning("Reddit API stream failed (%s), falling back to Arctic Shift", e)
 
-    # ── Fallback: Stream from Arctic Shift (no credentials needed) ─────
-    import aiohttp
-    seen_ids = set()
-    base_url = "https://arctic-shift.photon-reddit.com/api/comments/search?limit=25"
-    if subreddits and subreddits != "all":
-        # First subreddit in list if comma-separated
-        target_sub = subreddits.split(",")[0].strip()
-        base_url += f"&subreddit={target_sub}"
+    # ── Fallback: poll Arctic Shift (no credentials needed) ────────────
+    base_url = "https://arctic-shift.photon-reddit.com/api/comments/search"
+    targets = [None] if "all" in names else names
+    seen_ids: dict[str, None] = {}  # insertion-ordered, oldest dropped first
+    failing = False
 
-    while True:
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(base_url, timeout=aiohttp.ClientTimeout(total=6)) as resp:
-                    if resp.status == 200:
-                        payload = await resp.json()
-                        items = payload.get("data", [])
-                        for item in reversed(items):
-                            cid = item.get("id")
-                            if not cid or cid in seen_ids:
-                                continue
-                            seen_ids.add(cid)
-                            if len(seen_ids) > 2000:
-                                seen_ids.clear()
-                            author = item.get("author")
-                            if not author or author in ("[deleted]", "[removed]"):
-                                continue
-                            yield LiveComment(
-                                id=cid,
-                                username=author,
-                                subreddit=item.get("subreddit", ""),
-                                body=item.get("body", ""),
-                                created_utc=float(item.get("created_utc", time.time())),
-                                score=int(item.get("score", 0)),
-                                permalink=item.get("permalink", ""),
-                                submission_id=item.get("link_id", ""),
-                                parent_id=item.get("parent_id", ""),
-                            )
-        except Exception:
-            pass
-        await asyncio.sleep(2.0)
-
+    async with aiohttp.ClientSession(headers=ARCHIVE_HEADERS) as session:
+        while True:
+            for target in targets:
+                params = {"limit": 25}
+                if target:
+                    params["subreddit"] = target
+                try:
+                    async with session.get(
+                        base_url, params=params, timeout=aiohttp.ClientTimeout(total=6)
+                    ) as resp:
+                        if resp.status != 200:
+                            raise SourceError(f"HTTP {resp.status}")
+                        items = (await resp.json()).get("data") or []
+                    failing = False
+                except Exception as e:
+                    if not failing:
+                        logger.warning("Arctic Shift stream unavailable: %s. Retrying.", e or type(e).__name__)
+                    failing = True
+                    continue
+                for item in reversed(items):
+                    cid = item.get("id")
+                    author = item.get("author")
+                    if not cid or cid in seen_ids:
+                        continue
+                    seen_ids[cid] = None
+                    while len(seen_ids) > 5000:
+                        seen_ids.pop(next(iter(seen_ids)))
+                    if not author or author in ("[deleted]", "[removed]"):
+                        continue
+                    yield LiveComment(
+                        id=cid,
+                        username=author,
+                        subreddit=item.get("subreddit", ""),
+                        body=item.get("body", ""),
+                        created_utc=float(item.get("created_utc") or time.time()),
+                        score=int(item.get("score") or 0),
+                        permalink=item.get("permalink", ""),
+                        submission_id=item.get("link_id", ""),
+                        parent_id=item.get("parent_id", ""),
+                    )
+            await asyncio.sleep(30.0 if failing else 2.0)

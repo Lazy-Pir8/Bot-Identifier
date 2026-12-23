@@ -1,38 +1,51 @@
 """
 src/benchmark.py — Benchmark Evaluation & Regression Test Runner
 
-Evaluates the reddit-bot-identifier engine against a curated dataset
-of ground-truth BOT and HUMAN accounts.
+Runs the detector on labelled accounts and reports how often it is right.
 
-Metrics calculated:
-  - Accuracy: (TP + TN) / Total
-  - Precision: TP / (TP + FP)
-  - Recall (Sensitivity): TP / (TP + FN)
-  - Specificity: TN / (TN + FP)
-  - False Positive Rate (FPR): FP / (FP + TN)  <-- Critical for not banning real users!
-  - F1 Score: 2 * (P * R) / (P + R)
+Two datasets:
+  - data/benchmark_v2.json (default): 305 accounts whose histories come from the
+    local archive. Offline and repeatable. Build it once with `botid build-archive`.
+  - data/benchmark_dataset.json: the 15 V1 accounts, fetched live.
 
-Usage:
-    python -m src.benchmark
-    OR via CLI: botid benchmark
+The watchlist is off by default. With it on, the benchmark reads the answers
+instead of testing the detector.
+
+An account with too little data gets UNKNOWN. UNKNOWN is never counted as right
+or wrong; it lowers coverage, which is reported next to the accuracy figures.
+
+Usage: botid benchmark [--split dev|test|all] [--blind]
 """
 import asyncio
+import hashlib
 import json
+import math
+import re
+import sqlite3
+import tempfile
 import time
-from pathlib import Path
+from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 from rich.panel import Panel
 from rich import box
 
+from config.settings import settings
+from src.collectors.local_archive import get_user_history
+from src.collectors.reddit_collector import RedditorProfile, close_shared_session
+from src.features import network_mapper
 from src.models.bot_classifier import analyze_user
 from src.db import database as db
 
 console = Console()
-BENCHMARK_FILE = Path(__file__).resolve().parents[1] / "data" / "benchmark_dataset.json"
-HISTORY_FILE = Path(__file__).resolve().parents[1] / "data" / "benchmark_history.json"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+BENCHMARK_FILE = DATA_DIR / "benchmark_dataset.json"   # V1 accounts, live
+BENCHMARK_V2_FILE = DATA_DIR / "benchmark_v2.json"     # offline
+HISTORY_FILE = DATA_DIR / "benchmark_history.json"
 
 
 @dataclass
@@ -41,165 +54,201 @@ class BenchmarkItemResult:
     expected: str
     predicted: str
     bot_score: float
-    is_correct: bool
     category: str
     notes: list[str]
 
 
-async def run_benchmark(dataset_path: Path = BENCHMARK_FILE) -> dict:
-    """Run full benchmark evaluation on the ground-truth dataset."""
-    await db.init_db()
+def account_key(username: str) -> str:
+    """Pseudonym for an account in benchmark_v2.json."""
+    return hashlib.sha256(username.lower().encode()).hexdigest()[:16]
 
+
+def wilson_interval(hits: int, total: int) -> tuple[float, float]:
+    """95% confidence interval for a proportion."""
+    if total == 0:
+        return 0.0, 1.0
+    z, p = 1.96, hits / total
+    centre = (p + z * z / (2 * total)) / (1 + z * z / total)
+    half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / (1 + z * z / total)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def compute_metrics(pairs: list[tuple[str, str]], suspect_is_bot: bool) -> dict:
+    """
+    pairs: (expected, predicted). UNKNOWN predictions are left out of every rate
+    and reported as coverage. Rates with no data are None, never 0 or 1.
+    """
+    positive = {"BOT", "SUSPECT"} if suspect_is_bot else {"BOT"}
+    judged = [(e, p) for e, p in pairs if p != "UNKNOWN"]
+    tp = sum(e == "BOT" and p in positive for e, p in judged)
+    fn = sum(e == "BOT" and p not in positive for e, p in judged)
+    fp = sum(e == "HUMAN" and p in positive for e, p in judged)
+    tn = sum(e == "HUMAN" and p not in positive for e, p in judged)
+
+    def ratio(a: int, b: int):
+        return round(a / b, 4) if b else None
+
+    precision, recall, tnr = ratio(tp, tp + fp), ratio(tp, tp + fn), ratio(tn, tn + fp)
+    return {
+        "total": len(pairs), "judged": len(judged), "coverage": ratio(len(judged), len(pairs)),
+        "tp": tp, "tn": tn, "fp": fp, "fn": fn,
+        "accuracy": ratio(tp + tn, len(judged)),
+        "balanced_accuracy": round((recall + tnr) / 2, 4) if None not in (recall, tnr) else None,
+        "precision": precision, "recall": recall, "fpr": ratio(fp, fp + tn),
+        "f1": ratio(2 * tp, 2 * tp + fp + fn),
+    }
+
+
+@contextmanager
+def isolated_database():
+    """Run on an empty temporary database, so earlier scans cannot affect results."""
+    old = db.DB_PATH, network_mapper.DB_PATH
+    with tempfile.TemporaryDirectory() as folder:
+        db.DB_PATH = network_mapper.DB_PATH = Path(folder) / "benchmark.sqlite"
+        try:
+            yield
+        finally:
+            db.DB_PATH, network_mapper.DB_PATH = old
+
+
+def _archive_authors(path: str | None = None) -> dict[str, str]:
+    """Map account key -> username for everyone in the local archive."""
+    archive = Path(path or settings.ARCHIVE_DB_PATH)
+    if not archive.exists():
+        return {}
+    con = sqlite3.connect(archive)
+    try:
+        return {account_key(a): a for (a,) in con.execute("SELECT DISTINCT author FROM history")}
+    finally:
+        con.close()
+
+
+# "bot", "RemindMeBot", "bots", but not "both" or "bottom"
+_MENTIONS_BOT = re.compile(r"bots?(?![a-z])", re.IGNORECASE)
+
+
+def _blind(comments: list[dict]) -> list[dict]:
+    """Drop every line that mentions a bot, so self-declaration cannot help."""
+    out = []
+    for c in comments:
+        body = "\n".join(l for l in c["body"].splitlines() if not _MENTIONS_BOT.search(l)).strip()
+        if body:
+            out.append({**c, "body": body})
+    return out
+
+
+async def _evaluate(item: dict, authors: dict[str, str], use_watchlist: bool, blind: bool):
+    if "key" not in item:  # V1 dataset: live lookup
+        await asyncio.sleep(0.5)
+        return await analyze_user(item["username"], bypass_watchlist=not use_watchlist)
+    username = authors.get(item["key"])
+    comments = get_user_history(username, settings.MAX_COMMENT_HISTORY) if username else []
+    shown = username or "missing"
+    if blind:
+        comments, shown = _blind(comments), "account"
+    profile = RedditorProfile(
+        username=shown, recent_comments=comments, archive_source="Local archive",
+        history_recovered_via_osint=bool(comments), history_hidden=not comments,
+    )
+    return await analyze_user(shown, bypass_watchlist=not use_watchlist, profile=profile)
+
+
+async def run_benchmark(
+    dataset_path: Path = BENCHMARK_V2_FILE,
+    use_watchlist: bool = False,
+    split: str = "all",
+    blind: bool = False,
+    save_history: bool = True,
+) -> dict:
+    """Evaluate the detector on a labelled dataset."""
     if not dataset_path.exists():
         console.print(f"[red]Benchmark dataset not found at: {dataset_path}[/red]")
         return {}
-
-    with open(dataset_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    accounts = data.get("accounts", [])
-    console.print(
-        Panel(
-            f"[bold cyan]Reddit Bot Identifier — Benchmark Evaluation[/bold cyan]\n"
-            f"Testing [bold]{len(accounts)}[/bold] ground-truth accounts across various categories.\n"
-            f"Dataset: [dim]{dataset_path.name}[/dim]",
-            border_style="cyan",
-        )
-    )
+    data = json.loads(dataset_path.read_text(encoding="utf-8"))
+    accounts = [a for a in data["accounts"] if split == "all" or a.get("split") == split]
+    offline = any("key" in a for a in accounts)
+    authors = _archive_authors() if offline else {}
+    if offline and not authors:
+        console.print("[red]The local archive is missing. Build it first:[/red] botid build-archive")
+        return {}
 
     results: list[BenchmarkItemResult] = []
-    tp = fp = tn = fn = 0
-
-    with console.status("[bold green]Evaluating benchmark accounts...", spinner="dots"):
+    errors = 0
+    with isolated_database():
+        await db.init_db()
         for item in accounts:
-            username = item["username"]
-            expected = item["expected_label"].upper()
-            category = item.get("category", "")
-
+            name = item.get("username") or item["key"]
             try:
-                # Add brief pause between external API lookups to respect rate limits
-                await asyncio.sleep(0.5)
-                res = await analyze_user(username)
-                pred = res.label.upper()
-
-                # SUSPECT is treated as bot-leaning for binary classification purposes
-                effective_pred = "BOT" if pred in ("BOT", "SUSPECT") else "HUMAN"
-                is_correct = (effective_pred == expected)
-
-                if expected == "BOT":
-                    if effective_pred == "BOT":
-                        tp += 1
-                    else:
-                        fn += 1
-                else:  # expected == "HUMAN"
-                    if effective_pred == "HUMAN":
-                        tn += 1
-                    else:
-                        fp += 1
-
-                results.append(
-                    BenchmarkItemResult(
-                        username=username,
-                        expected=expected,
-                        predicted=pred,
-                        bot_score=res.bot_score,
-                        is_correct=is_correct,
-                        category=category,
-                        notes=res.all_notes[:3],
-                    )
-                )
-
+                res = await _evaluate(item, authors, use_watchlist, blind)
             except Exception as e:
-                console.print(f"[red]Error evaluating {username}: {e}[/red]")
+                errors += 1
+                console.print(f"[red]Error evaluating {name}: {escape(str(e))}[/red]")
+                continue
+            results.append(BenchmarkItemResult(
+                username=name, expected=item["expected_label"].upper(), predicted=res.label,
+                bot_score=res.bot_score, category=item.get("category", ""), notes=res.all_notes[:3],
+            ))
+    await close_shared_session()
 
-    # ── Calculate Metrics ──────────────────────────────────────────────
-    total = len(results)
-    accuracy = (tp + tn) / max(total, 1)
-    precision = tp / max(tp + fp, 1) if (tp + fp) > 0 else 0.0
-    recall = tp / max(tp + fn, 1) if (tp + fn) > 0 else 0.0
-    specificity = tn / max(tn + fp, 1) if (tn + fp) > 0 else 0.0
-    fpr = fp / max(fp + tn, 1) if (fp + tn) > 0 else 0.0
-    f1 = 2 * (precision * recall) / max(precision + recall, 1e-9)
-
-    # ── Render Item Table ──────────────────────────────────────────────
-    table = Table(
-        title="Benchmark Account Results",
-        box=box.ROUNDED,
-        border_style="cyan",
-        show_lines=True,
-    )
-    table.add_column("Account", style="bold", no_wrap=True)
-    table.add_column("Category", style="dim")
-    table.add_column("Expected", justify="center")
-    table.add_column("Predicted", justify="center")
-    table.add_column("Bot Score", justify="right")
-    table.add_column("Status", justify="center")
-
-    for r in results:
-        status_str = "[green]✓ PASS[/green]" if r.is_correct else "[red]✗ FAIL[/red]"
-        color = "red" if r.predicted == "BOT" else ("yellow" if r.predicted == "SUSPECT" else "green")
-        table.add_row(
-            f"u/{r.username}",
-            r.category,
-            r.expected,
-            f"[{color}]{r.predicted}[/{color}]",
-            f"{r.bot_score:.2f}",
-            status_str,
-        )
-
-    console.print(table)
-
-    # ── Summary Panel ──────────────────────────────────────────────────
-    acc_color = "green" if accuracy >= 0.85 else "yellow"
-    fpr_color = "green" if fpr <= 0.05 else "red"
-
-    summary_content = (
-        f"Total Accounts Tested: [bold]{total}[/bold]  "
-        f"(TP: {tp}, TN: {tn}, FP: {fp}, FN: {fn})\n\n"
-        f"• Accuracy:      [{acc_color}][bold]{accuracy * 100:.1f}%[/bold][/{acc_color}]\n"
-        f"• Precision:     [bold]{precision * 100:.1f}%[/bold]\n"
-        f"• Recall (Sens): [bold]{recall * 100:.1f}%[/bold]\n"
-        f"• F1 Score:      [bold]{f1:.3f}[/bold]\n"
-        f"• False Pos Rate:[{fpr_color}][bold]{fpr * 100:.1f}%[/bold][/{fpr_color}] "
-        f"[dim](Lower is better — minimizes real humans wrongly flagged)[/dim]\n"
-    )
-
-    console.print(
-        Panel(
-            summary_content,
-            title="[bold]Benchmark Performance Summary[/bold]",
-            border_style="cyan",
-        )
-    )
-
-    # ── Save History ───────────────────────────────────────────────────
-    history_entry = {
-        "timestamp": time.time(),
-        "total": total,
-        "accuracy": round(accuracy, 4),
-        "precision": round(precision, 4),
-        "recall": round(recall, 4),
-        "f1": round(f1, 4),
-        "fpr": round(fpr, 4),
-        "tp": tp,
-        "tn": tn,
-        "fp": fp,
-        "fn": fn,
+    pairs = [(r.expected, r.predicted) for r in results]
+    strict = compute_metrics(pairs, suspect_is_bot=False)
+    lenient = compute_metrics(pairs, suspect_is_bot=True)
+    entry = {
+        "timestamp": time.time(), "dataset": dataset_path.name, "split": split, "blind": blind,
+        "watchlist_bypassed": not use_watchlist, "errors": errors,
+        "bot_only": strict, "bot_or_suspect": lenient,
     }
+    _print_report(entry, results)
 
-    history = []
-    if HISTORY_FILE.exists():
+    if save_history:
         try:
-            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-                history = json.load(f)
-        except Exception:
+            history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             history = []
+        history.append(entry)
+        HISTORY_FILE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+    return {**entry, "results": results}
 
-    history.append(history_entry)
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(history, f, indent=2)
 
-    return history_entry
+def _pct(value) -> str:
+    return "n/a" if value is None else f"{value * 100:.1f}%"
+
+
+def _print_report(entry: dict, results: list[BenchmarkItemResult]) -> None:
+    by_cat = Table(title="Predictions by category", box=box.ROUNDED, border_style="cyan")
+    for col in ("Category", "Expected", "BOT", "SUSPECT", "HUMAN", "UNKNOWN"):
+        by_cat.add_column(col, justify="left" if col == "Category" else "center")
+    for cat, exp in sorted({(r.category, r.expected) for r in results}):
+        group = [r.predicted for r in results if (r.category, r.expected) == (cat, exp)]
+        by_cat.add_row(cat, exp, *(str(group.count(x)) for x in ("BOT", "SUSPECT", "HUMAN", "UNKNOWN")))
+    console.print(by_cat)
+
+    wrong = [r for r in results if r.predicted not in ("UNKNOWN", r.expected)]
+    if wrong:
+        table = Table(title="Not matched", box=box.ROUNDED, border_style="yellow")
+        for col in ("Account", "Category", "Expected", "Predicted", "Score"):
+            table.add_column(col)
+        for r in sorted(wrong, key=lambda r: (r.expected, r.bot_score)):
+            table.add_row(r.username, r.category, r.expected, r.predicted, f"{r.bot_score:.2f}")
+        console.print(table)
+
+    lines = []
+    if not entry["watchlist_bypassed"]:
+        lines.append("[red]Watchlist ON: this measures the lookup, not the detector.[/red]")
+    for title, m in (("Counting only BOT as a bot verdict", entry["bot_only"]),
+                     ("Counting BOT or SUSPECT as a bot verdict", entry["bot_or_suspect"])):
+        r_lo, r_hi = wilson_interval(m["tp"], m["tp"] + m["fn"])
+        f_lo, f_hi = wilson_interval(m["fp"], m["fp"] + m["tn"])
+        lines += [
+            f"[bold]{title}[/bold]",
+            f"  TP {m['tp']}  FN {m['fn']}  FP {m['fp']}  TN {m['tn']}",
+            f"  Recall:              {_pct(m['recall'])}  (95% CI {_pct(r_lo)} to {_pct(r_hi)})",
+            f"  False positive rate: {_pct(m['fpr'])}  (95% CI {_pct(f_lo)} to {_pct(f_hi)})",
+            f"  Precision: {_pct(m['precision'])}   Balanced accuracy: {_pct(m['balanced_accuracy'])}",
+        ]
+    m = entry["bot_only"]
+    lines.append(f"Coverage: {_pct(m['coverage'])} ({m['judged']} of {m['total']} got a verdict)   Errors: {entry['errors']}")
+    console.print(Panel("\n".join(lines), title="[bold]Benchmark Summary[/bold]", border_style="cyan"))
 
 
 def add_to_benchmark(username: str, expected_label: str, category: str = "in_the_wild", notes: str = "") -> bool:
@@ -239,9 +288,15 @@ async def audit_user(username: str, interactive: bool = True):
     await db.init_db()
     console.print(f"[cyan]Gathering forensic evidence for u/{username}...[/cyan]\n")
 
-    res = await analyze_user(username)
+    # The watchlist skips the analysis, which is the whole point of an audit
+    try:
+        res = await analyze_user(username, bypass_watchlist=True)
+    finally:
+        await close_shared_session()
     score_pct = int(round(res.bot_score * 100))
     color = "red" if res.bot_score >= 0.65 else ("yellow" if res.bot_score >= 0.40 else "green")
+    if res.label == "UNKNOWN":
+        color = "dim"
 
     # Layer details
     meta = res.meta_detail
@@ -278,7 +333,8 @@ async def audit_user(username: str, interactive: bool = True):
     # Evidence Panel
     lines = [
         f"[bold]Account:[/bold] u/{res.username}  │  [bold]Bot Probability:[/bold] [{color}][bold]{score_pct}% ({res.label})[/bold][/{color}]  │  [cyan]{tier_label}[/cyan]",
-        f"[dim]History Status: {'Hidden / Incomplete' if res.history_hidden else 'Public comments captured'}[/dim]\n",
+        f"[dim]{escape(res.verdict_summary)}[/dim]",
+        f"[dim]Items analysed: {res.evidence_items}[/dim]\n",
         "[bold cyan]1. Account Metadata (S_meta):[/bold cyan]",
         f"   • Score: {res.score_meta:.3f}",
         f"   • Username pattern score: {meta_u:.2f}",
@@ -313,7 +369,7 @@ async def audit_user(username: str, interactive: bool = True):
 
     if res.all_notes:
         for n in res.all_notes:
-            lines.append(f"   • {n}")
+            lines.append(f"   • {escape(n)}")
     else:
         lines.append("   • [dim]No suspicious behavioral flags triggered.[/dim]")
 

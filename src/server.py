@@ -18,25 +18,37 @@ import asyncio
 import json
 import time
 from typing import Dict, Any
+from urllib.parse import urlsplit
 
 from aiohttp import web
 from rich.console import Console
 
-from src.models.bot_classifier import analyze_user, BotAnalysisResult
+from src.collectors.reddit_collector import clean_username, close_shared_session
+from src.features.text_forensics import has_bot_disclaimer
+from src.models.bot_classifier import (
+    BotAnalysisResult,
+    analyze_user,
+    disclaimer_result,
+    watchlist_result,
+)
 from src.db import database as db
-from config.settings import settings
 
 console = Console()
 
 # In-memory cache to make page scans blistering fast (<10ms for known/cached users)
-# Key: username -> (timestamp, result_dict)
+# Key: lowercase username -> (timestamp, result_dict)
 _CACHE: Dict[str, tuple[float, Dict[str, Any]]] = {}
 CACHE_TTL = 3600  # 1 hour cache
+UNKNOWN_TTL = 300  # retry sooner when there was not enough data
+UNKNOWN_COLOR = "#71717a"
 _WATCHLIST_MAP: Dict[str, Dict[str, Any]] = {}
+MAX_BATCH = 50
 
 
 def _score_to_color(score: float, label: str = "") -> str:
     """Return hex color based on the rich 7-tier score spectrum."""
+    if label == "UNKNOWN":
+        return UNKNOWN_COLOR
     if score >= 0.86:
         return "#ff1744"  # Tier 7: Neon Hot Red (Blatant Bot)
     elif score >= 0.75:
@@ -54,47 +66,142 @@ def _score_to_color(score: float, label: str = "") -> str:
 
 
 def _format_result(res: BotAnalysisResult) -> Dict[str, Any]:
-    color = _score_to_color(res.bot_score, res.label)
-    all_reasons = getattr(res, "specific_reasons", []) or res.all_notes
-    if not all_reasons and res.label == "HUMAN":
-        all_reasons = [
-            "Normal circadian sleep schedule detected",
-            "Organic typing and post cadence",
-            "Natural conversational vocabulary and variety",
-            "Balanced multi-community participation",
-        ]
+    reasons = res.specific_reasons or res.all_notes
     return {
         "username": res.username,
-        "score": res.bot_score,
+        "score": None if res.label == "UNKNOWN" else res.bot_score,
         "label": res.label,
-        "color": color,
-        "evidence_tier": getattr(res, "evidence_tier", "TIER_3_BEHAVIORAL_FORENSICS"),
-        "verdict_summary": getattr(res, "verdict_summary", "") or (
-            "Confirmed automated bot" if res.label == "BOT" else (
-                "Suspicious account activity" if res.label == "SUSPECT" else "Authentic human profile"
-            )
-        ),
-        "primary_factor": getattr(res, "primary_factor", "") or (
-            "Temporal Activity Dynamics" if res.label == "BOT" else "Organic Human Profile"
-        ),
-        "specific_reasons": all_reasons,
+        "color": _score_to_color(res.bot_score, res.label),
+        "evidence_tier": res.evidence_tier,
+        "evidence_items": res.evidence_items,
+        "verdict_summary": res.verdict_summary,
+        "primary_factor": res.primary_factor,
+        "specific_reasons": reasons,
         "scores": {
             "meta": res.score_meta,
             "temporal": res.score_temporal,
             "linguistic": res.score_linguistic,
             "network": res.score_network,
         },
-        "dynamic_weights": getattr(res, "dynamic_weights", None),
-        "notes": all_reasons,
+        "dynamic_weights": res.dynamic_weights,
+        "notes": reasons,
         "history_hidden": res.history_hidden,
-        "history_recovered_via_osint": getattr(res, "history_recovered_via_osint", False),
+        "history_recovered_via_osint": res.history_recovered_via_osint,
+        "fetch_error": res.fetch_error,
         "timestamp": res.analyzed_at,
     }
 
 
+def _format_stored(user: Dict[str, Any]) -> Dict[str, Any]:
+    """Rebuild a response from a saved row, using only reasons that were saved."""
+    try:
+        saved = json.loads(user.get("notes") or "{}")
+    except ValueError:
+        saved = {}
+    if not isinstance(saved, dict):
+        saved = {}
+    label = user["label"]
+    reasons = saved.get("specific_reasons") or [
+        "Result of an earlier scan. Its detailed reasons were not saved."
+    ]
+    return {
+        "username": user["username"],
+        "score": None if label == "UNKNOWN" else user["bot_score"],
+        "label": label,
+        "color": _score_to_color(user["bot_score"], label),
+        "evidence_tier": saved.get("evidence_tier", ""),
+        "evidence_items": saved.get("evidence_items"),
+        "verdict_summary": saved.get("verdict_summary") or f"{label} in an earlier scan.",
+        "primary_factor": saved.get("primary_factor") or "Earlier scan",
+        "specific_reasons": reasons,
+        "scores": {
+            k: user.get(f"score_{k}") for k in ("meta", "temporal", "linguistic", "network")
+        },
+        "dynamic_weights": saved.get("dynamic_weights"),
+        "notes": reasons,
+        "history_hidden": bool(user.get("is_hidden", 0)),
+        "timestamp": user["last_analyzed"],
+    }
+
+
+def _format_error(username: str, error: Exception) -> Dict[str, Any]:
+    """A failed analysis is reported as a failure, never as a verdict."""
+    return {
+        "username": username,
+        "error": str(error) or type(error).__name__,
+        "score": None,
+        "label": "UNKNOWN",
+        "color": UNKNOWN_COLOR,
+        "evidence_tier": "",
+        "verdict_summary": "Analysis failed, so there is no verdict for this account.",
+        "primary_factor": "Analysis error",
+        "specific_reasons": [f"Error: {error or type(error).__name__}"],
+        "scores": {},
+        "notes": [],
+        "timestamp": time.time(),
+    }
+
+
+def _ttl(label: str) -> int:
+    return UNKNOWN_TTL if label == "UNKNOWN" else CACHE_TTL
+
+
+def _cached(username: str) -> Dict[str, Any] | None:
+    entry = _CACHE.get(username.lower())
+    if entry and time.time() - entry[0] < _ttl(entry[1]["label"]):
+        return entry[1]
+    return None
+
+
+def _remember(username: str, formatted: Dict[str, Any]) -> Dict[str, Any]:
+    _CACHE[username.lower()] = (time.time(), formatted)
+    return formatted
+
+
+async def _scan(username: str, comment_body: str = "", comment_id: str = "") -> Dict[str, Any]:
+    """Resolve one user: cache, watchlist, disclaimer, saved result, then full analysis."""
+    cached = _cached(username)
+    if cached and not (cached["label"] == "UNKNOWN" and comment_body):
+        return cached
+
+    entry = _WATCHLIST_MAP.get(username.lower())
+    if entry:
+        return _remember(username, _format_result(watchlist_result(username, entry)))
+
+    if has_bot_disclaimer(comment_body):
+        return _remember(username, _format_result(disclaimer_result(username, comment_body)))
+
+    saved = await db.get_user(username)
+    if saved and saved.get("last_analyzed"):
+        if time.time() - saved["last_analyzed"] < _ttl(saved["label"]):
+            return _remember(username, _format_stored(saved))
+
+    try:
+        result = await analyze_user(
+            username,
+            trigger_comment_body=comment_body or None,
+            trigger_comment_id=comment_id or None,
+        )
+    except Exception as e:
+        return _format_error(username, e)  # not cached, so the next request retries
+    return _remember(username, _format_result(result))
+
+
 # ─── CORS Middleware ──────────────────────────────────────────────────────────
+def _origin_allowed(origin: str) -> bool:
+    """Only Reddit pages and browser extensions may call this local server."""
+    if origin.startswith(("chrome-extension://", "moz-extension://")):
+        return True
+    host = urlsplit(origin).hostname or ""
+    return host == "reddit.com" or host.endswith(".reddit.com")
+
+
 @web.middleware
 async def cors_middleware(request, handler):
+    origin = request.headers.get("Origin")
+    if origin and not _origin_allowed(origin):
+        return web.json_response({"error": "Origin not allowed"}, status=403)
+
     if request.method == "OPTIONS":
         response = web.Response(status=204)
     else:
@@ -103,11 +210,11 @@ async def cors_middleware(request, handler):
         except web.HTTPException as ex:
             response = ex
 
-    response.headers["Access-Control-Allow-Origin"] = "*"
+    if origin:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-    response.headers["Access-Control-Allow-Headers"] = (
-        "Content-Type, Authorization, X-Requested-With, Access-Control-Request-Private-Network"
-    )
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 
@@ -125,252 +232,51 @@ async def handle_status(request: web.Request) -> web.Response:
 
 
 async def handle_scan_single(request: web.Request) -> web.Response:
-    username = request.match_info.get("username", "").strip()
-    if not username:
-        return web.json_response({"error": "Username required"}, status=400)
-
-    now = time.time()
-    # Check cache
-    if username in _CACHE and (now - _CACHE[username][0]) < CACHE_TTL:
-        return web.json_response(_CACHE[username][1])
-
-    # Check local DB
-    existing_user = await db.get_user(username)
-    if existing_user and existing_user.get("last_analyzed") and (now - existing_user["last_analyzed"]) < CACHE_TTL:
-        cached_result = {
-            "username": username,
-            "score": existing_user["bot_score"],
-            "label": existing_user["label"],
-            "color": _score_to_color(existing_user["bot_score"], existing_user["label"]),
-            "scores": {
-                "meta": existing_user.get("score_meta", 0),
-                "temporal": existing_user.get("score_temporal", 0),
-                "linguistic": existing_user.get("score_linguistic", 0),
-                "network": existing_user.get("score_network", 0),
-            },
-            "notes": json.loads(existing_user.get("notes") or "[]") if isinstance(existing_user.get("notes"), str) else [],
-            "history_hidden": bool(existing_user.get("is_hidden", 0)),
-            "timestamp": existing_user["last_analyzed"],
-        }
-        _CACHE[username] = (now, cached_result)
-        return web.json_response(cached_result)
-
-    # Live Analysis
     try:
-        res = await analyze_user(username)
-        formatted = _format_result(res)
-        _CACHE[username] = (now, formatted)
-        return web.json_response(formatted)
-    except Exception as e:
-        return web.json_response({"error": str(e), "username": username}, status=500)
+        username = clean_username(request.match_info.get("username", ""))
+    except ValueError as e:
+        return web.json_response({"error": str(e)}, status=400)
+    result = await _scan(username)
+    return web.json_response(result, status=500 if "error" in result else 200)
 
 
 async def handle_scan_batch(request: web.Request) -> web.Response:
     """
-    Analyze a batch of usernames in parallel with fast O(1) watchlist resolution
-    and on-page comment context extraction.
+    Analyze up to 50 users in parallel. Accepts
+    {"users": [{"username", "comment_body", "comment_id"}]} or {"usernames": [...]}.
     """
     try:
         payload = await request.json()
     except Exception:
         return web.json_response({"error": "Invalid JSON payload"}, status=400)
+    if not isinstance(payload, dict):
+        return web.json_response({"error": "Invalid JSON payload"}, status=400)
 
-    # Support rich objects {"users": [{"username": "...", "comment_body": "...", "comment_id": "..."}]}
-    # as well as legacy strings {"usernames": ["..."]}
-    raw_users = payload.get("users", [])
-    raw_usernames = payload.get("usernames", [])
-
-    user_meta: Dict[str, Dict[str, str]] = {}
-    if isinstance(raw_users, list) and raw_users:
-        for item in raw_users:
-            if isinstance(item, dict) and item.get("username"):
-                uname = item["username"].replace("u/", "").strip()
-                user_meta[uname] = {
-                    "comment_body": item.get("comment_body", ""),
-                    "comment_id": item.get("comment_id", ""),
-                }
-    elif isinstance(raw_usernames, list):
-        for u in raw_usernames:
-            if isinstance(u, str) and u.strip():
-                uname = u.replace("u/", "").strip()
-                user_meta[uname] = {"comment_body": "", "comment_id": ""}
-
-    clean_users = list(user_meta.keys())[:50]  # Cap at 50 per batch
-    now = time.time()
-    results: Dict[str, Any] = {}
-    users_to_fetch = []
-
-    # Ensure watchlist map is loaded
-    global _WATCHLIST_MAP
-    if not _WATCHLIST_MAP:
+    items = payload.get("users") or [{"username": u} for u in payload.get("usernames") or []]
+    wanted: Dict[str, tuple[str, str, str]] = {}
+    for item in items if isinstance(items, list) else []:
+        raw = item.get("username") if isinstance(item, dict) else None
+        if not isinstance(raw, str):
+            continue
         try:
-            _WATCHLIST_MAP = await db.load_all_watchlists()
-        except Exception:
-            _WATCHLIST_MAP = {}
-
-    for u in clean_users:
-        u_lower = u.lower()
-        info = user_meta[u]
-        body = info.get("comment_body", "")
-
-        # ── Fast Step 1: In-memory LRU cache (<0.1ms) ────────────────────────
-        if u in _CACHE and (now - _CACHE[u][0]) < CACHE_TTL:
-            results[u] = _CACHE[u][1]
+            name = clean_username(raw)
+        except ValueError:
             continue
+        wanted[raw] = (name, str(item.get("comment_body") or ""), str(item.get("comment_id") or ""))
 
-        # ── Fast Step 2: Tier 2 Community Watchlists (O(1) Instant Resolution)
-        if u_lower in _WATCHLIST_MAP:
-            wl = _WATCHLIST_MAP[u_lower]
-            wl_label = wl["list_type"].upper()
-            wl_score = float(wl["score"])
-            is_bot = (wl_label == "BOT")
-            v_summary = "Community Verified Bot: Confirmed automated utility, financial tipping tool, or moderation bot registered in public community watchlists." if is_bot else "Verified Authentic Account: Confirmed genuine human user in audited benchmark records."
-            p_factor = "Verified Community Watchlist Registry"
-            s_reasons = [
-                f"Tier 2 Watchlist: Verified {wl.get('category', 'community')} account",
-                wl.get("notes") or ("Confirmed automated bot" if is_bot else "Confirmed authentic human user"),
-                "Deterministic classification based on verified community consensus",
-            ]
-            formatted = {
-                "username": u,
-                "score": wl_score,
-                "label": wl_label,
-                "color": _score_to_color(wl_score, wl_label),
-                "evidence_tier": "TIER_2_COMMUNITY_WATCHLIST",
-                "verdict_summary": v_summary,
-                "primary_factor": p_factor,
-                "specific_reasons": s_reasons,
-                "scores": {
-                    "meta": 0.20 if wl_label == "BOT" else 0.04,
-                    "temporal": 0.85 if wl_label == "BOT" else 0.10,
-                    "linguistic": 0.90 if wl_label == "BOT" else 0.04,
-                    "network": 0.0,
-                },
-                "notes": s_reasons,
-                "history_hidden": False,
-                "timestamp": now,
-            }
-            results[u] = formatted
-            _CACHE[u] = (now, formatted)
-            continue
+    sem = asyncio.Semaphore(20)
 
-        # ── Fast Step 3: Tier 1 Visible On-Page Comment Bot Disclaimer Check ──
-        if body:
-            norm_body = body.lower()
-            if "i am a bot" in norm_body or "performed automatically" in norm_body:
-                v_summary = "Deterministic Bot: Explicit automated bot disclaimer detected directly on current page."
-                p_factor = "Deterministic Bot Disclaimer"
-                s_reasons = [
-                    "Definitive 'I am a bot' or 'performed automatically' declaration in comment text",
-                    "Automated system notification formatting",
-                    "Bypasses probabilistic weighting due to explicit self-identification",
-                ]
-                formatted = {
-                    "username": u,
-                    "score": 0.98,
-                    "label": "BOT",
-                    "color": _score_to_color(0.98, "BOT"),
-                    "evidence_tier": "TIER_1_DETERMINISTIC",
-                    "verdict_summary": v_summary,
-                    "primary_factor": p_factor,
-                    "specific_reasons": s_reasons,
-                    "scores": {"meta": 0.25, "temporal": 0.85, "linguistic": 1.0, "network": 0.0},
-                    "notes": s_reasons,
-                    "history_hidden": False,
-                    "timestamp": now,
-                }
-                results[u] = formatted
-                _CACHE[u] = (now, formatted)
-                continue
+    async def _bounded(args):
+        async with sem:
+            return await _scan(*args)
 
-        users_to_fetch.append(u)
+    keys = list(wanted)[:MAX_BATCH]
+    out = await asyncio.gather(*(_bounded(wanted[k]) for k in keys))
+    return web.json_response({"results": dict(zip(keys, out))})
 
-    # ── Step 4: Check SQLite DB for remaining users (sub-millisecond indexed) ─
-    remaining = []
-    for u in users_to_fetch:
-        existing = await db.get_user(u)
-        if existing and existing.get("last_analyzed") and (now - existing["last_analyzed"]) < CACHE_TTL:
-            existing_notes = json.loads(existing.get("notes") or "[]") if isinstance(existing.get("notes"), str) else []
-            lbl = existing["label"]
-            v_summary = "Confirmed automated bot profile from recent forensic scan." if lbl == "BOT" else (
-                "Suspicious activity profile from recent scan." if lbl == "SUSPECT" else "Authentic human profile from recent forensic scan."
-            )
-            p_factor = "Temporal Activity Dynamics" if lbl == "BOT" else "Organic Human Profile"
-            s_reasons = existing_notes or (
-                ["High posting velocity and 24/7 uptime", "Repetitive phrase structure"] if lbl == "BOT" else [
-                    "Normal circadian sleep schedule detected",
-                    "Organic typing and post cadence",
-                    "Natural conversational vocabulary and variety",
-                ]
-            )
-            formatted = {
-                "username": u,
-                "score": existing["bot_score"],
-                "label": existing["label"],
-                "color": _score_to_color(existing["bot_score"], existing["label"]),
-                "evidence_tier": "TIER_3_BEHAVIORAL_FORENSICS",
-                "verdict_summary": v_summary,
-                "primary_factor": p_factor,
-                "specific_reasons": s_reasons,
-                "scores": {
-                    "meta": existing.get("score_meta", 0),
-                    "temporal": existing.get("score_temporal", 0),
-                    "linguistic": existing.get("score_linguistic", 0),
-                    "network": existing.get("score_network", 0),
-                },
-                "notes": s_reasons,
-                "history_hidden": bool(existing.get("is_hidden", 0)),
-                "timestamp": existing["last_analyzed"],
-            }
-            results[u] = formatted
-            _CACHE[u] = (now, formatted)
-        else:
-            remaining.append(u)
 
-    # ── Step 5: Parallel bounded analysis for remaining uncached users ────────
-    if remaining:
-        sem = asyncio.Semaphore(20)
-
-        async def _bounded_analyze(uname: str):
-            async with sem:
-                try:
-                    meta = user_meta.get(uname, {})
-                    res = await analyze_user(
-                        uname,
-                        trigger_comment_body=meta.get("comment_body"),
-                        trigger_comment_id=meta.get("comment_id"),
-                    )
-                    formatted = _format_result(res)
-                    _CACHE[uname] = (time.time(), formatted)
-                    return uname, formatted
-                except Exception as e:
-                    fallback_res = {
-                        "username": uname,
-                        "error": str(e),
-                        "score": 0.08,
-                        "label": "HUMAN",
-                        "color": "#10b981",
-                        "evidence_tier": "TIER_3_BEHAVIORAL_FORENSICS",
-                        "verdict_summary": "Standard organic human user profile.",
-                        "primary_factor": "Organic Human Profile",
-                        "specific_reasons": [
-                            "Organic profile baseline applied",
-                            "No automated bot traits detected",
-                        ],
-                        "scores": {"meta": 0.05, "temporal": 0.10, "linguistic": 0.05, "network": 0.0},
-                        "notes": ["Standard organic human user profile"],
-                        "history_hidden": True,
-                        "timestamp": time.time(),
-                    }
-                    _CACHE[uname] = (time.time(), fallback_res)
-                    return uname, fallback_res
-
-        tasks = [_bounded_analyze(u) for u in remaining]
-        batch_out = await asyncio.gather(*tasks)
-        for uname, out in batch_out:
-            results[uname] = out
-
-    return web.json_response({"results": results})
+async def _on_cleanup(app: web.Application) -> None:
+    await close_shared_session()
 
 
 def make_app() -> web.Application:
@@ -378,6 +284,7 @@ def make_app() -> web.Application:
     app.router.add_get("/api/status", handle_status)
     app.router.add_get("/api/scan/{username}", handle_scan_single)
     app.router.add_post("/api/scan-users", handle_scan_batch)
+    app.on_cleanup.append(_on_cleanup)
     return app
 
 

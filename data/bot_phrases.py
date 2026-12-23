@@ -78,10 +78,7 @@ EXACT_PHRASES = [
     "early investors will thank me later",
     "get in before it's too late",
 
-    # Bot self-identification (sanctioned bots that non-bots mimic)
-    "i am a bot, and this action was performed automatically",
-    "beep boop i'm a bot",
-    "^(i am a bot)",
+    # Bot self-identification is handled by find_disclaimers() in text_forensics.py
 ]
 
 # ─── FUZZY MATCH PHRASES ─────────────────────────────────────────────────────
@@ -109,10 +106,10 @@ FUZZY_PHRASES = [
 PATTERN_STRINGS = [
     # LLM diplomatic hedging
     r"while (both|all) (sides|parties|arguments?) (have|make) valid (points?|arguments?)",
-    r"it[''']?s (important|crucial|essential) to (remember|consider|note) that",
+    r"it['’]?s (important|crucial|essential) to (remember|consider|note) that",
     r"at the end of the day,?\s+it (depends|comes down to|varies)",
-    r"i (completely )?understand where you[''']?re coming from",
-    r"(that[''']?s|this is) (a )?(great|fantastic|excellent|wonderful|good) (question|point|insight|observation)",
+    r"i (completely )?understand where you['’]?re coming from",
+    r"(that['’]?s|this is) (a )?(great|fantastic|excellent|wonderful|good) (question|point|insight|observation)",
     r"(hope|hope that) (this|that) (helps?|clears? things? up|answers? your question)",
     r"feel free to (ask|reach out|dm|message) (me )?(if|should) you (have|need)",
     r"(happy|glad) to help",

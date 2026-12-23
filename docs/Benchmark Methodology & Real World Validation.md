@@ -177,7 +177,7 @@ python -m src.cli benchmark
 ╰───────────────────────┴───────────┴──────────┴───────────┴──────────┴────────╯
 ```
 
-Logs results to [`data/benchmark_history.json`](file:///home/lazy_pirate/projects/reddit-bot-identifier/data/benchmark_history.json) to guarantee that future updates do not cause behavioral regressions.
+Logs results to [`data/benchmark_history.json`](../data/benchmark_history.json) to guarantee that future updates do not cause behavioral regressions.
 
 ---
 

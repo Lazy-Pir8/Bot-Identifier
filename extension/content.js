@@ -10,6 +10,20 @@ const API_SERVER = "http://127.0.0.1:8000";
 const PENDING_QUEUE = new Map(); // username -> { elements: [], commentBody: "", commentId: "" }
 const CLIENT_CACHE = new Map();  // username -> result data (in-memory instant cache)
 let debounceTimer = null;
+let retryDelay = 5000;           // grows while the local server is unreachable
+const RETRY_DELAY_MAX = 60000;
+const CONTAINER_SELECTOR = 'shreddit-comment, shreddit-post, div.comment, [data-testid="comment"], [data-testid="post-container"], tr.thing';
+
+/**
+ * True if this comment/post already has its own badge. Replies are nested inside
+ * their parent's element, so a badge found inside it may belong to a reply.
+ */
+function hasOwnBadge(container) {
+  if (container.dataset.rbiLabeled === "true") return true;
+  if (container.shadowRoot?.querySelector(".rbi-badge")) return true;
+  return Array.from(container.querySelectorAll(".rbi-badge"))
+    .some((badge) => badge.closest(CONTAINER_SELECTOR) === container);
+}
 
 // Track scanned stats for the extension popup
 let labeledCount = 0;
@@ -64,6 +78,7 @@ const SHADOW_BADGE_CSS = `
   .rbi-tier-5 { background: linear-gradient(135deg, #f97316, #ea580c) !important; box-shadow: 0 1px 4px rgba(249, 115, 22, 0.45) !important; }
   .rbi-tier-6 { background: linear-gradient(135deg, #f43f5e, #e11d48) !important; box-shadow: 0 1px 5px rgba(244, 63, 94, 0.50) !important; }
   .rbi-tier-7 { background: linear-gradient(135deg, #ff1744, #d50000) !important; box-shadow: 0 1px 6px rgba(255, 23, 68, 0.60) !important; }
+  .rbi-tier-unknown { background: #71717a !important; }
   .rbi-high-bot { animation: rbi-pulse 2s infinite ease-in-out; }
   @keyframes rbi-pulse {
     0%, 100% { box-shadow: 0 0 5px rgba(255, 23, 68, 0.5); }
@@ -108,14 +123,9 @@ function showTooltip(badgeEl, data) {
   const weights = data.dynamic_weights || null;
   const tierName = formatTierLabel(data.evidence_tier);
 
-  const verdictSummary = data.verdict_summary || (
-    scorePct >= 65 ? "Automated bot profile identified based on behavioral patterns." :
-    (scorePct >= 40 ? "Suspicious activity pattern with mixed behavioral signals." : "Authentic organic human profile.")
-  );
-
-  const primaryFactor = data.primary_factor || (
-    scorePct >= 65 ? "Temporal Activity Dynamics" : "Organic Human Profile"
-  );
+  const unknown = isUnknown(data);
+  const verdictSummary = data.verdict_summary || "No explanation available.";
+  const primaryFactor = data.primary_factor || "";
 
   const reasons = (data.specific_reasons && data.specific_reasons.length > 0)
     ? data.specific_reasons
@@ -147,10 +157,21 @@ function showTooltip(badgeEl, data) {
     return sStr;
   }
 
+  // Watchlist and disclaimer results skip the layers, so there is nothing to show
+  const layersHtml = !weights || unknown ? "" : `
+    <div class="rbi-tooltip-section-title">Forensic Layer Breakdown</div>
+    <div class="rbi-tooltip-breakdown">
+      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Meta:</span> ${formatLayer(scores.meta, weights ? weights.meta : null)}</div>
+      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Temporal:</span> ${formatLayer(scores.temporal, weights ? weights.temporal : null)}</div>
+      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Linguistic:</span> ${formatLayer(scores.linguistic, weights ? weights.linguistic : null)}</div>
+      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Network:</span> ${formatLayer(scores.network, weights ? weights.network : null)}</div>
+    </div>
+  `;
+
   tooltip.innerHTML = `
     <div class="rbi-tooltip-header">
       <span class="rbi-tooltip-title">u/${escapeHtml(data.username)}</span>
-      <span class="rbi-tooltip-score" style="color: ${data.color || '#fff'};">${scorePct}% Bot Score</span>
+      <span class="rbi-tooltip-score" style="color: ${data.color || '#fff'};">${unknown ? "No verdict" : `${scorePct}% Bot Score`}</span>
     </div>
     <div class="rbi-tooltip-tier-row">
       ${tierBadgeHtml}
@@ -159,13 +180,7 @@ function showTooltip(badgeEl, data) {
     <div class="rbi-tooltip-verdict">
       ${escapeHtml(verdictSummary)}
     </div>
-    <div class="rbi-tooltip-section-title">Forensic Layer Breakdown</div>
-    <div class="rbi-tooltip-breakdown">
-      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Meta:</span> ${formatLayer(scores.meta, weights ? weights.meta : null)}</div>
-      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Temporal:</span> ${formatLayer(scores.temporal, weights ? weights.temporal : null)}</div>
-      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Linguistic:</span> ${formatLayer(scores.linguistic, weights ? weights.linguistic : null)}</div>
-      <div class="rbi-breakdown-col"><span class="rbi-layer-name">Network:</span> ${formatLayer(scores.network, weights ? weights.network : null)}</div>
-    </div>
+    ${layersHtml}
     ${reasonsHtml}
   `;
 
@@ -332,14 +347,8 @@ function isValidAuthorElement(el, username) {
   }
 
   // 6. Check if parent comment/post or immediate context ALREADY has a badge or was labeled
-  const parentContainer = el.closest('shreddit-comment, shreddit-post, div.comment, [data-testid="comment"], [data-testid="post-container"], tr.thing');
-  if (parentContainer) {
-    if (parentContainer.dataset.rbiLabeled === "true" ||
-        parentContainer.querySelector('.rbi-badge') ||
-        parentContainer.shadowRoot?.querySelector('.rbi-badge')) {
-      return false;
-    }
-  }
+  const parentContainer = el.closest(CONTAINER_SELECTOR);
+  if (parentContainer && hasOwnBadge(parentContainer)) return false;
 
   // 7. Check sibling
   if (el.nextElementSibling && el.nextElementSibling.classList.contains("rbi-badge")) {
@@ -362,20 +371,26 @@ function getTierClass(score) {
   return "rbi-tier-1";
 }
 
+/** No verdict: too little data, or the analysis failed */
+function isUnknown(data) {
+  return data.label === "UNKNOWN" || data.score === null || data.score === undefined;
+}
+
 /**
  * Build badge DOM element
  */
 function createBadge(data) {
+  const unknown = isUnknown(data);
   const scorePct = Math.round((data.score || 0) * 100);
-  const tierClass = getTierClass(data.score || 0);
-  const isHighBot = (data.score || 0) >= 0.86;
+  const tierClass = unknown ? "rbi-tier-unknown" : getTierClass(data.score || 0);
+  const isHighBot = !unknown && (data.score || 0) >= 0.86;
 
-  // Badge pill: Show ONLY percentage
+  // Badge pill: percentage, or "?" when there is no verdict
   const badge = document.createElement("span");
   badge.className = `rbi-badge ${tierClass} ${isHighBot ? "rbi-high-bot" : ""}`;
-  badge.innerText = `${scorePct}%`;
+  badge.innerText = unknown ? "?" : `${scorePct}%`;
   badge.setAttribute("role", "status");
-  badge.setAttribute("aria-label", `Bot likelihood: ${scorePct}%`);
+  badge.setAttribute("aria-label", unknown ? "Bot likelihood unknown" : `Bot likelihood: ${scorePct}%`);
 
   // Attach hover events to show/hide global body-level tooltip
   badge.addEventListener("mouseenter", () => showTooltip(badge, data));
@@ -397,14 +412,8 @@ function injectBadge(el, result) {
   if (!el || !el.isConnected) return;
 
   // Check parent container
-  const parentContainer = el.closest('shreddit-comment, shreddit-post, div.comment, [data-testid="comment"], [data-testid="post-container"], tr.thing');
-  if (parentContainer) {
-    if (parentContainer.dataset.rbiLabeled === "true" ||
-        parentContainer.querySelector('.rbi-badge') ||
-        parentContainer.shadowRoot?.querySelector('.rbi-badge')) {
-      return;
-    }
-  }
+  const parentContainer = el.closest(CONTAINER_SELECTOR);
+  if (parentContainer && hasOwnBadge(parentContainer)) return;
 
   // Determine the exact insertion target right next to the username
   // If the anchor is wrapped by a hovercard, placing right after the anchor or hovercard ensures correct flow
@@ -447,14 +456,8 @@ function scanAuthors(isInitial = false) {
     if (!isValidAuthorElement(el, username)) return;
 
     // Check if container already labeled
-    const parentContainer = el.closest('shreddit-comment, shreddit-post, div.comment, [data-testid="comment"], [data-testid="post-container"], tr.thing');
-    if (parentContainer) {
-      if (parentContainer.dataset.rbiLabeled === "true" ||
-          parentContainer.querySelector('.rbi-badge') ||
-          parentContainer.shadowRoot?.querySelector('.rbi-badge')) {
-        return;
-      }
-    }
+    const parentContainer = el.closest(CONTAINER_SELECTOR);
+    if (parentContainer && hasOwnBadge(parentContainer)) return;
 
     el.dataset.rbiChecked = "true";
 
@@ -546,6 +549,7 @@ function scanAuthors(isInitial = false) {
  * Debounce batch API request (ultra-low latency 75ms or 15ms initial)
  */
 function scheduleBatchFetch(immediate = false) {
+  if (retryDelay > 5000) return; // server unreachable, a retry is already scheduled
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(processBatchQueue, immediate ? 15 : 75);
 }
@@ -616,16 +620,17 @@ async function processBatchQueue() {
       }
     }
 
-    if (!data) return;
+    if (!data) throw new Error("no response");
 
+    retryDelay = 5000;
     const results = data.results || {};
 
     elementsToUpdate.forEach((elements, username) => {
       const result = results[username];
       if (!result) return;
 
-      // Cache locally in tab memory for instant reuse
-      CLIENT_CACHE.set(username, result);
+      // Cache verdicts in tab memory; leave unknowns out so they can be retried
+      if (!isUnknown(result)) CLIENT_CACHE.set(username, result);
 
       elements.forEach((el) => {
         injectBadge(el, result);
@@ -639,7 +644,20 @@ async function processBatchQueue() {
 
   } catch (err) {
     console.debug("[Reddit Bot Identifier] Local API server at " + API_SERVER + " not responding.");
+    // Put the users back and try again later, waiting longer each time
+    currentEntries.forEach(([username, entry]) => {
+      const queued = PENDING_QUEUE.get(username);
+      if (queued) queued.elements.push(...entry.elements);
+      else PENDING_QUEUE.set(username, entry);
+    });
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(processBatchQueue, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, RETRY_DELAY_MAX);
+    return;
   }
+
+  // Each request holds at most 50 users; send the rest
+  if (PENDING_QUEUE.size > 0) scheduleBatchFetch(true);
 }
 
 // ─── Initialize Observers ───────────────────────────────────────────────────

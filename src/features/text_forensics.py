@@ -41,6 +41,73 @@ _LLM_MARKERS = [
 ]
 
 
+# ── Bot self-identification ────────────────────────────────────────────────────
+# Full disclaimer wording that automated accounts append to their comments.
+# The bare words "I am a bot" are not enough: people joke about it.
+_STRONG_DISCLAIMER = re.compile(
+    r"\b(?:this|the above) (?:action|comment|message|post|reply|submission|response)"
+    r" (?:was|is|has been) (?:performed |posted |made |created |generated |sent |submitted )?"
+    r"(?:automatically|by a bot)\b"
+    r"|\b(?:action|comment|message|post|reply|submission) was (?:performed|generated|posted|created|removed) automatically\b"
+    r"|\bthis is an? (?:automated|automatically generated|automatic) (?:message|comment|response|reply|post|action)\b"
+    r"|\bi(?: am|'m) an? (?:automated |automatic )?bot,? and this\b"
+    r"|\bi(?: am|'m) a bot whose (?:sole )?purpose\b",
+    re.IGNORECASE,
+)
+# Only counts when an account says it repeatedly (see self_identifies_as_bot).
+_WEAK_DISCLAIMER = re.compile(
+    r"\bi(?: am|'m) (?:just )?an? (?:\w+ )?(?:ro)?bot\b|\bbeep,? boop\b", re.IGNORECASE
+)
+
+
+def _plain_text(body: str) -> str:
+    """Drop quoted lines and markdown so a user quoting a bot is not taken for one."""
+    text = body.replace("&gt;", ">").replace("&amp;", "&").replace("’", "'")
+    text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith(">"))
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[\^*_~`()\[\]]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def has_bot_disclaimer(body: Optional[str]) -> bool:
+    """True if the comment carries a full automated-account disclaimer."""
+    return bool(body) and bool(_STRONG_DISCLAIMER.search(_plain_text(body)))
+
+
+def self_identifies_as_bot(bodies: list[str]) -> bool:
+    """
+    True if the account's own history shows it declaring itself a bot:
+    a full disclaimer in at least 20% of comments (minimum 2), or a short
+    "I'm a bot" in at least half of them (minimum 3).
+    """
+    if not bodies:
+        return False
+    plain = [_plain_text(b) for b in bodies]
+    strong = sum(1 for t in plain if _STRONG_DISCLAIMER.search(t))
+    any_kind = sum(1 for t in plain if _STRONG_DISCLAIMER.search(t) or _WEAK_DISCLAIMER.search(t))
+    n = len(plain)
+    return (strong >= 2 and strong / n >= 0.20) or (any_kind >= 3 and any_kind / n >= 0.50)
+
+
+# ── User-added phrases (CLI: add-phrase) ──────────────────────────────────────
+_custom_phrases: dict[str, list] = {"exact": [], "fuzzy": [], "pattern": []}
+
+
+def set_custom_phrases(rows: list[dict]) -> None:
+    """Load phrases saved in the database. Invalid patterns are skipped."""
+    loaded: dict[str, list] = {"exact": [], "fuzzy": [], "pattern": []}
+    for r in rows:
+        kind, phrase = r.get("phrase_type"), r.get("phrase", "")
+        if kind == "pattern":
+            try:
+                loaded["pattern"].append(re.compile(phrase, re.IGNORECASE))
+            except re.error:
+                continue
+        elif kind in loaded and phrase:
+            loaded[kind].append(phrase)
+    _custom_phrases.update(loaded)
+
+
 @dataclass
 class PhraseMatch:
     phrase: str
@@ -84,20 +151,24 @@ def score_single_comment(
         (phrase_score [0,1], list of PhraseMatch objects)
     """
     matches: list[PhraseMatch] = []
+    body = body.replace("’", "'")
     norm = _normalize(body)
+    padded = f" {norm} "  # so phrases only match on whole words
 
     # ── Exact phrase matching (substring containment) ──────────────────
-    for phrase in EXACT_PHRASES:
+    for phrase in [*EXACT_PHRASES, *_custom_phrases["exact"]]:
         norm_p = _normalize(phrase)
-        if norm_p and norm_p in norm:
+        if norm_p and f" {norm_p} " in padded:
             matches.append(PhraseMatch(phrase, "exact", 1.0, comment_id))
             break  # one exact match is enough
 
     # ── Fuzzy phrase matching (windowed / substring similarity) ───────
     if not matches:
-        for phrase in FUZZY_PHRASES:
+        for phrase in [*FUZZY_PHRASES, *_custom_phrases["fuzzy"]]:
             norm_p = _normalize(phrase)
-            if norm_p in norm:
+            if not norm_p:
+                continue
+            if f" {norm_p} " in padded:
                 matches.append(PhraseMatch(phrase, "fuzzy", 1.0, comment_id))
                 break
             # If not exact substring, check sliding window of similar length
@@ -116,7 +187,7 @@ def score_single_comment(
                 break
 
     # ── Regex pattern matching ─────────────────────────────────────────
-    for pattern in _COMPILED_PATTERNS:
+    for pattern in [*_COMPILED_PATTERNS, *_custom_phrases["pattern"]]:
         m = pattern.search(body)
         if m:
             matches.append(
@@ -149,7 +220,7 @@ def score_linguistics(
     Compute the full linguistic bot score for a user.
 
     Args:
-        comments: Historical comment dicts from DB or Reddit API.
+        comments: Historical comment dicts, newest first.
                   Each must have at minimum: {'body': str, 'id': str}
         new_comment_body: The triggering real-time comment (may not be in comments yet).
         new_comment_id: ID of the triggering comment.
@@ -162,7 +233,12 @@ def score_linguistics(
     all_bodies: list[tuple[str, Optional[str]]] = [
         (c["body"], c.get("id")) for c in comments if c.get("body")
     ]
-    if new_comment_body:
+    # Add the triggering comment only if it is not already in the history.
+    # Counting it twice makes any comment look like a repeated template.
+    if new_comment_body and not any(
+        (new_comment_id and cid == new_comment_id) or body.strip() == new_comment_body.strip()
+        for body, cid in all_bodies
+    ):
         all_bodies.insert(0, (new_comment_body, new_comment_id))
 
     if not all_bodies:

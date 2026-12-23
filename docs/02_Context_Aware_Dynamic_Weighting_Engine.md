@@ -1,8 +1,10 @@
 # Context-Aware Dynamic Weighting Engine
 
+> **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+
 > **Reddit Bot Identifier — Architectural Documentation Suite**  
 > *Module:* 02 | *Status:* Production Ready  
-> *Navigation:* [← 01 Data Pipeline](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md) | **02 Dynamic Weighting** | [03 Four-Layer Forensics →](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/03_Four_Layer_Behavioral_Forensics.md)
+> *Navigation:* [← 01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md) | **02 Dynamic Weighting** | [03 Four-Layer Forensics →](03_Four_Layer_Behavioral_Forensics.md)
 
 ---
 
@@ -38,7 +40,7 @@ $$\text{Score} = (0.25 \times 0.85) + (0.25 \times 0.90) + (0.30 \times 0.05) + 
 
 ## 2. The Solution: Dynamic Context-Aware Weight Redistribution
 
-The **Context-Aware Dynamic Weighting Engine** ([`src/models/bot_classifier.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/models/bot_classifier.py#L66-L179)) replaces fixed coefficients with a vector function $\vec{w}(x)$ that responds dynamically to the target's behavioral posture:
+The **Context-Aware Dynamic Weighting Engine** ([`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L66-L179)) replaces fixed coefficients with a vector function $\vec{w}(x)$ that responds dynamically to the target's behavioral posture:
 
 $$\text{Score}_{\text{bot}} = \vec{w}(x) \cdot \vec{S} = w_{\text{meta}}(x) S_{\text{meta}} + w_{\text{temp}}(x) S_{\text{temp}} + w_{\text{ling}}(x) S_{\text{ling}} + w_{\text{net}}(x) S_{\text{net}}$$
 
@@ -176,7 +178,7 @@ If weights are modified without re-normalization, the composite score could eith
 1. Exceed $1.0$, producing mathematically invalid probabilities.
 2. Deflate below the true probability, causing systematic false negatives.
 
-In [`src/models/bot_classifier.py`](file:///home/lazy_pirate/projects/reddit-bot-identifier/src/models/bot_classifier.py#L168-L178), normalization is strictly enforced as the terminal step:
+In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L168-L178), normalization is strictly enforced as the terminal step:
 
 ```python
 total = w_meta + w_temporal + w_linguistic + w_network
@@ -206,5 +208,5 @@ return round(w_meta, 4), round(w_temporal, 4), round(w_linguistic, 4), round(w_n
 ---
 
 > [!TIP]
-> **Next Step:** To see how the four individual forensic layer scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$) are computed under the hood, proceed to **[03 Four-Layer Behavioral Forensics](file:///home/lazy_pirate/projects/reddit-bot-identifier/docs/03_Four_Layer_Behavioral_Forensics.md)**.
+> **Next Step:** To see how the four individual forensic layer scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$) are computed under the hood, proceed to **[03 Four-Layer Behavioral Forensics](03_Four_Layer_Behavioral_Forensics.md)**.
 

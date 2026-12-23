@@ -28,7 +28,7 @@ from rich.text import Text
 from rich import box
 
 from config.settings import settings
-from src.collectors.reddit_collector import stream_subreddit_comments, LiveComment
+from src.collectors.reddit_collector import close_shared_session, stream_subreddit_comments
 from src.features.text_forensics import score_single_comment
 from src.models.bot_classifier import analyze_user
 from src.db import database as db
@@ -64,7 +64,7 @@ def _score_to_color(score: float) -> str:
 
 
 def _label_color(label: str) -> str:
-    return {"BOT": "#ff1744", "SUSPECT": "#eab308", "HUMAN": "#10b981"}.get(label, "white")
+    return {"BOT": "#ff1744", "SUSPECT": "#eab308", "HUMAN": "#10b981"}.get(label, "#71717a")
 
 
 def _score_bar(score: float, width: int = 20) -> str:
@@ -111,7 +111,10 @@ async def _analysis_worker() -> None:
                     snippet = result.trigger_comment[:120].replace("\n", " ")
                     panel_content += f"\n[dim]Comment: \"{snippet}\"[/dim]"
 
-                border = "red" if result.label == "BOT" else (
+                if result.label == "UNKNOWN":
+                    panel_content += f"\n[dim]{result.verdict_summary}[/dim]"
+
+                border = "dim" if result.label == "UNKNOWN" else "red" if result.label == "BOT" else (
                     "yellow" if result.label == "SUSPECT" else "green"
                 )
                 console.print(
@@ -222,6 +225,7 @@ async def run_monitor() -> None:
     finally:
         worker.cancel()
         await asyncio.gather(worker, return_exceptions=True)
+        await close_shared_session()
         stats = await db.get_stats()
         console.print(
             Panel(
@@ -231,7 +235,8 @@ async def run_monitor() -> None:
                 f"Users analyzed: {analyzed_count}\n"
                 f"Total BOTs in DB: {stats.get('bot', 0)}\n"
                 f"Total SUSPECTS:   {stats.get('suspect', 0)}\n"
-                f"Total HUMANS:     {stats.get('human', 0)}",
+                f"Total HUMANS:     {stats.get('human', 0)}\n"
+                f"Total UNKNOWN:    {stats.get('unknown', 0)}",
                 border_style="cyan",
             )
         )

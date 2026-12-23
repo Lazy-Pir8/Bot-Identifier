@@ -89,9 +89,13 @@ def score_metadata(
     # Normal human behavior includes account creation for reading/lurking,
     # or taking multi-month breaks from social media.
     d_score = 0.0
-    if profile.created_utc > 0:
+    comment_karma = profile.comment_karma or 0
+    link_karma = profile.link_karma or 0
+    karma_known = profile.comment_karma is not None or profile.link_karma is not None
+    comments = [c for c in (profile.recent_comments or []) if (c.get("created_utc") or 0) > 0]
+
+    if profile.created_utc > 0 or len(comments) >= 20:
         account_age_days = (now - profile.created_utc) / 86400
-        comments = profile.recent_comments or []
 
         # Sampling Truncation Guard:
         # If the account has established karma (>150) or our comment sample reaches
@@ -99,8 +103,8 @@ def score_metadata(
         # a sample boundary cutoff, NOT the account's historical first comment!
         has_established_history = (
             len(comments) >= 20
-            or profile.comment_karma > 150
-            or profile.link_karma > 150
+            or comment_karma > 150
+            or link_karma > 150
         )
 
         if has_established_history:
@@ -157,20 +161,20 @@ def score_metadata(
 
     # ── 3. Karma asymmetry ────────────────────────────────────────────
     k_score = 0.0
-    total_karma = profile.comment_karma + profile.link_karma
+    total_karma = comment_karma + link_karma
     if total_karma > 100:
-        comment_ratio = profile.comment_karma / max(total_karma, 1)
-        link_ratio = profile.link_karma / max(total_karma, 1)
+        comment_ratio = comment_karma / max(total_karma, 1)
+        link_ratio = link_karma / max(total_karma, 1)
 
-        if link_ratio > 0.95 and profile.link_karma > 5000:
+        if link_ratio > 0.95 and link_karma > 5000:
             k_score = 0.8
             detail.notes.append(
-                f"Extreme link karma dominance: {profile.link_karma} link vs "
-                f"{profile.comment_karma} comment"
+                f"Extreme link karma dominance: {link_karma} link vs "
+                f"{comment_karma} comment"
             )
-        elif comment_ratio > 0.98 and profile.comment_karma > 10000:
+        elif comment_ratio > 0.98 and comment_karma > 10000 and profile.created_utc > 0:
             account_age_days = max((now - profile.created_utc) / 86400, 1)
-            karma_per_day = profile.comment_karma / account_age_days
+            karma_per_day = comment_karma / account_age_days
             if karma_per_day > 200:
                 k_score = 0.75
                 detail.notes.append(
@@ -178,7 +182,7 @@ def score_metadata(
                 )
             else:
                 k_score = 0.15
-    elif total_karma < 10 and profile.created_utc > 0:
+    elif karma_known and total_karma < 10 and profile.created_utc > 0:
         account_age_days = (now - profile.created_utc) / 86400
         if account_age_days < 7:
             k_score = 0.3
@@ -204,7 +208,7 @@ def score_metadata(
     elif profile.history_hidden:
         flag_score = 0.25
         detail.notes.append("Comment history is hidden/private")
-    if not profile.has_verified_email:
+    if profile.has_verified_email is False:  # None means we could not check
         flag_score = min(flag_score + 0.08, 1.0)
         detail.notes.append("No verified email")
     detail.flag_score = flag_score
