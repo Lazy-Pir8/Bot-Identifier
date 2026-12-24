@@ -137,6 +137,7 @@ async def fetch_redditor_profile(
                 comments.append({
                     "id": comment.id,
                     "body": comment.body,
+                    "edited": bool(getattr(comment, "edited", False)),
                     "subreddit": str(comment.subreddit),
                     "created_utc": comment.created_utc,
                     "score": comment.score,
@@ -278,6 +279,7 @@ def _to_comment(c: dict) -> dict:
         "permalink": c.get("permalink", ""),
         "submission_id": c.get("link_id", ""),
         "parent_id": c.get("parent_id", ""),
+        "edited": bool(c.get("edited")),
     }
 
 

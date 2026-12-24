@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.benchmark import account_key
 from src.build_archive import SHARDS, SHARD_URL
+from src.features.text_forensics import same_comment_everywhere
 
 REVIEW_FILE = ROOT / "data" / "review_identical_rule.csv"
 RULE = (20, 0.9, 7)  # comments, share that is identical, different days (UTC)
@@ -65,6 +66,21 @@ def measure(folder: Path) -> None:
         if rule == RULE and REVIEW_FILE.exists():
             labels = {r["key"]: r["label"] for r in csv.DictReader(open(REVIEW_FILE, encoding="utf-8"))}
             print("  review:", dict(Counter(labels.get(account_key(a), "MISSING") for a, _ in rows)))
+
+
+    # The rule as the detector applies it, with erased comments left out
+    near = [a for (a,) in con.execute("SELECT author FROM a WHERE n >= 20 AND share >= 0.5").fetchall()]
+    history: dict[str, list[dict]] = {}
+    for author, body, t in con.execute("SELECT author, body, created_utc FROM w WHERE author IN (SELECT unnest(?))", [near]).fetchall():
+        history.setdefault(author, []).append({"body": body, "created_utc": t})
+    found = {a: same_comment_everywhere(c) for a, c in history.items()}
+    found = {a: text for a, text in found.items() if text}
+    print(f"rule in the detector: {len(found)} accounts, "
+          f"review: {dict(Counter(labels.get(account_key(a), 'not reviewed') for a in found))}")
+    print("  not caught:", dict(Counter(labels[account_key(a)] for a in history if account_key(a) in labels and a not in found)))
+    for a, text in found.items():
+        if labels.get(account_key(a)) != "bot":
+            print("  ", labels.get(account_key(a)), len(history[a]), repr(text[:80]))
 
 
 if __name__ == "__main__":

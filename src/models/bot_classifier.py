@@ -24,6 +24,8 @@ from src.features.temporal_analyzer import score_temporal, TemporalScoreDetail
 from src.features.text_forensics import (
     LinguisticScoreDetail,
     has_bot_disclaimer,
+    is_erased,
+    same_comment_everywhere,
     score_linguistics,
     self_identifies_as_bot,
     set_custom_phrases,
@@ -229,7 +231,7 @@ def _build_score_explanation(
     # 3. Verdict Summary
     if label == "BOT":
         if evidence_tier == "TIER_1_DETERMINISTIC":
-            verdict_summary = "Confirmed Automated Bot: It says it is a bot, or it never stops to sleep."
+            verdict_summary = "Confirmed Automated Bot: It says it is a bot, never stops to sleep, or posts the same comment every time."
         elif evidence_tier == "TIER_2_COMMUNITY_WATCHLIST":
             verdict_summary = "Community Verified Bot: Confirmed automated service, financial tipping utility, or moderation bot registered in public watchlists."
         elif temporal_detail.shift_pattern_score >= 0.65:
@@ -568,6 +570,9 @@ async def analyze_user(
         merged.values(), key=lambda c: c.get("created_utc") or float("inf"), reverse=True
     )
     evidence_items = len(merged_comments)
+    left_to_judge = sum(not is_erased(c.get("body") or "") for c in merged_comments)
+    post_ids = {normalize_thing_id(p.get("id")) or p.get("id") for p in profile.recent_posts}
+    same_comment = same_comment_everywhere([c for c in merged_comments if c["id"] not in post_ids])
     recent = merged_comments[:settings.RECENT_WINDOW]
 
     custom_notes: list[str] = []
@@ -620,6 +625,10 @@ async def analyze_user(
     if temporal_detail.never_sleeps:
         boost_factor = max(boost_factor, 0.90)
         evidence_tier = "TIER_1_DETERMINISTIC"
+    if same_comment:
+        boost_factor = max(boost_factor, 0.90)
+        evidence_tier = "TIER_1_DETERMINISTIC"
+        custom_notes.append(f"Same Comment Everywhere: Posts the same comment nearly every time, for a week or more ('{same_comment[:60]}').")
     if is_repeating_bot:
         boost_factor = max(boost_factor, 0.70)
     if linguistic_detail.even_length or linguistic_detail.agreeable_and_even:
@@ -653,7 +662,7 @@ async def analyze_user(
     label = _apply_label(bot_score)
 
     too_little = (
-        evidence_items < settings.MIN_EVIDENCE_ITEMS and evidence_tier != "TIER_1_DETERMINISTIC"
+        left_to_judge < settings.MIN_EVIDENCE_ITEMS and evidence_tier != "TIER_1_DETERMINISTIC"
     )
     if too_little:
         label = "UNKNOWN"

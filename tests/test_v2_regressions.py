@@ -17,7 +17,7 @@ from src.cli import cli
 from src.collectors import local_archive, reddit_collector as rc
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.db import database as db
-from src.features.text_forensics import even_length, resemblance
+from src.features.text_forensics import even_length, is_erased, resemblance, same_comment_everywhere
 from src.features.temporal_analyzer import burst_gradient, score_temporal
 from src.features.text_forensics import (
     has_bot_disclaimer, score_single_comment, self_identifies_as_bot, set_custom_phrases,
@@ -473,3 +473,40 @@ def test_agreeable_impersonal_and_fairly_even_is_a_bot():
 ])
 def test_agreeing_alone_is_not_enough(make):
     assert analyze("zeta", with_bodies(make)).label == "HUMAN"
+
+
+# ── The same comment everywhere (docs/12, section 3) ─────────────────────────
+
+def days_of(body, count=30, gap_days=0.5, **extra):
+    return [{**comment(i, NOW - i * gap_days * 86400, sub=f"sub{i % 9}", body=body), **extra} for i in range(count)]
+
+
+def test_same_comment_for_a_long_time_is_a_bot():
+    result = analyze("same_words", days_of("Valvelujah!"))
+    assert result.label == "BOT" and result.evidence_tier == "TIER_1_DETERMINISTIC"
+
+
+@pytest.mark.parametrize("body", [".", "[deleted]", "*Removed.*", "This comment has been deleted by the user", "I posted nothing...",
+                                  "This comment has been overwritten by an open source script to protect this user's privacy."])
+def test_erased_comments_are_not_the_same_comment(body):
+    result = analyze("eraser", days_of(body))
+    assert result.label == "UNKNOWN"  # nothing is left to judge
+    left = days_of(body) + [comment(100 + i, NOW - i * 90000, body=varied(i)) for i in range(12)]
+    assert analyze("eraser_two", left).label == "HUMAN"
+
+
+@pytest.mark.parametrize("comments", [
+    days_of("Added", gap_days=0.1),                 # three days only
+    days_of("Added", count=15, gap_days=1),         # too few
+    days_of("I like turtles.", edited=True),        # put there by an edit
+])
+def test_same_comment_rule_leaves_people_alone(comments):
+    assert same_comment_everywhere(comments) is None
+
+
+@pytest.mark.parametrize("body", [
+    "This comment was automatically removed for violating the rules.", "Your post has been removed as it is not tagged correctly.",
+    "ಠ◡ಠ", "✔", "He was gone", "I deleted my account once",
+])
+def test_real_comments_are_not_erased(body):
+    assert not is_erased(body)

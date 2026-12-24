@@ -115,12 +115,54 @@ def set_custom_phrases(rows: list[dict]) -> None:
 RESEMBLANCE_NORMAL = 0.50
 RESEMBLANCE_FULL = 0.80
 RESEMBLANCE_MIN_COMMENTS = 10
-ERASED = ("[deleted]", "[removed]", "")
+
+# What is left when someone erases a comment. The whole comment must be such a text, so
+# that a moderation message ("This comment was removed because ...") still counts.
+_ERASED = re.compile(
+    r"^[\s.\-_*~]*$"
+    r"|^\W*((comment|post|account|message) )?(deleted|removed|erased|redacted|overwritten|gone)( by (the |its )?(user|author|owner|me))?\W*$"
+    r"|^\W*(this|my) (comment|post)s? (has been|have been|was|were|is|are) (deleted|removed|erased|redacted|overwritten|edited)"
+    r"( by (the |its |its original |original )*(user|author|poster|owner|me))?\W*$"
+    r"|^\W*i (posted|said|wrote) nothing\W*$"
+    r"|(comment|post)s? (has|have|was|were)( been)? overwritten"
+    r"|(power ?delete ?suite|reddit overwrite|shreddit\b.{0,60}(delet|edit|remov))", re.I)
+
+
+def is_erased(text: str) -> bool:
+    return bool(_ERASED.search(text.strip()))
+
+
+# Hard rule: the same comment every time, for a long time (docs/12, section 3)
+SAME_COMMENT_MIN = 20
+SAME_COMMENT_SHARE = 0.9
+SAME_COMMENT_DAYS = 7
+
+
+def same_comment_everywhere(comments: list[dict]) -> str | None:
+    """
+    The comment an account posts nearly every time, on 7 or more days, or None.
+    Erased comments do not count. Erase tools work by editing, so a repeated text
+    that was mostly put there by an edit does not count either, where the source says so.
+    """
+    groups: dict[str, list[dict]] = {}
+    for c in comments:
+        if not is_erased(c.get("body") or ""):
+            groups.setdefault(" ".join(c["body"].lower().split()), []).append(c)
+    total = sum(map(len, groups.values()))
+    if total < SAME_COMMENT_MIN:
+        return None
+    text, same = max(groups.items(), key=lambda g: len(g[1]))
+    days = {int(c["created_utc"] // 86400) for c in same if c.get("created_utc")}
+    if len(same) / total < SAME_COMMENT_SHARE or len(days) < SAME_COMMENT_DAYS:
+        return None
+    if sum(bool(c.get("edited")) for c in same) > len(same) / 2:
+        return None
+    return text
 
 
 def _kept(texts: list[str]) -> list[str]:
     """Comments that were not erased. Erased ones all look the same, so they must not count."""
-    return [t.strip() for t in texts if t.strip() not in ERASED]
+    return [t.strip() for t in texts if not is_erased(t)]
 
 
 def _packed(text: str) -> int:
