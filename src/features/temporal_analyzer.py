@@ -2,13 +2,14 @@
 src/features/temporal_analyzer.py — Layer 2: Temporal & Activity Dynamics
 
 Scores a user based on WHEN they post:
-  1. Circadian entropy — bots post 24/7, humans have sleep gaps
+  1. Time without sleep — bots keep going, humans take a long break every day
   2. Inter-arrival time (IAT) regularity — bots use timers, low variance
-  3. Burst detection — sudden mass-posting events
+  3. Burst gradient — comments per time, over the whole history
   4. Subreddit dispersion speed — context switching too fast to be human
 
 Returns S_temporal in [0.0, 1.0] — higher = more bot-like.
 """
+import bisect
 import datetime
 import math
 from dataclasses import dataclass, field
@@ -19,6 +20,18 @@ import numpy as np
 
 # An hour-of-day gap only says something about sleep if we saw several days.
 MIN_SPAN_FOR_SLEEP_HOURS = 72
+
+# Hard rule: active for this many hours without one break of the given length.
+# Over a full month and 360,432 accounts: 77 bots, 1 likely person. See docs/12, section 5.
+NEVER_SLEEPS_RULE = {3: 48, 5: 96}  # break in hours: hours active
+
+# Staying active this long is normal for people (docs/12, section 5)
+AWAKE_NORMAL_HOURS = 24
+
+# Burst gradient (docs/12, section 5): window sizes, and how far above a busy
+# person's count the score reaches 1. The fastest likely person reached 10.8 times.
+BURST_WINDOWS_HOURS = (1 / 60, 5 / 60, 0.25, 1, 6, 24, 72, 168)
+BURST_FULL = 11
 
 KARMA_FARM_SUBREDDITS = {
     "freekarma4u", "karma4free", "freekarma4all", "boostmykarma",
@@ -36,7 +49,7 @@ POLITICAL_ASTROTURF_SUBREDDITS = {
 
 @dataclass
 class TemporalScoreDetail:
-    circadian_score: float = 0.0
+    circadian_score: float = 0.0        # time without sleep, 24 to 48 hours
     iat_score: float = 0.0
     burst_score: float = 0.0
     dispersion_score: float = 0.0
@@ -44,11 +57,12 @@ class TemporalScoreDetail:
     karma_farm_score: float = 0.0
     monomania_score: float = 0.0        # Single-subreddit hyper-focus / propaganda
     propaganda_risk_score: float = 0.0  # Concentrated in political/astroturf subs
-    shift_pattern_score: float = 0.0    # 24/7 or rigid commercial shift pattern
+    shift_pattern_score: float = 0.0    # the same signal, strong enough to matter alone
     final_score: float = 0.0
     notes: list[str] = field(default_factory=list)
     sample_size: int = 0
     sleep_confirmed: bool = False       # a daily rest gap seen over several days
+    never_sleeps: bool = False          # hard rule, see NEVER_SLEEPS_RULE
     iat_measured: bool = False          # enough close-together comments to judge pacing
 
 
@@ -61,13 +75,63 @@ def _shannon_entropy(counts: list[int]) -> float:
     return -sum(p * math.log2(p) for p in probs)
 
 
-def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
+def longest_stretch_hours(timestamps: list[float], break_hours: float) -> float:
+    """Longest time, in hours, with no pause longer than break_hours. Timestamps must be sorted."""
+    longest, start = 0.0, None
+    for i, t in enumerate(timestamps):
+        if start is None or t - timestamps[i - 1] > break_hours * 3600:
+            start = t
+        longest = max(longest, t - start)
+    return longest / 3600
+
+
+def normal_busy_count(hours: float) -> float:
+    """
+    Most comments that 99.9% of accounts write within this many hours, for windows
+    from a minute to a week: 12 in a minute, 70 in an hour, 275 in a day, 634 in a week.
+    """
+    return 70 * hours ** 0.43
+
+
+def burst_gradient(timestamps: list[float]) -> tuple[float, int, float]:
+    """
+    Fastest posting in the history, as a score from 0 to 1. Each window compares
+    its comment count with normal_busy_count: 0 up to that count, rising evenly
+    with every doubling, 1 at BURST_FULL times it. Timestamps must be sorted.
+    Returns (score, comments, hours) of the most extreme window.
+    """
+    best = (0.0, 0, 0.0)
+    for hours in BURST_WINDOWS_HOURS:
+        count = max(
+            (bisect.bisect_right(timestamps, t + hours * 3600) - i for i, t in enumerate(timestamps)),
+            default=0,
+        )
+        ratio = count / normal_busy_count(hours)
+        score = min(math.log(ratio) / math.log(BURST_FULL), 1.0) if ratio > 1 else 0.0
+        best = max(best, (score, count, hours))
+    return best
+
+
+def _duration(hours: float) -> str:
+    for size, name in ((24, "day"), (1, "hour")):
+        if hours >= size:
+            n = round(hours / size)
+            break
+    else:
+        n, name = round(hours * 60), "minute"
+    return f"{n} {name}{'s' if n != 1 else ''}"
+
+
+def score_temporal(comments: list[dict], history: list[dict] | None = None) -> TemporalScoreDetail:
     """
     Compute temporal bot score from a list of comment dicts.
     Each dict must have at minimum: {'created_utc': float, 'subreddit': str}
 
     Args:
         comments: List of comment dicts, sorted by created_utc (any order).
+        history: The full history, for the never-sleeps rule. Defaults to comments.
+            The other signals count events, so on a long history they fire on
+            ordinary busy people (docs/12, section 5).
 
     Returns:
         TemporalScoreDetail with component scores and final [0,1] score.
@@ -88,20 +152,33 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     timestamps = sorted(c["created_utc"] for c in comments)
     detail.sample_size = len(timestamps)
 
-    # ── 1. Circadian entropy & Sleep Trough Detection ──────────────────
-    # Bucket into 24 one-hour slots. Human sleep creates a pronounced trough.
-    # Max entropy = log2(24) ≈ 4.58 (perfectly uniform = bot-like)
+    all_times = timestamps if history is None else sorted(
+        c["created_utc"] for c in history if (c.get("created_utc") or 0) > 0
+    )
+    for break_hours, limit in NEVER_SLEEPS_RULE.items():
+        stretch = longest_stretch_hours(all_times, break_hours)
+        if stretch >= limit:
+            detail.never_sleeps = True
+            detail.notes.append(
+                f"Never sleeps: active for {stretch:.0f} hours without a {break_hours}-hour break"
+            )
+            break
+
+    # ── 1. Time without sleep ──────────────────────────────────────────
+    # Longest time without a 3-hour break, over the whole history: 0 at 24 hours,
+    # 1 at 48 hours, where the hard rule takes over.
+    awake = longest_stretch_hours(all_times, 3)
+    detail.circadian_score = min(max((awake - AWAKE_NORMAL_HOURS) / AWAKE_NORMAL_HOURS, 0.0), 1.0)
+    if detail.circadian_score >= 0.25:
+        detail.shift_pattern_score = 0.90 * detail.circadian_score
+        detail.notes.append(f"Active for {awake:.0f} hours without a 3-hour break (24/7 pattern)")
+
+    # A gap at the same hours of the day, over several days, looks like sleep
     hour_buckets = [0] * 24
     for ts in timestamps:
         hour = datetime.datetime.fromtimestamp(ts, datetime.UTC).hour
         hour_buckets[hour] += 1
 
-    entropy = _shannon_entropy(hour_buckets)
-    max_entropy = math.log2(24)  # 4.585
-    detail.circadian_score = entropy / max_entropy
-
-    # Detect 24/7 robotic operation vs biological human sleep window
-    active_hours = sum(1 for h in hour_buckets if h > 0)
     extended_hours = hour_buckets + hour_buckets
     max_sleep_window = 0
     current_gap = 0
@@ -114,35 +191,9 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     max_sleep_window = min(max_sleep_window, 24)
 
     observed_hours = (timestamps[-1] - timestamps[0]) / 3600
-
-    # Biological sleep window confirmation (human defense)
-    if max_sleep_window >= 6 and observed_hours < MIN_SPAN_FOR_SLEEP_HOURS:
-        # e.g. 40 comments in one hour leaves a "23h gap" that is not sleep
-        detail.circadian_score = 0.0
-        detail.notes.append(
-            f"Activity covers only {observed_hours:.1f}h, too short to judge a sleep pattern"
-        )
-    elif max_sleep_window >= 6 and detail.sample_size >= 8:
+    if max_sleep_window >= 6 and observed_hours >= MIN_SPAN_FOR_SLEEP_HOURS and detail.sample_size >= 8:
         detail.sleep_confirmed = True
-        # A biological sleep window of 6+ hours confirms human daily rest
-        detail.circadian_score = min(detail.circadian_score * 0.35, 0.25)
-        detail.notes.append(
-            f"Biological sleep window confirmed: {max_sleep_window}h continuous rest trough detected"
-        )
-    elif active_hours >= 20 and max_sleep_window < 4 and len(timestamps) >= 15:
-        detail.shift_pattern_score = 0.90
-        detail.notes.append(
-            f"Superhuman 24/7 activity: active in {active_hours}/24 hours with no sleep trough (max rest gap {max_sleep_window}h)"
-        )
-    elif active_hours >= 18 and max_sleep_window < 5 and len(timestamps) >= 12:
-        detail.shift_pattern_score = 0.65
-        detail.notes.append(
-            f"Unusual 24-hour activity: active in {active_hours}/24 hours (max rest gap {max_sleep_window}h)"
-        )
-    elif detail.circadian_score > 0.92:
-        detail.notes.append(
-            f"Near-uniform 24h activity (entropy={entropy:.2f}/{max_entropy:.2f}) — no sleep trough detected"
-        )
+        detail.notes.append(f"Daily rest: no comments during the same {max_sleep_window} hours of the day")
 
     # ── 2. Inter-arrival time (IAT) regularity ────────────────────────
     # If a bot sleeps for exactly N seconds between actions, IAT std dev is tiny.
@@ -173,23 +224,11 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     detail.iat_score = iat_score
 
     # ── 3. Burst detection ────────────────────────────────────────────
-    # Bots often dump many comments in a short window (batch API calls).
-    burst_score = 0.0
-    if len(timestamps) >= 10:
-        window = 300  # 5 minutes
-        max_in_window = 0
-        for i, t in enumerate(timestamps):
-            in_window = sum(1 for t2 in timestamps if t <= t2 <= t + window)
-            max_in_window = max(max_in_window, in_window)
-        if max_in_window >= 15:
-            burst_score = 1.0
-            detail.notes.append(f"{max_in_window} comments in a 5-minute window")
-        elif max_in_window >= 8:
-            burst_score = 0.6
-            detail.notes.append(f"{max_in_window} comments in a 5-minute window")
-        elif max_in_window >= 5:
-            burst_score = 0.3
-    detail.burst_score = burst_score
+    # Speed over the whole history: many comments are fine over a long time,
+    # not over a short one.
+    detail.burst_score, count, hours = burst_gradient(all_times)
+    if detail.burst_score >= 0.5:
+        detail.notes.append(f"Very fast posting: {count} comments within {_duration(hours)}")
 
     # ── 4. Subreddit dispersion speed ─────────────────────────────────
     # Switching between completely different subreddits within seconds
@@ -293,13 +332,9 @@ def score_temporal(comments: list[dict]) -> TemporalScoreDetail:
     if detail.karma_farm_score > 0:
         base_score = max(base_score, detail.karma_farm_score * 0.85)
 
-    # Superhuman burst or dispersion overrides
-    if detail.burst_score >= 0.8:
-        base_score = max(base_score, detail.burst_score * 0.90)
+    # A burst never overrides: most of the fastest accounts are people
     if detail.dispersion_score >= 0.8:
         base_score = max(base_score, detail.dispersion_score * 0.85)
-    if detail.circadian_score >= 0.88 and detail.sample_size >= 15 and max_sleep_window < 5:
-        base_score = max(base_score, detail.circadian_score * 0.75)
 
     detail.final_score = min(base_score, 1.0)
     return detail

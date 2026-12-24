@@ -176,8 +176,8 @@ class TestTemporalAnalyzer:
 
     def test_burst_detection(self):
         now = time.time()
-        # 20 comments in a 3-minute window
-        burst = [{"created_utc": now - i * 9, "subreddit": "AskReddit"} for i in range(20)]
+        # 180 comments in a 3-minute window
+        burst = [{"created_utc": now - i, "subreddit": "AskReddit"} for i in range(180)]
         detail = score_temporal(burst)
         assert detail.burst_score >= 0.6, "Burst posting should be detected"
 
@@ -228,12 +228,11 @@ class TestTextForensics:
     def test_template_self_similarity_detection(self):
         # Repetitive template comments (like tippr or downloader bots)
         comments = [
-            {"body": "User A, you've received 0.001 BCH! Click here for details.", "id": "t1"},
-            {"body": "User B, you've received 0.005 BCH! Click here for details.", "id": "t2"},
-            {"body": "User C, you've received 0.002 BCH! Click here for details.", "id": "t3"},
+            {"body": f"User {n}, you've received 0.00{n} BCH! Click here for details.", "id": f"t{n}"}
+            for n in range(12)
         ]
         detail = score_linguistics(comments)
-        assert detail.template_score >= 0.70, f"Template score should be high, got {detail.template_score}"
+        assert detail.resemblance_score >= 0.70, f"Resemblance should be high, got {detail.resemblance}"
         assert detail.final_score >= 0.70, f"Final linguistic score should be high, got {detail.final_score}"
 
     def test_subreddit_randomness_and_karma_farming(self):
@@ -266,12 +265,13 @@ class TestTextForensics:
 
     def test_sleep_trough_absence_and_24_7_activity(self):
         now = time.time()
-        # Comments spread across 22 distinct hours of the day
+        # Awake for 46 hours. 22 hours is normal for a person (docs/12, section 5)
         comments = [
             {"created_utc": now - h * 3600, "subreddit": "AskReddit", "body": "test"}
-            for h in range(22)
+            for h in range(47)
         ]
         detail = score_temporal(comments)
+        assert score_temporal(comments[:23]).shift_pattern_score == 0.0
         assert detail.shift_pattern_score >= 0.65, f"Expected elevated shift pattern score, got {detail.shift_pattern_score}"
         assert any("24" in n for n in detail.notes)
 
@@ -377,7 +377,7 @@ class TestEvidenceHierarchy:
         # Authentic human with default username pattern (0.20), but organic writing & sleep window
         meta = MetaScoreDetail(final_score=0.20, username_score=0.20, is_default_username=True)
         temp = TemporalScoreDetail(final_score=0.15, shift_pattern_score=0.0, burst_score=0.0)
-        ling = LinguisticScoreDetail(final_score=0.05, phrase_score=0.0, template_score=0.0)
+        ling = LinguisticScoreDetail(final_score=0.05, phrase_score=0.0)
         net = NetworkScoreDetail(final_score=0.0)
 
         w_meta, w_temp, w_ling, w_net, notes = compute_dynamic_weights(

@@ -4,6 +4,7 @@ or docstring refers to that report.
 """
 import asyncio
 import json
+import random
 import time
 
 import pytest
@@ -16,7 +17,8 @@ from src.cli import cli
 from src.collectors import local_archive, reddit_collector as rc
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.db import database as db
-from src.features.temporal_analyzer import score_temporal
+from src.features.text_forensics import even_length, resemblance
+from src.features.temporal_analyzer import burst_gradient, score_temporal
 from src.features.text_forensics import (
     has_bot_disclaimer, score_single_comment, self_identifies_as_bot, set_custom_phrases,
 )
@@ -69,7 +71,7 @@ def test_b1_onpage_comment_already_in_history_not_duplicated(comment_id):
     history = [comment(i, NOW - i * 90000) for i in range(6)]
     r = analyze("dup_user", history, trigger_comment_body=TEXT[0], trigger_comment_id=comment_id)
     assert r.evidence_items == 6
-    assert r.linguistic_detail.template_score == 0.0
+    assert r.linguistic_detail.resemblance_score == 0.0
     assert r.label == "HUMAN"
 
 
@@ -304,3 +306,170 @@ def test_wilson_interval_known_value():
 def test_blind_mode_drops_bot_lines_only():
     body = "both of us sat at the bottom\nI am RemindMeBot\nbeep, I'm a bot."
     assert _blind([{"body": body}]) == [{"body": "both of us sat at the bottom"}]
+
+
+# ── Hard rule: never sleeps (docs/12, section 5) ─────────────────────────────
+
+def varied(i):
+    """A different comment each time, of a different length, as people write."""
+    rng = random.Random(i)
+    words = ["".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(2, 9))) for _ in range(rng.randint(4, 45))]
+    return " ".join(words).capitalize() + "."
+
+
+def steady(hours, gap, sleep_every=None, sleep=0.0):
+    """Varied comments every `gap` hours, with an optional pause of `sleep` hours."""
+    t, awake, out = NOW - 400 * 3600, 0.0, []
+    end = t + hours * 3600
+    while t <= end:
+        out.append(comment(len(out), t, sub=f"sub{len(out) % 9}", body=varied(len(out))))
+        awake += gap
+        step = gap
+        if sleep_every and awake >= sleep_every:
+            step, awake = sleep, 0.0
+        t += step * 3600
+    return out
+
+
+@pytest.mark.parametrize("hours,gap", [(50, 2.5), (100, 4.5)])
+def test_never_sleeps_is_bot(hours, gap):
+    result = analyze(f"awake_{hours}", steady(hours, gap))
+    assert result.temporal_detail.never_sleeps and result.label == "BOT"
+
+
+@pytest.mark.parametrize("comments", [
+    steady(45, 2.5), steady(90, 4.5),
+    steady(240, 1, sleep_every=17, sleep=7), steady(240, 1, sleep_every=40, sleep=5.5),
+])
+def test_people_who_sleep_or_stay_up_late_are_not_flagged(comments):
+    assert not score_temporal(comments).never_sleeps
+
+
+# ── Full histories (docs/12, section 5) ──────────────────────────────────────
+
+def fake_archive(monkeypatch, total, fail_after=None):
+    """Arctic Shift with `total` comments, two per second, that may break after some pages."""
+    data = [{"id": f"p{i:05d}", "body": f"text {i}", "created_utc": 10_000 - i // 2} for i in range(total)]
+    calls = []
+
+    async def get_json(session, source, url, params, timeout):
+        calls.append(params)
+        if fail_after is not None and len(calls) > fail_after:
+            raise rc.SourceError("HTTP 500")
+        before = params.get("before", float("inf"))
+        return {"data": [d for d in data if d["created_utc"] < before][:100]}
+    monkeypatch.setattr(rc, "_get_json", get_json)
+    return data
+
+
+@pytest.mark.parametrize("limit,fail_after,expected", [(0, None, 1234), (250, None, 250), (0, 3, None)])
+def test_history_is_read_page_by_page(monkeypatch, limit, fail_after, expected):
+    data = fake_archive(monkeypatch, 1234, fail_after)
+    got = asyncio.run(rc._from_arctic_shift(None, "comments", "someone", limit))
+    ids = [g["id"] for g in got]
+    assert ids == [d["id"] for d in data][:len(ids)]  # in order, none lost or repeated
+    assert len(ids) == expected if expected else 200 < len(ids) <= 300
+
+
+def test_history_failure_on_first_page_is_an_error(monkeypatch):
+    fake_archive(monkeypatch, 10, fail_after=0)
+    with pytest.raises(rc.SourceError):
+        asyncio.run(rc._from_arctic_shift(None, "comments", "someone", 0))
+
+
+def test_sleep_rule_sees_the_whole_history():
+    old = steady(60, 0.1)  # 600 comments; the newest 100 cover only 10 hours
+    result = analyze("busy_bot", old)
+    assert result.evidence_items == len(old) and result.label == "BOT"
+    assert not score_temporal(old[-100:]).never_sleeps
+
+
+# ── Burst gradient (docs/12, section 5) ──────────────────────────────────────
+
+@pytest.mark.parametrize("count,hours,low,high", [
+    (1000, 30 * 24, 0.0, 0.01),  # spread over a month: normal
+    (1000, 7 * 24, 0.1, 0.25),   # a week: people do this
+    (1000, 24, 0.5, 0.6),        # a day: unusual
+    (5000, 24, 1.0, 1.0),        # faster than any person seen
+    (5, 1 / 60, 0.0, 0.0), (300, 1 / 12, 1.0, 1.0),
+])
+def test_burst_depends_on_comments_per_time(count, hours, low, high):
+    times = [NOW + i * hours * 3600 / count for i in range(count)]
+    assert low <= burst_gradient(times)[0] <= high
+
+
+def test_burst_is_found_deep_in_the_history_but_is_weak_alone():
+    quiet = steady(240, 1, sleep_every=16, sleep=8)
+    burst = [comment(1000 + i, NOW - 900 * 3600 + i / 2, body=varied(1000 + i)) for i in range(300)]
+    result = analyze("old_burst", quiet + burst)
+    assert result.temporal_detail.burst_score == 1.0 and result.label == "HUMAN"
+
+
+def test_bot_like_name_changes_little():
+    history = steady(240, 1, sleep_every=16, sleep=8)
+    named, plain = analyze("roger_bot", history), analyze("roger_smith", history)
+    assert named.label == plain.label == "HUMAN"
+    assert named.bot_score - plain.bot_score <= 0.10
+
+
+def with_bodies(make):
+    return [{**c, "body": make(i)} for i, c in enumerate(steady(240, 6, sleep_every=12, sleep=12))]
+
+
+def test_resemblance_needs_a_second_sign():
+    # Same words with links every time: a bot
+    linked = analyze("alpha", with_bodies(lambda i: f"Here is the mirror of your video: https://example.com/{i * 7919}"))
+    # The same phrase around very different lengths, no links, normal sleep: not enough alone
+    line = "thanks for reading my story and have a lovely day everyone out there. "
+    phrase = analyze("beta", with_bodies(lambda i: line * (1 + i % 4 * 2)))
+    assert linked.linguistic_detail.resemblance > 0.65 and linked.label == "BOT"
+    assert phrase.linguistic_detail.resemblance > 0.65 and phrase.label != "BOT"
+
+
+def test_erased_comments_do_not_resemble_each_other():
+    erased = analyze("gamma", with_bodies(lambda i: varied(i) if i % 3 == 0 else "[deleted]"))
+    assert erased.linguistic_detail.resemblance_score == 0.0 and erased.label == "HUMAN"
+    assert resemblance(["[deleted]"] * 50) == 0.0
+
+
+def test_varied_text_does_not_resemble():
+    assert resemblance([varied(i) for i in range(50)]) < 0.5
+
+
+def fresh(i, words):
+    """New text every time, always with the same number of words."""
+    rng = random.Random(i)
+    return " ".join("".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(3, 7))) for _ in range(words))
+
+
+def test_even_length_finds_bots_that_never_repeat_themselves():
+    result = analyze("delta", with_bodies(lambda i: fresh(i, 20)))
+    assert result.linguistic_detail.resemblance_score == 0.0 and result.label == "BOT"
+
+
+@pytest.mark.parametrize("make,count", [
+    (lambda i: fresh(i, 4 + i * 7 % 40), 30),  # short and long
+    (lambda i: fresh(i, 5), 30),               # all short
+    (lambda i: fresh(i, 20), 9),               # too few to tell
+])
+def test_people_do_not_get_even_length(make, count):
+    assert not even_length([make(i) for i in range(count)])
+
+
+def agreeing(i, start="Exactly, "):
+    """Fairly even length, always new text. Every fifth comment opens with `start`."""
+    return (start if i % 5 == 0 else "") + fresh(i, 4 + i * 11 % 37)
+
+
+def test_agreeable_impersonal_and_fairly_even_is_a_bot():
+    result = analyze("epsilon", with_bodies(agreeing))
+    assert not result.linguistic_detail.even_length and result.label == "BOT"
+
+
+@pytest.mark.parametrize("make", [
+    lambda i: agreeing(i, "Politely, I disagree. "),       # an AI-polished person who still says no
+    lambda i: agreeing(i) + (" I think" if i % 3 == 0 else ""),  # speaks of themselves
+    lambda i: ("Exactly, " if i % 5 == 0 else "") + fresh(i, 2 + (i * 7 % 10) ** 2),  # agrees, but short and long
+])
+def test_agreeing_alone_is_not_enough(make):
+    assert analyze("zeta", with_bodies(make)).label == "HUMAN"

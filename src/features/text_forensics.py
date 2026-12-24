@@ -10,8 +10,10 @@ Scores comments on:
 
 Returns S_linguistic in [0.0, 1.0] — higher = more bot-like.
 """
-import re
 import math
+import re
+import statistics
+import zlib
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -108,6 +110,92 @@ def set_custom_phrases(rows: list[dict]) -> None:
     _custom_phrases.update(loaded)
 
 
+# Measured on accounts labelled by other people (docs/12, section 9). Of 1,120 people
+# with 20 or more comments, 16 reach 0.50, 4 reach 0.65 and 1 reaches 0.80.
+RESEMBLANCE_NORMAL = 0.50
+RESEMBLANCE_FULL = 0.80
+RESEMBLANCE_MIN_COMMENTS = 10
+ERASED = ("[deleted]", "[removed]", "")
+
+
+def _kept(texts: list[str]) -> list[str]:
+    """Comments that were not erased. Erased ones all look the same, so they must not count."""
+    return [t.strip() for t in texts if t.strip() not in ERASED]
+
+
+def _packed(text: str) -> int:
+    return len(zlib.compress(text.encode(), 9))
+
+
+def resemblance(texts: list[str]) -> float:
+    """
+    How much the newest 50 comments share, from 0 to 1. Copied parts shrink when the
+    comments are compressed together, new thoughts do not. Typical person 0.35, typical
+    simple bot 0.83. Bots that write each comment with a language model look like people here.
+    """
+    sample = [t[:300] for t in _kept(texts)[:50]]
+    if len(sample) < RESEMBLANCE_MIN_COMMENTS:
+        return 0.0
+    return 1 - _packed("\n".join(sample)) / sum(map(_packed, sample))
+
+
+# Comments of very even length: spread at most this, by number of comments. With few
+# comments an even spread happens by chance, so the limit is lower. Among random accounts
+# with 20 or more comments about 1.4 people in 1,000 reach it (docs/12, section 9).
+EVEN_LENGTH = {20: 0.45, 10: 0.35}
+EVEN_LENGTH_MIN_MEAN = 60  # one-word and number comments are even without meaning anything
+
+
+def even_length(texts: list[str]) -> bool:
+    kept = _kept(texts)
+    limit = next((limit for count, limit in EVEN_LENGTH.items() if len(kept) >= count), None)
+    return (limit is not None and statistics.mean(map(len, kept)) >= EVEN_LENGTH_MIN_MEAN
+            and length_spread(texts) <= limit)
+
+
+# Writing habits of modern bots: they agree, hardly ever disagree, and rarely speak of
+# themselves. Weak alone, so it only supports comments of nearly even length.
+AGREE = re.compile(r"^\W*(yes|yeah|yep|yup|exactly|absolutely|agreed?|true|totally|definitely|indeed|right|this|same|facts?|"
+                   r"so true|for sure|of course|couldn.?t agree more|well said|good point|great point|100 ?%|"
+                   r"i (totally |completely |fully |really )?agree|(you.?re|you are|that.?s|thats) (so |absolutely |totally |very )?(right|true|correct))\b", re.I)
+DISAGREE = re.compile(r"^\W*(no|nope|nah|wrong|false|incorrect|bullshit|not (really|true|quite|exactly|at all)|"
+                      r"(that.?s|thats|this is|you.?re|it.?s) (just |simply |completely |totally )?(not|wrong|false|incorrect|bullshit|nonsense))\b"
+                      r"|\b(i (respectfully |strongly |have to )?disagree|that.?s not (true|how|what)|you.?re wrong|citation needed)\b", re.I)
+SELF = re.compile(r"\b(i|me|my|i'm|i've)\b", re.I)
+AGREEABLE_SPREAD = 0.70
+AGREEABLE_MIN_COMMENTS = 15
+AGREEABLE_MAX_SELF = 0.15
+AGREEABLE_MIN_NET = 0.05
+
+
+def writing_habits(texts: list[str]) -> tuple[float, float]:
+    """(share of comments that agree minus share that disagree, share that say I, me or my)"""
+    kept = _kept(texts)
+    if not kept:
+        return 0.0, 1.0
+    agree, disagree, own = (sum(bool(p.search(t)) for t in kept) for p in (AGREE, DISAGREE, SELF))
+    return (agree - disagree) / len(kept), own / len(kept)
+
+
+def agreeable_and_even(texts: list[str]) -> bool:
+    kept = _kept(texts)
+    if len(kept) < AGREEABLE_MIN_COMMENTS or statistics.mean(map(len, kept)) < EVEN_LENGTH_MIN_MEAN:
+        return False
+    net, own = writing_habits(kept)
+    return length_spread(kept) <= AGREEABLE_SPREAD and net >= AGREEABLE_MIN_NET and own <= AGREEABLE_MAX_SELF
+
+
+def link_share(texts: list[str]) -> float:
+    kept = _kept(texts)
+    return sum("http" in t or "](/" in t for t in kept) / len(kept) if kept else 0.0
+
+
+def length_spread(texts: list[str]) -> float:
+    """Spread of comment lengths compared with their mean. Near 0 means all the same length."""
+    lengths = [len(t) for t in _kept(texts)]
+    return statistics.pstdev(lengths) / statistics.mean(lengths) if len(lengths) >= RESEMBLANCE_MIN_COMMENTS else 1.0
+
+
 @dataclass
 class PhraseMatch:
     phrase: str
@@ -122,7 +210,14 @@ class LinguisticScoreDetail:
     llm_tone_score: float = 0.0
     readability_score: float = 0.0
     generic_score: float = 0.0
-    template_score: float = 0.0
+    resemblance: float = 0.0        # 0 to 1, how much of the text is shared between comments
+    resemblance_score: float = 0.0  # the same as a signal: 0 for normal people, 1 for copied text
+    link_share: float = 0.0
+    length_spread: float = 1.0
+    even_length: bool = False       # nearly all comments have the same length
+    agreement: float = 0.0          # share of comments that agree, minus share that disagree
+    self_share: float = 1.0         # share of comments that say I, me or my
+    agreeable_and_even: bool = False
     final_score: float = 0.0
     matches: list[PhraseMatch] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
@@ -292,7 +387,6 @@ def score_linguistics(
             except Exception:
                 pass
         if len(scores_fre) >= 5:
-            import statistics
             std_fre = statistics.stdev(scores_fre)
             # Human std typically 20-40; LLMs often < 8
             if std_fre < 5:
@@ -322,57 +416,34 @@ def score_linguistics(
             f"High proportion of generic short comments: {generic_count}/{len(all_bodies)}"
         )
 
-    # ── 5. Intra-user comment template self-similarity ───────────────
-    # Bots (like tippr, r2tg_bot, RemindMeBot, downloaders) repeatedly post
-    # comments with identical structural templates.
-    template_score = 0.0
-    if len(all_bodies) >= 3:
-        def _token_jaccard(t1: str, t2: str) -> float:
-            words1 = set(_normalize(t1).split())
-            words2 = set(_normalize(t2).split())
-            if not words1 or not words2:
-                return 0.0
-            return len(words1 & words2) / len(words1 | words2)
-
-        # Check adjacent pairs (up to 20)
-        pair_jaccards = []
-        sample_bodies = [b[0] for b in all_bodies[:25]]
-        for i in range(len(sample_bodies) - 1):
-            pair_jaccards.append(_token_jaccard(sample_bodies[i], sample_bodies[i + 1]))
-
-        if pair_jaccards:
-            avg_jaccard = sum(pair_jaccards) / len(pair_jaccards)
-            # Humans rarely exceed 0.20 average overlap across comments
-            if avg_jaccard >= 0.70:
-                template_score = 1.0
-                detail.notes.append(
-                    f"Extreme comment template self-similarity ({avg_jaccard * 100:.1f}% word overlap)"
-                )
-            elif avg_jaccard >= 0.45:
-                template_score = 0.85
-                detail.notes.append(
-                    f"High comment template self-similarity ({avg_jaccard * 100:.1f}% word overlap)"
-                )
-            elif avg_jaccard >= 0.30:
-                template_score = 0.50
-                detail.notes.append(
-                    f"Moderate comment template self-similarity ({avg_jaccard * 100:.1f}% word overlap)"
-                )
-    detail.template_score = template_score
+    # ── 5. Resemblance between comments ──────────────────────────────
+    texts = [b for b, _ in all_bodies]
+    detail.resemblance = resemblance(texts)
+    detail.resemblance_score = min(max(
+        (detail.resemblance - RESEMBLANCE_NORMAL) / (RESEMBLANCE_FULL - RESEMBLANCE_NORMAL), 0.0), 1.0)
+    if detail.resemblance_score > 0:
+        detail.notes.append(f"Comments resemble each other: {detail.resemblance:.2f} (people are usually under {RESEMBLANCE_NORMAL})")
+    detail.link_share, detail.length_spread = link_share(texts), length_spread(texts)
+    detail.even_length = even_length(texts)
+    detail.agreement, detail.self_share = writing_habits(texts)
+    detail.agreeable_and_even = agreeable_and_even(texts)
+    if detail.agreeable_and_even:
+        detail.notes.append(f"Agrees more than it disagrees ({detail.agreement:+.0%}), rarely speaks of itself ({detail.self_share:.0%})")
+    if detail.even_length:
+        detail.notes.append(f"Comments of nearly the same length (spread {detail.length_spread:.2f}, people are usually near 1)")
 
     # ── Final weighted average for S_linguistic ────────────────────────
     base_linguistic = (
         0.30 * detail.phrase_score
-        + 0.25 * detail.template_score
+        + 0.25 * detail.resemblance_score
         + 0.20 * detail.llm_tone_score
         + 0.15 * detail.readability_score
         + 0.10 * detail.generic_score
     )
 
-    # If template similarity or phrase match is very high, let it dominate
-    if detail.template_score >= 0.85:
-        base_linguistic = max(base_linguistic, detail.template_score * 0.90)
-    elif detail.phrase_score >= 0.80:
+    # Resemblance is a strong signal, so it may lead this layer. So may a very clear phrase match.
+    base_linguistic = max(base_linguistic, detail.resemblance_score * 0.90)
+    if detail.phrase_score >= 0.80:
         base_linguistic = max(base_linguistic, detail.phrase_score * 0.85)
 
     detail.final_score = min(base_linguistic, 1.0)

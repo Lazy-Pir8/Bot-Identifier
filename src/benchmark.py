@@ -318,7 +318,7 @@ async def audit_user(username: str, interactive: bool = True):
 
     ling_p = getattr(ling, "phrase_score", 0.0) if ling else 0.0
     ling_m = len(getattr(ling, "matches", [])) if ling else 0
-    ling_t = getattr(ling, "template_score", 0.0) if ling else 0.0
+    ling_t = getattr(ling, "resemblance_score", 0.0) if ling else 0.0
     ling_l = getattr(ling, "llm_tone_score", 0.0) if ling else 0.0
     ling_r = getattr(ling, "readability_score", 0.0) if ling else 0.0
 

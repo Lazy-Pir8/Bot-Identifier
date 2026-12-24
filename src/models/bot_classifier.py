@@ -118,7 +118,9 @@ def _build_score_explanation(
     # --- Timing & Circadian Reasons ---
     if temporal_detail.shift_pattern_score >= 0.65:
         specific_reasons.append(
-            "24/7 Superhuman Activity: Active across almost all 24 hours with no biological sleep trough (rest gap < 4h)."
+            "Never Sleeps: Active for two days or more without a long enough break."
+            if temporal_detail.never_sleeps else
+            "Long Time Without Sleep: Active for well over a day without a 3-hour break."
         )
     elif temporal_detail.sleep_confirmed:
         specific_reasons.append(
@@ -136,7 +138,7 @@ def _build_score_explanation(
 
     if temporal_detail.burst_score >= 0.60:
         specific_reasons.append(
-            "High Burst Density: Multiple comments submitted within a tight 5-minute sliding window."
+            "Fast Posting: Far more comments in a short time than most people write. A weak sign, since some people do this."
         )
 
     # --- Community & Topic Reasons ---
@@ -163,9 +165,20 @@ def _build_score_explanation(
         specific_reasons.append(
             f"Bot Phrase Pattern: Detected automated phrasing or command syntax ('{matched_str[:45]}')."
         )
-    if getattr(linguistic_detail, "template_score", 0.0) >= 0.70:
+    if linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG:
+        signs = second_signs(temporal_detail, linguistic_detail)
         specific_reasons.append(
-            "Programmatic Template: High repetition of fixed comment layouts across different threads."
+            f"Comments Resemble Each Other: {linguistic_detail.resemblance:.2f} of 1, people are usually under 0.50. "
+            + (f"Also: {', '.join(signs)}." if signs else "No second sign, so this alone is not called a bot.")
+        )
+    if linguistic_detail.even_length:
+        specific_reasons.append(
+            f"Even Comment Length: Nearly all comments are about the same length (spread {linguistic_detail.length_spread:.2f}). People mix short and long ones."
+        )
+    elif linguistic_detail.agreeable_and_even:
+        specific_reasons.append(
+            f"Agreeable and Impersonal: Comments of fairly even length that agree more than they disagree, "
+            f"and say 'I' in only {linguistic_detail.self_share:.0%} of cases."
         )
     if linguistic_detail.llm_tone_score >= 0.30:
         specific_reasons.append(
@@ -216,7 +229,7 @@ def _build_score_explanation(
     # 3. Verdict Summary
     if label == "BOT":
         if evidence_tier == "TIER_1_DETERMINISTIC":
-            verdict_summary = "Confirmed Automated Bot: Self-identifying automated bot disclaimer or posting speed across subreddits beyond human ability."
+            verdict_summary = "Confirmed Automated Bot: It says it is a bot, or it never stops to sleep."
         elif evidence_tier == "TIER_2_COMMUNITY_WATCHLIST":
             verdict_summary = "Community Verified Bot: Confirmed automated service, financial tipping utility, or moderation bot registered in public watchlists."
         elif temporal_detail.shift_pattern_score >= 0.65:
@@ -234,6 +247,20 @@ def _build_score_explanation(
             verdict_summary = f"Likely Human ({round(bot_score * 100)}%): No strong automation signals in the history we could see."
 
     return verdict_summary, primary_factor, specific_reasons
+
+
+# Resemblance of 0.65 or more (docs/12, section 9)
+RESEMBLANCE_STRONG = 0.5
+
+
+def second_signs(temporal: TemporalScoreDetail, linguistic: LinguisticScoreDetail) -> list[str]:
+    """Signs that do not come from repeated words. One of them next to strong resemblance means BOT."""
+    signs = {
+        "links in nearly every comment": linguistic.link_share >= 0.8,
+        "comments of nearly the same length": linguistic.length_spread <= 0.45,
+        "very little sleep": temporal.circadian_score >= 0.25,
+    }
+    return [name for name, found in signs.items() if found]
 
 
 def _apply_label(score: float) -> str:
@@ -306,10 +333,8 @@ def compute_dynamic_weights(
 
     has_confirmed_automation_flag = (
         temporal_detail.shift_pattern_score >= 0.65       # 24/7 superhuman operation
-        or temporal_detail.burst_score >= 0.80           # mass burst posting
         or temporal_detail.dispersion_score >= 0.80      # rapid sub hopping
         or getattr(network_detail, "syndication_score", 0.0) >= 0.70  # link syndication
-        or meta_detail.username_score >= 0.90            # explicit bot name
         or (s_temp >= 0.65 and s_meta >= 0.60)           # multiple corroborating flags
     )
 
@@ -515,7 +540,7 @@ async def analyze_user(
 
     # ── Step 2: Merge fetched history, stored comments and the visible comment ─
     # Every item is keyed by its bare Reddit id, so nothing is counted twice.
-    db_comments = await db.get_user_comments(username, limit=200)
+    db_comments = await db.get_user_comments(username)
     merged: dict[str, dict] = {}
     for c in [*profile.recent_comments, *profile.recent_posts, *db_comments]:
         key = normalize_thing_id(c.get("id")) or c.get("id")
@@ -543,6 +568,7 @@ async def analyze_user(
         merged.values(), key=lambda c: c.get("created_utc") or float("inf"), reverse=True
     )
     evidence_items = len(merged_comments)
+    recent = merged_comments[:settings.RECENT_WINDOW]
 
     custom_notes: list[str] = []
     if profile.history_recovered_via_osint:
@@ -554,9 +580,9 @@ async def analyze_user(
     # ── Step 3: Run Tier 3 Feature Layers ─────────────────────────────────────
     set_custom_phrases(await db.get_db_phrases())
     meta_detail = score_metadata(profile)
-    temporal_detail = score_temporal(merged_comments)
-    linguistic_detail = score_linguistics(merged_comments)
-    network_detail = await score_network(username, merged_comments)
+    temporal_detail = score_temporal(recent, history=merged_comments)
+    linguistic_detail = score_linguistics(recent)
+    network_detail = await score_network(username, recent)
 
     # ── Step 4: Context-Aware Dynamic Weight Redistribution ───────────────────
     w_meta, w_temporal, w_linguistic, w_network, dyn_notes = compute_dynamic_weights(
@@ -580,13 +606,10 @@ async def analyze_user(
     # ── Tier 1 Deterministic Verification & Bayesian Boosts ───────────────────
     evidence_tier = "TIER_3_BEHAVIORAL_FORENSICS"
 
-    is_self_identified = self_identifies_as_bot([c.get("body") or "" for c in merged_comments])
-    is_superhuman_burst = (
-        temporal_detail.burst_score >= 1.0 and temporal_detail.dispersion_score >= 0.8
-    )
-    is_template_bot = linguistic_detail.template_score >= 0.85
-    is_bot_named = meta_detail.username_score >= 0.95 and (
-        temporal_detail.final_score > 0.25 or linguistic_detail.final_score > 0.25
+    is_self_identified = self_identifies_as_bot([c.get("body") or "" for c in recent])
+    is_repeating_bot = (
+        linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG
+        and bool(second_signs(temporal_detail, linguistic_detail))
     )
 
     boost_factor = 0.0
@@ -594,15 +617,14 @@ async def analyze_user(
         boost_factor = max(boost_factor, 0.85)
         evidence_tier = "TIER_1_DETERMINISTIC"
         meta_detail.notes.append("Tier 1: Account repeatedly declares itself a bot in its comments")
-    if is_superhuman_burst:
-        boost_factor = max(boost_factor, 0.80)
+    if temporal_detail.never_sleeps:
+        boost_factor = max(boost_factor, 0.90)
         evidence_tier = "TIER_1_DETERMINISTIC"
-        temporal_detail.notes.append("Tier 1: Definitive superhuman multi-subreddit burst velocity")
-    if is_template_bot:
+    if is_repeating_bot:
         boost_factor = max(boost_factor, 0.70)
-        linguistic_detail.notes.append("Definitive: Programmatic comment template repetition")
-    if is_bot_named:
-        boost_factor = max(boost_factor, 0.55)
+    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even:
+        # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
+        boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 
     if boost_factor > 0:
         bot_score = raw_score + (1.0 - raw_score) * boost_factor
@@ -613,17 +635,19 @@ async def analyze_user(
         no_automation_signals = (
             linguistic_detail.final_score <= 0.20
             and linguistic_detail.phrase_score == 0.0
-            and linguistic_detail.template_score < 0.35
+            and linguistic_detail.resemblance_score < 0.35
             and temporal_detail.shift_pattern_score == 0.0
-            and temporal_detail.burst_score < 0.60
             and temporal_detail.iat_score < 0.65
             and temporal_detail.dispersion_score < 0.80
-            and meta_detail.username_score < 0.80
             and network_detail.syndication_score < 0.60
         )
         if no_automation_signals and bot_score > 0.20:
             bot_score = 0.20
             custom_notes.append("Score capped at 20%: no strong automation signal in any layer")
+
+        # Strong resemblance without a second sign stays below BOT
+        elif linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG:
+            bot_score = min(max(bot_score, settings.SUSPECT_THRESHOLD), settings.BOT_THRESHOLD - 0.01)
 
     bot_score = round(min(max(bot_score, 0.0), 1.0), 4)
     label = _apply_label(bot_score)
