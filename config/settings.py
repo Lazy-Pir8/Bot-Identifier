@@ -39,7 +39,12 @@ class Settings:
 
     # ── Monitoring ──────────────────────────────────────────────────
     MONITOR_SUBREDDITS: str = os.getenv("MONITOR_SUBREDDITS", "all")
-    MAX_COMMENT_HISTORY: int = int(os.getenv("MAX_COMMENT_HISTORY", "100"))
+    # Comments to read per account. 0 means no limit.
+    MAX_COMMENT_HISTORY: int = int(os.getenv("MAX_COMMENT_HISTORY", "0"))
+    # Stop asking a source for older pages after this long, and use what arrived
+    HISTORY_TIME_LIMIT_SECONDS: float = float(os.getenv("HISTORY_TIME_LIMIT_SECONDS", "20"))
+    # Signals fitted on short histories only see this many of the newest items (docs/12, section 5)
+    RECENT_WINDOW: int = int(os.getenv("RECENT_WINDOW", "100"))
 
 
 settings = Settings()

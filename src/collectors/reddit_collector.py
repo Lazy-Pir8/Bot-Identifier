@@ -107,11 +107,12 @@ def _make_reddit() -> asyncpraw.Reddit:
 
 async def fetch_redditor_profile(
     username: str,
-    max_comments: int = 100,
+    max_comments: int = 0,
 ) -> RedditorProfile:
     """
     Fetch a Redditor's public profile and recent comment history.
     Handles suspended, shadowbanned, or history-hidden accounts gracefully.
+    max_comments=0 reads everything the source offers.
     """
     profile = RedditorProfile(username=username)
     if not has_api_credentials():
@@ -132,7 +133,7 @@ async def fetch_redditor_profile(
         # Try fetching comment history
         comments = []
         try:
-            async for comment in redditor.comments.new(limit=max_comments):
+            async for comment in redditor.comments.new(limit=max_comments or None):
                 comments.append({
                     "id": comment.id,
                     "body": comment.body,
@@ -152,7 +153,7 @@ async def fetch_redditor_profile(
         # Also try fetching submissions/posts
         posts = []
         try:
-            async for sub in redditor.submissions.new(limit=min(max_comments // 2, 50)):
+            async for sub in redditor.submissions.new(limit=max_comments or None):
                 posts.append({
                     "id": sub.id,
                     "title": sub.title,
@@ -296,33 +297,74 @@ def _to_post(p: dict) -> dict:
     }
 
 
+async def _read_pages(get_page, limit: int) -> list[dict]:
+    """
+    Collect pages, newest first, until the history ends, `limit` items are in
+    (0 = no limit) or the time limit passes. If a later page fails, the earlier
+    ones are kept. get_page(last item or None) returns the next page.
+    """
+    items: dict[str, dict] = {}
+    deadline = time.monotonic() + settings.HISTORY_TIME_LIMIT_SECONDS
+    last = None
+    while True:
+        try:
+            page = await get_page(last)
+        except SourceError as e:
+            if not items:
+                raise
+            logger.warning("History cut short after %d items: %s", len(items), e)
+            break
+        fresh = [x for x in page if x.get("id") and x["id"] not in items]
+        items.update((x["id"], x) for x in fresh)
+        if not fresh or (limit and len(items) >= limit) or time.monotonic() > deadline:
+            break
+        last = fresh[-1]
+    found = list(items.values())
+    return found[:limit] if limit else found
+
+
+def _older_than(item: Optional[dict]) -> dict:
+    """Paging parameter. One second of overlap, so comments sharing a second are not lost."""
+    return {"before": int(float(item["created_utc"])) + 1} if item else {}
+
+
 async def _from_reddit_json(session, kind: str, username: str, limit: int) -> list[dict]:
-    page = "comments" if kind == "comments" else "submitted"
-    payload = await _get_json(
-        session, "Reddit Public JSON",
-        f"https://www.reddit.com/user/{username}/{page}.json",
-        {"limit": min(limit, 100)}, timeout=2.0,
-    )
-    return [c.get("data") or {} for c in (payload.get("data") or {}).get("children", [])]
+    path = "comments" if kind == "comments" else "submitted"
+    prefix = "t1_" if kind == "comments" else "t3_"
+
+    async def page(last):
+        payload = await _get_json(
+            session, "Reddit Public JSON",
+            f"https://www.reddit.com/user/{username}/{path}.json",
+            {"limit": 100, **({"after": prefix + last["id"]} if last else {})}, timeout=2.0,
+        )
+        return [c.get("data") or {} for c in (payload.get("data") or {}).get("children", [])]
+    return await _read_pages(page, limit)
 
 
 async def _from_arctic_shift(session, kind: str, username: str, limit: int) -> list[dict]:
-    payload = await _get_json(
-        session, "Arctic Shift",
-        f"https://arctic-shift.photon-reddit.com/api/{kind}/search",
-        {"author": username, "limit": min(limit, 100)}, timeout=6.0,
-    )
-    return payload.get("data") or []
+    async def page(last):
+        payload = await _get_json(
+            session, "Arctic Shift",
+            f"https://arctic-shift.photon-reddit.com/api/{kind}/search",
+            {"author": username, "limit": 100, "sort": "desc", **_older_than(last)}, timeout=6.0,
+        )
+        return payload.get("data") or []
+    return await _read_pages(page, limit)
 
 
 async def _from_pullpush(session, kind: str, username: str, limit: int) -> list[dict]:
     path = "comment" if kind == "comments" else "submission"
-    payload = await _get_json(
-        session, "PullPush",
-        f"https://api.pullpush.io/reddit/search/{path}/",
-        {"author": username, "size": min(limit, 100)}, timeout=6.0,
-    )
-    return payload.get("data") or []
+
+    async def page(last):
+        payload = await _get_json(
+            session, "PullPush",
+            f"https://api.pullpush.io/reddit/search/{path}/",
+            {"author": username, "size": 100, "sort": "desc", "sort_type": "created_utc",
+             **_older_than(last)}, timeout=6.0,
+        )
+        return payload.get("data") or []
+    return await _read_pages(page, limit)
 
 
 _PUBLIC_SOURCES = (
@@ -350,7 +392,7 @@ async def _fetch_kind(session, kind: str, username: str, limit: int):
     return [], None, errors
 
 
-async def _fetch_from_public_archives(username: str, max_comments: int = 100) -> RedditorProfile:
+async def _fetch_from_public_archives(username: str, max_comments: int = 0) -> RedditorProfile:
     """
     Fetch history without API credentials. Comments and posts are requested in
     parallel. Account age, karma and email status are not available this way and
@@ -361,7 +403,7 @@ async def _fetch_from_public_archives(username: str, max_comments: int = 100) ->
 
     (comments, c_source, c_errors), (posts, p_source, p_errors) = await asyncio.gather(
         _fetch_kind(session, "comments", username, max_comments),
-        _fetch_kind(session, "posts", username, max(max_comments // 2, 1)),
+        _fetch_kind(session, "posts", username, max_comments),
     )
     profile.source_errors = sorted(set(c_errors + p_errors))
 

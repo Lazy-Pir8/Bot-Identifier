@@ -211,14 +211,14 @@ async def save_comment(
         await db.commit()
 
 
-async def get_user_comments(username: str, limit: int = 200) -> list[dict]:
-    """Fetch all stored comments for a user from our DB."""
+async def get_user_comments(username: str, limit: int = 0) -> list[dict]:
+    """Newest stored comments for a user. 0 means no limit."""
     async with aiosqlite.connect(DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
             """SELECT * FROM comments WHERE username = ?
                ORDER BY created_utc DESC LIMIT ?""",
-            (username, limit),
+            (username, limit or -1),  # SQLite reads -1 as no limit
         ) as cursor:
             rows = await cursor.fetchall()
             return [dict(r) for r in rows]

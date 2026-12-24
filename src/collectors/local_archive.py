@@ -53,8 +53,8 @@ def add_history(rows: Iterable[dict], path: Optional[str] = None) -> int:
         con.close()
 
 
-def get_user_history(username: str, limit: int = 100, path: Optional[str] = None) -> list[dict]:
-    """Newest comments for a user, or [] if the archive is missing or has none."""
+def get_user_history(username: str, limit: int = 0, path: Optional[str] = None) -> list[dict]:
+    """Newest comments for a user, or [] if the archive is missing or has none. 0 means no limit."""
     db_path = _path(path)
     if not db_path.exists():
         return []
@@ -63,7 +63,7 @@ def get_user_history(username: str, limit: int = 100, path: Optional[str] = None
     try:
         rows = con.execute(
             "SELECT * FROM history WHERE author = ? ORDER BY created_utc DESC LIMIT ?",
-            (username, limit),
+            (username, limit or -1),  # SQLite reads -1 as no limit
         ).fetchall()
     finally:
         con.close()

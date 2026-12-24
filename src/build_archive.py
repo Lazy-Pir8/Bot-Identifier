@@ -2,9 +2,8 @@
 src/build_archive.py — Build the local archive the benchmark runs on.
 
 Reads one fixed window of the Arctic Shift dumps mirrored on Hugging Face
-(open-index/arctic, comments from 2014-06-01 to 2014-06-11), keeps the newest
-100 comments of every account in data/benchmark_v2.json, and stores them in the
-local archive. About 1.2 GB is downloaded in total, but only a few files are on
+(open-index/arctic, comments from 2014-06-01 to 2014-06-11), keeps every comment
+of the accounts in data/benchmark_v2.json, and stores them in the local archive. About 1.2 GB is downloaded in total, but only a few files are on
 disk at any time.
 
 Usage: botid build-archive   (needs: pip install -e ".[research]")
@@ -21,7 +20,6 @@ DATASET_FILE = Path(__file__).resolve().parents[1] / "data" / "benchmark_v2.json
 SOURCE = "open-index/arctic comments 2014/06"
 SHARD_URL = "https://huggingface.co/datasets/open-index/arctic/resolve/main/data/comments/2014/06/{:03d}.parquet"
 SHARDS = range(28)
-HISTORY_LIMIT = 100
 
 # Usernames are matched by hash so the dataset file need not name private people
 ACCOUNT_KEY_SQL = "substr(sha256(lower(author)), 1, 16)"
@@ -47,7 +45,7 @@ def _rows_from_shard(args) -> list[tuple]:
         path.unlink()
 
 
-def newest_per_account(rows: list[tuple], limit: int = HISTORY_LIMIT) -> list[dict]:
+def newest_per_account(rows: list[tuple], limit: int | None = None) -> list[dict]:
     cols = ("id", "author", "subreddit", "body", "created_utc", "score", "submission_id", "parent_id")
     by_author: dict[str, list[dict]] = {}
     for r in rows:
