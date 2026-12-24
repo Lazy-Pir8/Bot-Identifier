@@ -33,11 +33,10 @@ def ai_like(*args, **kwargs):
     if MODE == "tone+phrases":
         d.phrase_score = 1.0
     # Same formula as score_linguistics
-    score = (0.30 * d.phrase_score + 0.25 * d.template_score + 0.20 * d.llm_tone_score
+    score = (0.30 * d.phrase_score + 0.25 * d.resemblance_score + 0.20 * d.llm_tone_score
              + 0.15 * d.readability_score + 0.10 * d.generic_score)
-    if d.template_score >= 0.85:
-        score = max(score, d.template_score * 0.90)
-    elif d.phrase_score >= 0.80:
+    score = max(score, d.resemblance_score * 0.90)
+    if d.phrase_score >= 0.80:
         score = max(score, d.phrase_score * 0.85)
     d.final_score = min(score, 1.0)
     return d
