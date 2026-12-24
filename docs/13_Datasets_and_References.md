@@ -1,0 +1,73 @@
+# Datasets and References
+
+Every dataset, archive and bot list this project uses or has checked, with its source, version, licence and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. Add each new source here before using it.
+
+Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" means the authors published none, so we link to the data and do not copy it.
+
+---
+
+## 1. Comment archives
+
+| Source | What we use | Licence | Reference |
+|---|---|---|---|
+| Arctic on Hugging Face, version `da567f94` (seen 2026-12-23) | All 84 comment files of June 2014, 3.78 GB: 36,699,088 comments by 1,956,710 accounts that were not deleted | "other" | open-index. *arctic* [dataset]. Hugging Face. <https://huggingface.co/datasets/open-index/arctic> |
+| Arctic Shift | Live search, down when last tested. Monthly files up to November 2026, not downloaded yet | No licence | Heitmann, A. *arctic_shift* [software and data]. GitHub. <https://github.com/ArthurHeitmann/arctic_shift> |
+| PullPush | Live search, down when last tested | Not stated | PullPush. <https://api.pullpush.io/reddit/search/> |
+| Pushshift | Background: the earlier public Reddit archive | | Baumgartner, J., Zannettou, S., Keegan, B., Squire, M., Blackburn, J. (2020). *The Pushshift Reddit Dataset*. <https://arxiv.org/abs/2001.08435> |
+
+---
+
+## 2. Accounts labelled by other people
+
+### With comments, used for testing
+
+| Set | Accounts with 20+ comments | How the labels were made | Licence, version | Reference |
+|---|---|---|---|---|
+| **BotBouncer 2026** | 202 bots, 290 people (1,240 and 704 in all). September 2025 to August 2026, 15 news and politics subreddits | **Bot:** flagged by r/BotBouncer, and the profile shows a Reddit ban. **Person:** a verified author tag in subreddits such as r/science or r/AskDocs | MIT, `19d72d8c1b` | batrnak (2026). *Reddit Bot Detection Dataset*, v2. GitHub. <https://github.com/batrnak/Reddit-Bot-Detection-Dataset> |
+| **BotSim-24** | 426 bots, 600 people (1,000 and 1,907 in all). June 2023 to June 2024 | **Bot:** made by the authors with GPT-4o-mini. They never posted on Reddit. **Person:** real Reddit accounts | No licence, `5c3558f4c8` | Qiao, B. et al. (2024). *BotSim: LLM-Powered Malicious Social Botnet Simulation*. <https://arxiv.org/abs/2412.13420>. Data: <https://github.com/QQQQQQBY/BotSim> |
+| **Palmer 2020** | 315 bots, 110 people (366 and 114 in all) | **Bot:** a public list, the r/autowikibot wiki. **Person:** the author read their posts | No licence, `57b085a092` | Palmer, L. (2020). *Reddit Bot Classifier*. GitHub. <https://github.com/lanapalmer/Reddit_Bot_Classifier> |
+| **June 2014 experts** | 120 people | Expert tags, approved by the moderators of r/askscience and r/AskHistorians | From the archive above | This project, `scripts/build_june.py` |
+| **June 2014 listed bots** | 106 bots | On the lists below, with six accounts left out that read like people or are unclear | From the archive above | This project, `scripts/outside_labels.py` |
+| **Suspected influence accounts, 2018** | 940 accounts, 6,711 comments | Published by Reddit as *suspected* links to the Internet Research Agency. Not proof of automation | CC0 "where applicable", `2bd20e438e` | ALCC01 (2018). *reddit-suspicious-accounts*. GitHub. <https://github.com/ALCC01/reddit-suspicious-accounts> |
+
+### Lists of names
+
+| List | Names used | Licence, version | Reference |
+|---|---|---|---|
+| r/autowikibot wiki, through Palmer 2020 | 366 | None | <https://www.reddit.com/r/autowikibot/wiki/redditbots> |
+| reddit-mods-dataset | 1,495 | "other", `2d37f07b01` | almayor (2024). <https://github.com/almayor/reddit-mods-dataset>. Picked mostly by name, not proof |
+| RedditBotList | 22 | None, `24ec5d0e9b` | Davis-3450 (2025). <https://github.com/Davis-3450/RedditBotList> |
+| Reddit-Bot-List | 14 | None, `20818ac612` | eliassjogreen (2017 to 2021). <https://github.com/eliassjogreen/Reddit-Bot-List> |
+
+### What to be careful about
+
+- **A ban is not proof of a program.** The BotBouncer authors say so themselves. Their bots may include people who were banned for spam, who are HUMAN by our definition.
+- **BotBouncer 2026 is cut short.** Each bot's history stops when it was reported, and only 15 subreddits are kept. So sleep and speed cannot be measured well there.
+- **BotSim-24 bots are simulated,** and their posting times are made up.
+- **Labels contain mistakes.** BotSim-24 lists `PoliticsModeratorBot` as a person. Public bot lists contain ordinary people with "bot" in their name (docs/12, section 9).
+- Experts and verified professionals are not typical users.
+
+---
+
+## 3. Found, not used yet
+
+| Source | Why it matters | Reference |
+|---|---|---|
+| Botrank and Botranks | The largest lists of Reddit bots, from "good bot" and "bad bot" replies. 3,389 bots were studied with them in 2026. The paper gives no download link that we found | <https://botrank.pastimes.eu/>, <https://github.com/Brandawg93/Botranks> |
+| Mapping the Reddit Bot Ecosystem | Describes 18 types of Reddit bots. Should be read in full, and the authors could be asked for their list | Sun, Q., Gaskin, T., Blagojevic, B., Tsvetkova, M. (2026). <https://arxiv.org/abs/2607.23941> |
+| Share of Reddit written by known bots | For our second question. October 2025 to September 2026: 4.5% of comments and 7.8% of posts come from known bots. 69% of those comments are AutoModerator. Hidden bots are not counted. From a company's study, not peer reviewed | Krutytskyi, D. (2026). CC BY 4.0. <https://doi.org/10.5281/zenodo.24141580> |
+| Comments that call someone a bot or AI, by month | Shows how suspicion changes over time | Krutytskyi, D. (2026). CC BY 4.0. <https://doi.org/10.5281/zenodo.24776206> |
+| Bot and human account details, English and German | Has no usernames or comment histories, so of little use here | <https://github.com/ulyavedenina/AI-Generated-German-Hate-Speech-Detector> |
+| Polish subreddits: 40,791 comments by 1,418 users, labelled by hand | Another language. We could not open the paper, and know it only from a search summary | EACL 2026 student workshop, paper 65 |
+
+---
+
+## 4. Get the data again
+
+```bash
+python scripts/labelled_sets.py download     # BotBouncer 2026, BotSim-24, Palmer 2020 (about 140 MB)
+python scripts/build_june.py FOLDER          # June 2014 (downloads 3.8 GB, keeps about 0.3 GB)
+python scripts/all_sets.py --june FOLDER     # runs the detector on all of them
+```
+
+The data stays out of this repository, because it holds real people's names and comments.

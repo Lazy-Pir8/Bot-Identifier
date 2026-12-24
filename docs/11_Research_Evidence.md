@@ -28,6 +28,8 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 
 ## 2. Datasets
 
+**The full reference list, with versions and licences, is in [docs/13](13_Datasets_and_References.md).**
+
 ### Used
 
 | Dataset | What we used | Licence | Notes |
@@ -44,8 +46,8 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | Dataset | Why it matters | Caution |
 |---|---|---|
 | [Arctic Shift monthly downloads](https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md) | Every month up to November 2026, comments and posts. Covers the ChatGPT era | 72.1 GB for November 2026, 58.7 GB for April 2024. Torrents. Not downloaded yet |
-| [BotSim-24](https://github.com/QQQQQQBY/BotSim) | 1,907 human Reddit accounts and 1,000 language-model bots, June 2023 to June 2024 | The bots are **simulated**. They never ran on Reddit. We have not checked if the data can be downloaded |
-| 114 human accounts in Reddit_Bot_Classifier | Labelled by hand | Mostly 2020, so a different period from the bots |
+| [BotSim-24](https://github.com/QQQQQQBY/BotSim) | 1,907 human Reddit accounts and 1,000 language-model bots, June 2023 to June 2024 | The bots are **simulated**. They never ran on Reddit. Downloaded and used since 2026-12-24 (E27) |
+| 114 human accounts in Reddit_Bot_Classifier | Labelled by hand. Used since 2026-12-24 (E24) | Mostly 2020, so a different period from the bots |
 | Botrank, BotDefense | More bot names | Not retrieved |
 
 ### Made by this project
@@ -55,6 +57,13 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | `data/benchmark_v2.json` | 305 labelled accounts |
 | `data/bot_candidates.csv` | 1,864 names with check status |
 | `data/review_simple_rule.csv` | Our labels for 60 random flagged accounts, by hash |
+| `data/review_identical_rule.csv` | Our labels for the 23 accounts in E12, by hash |
+| `data/review_never_sleeps.csv` | Our labels for the 102 accounts in E14 and E16, by hash |
+| `data/review_sleep_blind.csv` | Our labels for 154 accounts in E17, made with names hidden, by hash |
+| `data/review_fast_posters.csv` | Our labels for 78 accounts in E20, made with names hidden, by hash |
+| `data/review_listed_bots.csv` | Our check of 46 listed bots that the detector missed, by hash |
+| [Palmer, Reddit_Bot_Classifier](https://github.com/lanapalmer/Reddit_Bot_Classifier) | Comments of 366 listed bots and 114 people. Not copied here |
+| `data/label_check_answers.csv` | The model's labels for the 50 accounts in docs/14, by hash |
 | `data/benchmark_history.json` | Every recorded benchmark run |
 
 ---
@@ -64,7 +73,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | No. | Experiment | Main result | Reproduce |
 |---|---|---|---|
 | E1 | V1 benchmark check | The 100% claim was invalid: the watchlist held every answer | docs/08 |
-| E2 | Detector on 305 accounts | 84 of 96 bots found, 2 of 209 humans called BOT | `botid benchmark` |
+| E2 | Detector on 305 accounts, 100 comments each | 84 of 96 bots found, 2 of 209 humans called BOT | `botid benchmark` |
 | E3 | Same, names and "bot" lines hidden | 58 of 94 bots found, 0 of 209 humans called BOT | `botid benchmark --blind` |
 | E4 | Simple rules on the same accounts | "Same opening" rule: 84 of 96 found, 2 of 209 wrong | `python scripts/baselines.py` |
 | E5 | V1 against V2 by history length | V1 called 208 of 209 humans BOT from 1 comment | Not scripted in the repo. Needs the V1 code |
@@ -74,8 +83,31 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E9 | Subreddit variety by group | Median 1 for automated bots, 6 for humans, 6 for influence accounts | `python scripts/variety.py` |
 | E10 | AI-like writing forced on 209 humans | BOT verdicts rose from 2 to 9 | `python scripts/ai_writing_stress.py tone` |
 | E11 | Each signal alone, dev half | Templates 0.86 AUC, no rest gap 0.76, generic comments 0.12 | `python scripts/signal_strength.py` |
+| E12 | Identical comments, 20+ on 7+ days | 23 accounts: 17 bots, 5 people who erased, 1 unclear | `python scripts/identical_comments.py` |
+| E13 | Judging accounts from replies alone | 25 of 30 open bots are called "bot" by others, against 3 of 104 humans. Fails on hidden bots | `python scripts/context_only.py` |
+| E14 | Time without a 5-hour pause | 72+ hours: 24 of 49 bots, 0 of 105 humans, 74 accounts overall | `python scripts/never_sleeps.py` |
+| E15 | Four hidden bots | Detector says SUSPECT 0.41 for all four | `python scripts/hidden_bots.py` |
+| E16 | Versions of the sleep rule, and hard rules together | 48 hours with a 5-hour pause flags 15 likely people, with a 3-hour pause none. Hard rules find 45 of 96 bots, 0 of 209 humans | `python scripts/hard_rules.py` |
+| E17 | Best fit for the sleep rule, 11 break lengths | 48 h / 3 h break or 96 h / 5 h break: 68 of 141 bots, 0 likely people. Nothing under 36 hours is safe | `python scripts/fit_sleep_rule.py` |
+| E18 | Detector on full histories, with the sleep rule | 87 of 96 bots, 2 of 209 humans wrong. Names hidden: 70 of 94, 0 of 209 | `botid benchmark`, `--blind` |
+| E19 | Telling moderators from removal bots | 77 of 80 other accounts write 5+ different ordinary comments, against 3 of 12 known bots | `python scripts/moderators.py` |
+| E20 | Burst gradient over eight windows | Most of the fastest accounts are people: 70 of 78 reviewed | `python scripts/fast_posters.py` |
+| E21 | Detector with the new sleep and burst signals | 75 of 96 bots, 0 of 209 humans wrong. Names hidden: 70 of 94, 0 of 209 | `botid benchmark`, `--blind` |
+| E22 | Same, with a softer burst and names as a small signal | 74 of 96 bots, 0 of 209 humans wrong. Names hidden: 70 of 94, 0 of 209 | `botid benchmark`, `--blind` |
+| E23 | Accounts labelled by others, June 2014 after the fitting window | Experts wrong: 0 of 120. New listed bots found: 13 of 23 | `python scripts/outside_labels.py` |
+| E24 | Palmer dataset, 2020 | People wrong: 0 of 109. Bots found: 194 of 315 | `python scripts/palmer_test.py` |
+| E25 | Nine behaviours on known bots and people | Resemblance between comments is best: AUC 0.985 and 0.938 | `python scripts/known_behaviour.py` |
+| E26 | Sleep rule on the full month, 360,432 accounts | The 48 and 96 hour limits flag 1 likely person. 66 and 192 flag none, and 58 bots | `python scripts/sleep_full_month.py` |
+| E27 | Detector on five sets labelled by others, with resemblance in the code | Simple bots: 88 of 106 and 203 of 315. **Modern bots: 0 of 426 and 0 of 202** | `python scripts/all_sets.py` |
+| E28 | Detector on our hardest labels | Bots 56 of 64. Likely people wrong: 2 of 231 | `python scripts/own_labels.py` |
+| E29 | Sleep limits, bots gained against people flagged | 48 and 96 hours: 77 bots, 1 likely person. 66 and 192: 58 and 0 | `python scripts/sleep_full_month.py` |
+| E30 | Even comment length among 34,752 random accounts | 95 meet the rule, about 47 of them ordinary people (1.4 in 1,000) | `python scripts/even_length.py` |
+| E31 | Detector with even length | BotBouncer 2026: 123 of 429 bots, 0 of 458 people. BotSim-24: 0 of 563 bots | `python scripts/all_sets.py`, `--few` |
+| E32 | 23 writing habits on modern and older sets | Best on both modern sets: rarely saying "I" (AUC 0.12 and 0.26, people do it more) and agreeing more than disagreeing (0.76 and 0.60) | `python scripts/writing_habits.py` |
+| E33 | Cost of the agreeing signal | 39 of 46,343 random accounts | `python scripts/agreeable.py` |
+| E34 | Detector with the agreeing signal | Modern bots: 413 of 992. People wrong: 29 of 1,355 | `python scripts/all_sets.py`, `--few` |
 
-**Negative results worth reporting:** E1, E4, E7, E8, E9 and E11.
+**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
 
 ---
 
@@ -91,12 +123,17 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | Feng et al. (2024), [What Does the Bot Say?](https://arxiv.org/abs/2402.00371) | Language models help detection, but also cut detector performance by up to 29.6% when used to evade | Limits of any detector | Abstract |
 | Ng, Carley (2025), [Are LLM-Powered Social Media Bots Realistic?](https://arxiv.org/abs/2508.00998) | Simulated bots differ from real bots and humans | Caution about BotSim-24 | Abstract |
 | Muzumdar et al. (2025), [The Dead Internet Theory: A Survey](https://arxiv.org/abs/2502.00007) | Reviews the origin and claims of the theory | Background | Abstract |
+| Sun, Gaskin, Blagojevic, Tsvetkova (2026), [Mapping the Reddit Bot Ecosystem](https://arxiv.org/abs/2607.23941) | Sorts 3,389 Reddit bots into 18 types by their activity | Closest study of openly known Reddit bots. Read in full | In part |
+| Katyal (2026), [Account-History Features](https://arxiv.org/abs/2606.26127) | On 2,432 Twitter accounts, account details beat text (AUC 0.977 against 0.830), and rewriting text with a language model does not hurt them | Suggests that account details may find modern bots where text cannot | Abstract |
 | Baumgartner et al. (2020), [The Pushshift Reddit Dataset](https://arxiv.org/abs/2001.08435) | Describes a widely used Reddit archive | Cite for archive background | Abstract |
 | Rauchfleisch, Kaiser (2020), [False positive problem of automatic bot detection](https://doi.org/10.1371/journal.pone.0241045) | Title matches our result E7 | Read next | Record |
 | Pacheco et al. (2021), [Uncovering Coordinated Networks](https://doi.org/10.1609/icwsm.v15i1.18075) | Methods for finding coordinated accounts | Read before designing swarm detection | Record |
 | Hurtado, Ray, Marculescu (2019), [Bot Detection in Reddit Political Discussion](https://doi.org/10.1145/3313294.3313386) | Same platform and topic | Read next | Record |
 | Ferrara et al. (2016), [The rise of social bots](https://doi.org/10.1145/2818717) | Common reference | Compare definitions | Record |
 | Cresci (2020), [A decade of social bot detection](https://doi.org/10.1145/3409116) | Overview of the field | Compare definitions | Record |
+| Reagle (2023), [Even pseudonyms and throwaways delete their Reddit posts](https://doi.org/10.5210/fm.v28i6.13193) | About half of posts in three advice subreddits are deleted by their authors | Erasing is normal human behaviour. Read in full, since the figures we saw did not all match | Search summary |
+| Minaei, Mondal, Kate, [Empirical Understanding of Deletion Privacy](https://arxiv.org/abs/2008.11317) | 82% of 191 people had deleted posts. Main reason: no longer relevant | Reasons for erasing, though not about Reddit | Full text, in part |
+| Torres-Lugo et al. (2022), [Manipulating Twitter Through Deletions](https://arxiv.org/abs/2203.13893) | Studied over a billion deletions by 11 million accounts, and found abuse | Bots can erase to hide | Abstract |
 
 ### The 51-subreddit study in detail
 
@@ -131,7 +168,7 @@ The Zurich accounts would be real language-model bots on real Reddit, which is r
 ## 6. Points a reviewer will raise
 
 1. **Our definition is wider than usual.** We count coordinated people typing by hand as bots. Im et al. treat such trolls as different from software bots. The paper must state our definition early and report the two kinds separately.
-2. **Labels come from one reviewer.** Claude read samples. A second person should label the same accounts so agreement can be reported.
+2. **Labels come from one reviewer.** Claude Opus 5.6 read samples. A second person should label the same accounts so agreement can be reported.
 3. **The benchmark is old and easy.** 2014, openly automated bots.
 4. **Presumed humans.** Random accounts may include hidden bots.
 5. **The archive misses deleted accounts.** 12.7% of comments in the window have a deleted author. Removed bots may be over-represented among them.

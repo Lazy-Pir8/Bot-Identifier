@@ -29,7 +29,10 @@ Detailed architectural, mathematical, and design reports are available in the [`
 - [Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md): Which history sources work, how the benchmark was built, results and limits.
 - [Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md): What we count as a bot, first measurements, and the plan to measure human and bot interaction.
 - [Research Evidence](docs/11_Research_Evidence.md): Datasets, experiments, earlier studies and news, kept for a future paper.
-- [Signals and Weights](docs/12_Signals_and_Weights.md): What we measure, how well each signal works, and the design of the new scoring.
+- [Signals and Weights](docs/12_Signals_and_Weights.md): What we measure, how well each signal works, and every version of every rule.
+- [Datasets and References](docs/13_Datasets_and_References.md): Every archive, dataset and bot list used, with source, version and licence.
+- [Label Check](docs/14_Label_Check.md): 50 accounts for a person to label, to test the labels made by a language model.
+- [Status](docs/STATUS.md): Where the work stands. Start here.
 
 ---
 
@@ -63,6 +66,8 @@ reddit-bot-identifier/
 │   ├── 10_Definition_and_Dead_Internet_Plan.md
 │   ├── 11_Research_Evidence.md
 │   ├── 12_Signals_and_Weights.md
+│   ├── 13_Datasets_and_References.md
+│   ├── 14_Label_Check.md
 │   ├── Benchmark Methodology & Real World Validation.md
 │   ├── Bot Behavior Patterns & Indentification.md
 │   ├── Bot Identifer Architecture & Design.md
@@ -128,8 +133,8 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 | Layer | Standard Weight | What It Evaluates |
 | :--- | :---: | :--- |
 | **$S_{\text{meta}}$** | `0.25` | Auto-generated username patterns (`Adjective-Noun-1234`), sleeper dormancy periods (aged accounts suddenly posting), extreme karma asymmetry, and account age. |
-| **$S_{\text{temporal}}$** | `0.25` | 24-hour activity entropy, absence of human sleep windows (rest periods under 4 hours across circular midnight), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
-| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, and repetitive comment templates. |
+| **$S_{\text{temporal}}$** | `0.25` | Longest time without a real break (a hard rule at 48 hours without 3 hours off, or 96 without 5), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
+| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, and agreeing far more than disagreeing. |
 | **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
 
 ### Classification Thresholds
@@ -205,11 +210,11 @@ When Reddit accounts hide their comment or post history:
 
 | | Normal | Usernames and "bot" lines hidden |
 | :--- | :---: | :---: |
-| Bots found (BOT) | 87.5% | 61.7% |
-| Humans wrongly called BOT | 1.0% | 0.0% |
+| Bots found (BOT) | 87.5% | 84.0% |
+| Humans wrongly called BOT | 0.0% | 0.0% |
 
-- These are openly automated bots from public lists. **The result does not apply to hidden or language-model bots.**
-- One simple rule (30% of comments start with the same 3 tokens) matches the full detector here, but most accounts it flags on the whole population are people.
+- These are openly automated bots from public lists. **The result does not apply to modern bots: the detector finds 148 of 429 accounts (34%) that Reddit banned in 2025 and 2026.**
+- One simple rule (30% of comments start with the same 3 tokens) finds as many here (87.5%), but most accounts it flags on the whole population are people.
 - The 100% accuracy reported for V1 was not valid, because the watchlist contained every test account.
 
 Method, confidence intervals and limits: [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).

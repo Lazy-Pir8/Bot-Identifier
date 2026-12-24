@@ -1,6 +1,6 @@
 # Where We Are
 
-Last updated: 2026-12-23, end of day. **Start here.** Update this file at the end of each working day.
+Last updated: 2026-12-24. **Start here.** Update this file at the end of each working day.
 
 ---
 
@@ -24,21 +24,39 @@ A research study, possibly a paper, on two questions:
 | Topic | Decision |
 |---|---|
 | Bot | Automated accounts always. People typing by hand only when several accounts act as one will |
-| Mistakes | Defensive for now: avoid calling people bots, but always report bots missed too |
+| Mistakes | A few people wrongly flagged are acceptable if many more bots are caught. Always report both |
+| Very even comment length | Medium signal, in the code. Can decide alone |
+| Agreeing, rarely saying "I" | Weak signal, in the code. Only supports fairly even length |
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. The owner will free up storage |
 | Live collection | Paused |
-| Scoring weights | **Not changed yet** |
+| Same comment every time, for a long time | BOT, hard rule |
+| 48 hours without a 3-hour break, or 96 hours without a 5-hour break | BOT, hard rule, in the code |
+| Comments that resemble each other | Strong signal, in the code. BOT only with a second sign |
+| Bot-like name | Small signal, never enough |
+| New data | Use every bot list and dataset we can find, and reference it in docs/13 |
+| Template comments | Signal only. Moderators are HUMAN if they also write ordinary comments |
+| Comments read per account | All available |
+| Erased comments | Ignored. Use the conversation around them |
+| Scoring weights | The four layer weights are **not changed yet**. Single signals have changed, see docs/12, section 10 |
 
 ## Start here next time
 
-1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Begin with the table in docs/12.
+1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are a signal only (section 7). Bursts and sleep are gradients in the code (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in the code (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
+   - **Next question (19) is open:** put the identical-comment rule in the code, and how to protect people who erased comments.
+   - **Planned for later:** behaviour in conversations (docs/12, section 9), when recent threads are available.
+   - Every version of every rule is in docs/12, section 10.
 2. **Agree on weights**, using the `dev` half only.
-3. **Get newer data.** Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
+3. **Get newer data** in a few weeks, when the owner has more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
 4. Rebuild the automated score, then test it on new accounts.
 
 ## Known open problems
 
+- **The detector misses most modern bots.** It finds 34% of accounts banned in 2025 and 2026, and 47% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- No person has done the label check yet (docs/14).
+- Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
+- The identical-comment rule is decided but not in the code. It must first skip erased comments.
+- Hidden bots exist. Four were found that people believed, and the detector gives them only SUSPECT (docs/12, section 6).
 - The detector finds only 6 of 225 influence accounts.
 - Benchmark labels come from one reviewer. A second person should check them.
 - The benchmark is old, short, and has only easy bots.

@@ -258,3 +258,96 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Decision (owner):** build for automated single accounts first. Use every useful data source and year.
 - **Correction:** comments after August 2022 do exist. Arctic Shift publishes monthly downloads up to November 2026. Only the Hugging Face copy stops in 2022.
 - **Status:** the planning questions are answered. Signals and weights start next time. [STATUS.md](STATUS.md) says where to begin.
+
+### Entry 12: 2026-12-24, answer to question 10 and a test of identical comments
+
+- **Decision (owner):** an account posting the identical comment everywhere for a long time is BOT, as a hard rule.
+- **Done:** tested the rule on every account in the June 2014 window (`scripts/identical_comments.py`).
+- **Result:** with 20+ comments, 90% identical, on 7+ days, it catches 23 accounts: 17 bots, 5 people who had erased their comments, 1 unclear. See [docs/12](12_Signals_and_Weights.md), section 3.
+- **Effect on the design:** the time limit is needed, and erased comments must not count as repetition.
+- **Limits:** one reviewer, limits chosen on the same data, 11 days only. No scoring code changed.
+
+### Entry 13: 2026-12-24, answer to question 11, erased comments, sleep and hidden bots
+
+- **Decision (owner):** erased comments are ignored. If many are erased, the conversation around them is used to judge the account. Why and when people erase becomes a topic to study.
+- **Decision (owner):** larger data comes in a few weeks, when more storage is available. The tests are then repeated. Until then work continues on June 2014.
+- **Done:** tested judging accounts from replies alone, read what is known about erasing, measured the longest time without sleep, and checked four suspicious accounts.
+- **Result:** replies separate open bots from people, but not hidden ones. No benchmark human in the dev half went 24 hours without a 5-hour pause, while 33 of 49 bots did. Four hidden bots found, all only SUSPECT at 0.41. See [docs/12](12_Signals_and_Weights.md), sections 4 to 6.
+- **Limits:** one reviewer, limits chosen on the same data. No scoring code changed.
+
+### Entry 14: 2026-12-24, answer to question 12 and a test of 48 hours
+
+- **Decision (owner):** 72 hours without a 5-hour pause is BOT, as a hard rule. 24 hours is not.
+- **Done:** reviewed all 102 accounts that reach 48 hours, compared shorter pauses, and measured the hard rules together (`scripts/hard_rules.py`).
+- **Result:** 48 hours with a 5-hour pause flags 15 accounts that look like people. 48 hours with a 3-hour pause flags none. Together the hard rules find 45 of 96 benchmark bots and flag 0 of 209 humans, so they are not enough alone.
+- **Limits:** one reviewer, limits chosen on the same data. No scoring code changed.
+
+### Entry 15: 2026-12-24, answer to question 13, best fit for the sleep rule
+
+- **Decision (owner):** 48 hours without a 3-hour break is BOT if it flags no people, and the best combination should be searched for and used.
+- **Done:** tried 11 break lengths on 138,553 accounts, labelled 154 more accounts with names and hours hidden, and tested the limits on unused halves (`scripts/fit_sleep_rule.py`).
+- **Result:** 48 hours / 3-hour break, or 96 hours / 5-hour break. Finds 68 of 141 known bots and no likely person. The 72-hour rule from Entry 14 is replaced, because it flagged two likely people.
+- **Code:** first scoring change of V2. The rule was added to the detector, with 6 new tests (83 pass).
+- **Problem found:** the detector reads 100 comments per account, too few for this rule. It finds 4 bots with 100 comments and 65 with 1,000.
+- **Limits:** thin margins, one reviewer, 11 days of 2014.
+
+### Entry 16: 2026-12-24, answer to question 14, no comment limit, and how labels are made
+
+- **Decision (owner):** templates are a signal, not a hard rule. Moderators are HUMAN, recognised by their comments elsewhere. Read every comment available.
+- **Done:** removed the 100-comment limit with page-by-page reading, rebuilt the local archive with full histories (116,443 comments, was 18,009), tested the moderator idea, and wrote down how accounts are labelled ([docs/12](12_Signals_and_Weights.md), sections 5, 7 and 8).
+- **Result:** benchmark 87 of 96 bots, or 70 of 94 with names hidden (58 before). People wrongly called BOT unchanged: 2 and 0 of 209. Of 80 removal-pasting accounts not known to be bots, 77 also write ordinary comments.
+- **Problem avoided:** the old round-the-clock signal fires on most busy people when given a full history, so older signals still see the newest 100.
+- **Not tested:** page-by-page reading against the live sources. All three failed today (HTTP 403, HTTP 500, timeout). It was tested against a simulated source only.
+- **Tests:** 88 pass.
+
+### Entry 17: 2026-12-24, burst gradient and a new sleep signal
+
+- **Decision (owner):** measure bursts as comments per time over the whole history, with a gradient. Old signals may be changed along the way. The model's labels are accepted for now.
+- **Done:** measured posting speed for 138,553 accounts in eight windows, labelled 78 fast accounts with names hidden, added the burst gradient, and replaced the old round-the-clock signal with a sleep gradient.
+- **Result:** most of the fastest accounts are people (70 of 78), so a burst no longer decides alone. With names hidden, the same bots are found and no benchmark person is even SUSPECT (6 before).
+- **Cost:** with names visible, bots found fell from 87 to 75 of 96, and people wrongly called BOT from 2 to 0. The name alone had been deciding. See [docs/12](12_Signals_and_Weights.md), section 5.
+- **Still missing in the code:** the hard rule for identical comments, and the rebuilt template signal.
+- **Tests:** 94 pass. Two older tests were changed, because they expected 22 waking hours and 20 comments in 3 minutes to look like a bot.
+
+### Entry 18: 2026-12-24, names, a softer burst, and labels made by others
+
+- **Decisions (owner):** a name is never enough and counts little. 1,000 comments in a week is not a big deal. Use known lists of bots and people instead of only our own labels.
+- **Done:** all of June 2014 was read (84 files, 3.8 GB) for listed bots and approved experts. A public dataset from 2020 with comments of 366 bots and 114 people was added.
+- **Result:** 0 of 120 experts and 0 of 109 Palmer people were called BOT or SUSPECT. Of bots not in our benchmark, 57% (June) and 60% (Palmer) are found with names visible, 39% and 49% with names hidden.
+- **Lesson:** our benchmark (77%) was too kind. The public lists also hold a few ordinary people.
+- **Best behaviour found:** how much comments resemble each other, measured by compression. AUC 0.985 and 0.938. Not in the code yet.
+- **Code:** burst formula relaxed, the rule "bot-like name plus odd timing or text" removed. Benchmark: 74 of 96 and 0 of 209, names hidden 70 of 94 and 0 of 209. 96 tests pass.
+- **Mistake found and fixed:** the first run of `known_behaviour.py` gave sleep and burst the same value for everyone, because the times were in the wrong order. The detector was not affected.
+
+### Entry 19: 2026-12-24, resemblance in the code, modern datasets, references
+
+- **Decisions (owner):** resemblance is a strong signal but needs a second sign. Use every dataset we can find. Reference all sources, and prepare the label check.
+- **New data:** BotBouncer 2026 (September 2025 to August 2026) and BotSim-24, the first accounts from after ChatGPT. See [docs/13](13_Datasets_and_References.md).
+- **Code:** resemblance replaces the old template check. The sleep rule went from 48 and 96 hours to 66 and 192, because the full month showed one likely person above the old limits.
+- **Result:** more simple bots found (80 of 96 in the benchmark, from 74), and 0 of 209 people wrong.
+- **Main finding: the detector finds 0 of 202 banned accounts from 2025 and 2026, and 0 of 426 simulated ones.** Every earlier result is about simple bots.
+- **First lead:** modern bots write comments of very even length (AUC 0.782 and 0.808).
+- **Mistake corrected:** fast posting was first allowed as a second sign, which made four likely people BOT. It was removed before the final run.
+- **Tests:** 99 pass. The fake people in the tests repeated a few fixed sentences, so they now write varied text. Three tests were changed to the new sleep limits.
+- **Label check:** 50 accounts are ready for a person to label ([docs/14](14_Label_Check.md)).
+
+### Entry 20: 2026-12-24, first modern bots found
+
+- **Decision (owner):** a few people wrongly flagged are acceptable if many more bots are caught.
+- **Sleep rule back to 48 and 96 hours.** Raising it in entry 19 skipped 19 bots to spare one person.
+- **Even comment length added** as a medium signal that can decide alone.
+- **Result:** 123 of 429 accounts banned in 2025 and 2026 are found (0 of 202 before, for those with 20+ comments), with 0 of 458 verified people wrong. Benchmark: 84 of 96 bots and 0 of 209 people wrong.
+- **Cost:** about 1.4 in 1,000 ordinary accounts, from reading 95 flagged ones.
+- **Still not found:** GPT-4o-mini bots in BotSim-24, 0 of 563.
+- **Tests:** 103 pass.
+
+### Entry 21: 2026-12-24, writing habits, and a history of every rule
+
+- **Decisions (owner):** test writing style now, as a weak signal, starting from the idea that bots nearly always agree. Keep behaviour in conversations for later. Record every change of a rule, also when an old version comes back.
+- **Result:** bots do agree more and disagree less. Rarely saying "I" is even stronger. Together they support comments of fairly even length.
+- **Modern bots found: 413 of 992, from 123.** People wrong: 29 of 1,355, from 18.
+- **Cost:** 0.8 in 1,000 random accounts. The 11 newly flagged people in the modern sets were read and are real mistakes.
+- **Caution:** most of the gain is on simulated bots, which share one style.
+- **Docs:** [docs/12](12_Signals_and_Weights.md), section 10, now lists every version of every rule, and the benchmark after each change.
+- **Mistake corrected:** three new tests failed at first, because the made-up comments were too even in length. The texts were changed, not the detector.
+- **Tests:** 107 pass.

@@ -9,6 +9,7 @@ Date: 2026-12-23. This covers where user history can come from, how the V2 bench
 - **Live history is still blocked.** Reddit's public JSON, Arctic Shift and PullPush all failed on every try. The code now reports this instead of guessing, but it cannot fix servers it does not control.
 - **Offline history works.** A copy of the Arctic Shift archive on Hugging Face has full comments, and the benchmark now runs on it.
 - **The benchmark has 305 accounts:** 96 bots and 209 humans, all from the same 11 days.
+- **Update, 2026-12-24:** the archive now holds full histories (116,443 comments), and the sleep rule was added. Later that day the timing signals were rebuilt. The detector finds 87.5% (84.0% with names hidden), with 0% of humans called BOT. Details in [docs/12](12_Signals_and_Weights.md), section 5. The figures below are from 2026-12-23, with 100 comments per account.
 - **The detector finds 87.5% of these bots and wrongly calls 1.0% of humans BOT.** With usernames and "bot" lines hidden, it finds 61.7%.
 - **One simple rule does as well as the whole detector** (section 5). This is the most important result so far.
 - **These numbers cover openly automated bots from 2014.** They say nothing about bots that hide or that use language models.
@@ -74,7 +75,7 @@ Merged, these give 1,864 names in `data/bot_candidates.csv`:
 `data/benchmark_v2.json`
 
 - **Window:** 1 to 11 June 2014, 12.2 million comments, leaving out those with a deleted author. Bots and humans come from the same period and source, so neither can be used as a shortcut.
-- **History:** the newest 100 comments per account, minimum 20.
+- **History:** all comments per account since 2026-12-24, before that the newest 100. Minimum 20.
 
 | Category | Accounts | Chosen how |
 |---|---|---|
@@ -86,7 +87,7 @@ Merged, these give 1,864 names in `data/bot_candidates.csv`:
 - **Definition:** in this benchmark, bot means automated. Humans who spam are HUMAN. The project's definition was widened later the same day to include directed human accounts ([docs/10](10_Definition_and_Dead_Internet_Plan.md)). This benchmark contains none that we know of.
 - **Split:** each category is divided in half into `dev` and `test`. Tune on `dev` only.
 - **Privacy:** humans are listed by a hash of their name. This is a pseudonym, not anonymity, because someone could hash known usernames and compare. Comment text stays in the local archive, which git ignores.
-- **Rebuild:** `botid build-archive`. A rebuild from scratch gave an identical archive (18,009 comments).
+- **Rebuild:** `botid build-archive`. A rebuild of the first version, from scratch, gave an identical archive (18,009 comments). The full version has 116,443.
 
 ---
 
