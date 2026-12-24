@@ -1,6 +1,6 @@
 # Where We Are
 
-Last updated: 2026-12-24. **Start here.** Update this file at the end of each working day.
+Last updated: 2026-12-25. **Start here.** Update this file at the end of each working day.
 
 ---
 
@@ -30,7 +30,7 @@ A research study, possibly a paper, on two questions:
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. The owner will free up storage |
 | Live collection | Paused |
-| Same comment every time, for a long time | BOT, hard rule |
+| Same comment every time, for 7 or more days | BOT, hard rule, in the code. Erased comments do not count |
 | 48 hours without a 3-hour break, or 96 hours without a 5-hour break | BOT, hard rule, in the code |
 | Comments that resemble each other | Strong signal, in the code. BOT only with a second sign |
 | Bot-like name | Small signal, never enough |
@@ -42,11 +42,26 @@ A research study, possibly a paper, on two questions:
 
 ## Start here next time
 
+**State at the end of 2026-12-25:** questions 1 to 20 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
+
+**First thing to do:** ask question 21, which signal to work on next. Suggestion: swearing and using numbers. People do both more than modern bots in both modern sets (docs/12, section 9), and neither is used yet. The label check and the weights come later, by the owner's choice.
+
+**Setup, already on the owner's computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`. Check that all is well with:
+
+```
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/all_sets.py --june data/external/june_2014
+.venv/bin/python scripts/all_sets.py --few
+.venv/bin/python scripts/own_labels.py data/external/june_2014
+.venv/bin/botid benchmark
+```
+
 1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are a signal only (section 7). Bursts and sleep are gradients in the code (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in the code (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
-   - **Next question (19) is open:** put the identical-comment rule in the code, and how to protect people who erased comments.
+   - The same-comment rule is in the code and skips erased comments (question 19).
+   - **Label check (question 20):** the owner will do it later, before the weights are final (docs/14).
    - **Planned for later:** behaviour in conversations (docs/12, section 9), when recent threads are available.
    - Every version of every rule is in docs/12, section 10.
-2. **Agree on weights**, using the `dev` half only.
+2. **Agree on weights**, later, using the `dev` half only.
 3. **Get newer data** in a few weeks, when the owner has more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
 4. Rebuild the automated score, then test it on new accounts.
 
@@ -55,7 +70,7 @@ A research study, possibly a paper, on two questions:
 - **The detector misses most modern bots.** It finds 34% of accounts banned in 2025 and 2026, and 47% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
-- The identical-comment rule is decided but not in the code. It must first skip erased comments.
+- Accounts that erased most comments cannot be judged by the replies they received yet. That needs whole threads.
 - Hidden bots exist. Four were found that people believed, and the detector gives them only SUSPECT (docs/12, section 6).
 - The detector finds only 6 of 225 influence accounts.
 - Benchmark labels come from one reviewer. A second person should check them.
@@ -69,5 +84,7 @@ These stay on the owner's computer, because they contain real people's names and
 | File | How to get it back |
 |---|---|
 | `data/archive.sqlite` | `botid build-archive` |
+| `data/external/june_2014/` (325 MB) | `python scripts/build_june.py`, see the top of the script |
+| All comments of 1 to 11 June 2014 (1.1 GB). **Only in a temporary folder, a restart deletes it** | `python scripts/identical_comments.py build FOLDER` |
 | `data/external/reddit_ira_2018/` | [Download link](https://github.com/ALCC01/reddit-suspicious-accounts) |
 | Full June 2014 window | `python scripts/population_2014.py build FILE` |

@@ -351,3 +351,16 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Docs:** [docs/12](12_Signals_and_Weights.md), section 10, now lists every version of every rule, and the benchmark after each change.
 - **Mistake corrected:** three new tests failed at first, because the made-up comments were too even in length. The texts were changed, not the detector.
 - **Tests:** 107 pass.
+
+### Entry 22: 2026-12-24 to 25, the same comment everywhere
+
+- **Decision (owner):** BOT only when the repeated text is an actual comment, not what is left after erasing.
+- **Done:** the rule is in the code. Erase texts are left out of every text signal. The collectors keep Reddit's "edited" mark.
+- **Result:** all 17 known bots are still caught, and people who erased fell from 5 to 1. The last one wrote "I like turtles." everywhere.
+- **Other sets:** the benchmark is unchanged. One more Palmer bot is found with names hidden, and one more BotSim person is called BOT, which makes 30 of 1,355 people in the modern sets.
+- **Tests:** 123 pass.
+
+### Entry 23: 2026-12-25, end of the day
+
+- **Decision (owner):** the label check is done later, by the owner, and the weights after that.
+- **Setup made permanent:** the Python environment and the June 2014 data were in a temporary folder that a restart deletes. They are now in the project folder, outside git. The tests and the results on our own labels are the same there.

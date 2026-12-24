@@ -106,6 +106,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E32 | 23 writing habits on modern and older sets | Best on both modern sets: rarely saying "I" (AUC 0.12 and 0.26, people do it more) and agreeing more than disagreeing (0.76 and 0.60) | `python scripts/writing_habits.py` |
 | E33 | Cost of the agreeing signal | 39 of 46,343 random accounts | `python scripts/agreeable.py` |
 | E34 | Detector with the agreeing signal | Modern bots: 413 of 992. People wrong: 29 of 1,355 | `python scripts/all_sets.py`, `--few` |
+| E35 | Same-comment rule as the detector applies it | 17 of 17 bots, 1 of 5 people who erased | `python scripts/identical_comments.py measure` |
 
 **Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
 

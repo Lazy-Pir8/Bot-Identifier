@@ -76,6 +76,25 @@ Measured on the `dev` half: 49 automated bots and 105 humans (`python scripts/si
 - The window is 11 days, so "a long time" could not be tested beyond that.
 - The rule is narrow. It catches 7 of the 96 benchmark bots, so other signals must find the rest.
 
+### In the detector
+
+**Decision (owner, 2026-12-24):** the same comment everywhere for a long time is BOT, but only when it is an actual comment. The text that is shown after a comment was erased does not count.
+
+- **Rule:** 20 or more comments, at least 90% the same text, on 7 or more different days. Gives BOT with a score of at least 0.90.
+- **Erased comments are left out first.** This covers "[deleted]", "[removed]", ".", "I posted nothing...", "This comment has been overwritten ..." and similar. The *whole* comment must be such a text, except for the known messages of erase tools. So a bot that writes "This comment was automatically removed for violating the rules" still counts.
+- **The "edited" mark is used where a source gives it.** Erase tools edit the comments first. If more than half of the repeated comments were edited, the rule does not apply. Our collectors now keep this mark. Our archive copy does not have it, so this part is only tested on made-up data.
+- **Erased comments are now ignored by every text signal,** not only here. An account with fewer than 5 comments left is UNKNOWN.
+
+**Test on all 12,227,698 comments** (`python scripts/identical_comments.py measure FOLDER`):
+
+| | Bots, of 17 | People who erased, of 5 | Unclear, of 1 |
+|---|---|---|---|
+| Rule without protection | 17 | 5 | 1 |
+| **Rule in the detector** | **17** | **1** | 1 |
+
+- The one person left replaced every comment with "I like turtles." No list of texts can catch that. The edited mark or the replies they received would.
+- Judging erased accounts by the replies they received is decided (question 11), but not in the code yet. It needs whole threads.
+
 **Proposed for near-identical longer text, not yet confirmed:** ignore quotes, commands to other bots and very short comments, then use the share of comments that follow one template.
 
 ---
@@ -645,7 +664,7 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | V1 | Neighbouring comments share words. Decided alone | Flagged people who paste |
 | 1 | Decided to be a signal only, for templates (question 14) | |
 | **2, in force** | **Resemblance by compression, 0.65 or more plus a second sign** (question 16) | Best single behaviour on simple bots |
-| Decided, not in the code | The identical comment everywhere for a long time: BOT (question 10) | Must first skip erased comments |
+| Next to it, in force since question 19 | The identical comment everywhere for 7 or more days: BOT, unless it is an erase text (questions 10 and 19) | |
 
 - **Second signs tried:** fast posting was allowed and then removed, because it made four likely people BOT.
 
@@ -679,7 +698,8 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Softer burst, names count little | 74 / 70 | 0 / 0 |
 | Resemblance, sleep rule version 3 | 80 / 73 | 0 / 0 |
 | Even length, sleep rule version 4 | 84 / 79 | 0 / 0 |
-| Agreeing and not saying "I" | **84 / 79** | **0 / 0** |
+| Agreeing and not saying "I" | 84 / 79 | 0 / 0 |
+| Same comment everywhere, erased comments ignored | **84 / 79** | **0 / 0** |
 
 ---
 
@@ -706,3 +726,5 @@ Question numbers continue from docs/10.
 | 17 | Should very even comment length count on its own? | **Yes, as a medium signal: below resemblance, but enough to catch modern bots.** Better signals will be looked for (owner, 2026-12-24) |
 | 17b | How many people may be wrongly flagged? | **A few, if that catches many more bots.** This softens the defensive rule of question 7. The sleep rule goes back to 48 and 96 hours |
 | 18 | Where to look next for modern bots: writing style, or behaviour in conversations? | **Writing style now, as a weak signal. Bots agree very much, while people using AI still disagree politely.** Behaviour in conversations is kept for later, because it needs more data (owner, 2026-12-24) |
+| 19 | How should the same-comment rule treat people who erased their comments? | **The same comment everywhere is BOT only when it is an actual comment. What is shown after erasing does not count** (owner, 2026-12-24) |
+| 20 | Who checks the labels, and when? Did the lists made by others not make this unnecessary? | **The owner will do it later, and the weights after that.** The lists did help: about 3,000 accounts labelled by others now test the detector. The check is still needed for our own 305 benchmark accounts and hard cases, which only a language model labelled (owner, 2026-12-25) |
