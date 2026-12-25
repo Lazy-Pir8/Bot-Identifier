@@ -31,7 +31,7 @@ async def init_db() -> None:
                 username        TEXT PRIMARY KEY,
                 first_seen      REAL NOT NULL,           -- unix timestamp
                 last_analyzed   REAL,
-                label           TEXT DEFAULT 'UNKNOWN',  -- HUMAN / SUSPECT / BOT / UNKNOWN
+                label           TEXT DEFAULT 'UNKNOWN',  -- BOT / SUSPECT / UNSURE / HUMAN / UNKNOWN
                 bot_score       REAL DEFAULT 0.0,
                 score_meta      REAL,
                 score_temporal  REAL,
@@ -166,7 +166,7 @@ async def get_stats() -> dict:
     async with aiosqlite.connect(DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         stats = {}
-        for label in ("BOT", "SUSPECT", "HUMAN", "UNKNOWN"):
+        for label in ("BOT", "SUSPECT", "UNSURE", "HUMAN", "UNKNOWN"):
             async with db.execute(
                 "SELECT COUNT(*) as cnt FROM users WHERE label = ?", (label,)
             ) as c:

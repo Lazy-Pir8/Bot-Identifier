@@ -96,6 +96,10 @@ def compute_metrics(pairs: list[tuple[str, str]], suspect_is_bot: bool) -> dict:
         "balanced_accuracy": round((recall + tnr) / 2, 4) if None not in (recall, tnr) else None,
         "precision": precision, "recall": recall, "fpr": ratio(fp, fp + tn),
         "f1": ratio(2 * tp, 2 * tp + fp + fn),
+        # The other side: who got the firm answer HUMAN. tn and fn also contain UNSURE accounts
+        "people_called_human": sum(e == p == "HUMAN" for e, p in judged),
+        "bots_called_human": sum(e == "BOT" and p == "HUMAN" for e, p in judged),
+        "unsure": sum(p == "UNSURE" for _, p in judged),
     }
 
 
@@ -216,14 +220,14 @@ def _pct(value) -> str:
 
 def _print_report(entry: dict, results: list[BenchmarkItemResult]) -> None:
     by_cat = Table(title="Predictions by category", box=box.ROUNDED, border_style="cyan")
-    for col in ("Category", "Expected", "BOT", "SUSPECT", "HUMAN", "UNKNOWN"):
+    for col in ("Category", "Expected", "BOT", "SUSPECT", "UNSURE", "HUMAN", "UNKNOWN"):
         by_cat.add_column(col, justify="left" if col == "Category" else "center")
     for cat, exp in sorted({(r.category, r.expected) for r in results}):
         group = [r.predicted for r in results if (r.category, r.expected) == (cat, exp)]
-        by_cat.add_row(cat, exp, *(str(group.count(x)) for x in ("BOT", "SUSPECT", "HUMAN", "UNKNOWN")))
+        by_cat.add_row(cat, exp, *(str(group.count(x)) for x in ("BOT", "SUSPECT", "UNSURE", "HUMAN", "UNKNOWN")))
     console.print(by_cat)
 
-    wrong = [r for r in results if r.predicted not in ("UNKNOWN", r.expected)]
+    wrong = [r for r in results if r.predicted not in ("UNKNOWN", r.expected) and (r.expected, r.predicted) != ("HUMAN", "UNSURE")]
     if wrong:
         table = Table(title="Not matched", box=box.ROUNDED, border_style="yellow")
         for col in ("Account", "Category", "Expected", "Predicted", "Score"):
@@ -247,7 +251,8 @@ def _print_report(entry: dict, results: list[BenchmarkItemResult]) -> None:
             f"  Precision: {_pct(m['precision'])}   Balanced accuracy: {_pct(m['balanced_accuracy'])}",
         ]
     m = entry["bot_only"]
-    lines.append(f"Coverage: {_pct(m['coverage'])} ({m['judged']} of {m['total']} got a verdict)   Errors: {entry['errors']}")
+    lines.append(f"Coverage: {_pct(m['coverage'])} ({m['judged']} of {m['total']} had enough data)   Errors: {entry['errors']}")
+    lines.append(f"Called HUMAN: {m['people_called_human']} people, {m['bots_called_human']} bots.   Not sure: {m['unsure']}   (TN and FN include these)")
     console.print(Panel("\n".join(lines), title="[bold]Benchmark Summary[/bold]", border_style="cyan"))
 
 

@@ -141,7 +141,8 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 
 - **BOT**: Score >= 0.65
 - **SUSPECT**: 0.40 <= Score < 0.65
-- **HUMAN**: Score < 0.40
+- **HUMAN**: Score < 0.40, and signs of a person: its comments do not resemble each other, and it answers people who reply to it. This needs whole threads
+- **UNSURE**: Score < 0.40 without those signs. No sign of a bot is not proof of a person
 - **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. This is not a verdict.
 
 Humans who spam are still HUMAN. The definition of a bot is being refined in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).

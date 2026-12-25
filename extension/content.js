@@ -382,7 +382,8 @@ function isUnknown(data) {
 function createBadge(data) {
   const unknown = isUnknown(data);
   const scorePct = Math.round((data.score || 0) * 100);
-  const tierClass = unknown ? "rbi-tier-unknown" : getTierClass(data.score || 0);
+  const unsure = data.label === "UNSURE"; // grey: a green badge would say "human"
+  const tierClass = unknown || unsure ? "rbi-tier-unknown" : getTierClass(data.score || 0);
   const isHighBot = !unknown && (data.score || 0) >= 0.86;
 
   // Badge pill: percentage, or "?" when there is no verdict
@@ -390,7 +391,7 @@ function createBadge(data) {
   badge.className = `rbi-badge ${tierClass} ${isHighBot ? "rbi-high-bot" : ""}`;
   badge.innerText = unknown ? "?" : `${scorePct}%`;
   badge.setAttribute("role", "status");
-  badge.setAttribute("aria-label", unknown ? "Bot likelihood unknown" : `Bot likelihood: ${scorePct}%`);
+  badge.setAttribute("aria-label", unknown ? "Bot likelihood unknown" : `${unsure ? "Not sure. " : ""}Bot likelihood: ${scorePct}%`);
 
   // Attach hover events to show/hide global body-level tooltip
   badge.addEventListener("mouseenter", () => showTooltip(badge, data));

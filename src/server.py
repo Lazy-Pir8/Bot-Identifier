@@ -47,7 +47,7 @@ MAX_BATCH = 50
 
 def _score_to_color(score: float, label: str = "") -> str:
     """Return hex color based on the rich 7-tier score spectrum."""
-    if label == "UNKNOWN":
+    if label in ("UNKNOWN", "UNSURE"):   # green would say "human"
         return UNKNOWN_COLOR
     if score >= 0.86:
         return "#ff1744"  # Tier 7: Neon Hot Red (Blatant Bot)

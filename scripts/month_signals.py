@@ -3,7 +3,7 @@ Every signal of every account in a month read by stream_month.py: the detector's
 all its measurements, plus the conversation habits. One row per account, in signals.parquet.
 
 Then the comments of most random accounts are deleted, to make room for the next month.
-Kept: labelled accounts, accounts called BOT or SUSPECT, and one in five of the others.
+Kept: labelled accounts, accounts called BOT, SUSPECT or HUMAN, and one in five of the others.
 
 Usage: python scripts/month_signals.py FOLDER [LEAST]     LEAST comments per account, 10 if not given
        python scripts/month_signals.py FOLDER LEAST look      while the month is still being read: at most 4,000
@@ -107,7 +107,7 @@ def main(folder: Path, least: int, look: bool = False) -> None:
 
     # Make room. New files are written and counted before the old ones go.
     con.execute("""CREATE TEMP TABLE stay AS SELECT DISTINCT author FROM own_all WHERE labelled OR hash(author || 'y') % 5 = 0
-                   OR author IN (SELECT author FROM signals WHERE label IN ('BOT', 'SUSPECT'))""")
+                   OR author IN (SELECT author FROM signals WHERE label IN ('BOT', 'SUSPECT', 'HUMAN'))""")
     con.execute("CREATE TEMP TABLE own_kept AS SELECT * FROM own_all WHERE author IN (SELECT author FROM stay)")
     old = [f for t in ("own", "parents", "replies") for f in folder.glob(f"{t}_[0-9]*.parquet")]
     for t, rule in (("own", "true"), ("parents", "id IN (SELECT substr(parent_id, 4) FROM own_kept)"),

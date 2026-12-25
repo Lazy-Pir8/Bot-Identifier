@@ -122,6 +122,10 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E48 | Detector on newly named banned accounts, 1 to 4 October 2025, preliminary | BOT: 8.9% of 2,392 banned, 1.8% of 4,000 random | `python scripts/month_signals.py FOLDER 10 look` |
 | E49 | All signals together on the same accounts | AUC 0.79. 21% found at 2% of random accounts. Conversations are the best group | `python scripts/banned_signals.py FILE` |
 | E50 | How surely humans can be recognised, preliminary | The detector calls 85.4% of banned accounts HUMAN. Among the 25% of random accounts that look most human, 5.9% of banned slip in | `python scripts/sure_humans.py FILE` |
+| E51 | Variety as a sign of a human, preliminary | 3+ subreddits and 95%+ different messages: 53.4% of banned, 72.3% of random. Low resemblance and answering people: 4.3% and 15.9% | `python scripts/human_rules.py FOLDER` |
+| E52 | Three answers of the detector | HUMAN: 3.7% of 2,727 banned, 13.7% of 4,000 random (1 to 9 October 2025). 2014: 0 of 117 bots, 151 of 531 people | `python scripts/check_labels.py month FILE`, `python scripts/check_labels.py 2014 FOLDER` |
+| E53 | Our own bots, Claude Opus 5.6, first try | BOT: 8, 4 and 0 of 8 accounts at three levels. Length spread separates all levels from the real accounts | `python scripts/own_bots.py compare` |
+| E54 | How banned accounts write, preliminary | Median comment 36 characters, random accounts 78. Under 40 characters: AUC 0.66 / 0.69 | `python scripts/own_bots_check.py FOLDER` |
 
 **Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
 

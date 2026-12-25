@@ -194,14 +194,21 @@ def resemblance(texts: list[str]) -> float:
 # comments an even spread happens by chance, so the limit is lower. Among random accounts
 # with 20 or more comments about 1.4 people in 1,000 reach it (docs/12, section 9).
 EVEN_LENGTH = {20: 0.45, 10: 0.35}
-EVEN_LENGTH_MIN_MEAN = 60  # one-word and number comments are even without meaning anything
+EVEN_LENGTH_MIN_MEAN = 15  # one-word and number comments are even without meaning anything
+# Under this mean the comments must also differ: a person may type "I am interested" again and
+# again, but not many different comments of the same short length (docs/15)
+EVEN_LENGTH_SHORT = 60
+EVEN_LENGTH_DIFFERENT = 0.9
 
 
 def even_length(texts: list[str]) -> bool:
     kept = _kept(texts)
     limit = next((limit for count, limit in EVEN_LENGTH.items() if len(kept) >= count), None)
-    return (limit is not None and statistics.mean(map(len, kept)) >= EVEN_LENGTH_MIN_MEAN
-            and length_spread(texts) <= limit)
+    if limit is None or length_spread(texts) > limit:
+        return False
+    mean = statistics.mean(map(len, kept))
+    return mean >= EVEN_LENGTH_SHORT or (
+        mean >= EVEN_LENGTH_MIN_MEAN and len({t.strip().lower() for t in kept}) >= EVEN_LENGTH_DIFFERENT * len(kept))
 
 
 # Writing habits of modern bots: they agree, hardly ever disagree, and rarely speak of

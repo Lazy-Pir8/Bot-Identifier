@@ -45,9 +45,9 @@ A research study, possibly a paper, on two questions:
 
 ## Start here next time
 
-**State on 2026-12-26:** questions 1 to 26 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
+**State on 2026-12-26:** questions 1 to 28 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
 
-**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Every account banned by BotBouncer counts as a BOT (question 25). The people are random accounts that our own signals recognise as human (question 26), picked with some groups of signals while another group is tested. Run `scripts/sure_humans.py` on the whole month. Next question: 27, a third answer for accounts we are not sure about.
+**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Every account banned by BotBouncer counts as a BOT (question 25). The people are random accounts that our own signals recognise as human (question 26), picked with some groups of signals while another group is tested. Run `scripts/sure_humans.py` on the whole month. The detector now says BOT, SUSPECT, UNSURE or HUMAN (questions 27 and 28). HUMAN needs whole threads. Our own bots (`scripts/own_bots.py`) run as a side project. Question 29 is open: study the accounts that write very short comments first?
 
 **Running:** `sh scripts/read_months.sh` reads October 2025 in pieces, then December, November and September. See `logs/read_months.log`. If it stopped, start it again in the background: it skips finished months, and starts an unfinished one from its beginning. Results: `scripts/conversations.py stream FOLDER`, and `signals.parquet` in the folder of each finished month.
 

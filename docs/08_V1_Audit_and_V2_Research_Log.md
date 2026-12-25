@@ -425,3 +425,28 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Test:** the detector calls 85.4% of banned accounts HUMAN, so that label is no proof today. Of the 25% of random accounts that look most human, the same limit lets in 5.9% of banned accounts.
 - **Next:** pick humans with some groups of signals and test the others, to avoid a circle. Then repeat on the whole of October.
 - **Mistake corrected:** the model told the owner that the 458 people of BotBouncer 2026 were checked by BotBouncer, and that BotBouncer may ban for reasons outside our definition. The first is wrong: they are verified authors. The second was too strong: its stated scope is close to ours.
+
+### Entry 30: 2026-12-26, "not sure" as an answer, and variety as a human sign
+
+- **Decision (owner):** three answers, BOT, HUMAN and not sure (question 27).
+- **Tested:** different messages in different subreddits. 53.4% of banned accounts pass, so it is no proof of a human.
+- **Better:** comments that do not resemble each other, together with answering people: 4.3% of banned, 15.9% of random accounts.
+- **The first look was repeated** with the days until 7 October: BOT for 10.4% of 2,626 banned accounts and 1.6% of 3,981 random ones (8.9% and 1.8% before).
+
+### Entry 31: 2026-12-26, the detector gives three answers
+
+- **Decision (owner):** the middle rule (question 28), built in and checked for loopholes.
+- **Before:** HUMAN meant "no sign of a bot", and 85% of banned accounts got it. **Now:** 3.7% do. 13.7% of random accounts and 151 of 531 people of 2014 are called HUMAN, and none of 117 old bots.
+- **Four loopholes closed,** listed in docs/12, section 9.
+- **BOT side:** 11.4% of 2,727 banned accounts, 1.5% of 4,000 random ones.
+- **Benchmark:** 84 of 96 bots, 0 of 209 people called BOT, the same as before. Nobody is called HUMAN there, because it has no whole threads.
+- **Tests:** 146 pass. Seven checks that expected HUMAN without threads now expect UNSURE. Ten test cases are new.
+- **Corrected:** entry 30 gave 15.9% and 4.3% for the rule on half B. In the detector, with one more condition and more days, it is 12.6% and 3.8%.
+
+### Entry 32: 2026-12-26, our own bots, and what banned accounts look like
+
+- **Idea (owner):** let a language model play Reddit bots locally and study them. It runs next to the normal work. The model declined to post on Reddit.
+- **First try:** three levels, 360 comments. The detector calls 8, 4 and 0 of 8 accounts BOT. Too even comment length betrays all levels, resemblance none.
+- **Surprise:** real banned accounts are different. Half of their comments have 36 characters or less, against 78 for random accounts.
+- **Mistake corrected:** the model first said that the bots knew nothing of the project. They had short project notes in their context.
+- **No change in the detector.**

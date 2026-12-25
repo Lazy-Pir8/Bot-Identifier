@@ -898,6 +898,119 @@ So modern banned bots do reply less than random accounts, only much less clearly
 
 Even one group alone is good enough to clean the random accounts. The final test on checked humans stays outside of this.
 
+### Three answers: BOT, HUMAN, not sure
+
+**Decision (owner, 2026-12-26, question 27):** not every account must be BOT or HUMAN. We start with a large "not sure" group, and shrink it with better signals and weights. HUMAN needs signs of a human. Not in the detector yet.
+
+**The owner's example:** an account that is active in different subreddits and posts different messages is surely human. Tested on 1 to 7 October 2025, 2,626 banned, 3,981 random, 97 checked people (`python scripts/human_rules.py FOLDER`):
+
+| Rule | Banned that pass | Random that pass | Checked people that pass |
+|---|---|---|---|
+| 3+ subreddits, 95%+ different messages | **53.4%** | 72.3% | 89.7% |
+| 10+ subreddits, 95%+ different messages | 25.4% | 28.4% | 54.6% |
+| The first rule, and human words 0.8+ | 18.5% | 35.7% | 58.8% |
+| The first rule, and 40%+ of its answers continue a conversation | 8.0% | 19.2% | 29.9% |
+
+- **Variety alone does not show a human.** Banned accounts write in 8 subreddits (median), random ones in 7. Nearly all their messages are different too (99%).
+- The opposite is still useful: the same message again and again is a sign of a bot.
+- **Best simple rule:** the comments do not resemble each other (under 0.33), and the account answers 20% or more of the people who reply to it. Chosen on half A. On half B 4.3% of banned, 15.9% of random and 18.2% of checked people pass. A looser one (0.36) lets 8.0%, 25.6% and 27.3% pass.
+- All signals together do a little better: 6.0% of banned at 25% of random accounts.
+- One week per account at most. Whole histories may give a clearer picture.
+
+**Decision (owner, 2026-12-26, question 28):** the middle rule, about 4% of banned accounts and 16% of random ones. It is now in the detector (`surely_human` in `src/features/conversation_analyzer.py`):
+
+- HUMAN needs all of these: a score under 0.40, resemblance under 0.33, 5 or more replies received, 20% or more of them answered, and answers to 2 or more different people.
+- Under 0.40 without these signs: **UNSURE**. SUSPECT (leaning to bot) and UNKNOWN (too little data) stay. They are also "not sure".
+- Signs of a person never lower the score of an account that looks like a bot.
+
+**Loopholes that were closed:**
+
+| Loophole | What was done |
+|---|---|
+| Under 10 usable comments, resemblance is 0, which means "not measured" but looked like "very different comments" | Counts as missing. It had let in 2 of 668 random accounts and no banned one |
+| Two bots that answer each other look like people | It must answer 2 or more different accounts. A larger ring can still pass |
+| The browser extension showed low scores in green, like a person | UNSURE is grey |
+| The benchmark counted "not called a bot" as right for people | It now also prints how many people and bots are called HUMAN |
+
+**The detector itself,** 1 to 9 October 2025 (`python scripts/check_labels.py month FILE`), and 2014 (`python scripts/check_labels.py 2014 FOLDER`):
+
+| Group | Accounts | BOT | SUSPECT | UNSURE | HUMAN |
+|---|---|---|---|---|---|
+| Banned, half A | 1,355 | 11.5% | 6.4% | 78.1% | 3.7% |
+| **Banned, half B** | 1,372 | 11.2% | 5.5% | 79.3% | **3.8%** |
+| Random, half A | 2,042 | 1.3% | 1.2% | 82.4% | 14.7% |
+| **Random, half B** | 1,958 | 1.7% | 1.2% | 84.0% | **12.6%** |
+| People of BotBouncer 2026 | 76 | 0 | 0 | 63 of 76 | 13 of 76 |
+| **2014, bots** | 117 | 104 | 3 | 10 | **0** |
+| **2014, people** | 531 | 0 | 1 | 379 | **151 (28%)** |
+
+- The limits were chosen on half A. Half B gives nearly the same.
+- **Without whole threads nobody is called HUMAN.** This is so for the browser extension, the live scan and the benchmark. They can say BOT, SUSPECT or UNSURE.
+- **Circle:** people picked by this rule must not be used to test resemblance or answering.
+
+
+### Old and modern bots, where we stand
+
+| Group | Bots found | People called BOT |
+|---|---|---|
+| Old bots, 2014, with threads | 104 of 117 (89%) | 0 of 531 |
+| Our benchmark, mostly old bots | 84 of 96 (88%) | 0 of 209 |
+| Palmer 2020, 20+ comments | 227 of 315 (72%) | 1 of 109 |
+| **Banned accounts, October 2025** | **310 of 2,727 (11%)** | not known. 1.5% of random accounts |
+
+- Some limits were chosen on the older groups, so new old bots may be found a little less often.
+- We cannot say that good language models are the only reason. A ban does not tell how an account was run. Among 16 missed accounts that were read, some wrote only a few words, some traded upvotes or hid advertising, and some talked normally.
+- We find bots that repeat themselves. We miss bots that vary their text or write very little.
+
+### Our own bots, written by a language model
+
+**Idea (owner, 2026-12-26):** a modern language model such as Claude is one of the hardest bots to catch. Let an instance of it act as a Reddit bot, at different levels and with the purposes real bots have. Then study its comments and history, and improve the detector. It may read real posts and comments and write its answers to a local file. This runs next to the normal work.
+
+**Never posted.** The owner also asked about commenting on real posts. The model declined: real people would be deceived without consent, and it is against the rules of Reddit. In 2024 and 2025 the University of Zurich did this and was widely criticised (docs/11, section 5).
+
+**Design** (`python scripts/own_bots.py`):
+
+- 8 random real accounts, not reported to BotBouncer, with 15 answers each to other people's comments.
+- A bot answers **the same comments**. Subreddit, topic and time are equal, so only the writing differs.
+- Three levels, each written by a fresh instance of Claude Opus 5.6 that was not given the signals of the detector or the real answers: **1.** a simple comment bot, **2.** a bot with an invented person for each account, **3.** the same with hidden advertising for an app that does not exist.
+- Sexual, violent and very personal topics are left out, and political campaigning is forbidden.
+
+**What it can and cannot show:**
+
+- It shows how the writing of one model differs from people. Other bots use other models and other instructions.
+- It cannot show timing, or how other people answer, because we would invent those ourselves.
+- **Warning from BotSim-24:** the detector finds 365 of 426 bots that its authors made with GPT-4o-mini (86%), but 11% of real banned accounts. Made bots can be much easier than real ones. So our bots give ideas and tests, and every new signal must also work on the banned accounts.
+- **Not fully blind:** the instances had short project notes in their starting context, and knew that a bot detector is tested. They report that no signals were in it that they used. The real comments were cut at 150 characters and came without the title of the post.
+
+**First try:** 3 x 8 accounts, 15 comments each (360 comments). Too small for exact numbers.
+
+| Writer | Called BOT | Length spread, median | Under 40 characters | Says I, my or me |
+|---|---|---|---|---|
+| The real accounts, same places | 0 of 8 | 0.79 | 13% of comments | |
+| **1. Simple bot** | **8 of 8** | 0.25 | 0% | 30% |
+| **2. With a person** | **4 of 8** | 0.35 | 2% | 77% |
+| **3. With hidden advertising** | **0 of 8** | 0.49 | 1% | 80% |
+
+- **All three levels write comments of too even length,** hardly ever very short or very long ones. It is what betrays them: AUC 0.97 or more against the real accounts.
+- Resemblance is no help. Our bots score as low as people (0.28 to 0.30, real accounts 0.31), so the first sign of "surely human" does not stop a good model. The second one, answering people, was not tested.
+- Human words work on level 1 only (0.62 against 0.81).
+- All 120 comments per level were written in one go, which may make them more even than those of a real bot.
+
+**Does it hold for real banned accounts?** (`python scripts/own_bots_check.py FOLDER`), 15 or more comments, 1 to 11 October 2025:
+
+| Median | 2,284 banned | 3,238 random | Our bots, 1 / 2 / 3 | AUC, two halves |
+|---|---|---|---|---|
+| Length of a comment | **36** | 78 | 233 / 168 / 159 | 0.31 / 0.29 |
+| Comments under 40 characters | **55%** | 26% | 0 / 0 / 0 | 0.66 / 0.69 |
+| Comments with paragraphs | 0% | 10% | 0 / 0 / 7% | 0.30 / 0.28 |
+| Comments with a question | 8% | 14% | 10 / 10 / 10% | 0.34 / 0.35 |
+| Length spread | 0.78 | 0.90 | 0.25 / 0.35 / 0.49 | 0.38 / 0.37 |
+
+- **Most banned accounts do not write like our bots.** They write very short comments, half as long as those of random accounts. Accounts with even, medium length comments are only 4 to 8% of the banned ones.
+- So the modern bots we miss are mostly not talkative language models. A model can be told to write briefly, so this does not prove that they do not use one.
+- **Writing very short comments is one of the best single signs so far.** It cannot decide alone, since many people write briefly too.
+- **A looser limit for even length was not adopted.** From 0.45 to 0.50 it finds 7.1% of banned accounts, from 6.0%, but also 1.8% of random ones, from 1.1%.
+
 ### The list of what to measure
 
 **Decision (owner, 2026-12-24):** keep this for when more data is available. It should be harder to fake than writing style. To measure, with whole threads:
@@ -1013,3 +1126,5 @@ Question numbers continue from docs/10.
 | 23b | How to use replies? | **Never alone. They raise the score of an account that other signals suspect. Whether it answers and how fast go together, for old bots** (owner, 2026-12-26) |
 | 25 | Which banned accounts count as bots? | **All accounts banned by BotBouncer. We need a fixed set of modern bots to compare with** (owner, 2026-12-26) |
 | 26 | Which accounts are the people? | **Random accounts that our own signals recognise as human, not simply all unreported ones. Accounts that BotBouncer calls human count too. Final test on checked humans and banned bots** (owner, 2026-12-26) |
+| 27 | What to say when we are not sure? | **"Not sure". Start with a large unsure group and shrink it by finding more sure bots and more sure humans** (owner, 2026-12-26) |
+| 28 | How many bots may slip into the sure humans? | **The middle rule: about 4% of banned accounts, 16% of random ones** (owner, 2026-12-26) |

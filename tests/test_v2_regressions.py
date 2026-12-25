@@ -17,7 +17,7 @@ from src.cli import cli
 from src.collectors import local_archive, reddit_collector as rc
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.db import database as db
-from src.features.conversation_analyzer import ReplyHabits, never_answers, reply_support
+from src.features.conversation_analyzer import ReplyHabits, never_answers, reply_support, surely_human
 from src.features.platform_messages import is_platform_message, written_by_the_account
 from src.features.text_forensics import agreeable_and_even, even_length, human_words, is_erased, resemblance, same_comment_everywhere
 from src.features.temporal_analyzer import burst_gradient, score_temporal
@@ -46,12 +46,12 @@ def comment(i, ts, sub="cooking", body=None):
     }
 
 
-def analyze(name, comments, **kwargs):
+def analyze(name, comments, reply_habits=None, **kwargs):
     async def _run():
         await db.init_db()
         return await analyze_user(
             name, bypass_watchlist=True,
-            profile=RedditorProfile(username=name, recent_comments=comments), **kwargs,
+            profile=RedditorProfile(username=name, recent_comments=comments, reply_habits=reply_habits), **kwargs,
         )
     return asyncio.run(_run())
 
@@ -74,7 +74,7 @@ def test_b1_onpage_comment_already_in_history_not_duplicated(comment_id):
     r = analyze("dup_user", history, trigger_comment_body=TEXT[0], trigger_comment_id=comment_id)
     assert r.evidence_items == 6
     assert r.linguistic_detail.resemblance_score == 0.0
-    assert r.label == "HUMAN"
+    assert r.label == "UNSURE"
 
 
 def test_b1_short_history_plus_onpage_comment_is_not_a_bot():
@@ -404,13 +404,13 @@ def test_burst_is_found_deep_in_the_history_but_is_weak_alone():
     quiet = steady(240, 1, sleep_every=16, sleep=8)
     burst = [comment(1000 + i, NOW - 900 * 3600 + i / 2, body=varied(1000 + i)) for i in range(300)]
     result = analyze("old_burst", quiet + burst)
-    assert result.temporal_detail.burst_score == 1.0 and result.label == "HUMAN"
+    assert result.temporal_detail.burst_score == 1.0 and result.label == "UNSURE"
 
 
 def test_bot_like_name_changes_little():
     history = steady(240, 1, sleep_every=16, sleep=8)
     named, plain = analyze("roger_bot", history), analyze("roger_smith", history)
-    assert named.label == plain.label == "HUMAN"
+    assert named.label == plain.label == "UNSURE"
     assert named.bot_score - plain.bot_score <= 0.10
 
 
@@ -430,7 +430,7 @@ def test_resemblance_needs_a_second_sign():
 
 def test_erased_comments_do_not_resemble_each_other():
     erased = analyze("gamma", with_bodies(lambda i: varied(i) if i % 3 == 0 else "[deleted]"))
-    assert erased.linguistic_detail.resemblance_score == 0.0 and erased.label == "HUMAN"
+    assert erased.linguistic_detail.resemblance_score == 0.0 and erased.label == "UNSURE"
     assert resemblance(["[deleted]"] * 50) == 0.0
 
 
@@ -444,6 +444,10 @@ def fresh(i, words):
     return " ".join("".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(3, 7))) for _ in range(words))
 
 
+def test_even_length_finds_short_comments_that_all_differ():
+    assert even_length([fresh(i, 5) for i in range(30)])     # until 2026-12-26 this was ignored (docs/15)
+
+
 def test_even_length_finds_bots_that_never_repeat_themselves():
     result = analyze("delta", with_bodies(lambda i: fresh(i, 20)))
     assert result.linguistic_detail.resemblance_score == 0.0 and result.label == "BOT"
@@ -451,7 +455,8 @@ def test_even_length_finds_bots_that_never_repeat_themselves():
 
 @pytest.mark.parametrize("make,count", [
     (lambda i: fresh(i, 4 + i * 7 % 40), 30),  # short and long
-    (lambda i: fresh(i, 5), 30),               # all short
+    (lambda i: fresh(i, 2), 30),               # one or two words
+    (lambda i: "I am interested" + "!" * (i % 3), 30),  # the same short text
     (lambda i: fresh(i, 20), 9),               # too few to tell
 ])
 def test_people_do_not_get_even_length(make, count):
@@ -474,7 +479,7 @@ def test_agreeable_impersonal_and_fairly_even_is_a_bot():
     lambda i: ("Exactly, " if i % 5 == 0 else "") + fresh(i, 2 + (i * 7 % 10) ** 2),  # agrees, but short and long
 ])
 def test_agreeing_alone_is_not_enough(make):
-    assert analyze("zeta", with_bodies(make)).label == "HUMAN"
+    assert analyze("zeta", with_bodies(make)).label == "UNSURE"
 
 
 # ── The same comment everywhere (docs/12, section 3) ─────────────────────────
@@ -494,7 +499,7 @@ def test_erased_comments_are_not_the_same_comment(body):
     result = analyze("eraser", days_of(body))
     assert result.label == "UNKNOWN"  # nothing is left to judge
     left = days_of(body) + [comment(100 + i, NOW - i * 90000, body=varied(i)) for i in range(12)]
-    assert analyze("eraser_two", left).label == "HUMAN"
+    assert analyze("eraser_two", left).label == "UNSURE"
 
 
 @pytest.mark.parametrize("comments", [
@@ -574,7 +579,7 @@ def test_game_messages_are_not_written_by_the_player():
     # only game messages: nothing to judge
     assert analyze("player_one", threads(mission)).label == "UNKNOWN"
     # an ordinary person who also plays
-    assert analyze("player_two", threads(mission) + [comment(500 + i, NOW - i * 70000, body=varied(i)) for i in range(15)]).label == "HUMAN"
+    assert analyze("player_two", threads(mission) + [comment(500 + i, NOW - i * 70000, body=varied(i)) for i in range(15)]).label == "UNSURE"
 
 
 def test_unknown_game_is_recognised_from_the_rest_of_the_history():
@@ -611,3 +616,50 @@ def test_long_texts_full_of_brackets_are_fast():
         human_words([text])
         is_erased(text)
     assert time.perf_counter() - start < 1
+
+
+GOOD = dict(replies_received=10, replies_answered=4, answers=10, answers_within_30_seconds=0, people_answered=4)
+
+
+@pytest.mark.parametrize("change, resemblance, expected", [
+    ({}, 0.30, True),
+    ({}, 0.0, False),                          # not measured is not a sign of a person
+    ({}, 0.33, False),
+    ({"replies_received": 4}, 0.30, False),    # too few replies to know
+    ({"replies_answered": 1}, 0.30, False),
+    ({"people_answered": 1}, 0.30, False),     # two bots talking to each other
+])
+def test_human_needs_every_sign(change, resemblance, expected):
+    assert surely_human(ReplyHabits(**{**GOOD, **change}), resemblance)[0] is expected
+    assert surely_human(None, resemblance)[0] is False
+
+
+def _own_words(count):
+    rng = random.Random(4)
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    return [comment(i, NOW - i * 70000, sub=f"sub{i % 6}",
+                    body=" ".join("".join(rng.choices(letters, k=rng.randint(2, 9))) for _ in range(rng.choice([2, 3, 5, 12, 40, 60])))) for i in range(count)]
+
+
+def test_three_answers():
+    own = _own_words(30)
+    assert analyze("no_threads", own).label == "UNSURE"
+    person = analyze("talks", own, reply_habits=ReplyHabits(**GOOD))
+    assert person.label == "HUMAN" and any("Talks Like a Person" in r for r in person.specific_reasons)
+    ignores = analyze("ignores", own, reply_habits=ReplyHabits(**{**GOOD, "replies_answered": 0, "people_answered": 0}))
+    assert ignores.label == "UNSURE" and any("Not called human" in r for r in ignores.specific_reasons)
+    assert analyze("too_few", _own_words(8), reply_habits=ReplyHabits(**GOOD)).label == "UNSURE"
+
+
+def test_signs_of_a_person_never_clear_a_bot():
+    same = [comment(i, NOW - i * 70000, body="Join our server today and win a prize for free") for i in range(30)]
+    assert analyze("same_text", same, reply_habits=ReplyHabits(**GOOD)).label == "BOT"
+
+
+def test_not_sure_is_never_shown_as_human():
+    assert server._score_to_color(0.05, "UNSURE") == server.UNKNOWN_COLOR != server._score_to_color(0.05, "HUMAN")
+
+
+def test_metrics_count_firm_human_answers():
+    m = compute_metrics([("HUMAN", "HUMAN"), ("HUMAN", "UNSURE"), ("BOT", "HUMAN"), ("BOT", "UNSURE"), ("BOT", "BOT")], False)
+    assert (m["people_called_human"], m["bots_called_human"], m["unsure"], m["tp"], m["fp"]) == (1, 1, 2, 1, 0)

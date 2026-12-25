@@ -6,7 +6,7 @@ Combines all four layer scores into a final bot probability:
   Score_bot = w1*S_meta + w2*S_temporal + w3*S_linguistic + w4*S_network
 
 Also:
-  - Applies the label (HUMAN / SUSPECT / BOT) based on thresholds
+  - Applies the label: BOT / SUSPECT by score, HUMAN only with signs of a person, UNSURE otherwise
   - Persists results to the database
   - Handles the case where comment history is fully hidden (weight redistribution)
   - Returns UNKNOWN instead of a verdict when there is too little to go on
@@ -21,7 +21,7 @@ from config.settings import settings
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.features.metadata_extractor import score_metadata, MetaScoreDetail
 from src.features.temporal_analyzer import score_temporal, TemporalScoreDetail
-from src.features.conversation_analyzer import never_answers, reply_support
+from src.features.conversation_analyzer import never_answers, reply_support, surely_human
 from src.features.platform_messages import written_by_the_account
 from src.features.text_forensics import (
     LinguisticScoreDetail,
@@ -40,7 +40,7 @@ from src.db import database as db
 class BotAnalysisResult:
     username: str
     bot_score: float           # [0.0, 1.0]
-    label: str                 # HUMAN / SUSPECT / BOT / UNKNOWN
+    label: str                 # BOT / SUSPECT / UNSURE / HUMAN / UNKNOWN
     score_meta: float
     score_temporal: float
     score_linguistic: float
@@ -113,7 +113,7 @@ def _build_score_explanation(
             ("Network & Coordination Graph", contrib_net, network_detail.final_score),
         ]
         candidates.sort(key=lambda x: x[1], reverse=True)
-        if label == "HUMAN":
+        if label in ("HUMAN", "UNSURE"):
             primary_factor = "No strong automation signals"
         else:
             primary_factor = candidates[0][0]
@@ -244,11 +244,13 @@ def _build_score_explanation(
             verdict_summary = f"Automated Bot Score ({round(bot_score * 100)}%): Primary driver is {primary_factor.lower()} with distinct non-human behavioral anomalies."
     elif label == "SUSPECT":
         verdict_summary = f"Suspicious Activity ({round(bot_score * 100)}%): Some automation signals were found, but not enough to call it a bot. Strongest signal: {primary_factor.lower()}."
+    elif label == "UNSURE":
+        verdict_summary = f"Not sure ({round(bot_score * 100)}% bot score): No strong sign of a bot, but not enough signs of a person either."
     else:
         if evidence_tier == "TIER_2_COMMUNITY_WATCHLIST":
             verdict_summary = "Verified Authentic Account: Confirmed genuine human user in audited benchmark records."
         else:
-            verdict_summary = f"Likely Human ({round(bot_score * 100)}%): No strong automation signals in the history we could see."
+            verdict_summary = f"Human ({round(bot_score * 100)}% bot score): It talks like a person, and no strong automation signals were found."
 
     return verdict_summary, primary_factor, specific_reasons
 
@@ -267,13 +269,14 @@ def second_signs(temporal: TemporalScoreDetail, linguistic: LinguisticScoreDetai
     return [name for name, found in signs.items() if found]
 
 
-def _apply_label(score: float) -> str:
+def _apply_label(score: float, human: bool = False) -> str:
+    """No sign of a bot is not a sign of a person. HUMAN needs its own evidence."""
     if score >= settings.BOT_THRESHOLD:
         return "BOT"
     elif score >= settings.SUSPECT_THRESHOLD:
         return "SUSPECT"
     else:
-        return "HUMAN"
+        return "HUMAN" if human else "UNSURE"
 
 
 def compute_dynamic_weights(
@@ -672,7 +675,10 @@ async def analyze_user(
         custom_notes.append(why)
 
     bot_score = round(min(max(bot_score, 0.0), 1.0), 4)
-    label = _apply_label(bot_score)
+    human, seen = surely_human(profile.reply_habits, linguistic_detail.resemblance)
+    label = _apply_label(bot_score, human)
+    if label in ("HUMAN", "UNSURE"):
+        custom_notes.append(seen if human else f"Not called human: {seen}.")
 
     too_little = (
         left_to_judge < settings.MIN_EVIDENCE_ITEMS and evidence_tier != "TIER_1_DETERMINISTIC"

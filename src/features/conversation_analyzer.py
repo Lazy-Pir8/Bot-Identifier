@@ -48,6 +48,7 @@ class ReplyHabits:
     replies_answered: int = 0
     answers: int = 0                    # comments that answer another person, where we know when that person wrote
     answers_within_30_seconds: int = 0
+    people_answered: int = 0            # different accounts among those whose replies it answered
 
 
 def reply_support(habits: ReplyHabits | None, score: float) -> tuple[float, str]:
@@ -63,3 +64,28 @@ def reply_support(habits: ReplyHabits | None, score: float) -> tuple[float, str]
     if ignores:
         return 0.25, f"Ignores Replies: Answered {habits.replies_answered} of the {habits.replies_received} replies it got."
     return 0.0, ""
+
+
+# Surely a person (docs/12, section 9, question 28). Both signs are needed: the comments do not
+# resemble each other, and the account answers people who reply to it. Anything that was not
+# measured counts as missing, never as a sign of a person.
+HUMAN_RESEMBLANCE = 0.33       # below this. 0 means too few comments to measure
+HUMAN_REPLIES_LEAST = 5
+HUMAN_ANSWERED_SHARE = 0.2
+HUMAN_PEOPLE_LEAST = 2         # so that two bots talking to each other do not pass
+
+
+def surely_human(habits: ReplyHabits | None, resemblance: float) -> tuple[bool, str]:
+    """(is it, what we saw or what is missing)"""
+    if habits is None:
+        return False, "Whole threads were not available, so we cannot see whether it answers people"
+    if resemblance <= 0:
+        return False, "Too few comments to compare them with each other"
+    if habits.replies_received < HUMAN_REPLIES_LEAST:
+        return False, "Too few people replied to it to see whether it answers"
+    if resemblance >= HUMAN_RESEMBLANCE:
+        return False, "Its comments are not different enough from each other"
+    if habits.replies_answered < HUMAN_ANSWERED_SHARE * habits.replies_received or habits.people_answered < HUMAN_PEOPLE_LEAST:
+        return False, "It answers few of the people who reply to it"
+    return True, (f"Talks Like a Person: Its comments differ from each other, and it answered "
+                  f"{habits.replies_answered} of the {habits.replies_received} replies it got.")

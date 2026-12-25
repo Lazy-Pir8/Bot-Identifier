@@ -115,7 +115,7 @@ async def _analysis_worker() -> None:
                     panel_content += f"\n[dim]{result.verdict_summary}[/dim]"
 
                 border = "dim" if result.label == "UNKNOWN" else "red" if result.label == "BOT" else (
-                    "yellow" if result.label == "SUSPECT" else "green"
+                    "yellow" if result.label == "SUSPECT" else "green" if result.label == "HUMAN" else "dim"
                 )
                 console.print(
                     Panel(
@@ -235,6 +235,7 @@ async def run_monitor() -> None:
                 f"Users analyzed: {analyzed_count}\n"
                 f"Total BOTs in DB: {stats.get('bot', 0)}\n"
                 f"Total SUSPECTS:   {stats.get('suspect', 0)}\n"
+                f"Total NOT SURE:   {stats.get('unsure', 0)}\n"
                 f"Total HUMANS:     {stats.get('human', 0)}\n"
                 f"Total UNKNOWN:    {stats.get('unknown', 0)}",
                 border_style="cyan",

@@ -64,7 +64,8 @@ def features(own: list[tuple], parents: dict, replies: dict) -> dict:
         ids = {r[0] for r in got}
         out["answers that continue a conversation"] = sum(o[3][3:] in ids for o, _ in pairs) / len(pairs)
     fast = [max(o[2] - parents[o[3][3:]][2], 1) for o in own if o[3][3:] in parents and parents[o[3][3:]][0] != me]
-    out["counts"] = ReplyHabits(len(got), sum(r[0] in answered for r in got), len(fast), sum(d <= 30 for d in fast))
+    out["counts"] = ReplyHabits(len(got), sum(r[0] in answered for r in got), len(fast), sum(d <= 30 for d in fast),
+                                len({r[1] for r in got if r[0] in answered} - {"[deleted]"}))
     out["answers itself"] = sum(o[3][3:] in {x[0] for x in own} for o in own) / len(own)
     gaps = sorted(o[2] for o in own)
     gaps = [b - a for a, b in zip(gaps, gaps[1:])]

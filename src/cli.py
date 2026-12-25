@@ -170,7 +170,7 @@ def scan(username: str, json_out: bool, no_watchlist: bool):
 @cli.command("list-bots")
 @click.option("--limit", "-n", default=30, help="Number of results to show")
 @click.option("--label", "-l", default=None,
-              type=click.Choice(["BOT", "SUSPECT", "HUMAN", "UNKNOWN"], case_sensitive=False),
+              type=click.Choice(["BOT", "SUSPECT", "UNSURE", "HUMAN", "UNKNOWN"], case_sensitive=False),
               help="Filter by label")
 def list_bots(limit: int, label: str | None):
     """List analyzed accounts. Without --label: BOTs and SUSPECTs."""
@@ -227,7 +227,8 @@ def stats():
         f"[bold]Database Statistics[/bold]\n\n"
         f"[red]BOTs identified:     {s.get('bot', 0)}[/red]\n"
         f"[yellow]SUSPECTs:           {s.get('suspect', 0)}[/yellow]\n"
-        f"[green]HUMANs cleared:     {s.get('human', 0)}[/green]\n"
+        f"[dim]Not sure:           {s.get('unsure', 0)}[/dim]\n"
+        f"[green]HUMANs:             {s.get('human', 0)}[/green]\n"
         f"[dim]Unknown (new):      {s.get('unknown', 0)}[/dim]\n"
         f"\n"
         f"Total comments captured: {s.get('total_comments', 0):,}\n"
