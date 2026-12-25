@@ -1,0 +1,34 @@
+piece 1386: 81,176 comments, up to 2025-10-31 23:59, kept 1386 (662 labelled), 37.8 GB, 228 min
+finished the whole month
+41060 accounts to analyse
+3000 done, 1 min
+6000 done, 1 min
+9000 done, 2 min
+12000 done, 3 min
+15000 done, 3 min
+18000 done, 4 min
+21000 done, 5 min
+24000 done, 5 min
+27000 done, 6 min
+30000 done, 7 min
+33000 done, 7 min
+36000 done, 8 min
+39000 done, 9 min
+41060 done, 9 min
+BotBouncer 2026, BOT         {'UNSURE': 98, 'BOT': 19, 'HUMAN': 6, 'SUSPECT': 2}
+BotBouncer 2026, HUMAN       {'UNSURE': 247, 'HUMAN': 35, 'SUSPECT': 3, 'BOT': 1}
+BotBouncer list, banned      {'UNSURE': 10530, 'BOT': 6988, 'SUSPECT': 1470, 'HUMAN': 395, 'UNKNOWN': 25}
+BotBouncer list, declined    {'BOT': 3, 'SUSPECT': 2, 'UNSURE': 16}
+BotBouncer list, no outcome  {'BOT': 1, 'UNSURE': 2}
+BotBouncer list, organic     {'UNSURE': 61, 'HUMAN': 5, 'SUSPECT': 1, 'BOT': 3}
+BotBouncer list, pending     {'UNSURE': 2933, 'BOT': 1478, 'HUMAN': 93, 'SUSPECT': 291}
+BotBouncer list, pending/h   {'UNSURE': 170, 'BOT': 43, 'HUMAN': 15, 'SUSPECT': 9}
+BotBouncer list, purged      {'BOT': 6, 'UNSURE': 16, 'HUMAN': 2}
+BotBouncer list, retired     {'UNSURE': 1}
+BotBouncer list, service     {'BOT': 3}
+BotSim-24, BOT               {'UNSURE': 7}
+BotSim-24, HUMAN             {'UNSURE': 953, 'HUMAN': 63, 'BOT': 24, 'SUSPECT': 1}
+Palmer 2020, BOT             {'UNSURE': 1, 'BOT': 10}
+Palmer 2020, HUMAN           {'HUMAN': 2, 'UNSURE': 25, 'BOT': 1}
+random                       {'UNSURE': 12814, 'HUMAN': 1557, 'BOT': 350, 'SUSPECT': 256, 'UNKNOWN': 23}
+comments of other random accounts deleted

@@ -950,6 +950,61 @@ Even one group alone is good enough to clean the random accounts. The final test
 - **Circle:** people picked by this rule must not be used to test resemblance or answering.
 
 
+### All of October 2025
+
+The first whole month: 37.8 GB read in 1,386 pieces in 228 minutes, then 41,060 accounts with 10 or more comments analysed in 9 minutes. The output of every script is in [results/2025-10](results/2025-10). The detector is the one with the learned model (docs/17).
+
+| Group | Accounts | BOT | SUSPECT | UNSURE | HUMAN | UNKNOWN |
+|---|---|---|---|---|---|---|
+| **Banned, all** | 19,408 | 36.0% | 7.6% | 54.3% | 2.0% | 0.1% |
+| Random, all | 15,000 | 2.3% | 1.7% | 85.4% | 10.4% | 0.2% |
+| **Banned, not in the data of the learned model** | 8,786 | **30.6%** | 5.5% | 60.9% | 2.6% | 0.3% |
+| **Random, not in that data** | 6,642 | **2.4%** | 1.1% | 81.7% | 14.4% | 0.3% |
+| People of BotBouncer 2026 | 286 | 1 account | 3 | 247 | 35 | 0 |
+| Reported, found to be organic | 70 | 3 accounts | 1 | 61 | 5 | 0 |
+
+- **Use the rows "not in the data".** The rows "all" contain accounts the model was trained on. The accounts outside have fewer comments, or reached 15 comments only later in the month.
+- **It is still the same month**, and rules were chosen while looking at October. The fair test is December.
+- **The large "not sure" group is the work ahead:** 61% of the banned accounts outside the data.
+
+**Which signals separate banned from random accounts** (19,383 and 14,977 with a verdict), AUC on two halves:
+
+| Signal | AUC | Banned, median | Random, median |
+|---|---|---|---|
+| Answers that continue a conversation | 0.30 / 0.30 | 9% | 29% |
+| Resemblance of comments | 0.70 / 0.70 | 0.44 | 0.37 |
+| Answers those who reply to it | 0.31 / 0.31 | 8% | 28% |
+| Human words | 0.33 / 0.33 | 0.66 | 0.79 |
+| Next comment within 60 seconds | 0.66 / 0.66 | 10% | 3% |
+| Replies received per comment | 0.34 / 0.34 | 0.26 | 0.41 |
+| Length spread | 0.35 / 0.35 | 0.73 | 0.90 |
+
+Both halves agree to within 0.01, so a month is enough data for single signals. **With whole histories, conversations separate better than in the first look** (0.35 then, 0.30 now).
+
+**All signals together,** fitted on half A and tested on half B. Found when 1%, 2% and 5% of random accounts are flagged:
+
+| Signals used | AUC | 1% | 2% | 5% |
+|---|---|---|---|---|
+| **All** | **0.84** (0.79 in the first look) | 20% | 30% | 47% |
+| Conversations only | 0.81 | 12% | 21% | 37% |
+| Text only | 0.78 | 13% | 20% | 34% |
+| Times only | 0.65 | 9% | 15% | 27% |
+
+This is a simple regression without the 46 habits. **The learned model does not use conversations yet,** and they are the best group here. Joining the two is the most promising next step.
+
+**Who is surely human?** Keeping the quarter of random accounts that looks most human lets in 4.8% of banned accounts (all signals), 5.0% (conversations only) or 7.6% (text only). Simple rules, chosen on half A and shown on half B:
+
+| Rule | Banned | Random | Checked people |
+|---|---|---|---|
+| Resemblance under 0.33, answers 40% of those who reply | 1.0% | 5.8% | 4.1% |
+| 2 or more subreddits, resemblance under 0.33, 20% of answers continue a conversation | 2.3% | 10.9% | 9.1% |
+| Human words 0.6, resemblance under 0.36, 20% continue | 4.2% | 17.7% | 20.8% |
+| Human words 0.6, resemblance under 0.40, 20% continue | 7.8% | 28.6% | 41.6% |
+
+All four also need 95% different messages. The last one would call many more people HUMAN, and is a choice for the owner. Nothing was changed in the detector.
+
+**A trap found on the way.** After a month is analysed, the comments of most random accounts are deleted. Those with a verdict stay, but only one in five of the "not sure" ones, so the comments left are not a fair sample. `human_rules.py` now uses only the fair one in five (2,953 random accounts). `month_signals.py` now writes the 46 habits and the verdict of the learned model to `habits.parquet` before anything is deleted. Without that, the model could not have been trained again on later months. Older lab scripts still expect a month that is being read, and do not run on a finished one.
+
 ### Old and modern bots, where we stand
 
 | Group | Bots found | People called BOT |

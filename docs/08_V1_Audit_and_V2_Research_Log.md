@@ -474,3 +474,14 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Unfairness repaired:** two rules judged people who write other languages by English words.
 - **Mistake repaired:** busy people were flagged too often, so they have a stricter limit.
 - **Tests:** 160 pass. The benchmark is unchanged.
+
+### Entry 35: 2026-12-26, October complete, and a pause
+
+- **October 2025 is read and analysed:** 41,060 accounts. Tables in docs/12, section 9, "All of October 2025". Raw output in `docs/results/2025-10`.
+- **Accounts the learned model never had:** 30.6% of 8,786 banned ones are called BOT, and 2.4% of 6,642 random ones.
+- **Conversations are the best group of signals** (AUC 0.81 alone), and the learned model does not use them yet.
+- **Fault found and repaired:** a finished month kept too little to train the model again. `month_signals.py` now saves the habits first. Checked on 567 accounts: every score is the same as before the change.
+- **Fault found and repaired:** `human_rules.py` could not read a finished month.
+- **No change in the detector.** 160 tests pass, benchmark 84 of 96 and 0 of 209.
+- **Download stopped on the owner's request** after 5 pieces of December. That month starts again from its beginning.
+- **Question 30 is postponed** by the owner. Ask it again at the next start.

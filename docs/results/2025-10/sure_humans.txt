@@ -1,0 +1,26 @@
+1. Share that the detector calls HUMAN
+   banned          2.0% of 19383;  with 30+ comments: 1.0% of 9194
+   random          10.4% of 14977;  with 30+ comments: 4.7% of 6609
+   checked people  11.2% of 356;  with 30+ comments: 7.5% of 280
+
+2 and 3. Share of each group kept among the accounts that look most human (half B)
+   all signals: 9675 banned, 7434 random, 197 checked people, AUC 0.84
+      keep 10% of random:   1.8% of banned slip in,   3.6% of checked people kept
+      keep 25% of random:   4.8% of banned slip in,  15.7% of checked people kept
+      keep 50% of random:  11.0% of banned slip in,  46.7% of checked people kept
+   all signals, 30+ comments: 4625 banned, 3256 random, 146 checked people, AUC 0.84
+      keep 10% of random:   1.6% of banned slip in,   3.4% of checked people kept
+      keep 25% of random:   4.5% of banned slip in,  15.1% of checked people kept
+      keep 50% of random:  10.7% of banned slip in,  43.8% of checked people kept
+   text only: 9675 banned, 7434 random, 197 checked people, AUC 0.78
+      keep 10% of random:   2.6% of banned slip in,  12.2% of checked people kept
+      keep 25% of random:   7.6% of banned slip in,  36.5% of checked people kept
+      keep 50% of random:  16.5% of banned slip in,  63.5% of checked people kept
+   times only: 9675 banned, 7434 random, 197 checked people, AUC 0.65
+      keep 10% of random:   3.5% of banned slip in,   2.5% of checked people kept
+      keep 25% of random:  15.0% of banned slip in,  14.7% of checked people kept
+      keep 50% of random:  34.7% of banned slip in,  36.0% of checked people kept
+   conversations only: 9675 banned, 7434 random, 197 checked people, AUC 0.81
+      keep 10% of random:   1.9% of banned slip in,   3.0% of checked people kept
+      keep 25% of random:   5.0% of banned slip in,  15.7% of checked people kept
+      keep 50% of random:  11.9% of banned slip in,  50.3% of checked people kept

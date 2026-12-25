@@ -25,8 +25,15 @@ def main(folder: Path) -> None:
     file = next(f for f in (folder / "signals.parquet", folder / "look.parquet") if f.exists())
     t = duckdb.execute("""SELECT * FROM read_parquet(?) WHERE label <> 'UNKNOWN' AND "group" IN (SELECT unnest(?))""",
                           [str(file), [BANNED, RANDOM, *PEOPLE]]).fetchnumpy()
-    authors = list(t["author"])
     own = [str(f) for f in sorted(folder.glob("own_*.parquet"))][:-1]
+    if (folder / "own_kept.parquet").exists():
+        # A finished month: of the random accounts, all with a verdict but only one in five of the others still
+        # have their comments. The one in five is a fair sample of all of them, so only that is used.
+        own = [str(folder / "own_kept.parquet")]
+        fair = {a for a, in duckdb.execute("SELECT DISTINCT author FROM read_parquet(?) WHERE hash(author || 'y') % 5 = 0", [own]).fetchall()}
+        stay = np.array([g != RANDOM or a in fair for a, g in zip(t["author"], t["group"])])
+        t = {c: v[stay] for c, v in t.items()}
+    authors = list(t["author"])
     different, seen = {}, {}
     for a, body in duckdb.execute("SELECT author, left(body, 400) FROM (SELECT DISTINCT ON (id) * FROM read_parquet(?) WHERE author IN (SELECT unnest(?)))",
                                   [own, authors]).fetchall():

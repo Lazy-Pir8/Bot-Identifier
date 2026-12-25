@@ -47,11 +47,20 @@ A research study, possibly a paper, on two questions:
 
 ## Start here next time
 
-**State on 2026-12-26:** questions 1 to 29 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
+**State on 2026-12-26, evening:** paused by the owner. Nothing is half done and everything is pushed. Questions 1 to 29 are answered. October 2025 is complete and analysed (docs/12, section 9, "All of October 2025"). The learned model is in the detector (docs/17).
 
-**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Every account banned by BotBouncer counts as a BOT (question 25). The people are random accounts that our own signals recognise as human (question 26), picked with some groups of signals while another group is tested. Run `scripts/sure_humans.py` on the whole month. The detector now says BOT, SUSPECT, UNSURE or HUMAN (questions 27 and 28). HUMAN needs whole threads. The bot lab is done in its first form ([docs/15](15_Bot_Lab.md)): 104 accounts written by Claude and Gemini. Question 29 is answered: banned accounts with short comments were studied, and a learned model is in the detector ([docs/17](17_Learned_Model.md)). **Next:** test it unchanged on another month, then train again on all months. Question 30 is open: may the detector count *where* an account writes, such as the naming subreddits?
+**When the owner is back, in this order:**
 
-**Running:** `sh scripts/read_months.sh` reads October 2025 in pieces, then December, November and September. See `logs/read_months.log`. If it stopped, start it again in the background: it skips finished months, and starts an unfinished one from its beginning. Results: `scripts/conversations.py stream FOLDER`, and `signals.parquet` in the folder of each finished month.
+1. **Start the download again, in the background:** `sh scripts/read_months.sh`. It skips October and reads December, then November, then September. About 4 hours a month, 38 GB of traffic, 0.5 GB kept. Laptop plugged in, lid open, 2 GB or more free (3.0 GB at the pause). Progress: `tail logs/read_months.log`. A month that is cut off starts again from its beginning.
+2. **Check that all is well:** the commands under "Setup" below. Expected: 160 tests pass, benchmark 84 of 96 bots and 0 of 209 people.
+3. **Ask question 30:** may the detector count *where* an account writes, such as the naming subreddits? The model's advice: only as support, never enough alone, because real people like those subreddits too, and BotBouncer works only in some subreddits.
+4. **While December is read:** give the learned model the conversation signals as well. They are the best group (AUC 0.81) and it does not use them. Train on half A, test on half B. Take the conversation signals from `stream_2025-10/signals.parquet` and the habits from `bot_lab/habits.parquet`.
+5. **Before that new model goes in, and when December is complete:** test the model **as it is now** (commit `2ef5af3`) on December. `stream_2025-12/habits.parquet` has the columns "model bot" and "model suspect", and `signals.parquet` the final labels. Leave out accounts that are in `bot_lab/habits.parquet`. Do not change `data/learned_model.json` or a rule while December is read, or the test is no longer fair: keep a new model in another file.
+6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`. Then `scripts/platform_messages.py`, which changes a file the detector reads, so only after the December test. It has not been run on the whole of October either.
+7. **Then:** train again on all months. More own bots from other models, above all with very short comments (0 of 4 found). Groups of accounts working together, starting from the naming accounts of r/BossFights. The rule "never answers anyone" for other languages. People who write only emojis are flagged too often (12.9% of 70).
+8. **Later:** the owner's label check (docs/14), and the dead internet measurement.
+
+**Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts in the changes. "users" and "00468" are harmless. Working files of 2026-12-26 are in `data/external/work_2026-12-26`.
 
 **Reminder, for later (owner):** a long run over much more data, either on bigger storage or with download, analyse, delete. Then fix the signals and the weights with it.
 
@@ -76,7 +85,7 @@ A research study, possibly a paper, on two questions:
 
 ## Known open problems
 
-- **The detector misses most modern bots.** On banned accounts it never saw it finds 32.1%, while it flags 2.9% of random accounts (first look: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **The detector misses most modern bots.** On banned accounts it never saw it finds 31% to 32%, while it flags 2.4% to 2.9% of random accounts (first look: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
 - **Language models that play a person well are not caught:** the rules find 3 of 56 such Claude bots. The learned model finds about half of the kinds it never saw (docs/17, section 5), but none of 4 with very short comments.
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.

@@ -1,6 +1,8 @@
 """
 Every signal of every account in a month read by stream_month.py: the detector's verdict and
 all its measurements, plus the conversation habits. One row per account, in signals.parquet.
+The 46 habits of the learned model, and its verdict, go to habits.parquet: they are needed to test the
+model on this month and to train it again, and cannot be measured once the comments are deleted.
 
 Then the comments of most random accounts are deleted, to make room for the next month.
 Kept: labelled accounts, accounts called BOT, SUSPECT or HUMAN, and one in five of the others.
@@ -26,7 +28,9 @@ import conversations
 from src.benchmark import isolated_database
 from src.collectors.reddit_collector import RedditorProfile, clean_username
 from src.db import database as db
+from src.features.habits import habits as measure
 from src.models.bot_classifier import analyze_user
+from src.models.learned import learned_score
 
 RANDOM_MOST = 15000     # random accounts analysed per month
 NEWEST = 1000           # comments per account
@@ -45,7 +49,9 @@ async def _chunk(items) -> list[dict]:
             counts = habits.pop("counts", None)
             r = await analyze_user(name, bypass_watchlist=True, profile=RedditorProfile(
                 username=name, recent_comments=comments, archive_source="given history", history_recovered_via_osint=True, reply_habits=counts))
-            out.append({"author": name, "label": r.label, "score": r.bot_score, **_numbers("text", r.linguistic_detail),
+            m = learned_score(comments)
+            out.append({"author": name, "habits": {"model score": m.score, "model bot": float(m.bot), "model suspect": float(m.suspect),
+                                                   **measure(comments)} if m.measured else {}, "label": r.label, "score": r.bot_score, **_numbers("text", r.linguistic_detail),
                         **_numbers("time", r.temporal_detail), **{f"talk: {k}": float(v) for k, v in habits.items()}})
     return out
 
@@ -94,11 +100,10 @@ def main(folder: Path, least: int, look: bool = False) -> None:
             print(f"{len(rows)} done, {(time.time() - started) / 60:.0f} min", flush=True)
     for r in rows:
         r["group"] = sets.get(r["author"], "random")
-    columns = list(dict.fromkeys(k for r in rows for k in r))
-    text = {"author", "label", "group"}
-    con.execute("CREATE TABLE signals (" + ", ".join(f'"{c}" {"VARCHAR" if c in text else "DOUBLE"}' for c in columns) + ")")
-    con.executemany(f"INSERT INTO signals VALUES ({', '.join('?' * len(columns))})", [[r.get(c) for c in columns] for r in rows])
-    con.execute(f"COPY signals TO '{folder}/{'look' if look else 'signals'}.parquet' (FORMAT parquet, COMPRESSION zstd)")
+    measured = [{"author": r["author"], "group": r["group"], "label": r["label"], **h} for r in rows if (h := r.pop("habits"))]
+    name = "look" if look else "signals"
+    _save(con, "habits", measured, folder / ("look_habits.parquet" if look else "habits.parquet"))
+    _save(con, "signals", rows, folder / f"{name}.parquet")      # last: read_months.sh takes it as the sign that the month is done
     for g in sorted({r["group"] for r in rows}):
         print(f"{g:28s}", dict(Counter(r["label"] for r in rows if r["group"] == g)))
 
@@ -119,6 +124,14 @@ def main(folder: Path, least: int, look: bool = False) -> None:
     for f in old:
         f.unlink()
     print("comments of other random accounts deleted", flush=True)
+
+
+def _save(con, table: str, rows: list[dict], file: Path) -> None:
+    columns = list(dict.fromkeys(k for r in rows for k in r))
+    text = {"author", "label", "group"}
+    con.execute(f"CREATE TABLE {table} (" + ", ".join(f'"{c}" {"VARCHAR" if c in text else "DOUBLE"}' for c in columns) + ")")
+    con.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' * len(columns))})", [[r.get(c) for c in columns] for r in rows])
+    con.execute(f"COPY {table} TO '{file}' (FORMAT parquet, COMPRESSION zstd)")
 
 
 def conversations_labels() -> dict:
