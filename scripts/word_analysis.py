@@ -101,7 +101,7 @@ def score(groups: dict) -> None:
                         and tf.writing_habits(t)[1] <= tf.AGREEABLE_MAX_SELF)
     rules = {"even length": tf.even_length,
              "resemblance": lambda t: tf.resemblance(t) >= 0.65,
-             "agreeing": lambda t: len(t) >= tf.AGREEABLE_MIN_COMMENTS and sum(map(len, t)) / len(t) >= tf.EVEN_LENGTH_MIN_MEAN
+             "agreeing": lambda t: len(t) >= tf.AGREEABLE_MIN_COMMENTS and sum(map(len, t)) / len(t) >= tf.EVEN_LENGTH_SHORT
              and not tf.even_length(t) and looser(t)}
     for name, rule in rules.items():
         hits = {g: values[g][[rule(t) for t in members]] for g, members in groups.items()}

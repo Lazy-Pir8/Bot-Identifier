@@ -126,8 +126,15 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E52 | Three answers of the detector | HUMAN: 3.7% of 2,727 banned, 13.7% of 4,000 random (1 to 9 October 2025). 2014: 0 of 117 bots, 151 of 531 people | `python scripts/check_labels.py month FILE`, `python scripts/check_labels.py 2014 FOLDER` |
 | E53 | Our own bots, Claude Opus 5.6, first try | BOT: 8, 4 and 0 of 8 accounts at three levels. Length spread separates all levels from the real accounts | `python scripts/own_bots.py compare` |
 | E54 | How banned accounts write, preliminary | Median comment 36 characters, random accounts 78. Under 40 characters: AUC 0.66 / 0.69 | `python scripts/own_bots_check.py FOLDER` |
+| E55 | Bot lab, detector on 104 bots of two models | BOT: Gemini 38 of 40, plain Claude 8 of 8, other Claude 3 of 56 | `python scripts/lab_results.py` |
+| E56 | Even length for short comments | Banned 5.9% to 11.8% of 4,910, random 0.6% to 1.0% of 4,905 | `python scripts/even_short.py FOLDER` |
+| E57 | All habits together on lab bots | Kinds and places never seen: 64 of 64 Claude bots at about 1% of random accounts. Banned: 3% | `python scripts/lab_models.py`, `python scripts/lab_checks.py FOLDER` |
+| E58 | The same from one model to the other | Claude to Gemini 15 of 40, Gemini to Claude 13 of 64. Formatting does not explain E57 | `python scripts/lab_robust.py FOLDER` |
+| E59 | Plain style | Half B: 3.8% of 1,534 banned, 0.8% of 1,451 random, beyond even length | `python scripts/plain_rule.py FOLDER` |
+| E60 | Closeness to the answered comment | Rephrasing bots 0.33, real accounts 0.08. Banned against random: AUC 0.51 / 0.50 | `python scripts/lab_context.py`, `python scripts/close_to_parent.py FOLDER` |
+| E61 | Detector after both rules, 1 to 14 October 2025 | BOT: 17.8% of 2,843 banned, 1.9% of 4,000 random | `python scripts/check_labels.py month FILE` |
 
-**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
+**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15.
 
 ---
 
@@ -193,4 +200,4 @@ The Zurich accounts would be real language-model bots on real Reddit, which is r
 4. **Presumed humans.** Random accounts may include hidden bots.
 5. **The archive misses deleted accounts.** 12.7% of comments in the window have a deleted author. Removed bots may be over-represented among them.
 6. **Privacy and ethics.** We study public posts of real people without asking them. Names of humans are not published, but the hashes can be matched to known names. Check your institution's ethics rules before publishing.
-7. **AI assistance.** Claude wrote code, labelled accounts and drafted these notes. Many venues require this to be disclosed.
+7. **AI assistance.** Claude wrote code, labelled accounts and drafted these notes. It also wrote 64 of the 104 lab bots, and then analysed them, so it judged its own text. Gemini Helium (High) wrote the other 40. Many venues require this to be disclosed.

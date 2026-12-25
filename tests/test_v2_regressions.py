@@ -19,7 +19,9 @@ from src.collectors.reddit_collector import RedditorProfile, clean_username, nor
 from src.db import database as db
 from src.features.conversation_analyzer import ReplyHabits, never_answers, reply_support, surely_human
 from src.features.platform_messages import is_platform_message, written_by_the_account
-from src.features.text_forensics import agreeable_and_even, even_length, human_words, is_erased, resemblance, same_comment_everywhere
+from src.features.text_forensics import (
+    agreeable_and_even, even_length, human_words, is_erased, never_done, plain_and_even, resemblance, same_comment_everywhere,
+)
 from src.features.temporal_analyzer import burst_gradient, score_temporal
 from src.features.text_forensics import (
     has_bot_disclaimer, score_single_comment, self_identifies_as_bot, set_custom_phrases,
@@ -315,8 +317,8 @@ def test_blind_mode_drops_bot_lines_only():
 def varied(i):
     """A different comment each time, of a different length, as people write."""
     rng = random.Random(i)
-    words = ["".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(2, 9))) for _ in range(rng.randint(4, 45))]
-    return " ".join(words).capitalize() + "."
+    words = ["".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(2, 9))) for _ in range(rng.choice([1, 3, 6, 12, 25, 45, 70]))]
+    return " ".join(words).capitalize() + rng.choice([".", "?", " (" + str(i) + ").", "..."])
 
 
 def steady(hours, gap, sleep_every=None, sleep=0.0):
@@ -663,3 +665,29 @@ def test_not_sure_is_never_shown_as_human():
 def test_metrics_count_firm_human_answers():
     m = compute_metrics([("HUMAN", "HUMAN"), ("HUMAN", "UNSURE"), ("BOT", "HUMAN"), ("BOT", "UNSURE"), ("BOT", "BOT")], False)
     assert (m["people_called_human"], m["bots_called_human"], m["unsure"], m["tp"], m["fp"]) == (1, 1, 2, 1, 0)
+
+
+def _plain(i):
+    return fresh(i, (4, 9, 12, 16, 25)[i % 5])      # new words every time, 4 to 25 of them, nothing else
+
+
+def test_plain_and_fairly_even_text_is_a_bot():
+    texts = [_plain(i) for i in range(40)]
+    assert never_done(texts) == 10 and not even_length(texts) and plain_and_even(texts)
+    history = [{**c, "body": _plain(i)} for i, c in enumerate(steady(480, 6, sleep_every=12, sleep=12))]
+    assert len(history) >= 30 and analyze("plain_one", history).label == "BOT"
+
+
+@pytest.mark.parametrize("texts", [
+    [_plain(i) for i in range(29)],                                             # too few to tell
+    [_plain(i) + " (or 3?)\n\nsee: \"" + "x" * (i % 3) + "\"" for i in range(40)],   # numbers, questions, quotes ...
+    [f"I was there, I think you would want to have my damn dog, I said. {_plain(i)}" if i % 5 else "my dog, damn" for i in range(40)],   # words people use
+])
+def test_plain_text_needs_every_part(texts):
+    assert not plain_and_even(texts)
+
+
+def test_agreeing_still_needs_comments_of_normal_length():
+    """The limit for even length was lowered, and this rule used the same number by mistake."""
+    short = [("Yes, " if i % 2 else "") + fresh(i, 3 + i * 7 % 9) for i in range(16)]
+    assert not agreeable_and_even(short)

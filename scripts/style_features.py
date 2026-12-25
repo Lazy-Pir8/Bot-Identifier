@@ -46,6 +46,12 @@ def features(raw: list[str]) -> dict[str, float]:
     capital, stop = rate(r"^[^a-z]*[A-Z]", t), rate(r"[.!?…]$", t)
     per100 = lambda rx: 100 * sum(len(re.findall(rx, x)) for x in t) / n
     d_agree, d_self = writing_habits(raw)
+    middle = st.median(lengths)
+    both = lambda a, b: min(sum(len(re.findall(a, x)) for x in t), sum(len(re.findall(b, x)) for x in t)) / len(t)
+    # things people do now and then. How many of them does the account never do in its newest 30 comments?
+    things = (r"\d", r"\(", '["“”]', r"\n\s*\S", r"\b[A-Z]{2,}\b", r"\?", r"https?://", r"\.\.|…", r":", r"^.{250,}")
+    newest = raw[:30]
+    never = sum(not any(re.search(rx, x, re.S) for x in newest) for rx in things)
     return {
         "length: median": st.median(lengths), "length: spread": length_spread(raw), "length: spread of logs": spread,
         "length: under 40": sum(x < 40 for x in lengths) / len(t), "length: one to three words": sum(len(w) <= 3 for w in words) / len(t),
@@ -76,6 +82,15 @@ def features(raw: list[str]) -> dict[str, float]:
         "phrase: like it owes me, as if": rate(r"(?i)\b(like (it|he|she|they|i|you)('s|'re|'m)? \w+|as if|feels like)\b", t),
         "phrase: my (family member, pet, boss)": rate(r"(?i)\bmy (wife|husband|partner|girlfriend|boyfriend|dad|mom|mum|kid|kids|son|daughter|brother|sister|dog|cat|boss|roommate|coworker|uncle|aunt|grandma|grandpa|neighbou?r|buddy|friend)\b", t),
         "phrase: small story (once, last week, years ago)": rate(r"(?i)\b(once|last (week|month|year|night|summer|winter)|\w+ years ago|used to|back in|growing up)\b", t),
+        "new: kinds of things never done (of 10)": never if len(newest) == 30 else float("nan"),
+        "new: length near the middle": sum(0.5 * middle <= x <= 1.5 * middle for x in lengths) / len(t),
+        "new: sloppy and neat mixed": both(r"\bi\b", r"\bI\b") + both(r"(?i)\b(dont|cant|im|ive|didnt|doesnt|isnt|thats)\b", r"(?i)\b(don't|can't|i'm|i've|didn't|doesn't|isn't|that's)\b"),
+        "new: empty reactions (this, lol, same)": rate(r"(?i)^\W*(this|lol|lmao|same|yes|yeah|no|nope|nice|wow|true|ok|okay|thanks|thank you|exactly|agreed|haha\w*|yep|cool)\W*$", t),
+        "new: compares (like a, as a)": rate(r"(?i)\b(like (a|an|the|some|my)|as \w+ as)\b", t),
+        "new: first names inside": rate(r"(?i)\b(my|our|named|called) \w+,? [A-Z][a-z]+\b|\b(named|called) [A-Z][a-z]+\b", t),
+        "new: years and exact numbers": rate(r"\b(19|20)\d\d\b|\b\d+ (years?|months?|weeks?|days?|hours?|minutes?|miles?|bucks|dollars|people|times)\b", t),
+        "new: joke or verdict at the end": sum(len(s) > 1 and len(s[-1].split()) <= 6 for s in sentences) / len(t),
+        "new: letters repeated (sooo)": rate(r"(?i)([a-z])\1\1", t), "new: two spaces or space before mark": rate(r"\S  \S| [,.!?](\s|$)", t),
         "old: human words": human_words(raw), "old: resemblance": resemblance(raw), "old: agrees more": d_agree, "old: speaks of itself": d_self,
     }
 

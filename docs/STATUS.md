@@ -28,6 +28,7 @@ A research study, possibly a paper, on two questions:
 | Very even comment length | Medium signal, in the code. Can decide alone |
 | Agreeing, rarely saying "I" | Weak signal, in the code. Only supports fairly even length |
 | Human words (I, was, would, you, numbers, swearing ...) | In the code. Only protect people, in the agreeing rule. Never label a bot |
+| Plain style: never does what people do now and then | Medium signal, in the code. Can decide alone (docs/15, section 8) |
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. The owner will free up storage |
 | Live collection | Paused |
@@ -47,7 +48,7 @@ A research study, possibly a paper, on two questions:
 
 **State on 2026-12-26:** questions 1 to 28 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
 
-**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Every account banned by BotBouncer counts as a BOT (question 25). The people are random accounts that our own signals recognise as human (question 26), picked with some groups of signals while another group is tested. Run `scripts/sure_humans.py` on the whole month. The detector now says BOT, SUSPECT, UNSURE or HUMAN (questions 27 and 28). HUMAN needs whole threads. Our own bots (`scripts/own_bots.py`) run as a side project. Question 29 is open: study the accounts that write very short comments first?
+**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Every account banned by BotBouncer counts as a BOT (question 25). The people are random accounts that our own signals recognise as human (question 26), picked with some groups of signals while another group is tested. Run `scripts/sure_humans.py` on the whole month. The detector now says BOT, SUSPECT, UNSURE or HUMAN (questions 27 and 28). HUMAN needs whole threads. The bot lab is done in its first form ([docs/15](15_Bot_Lab.md)): 104 accounts written by Claude and Gemini. Question 29 is open: study the banned accounts that write very short comments first?
 
 **Running:** `sh scripts/read_months.sh` reads October 2025 in pieces, then December, November and September. See `logs/read_months.log`. If it stopped, start it again in the background: it skips finished months, and starts an unfinished one from its beginning. Results: `scripts/conversations.py stream FOLDER`, and `signals.parquet` in the folder of each finished month.
 
@@ -74,7 +75,8 @@ A research study, possibly a paper, on two questions:
 
 ## Known open problems
 
-- **The detector misses most modern bots.** On 2,392 newly named banned accounts it finds 8.9%, while it flags 1.8% of random accounts. On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **The detector misses most modern bots.** On 2,843 newly named banned accounts it finds 17.8%, while it flags 1.9% of random accounts (first look: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **Language models that play a person well are not caught:** 3 of 56 such Claude bots. A trained model finds them all, but only for a model it knows (docs/15, section 7).
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
 - Accounts that erased most comments cannot be judged by the replies they received yet. That needs whole threads.

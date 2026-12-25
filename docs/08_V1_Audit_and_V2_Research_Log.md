@@ -450,3 +450,15 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Surprise:** real banned accounts are different. Half of their comments have 36 characters or less, against 78 for random accounts.
 - **Mistake corrected:** the model first said that the bots knew nothing of the project. They had short project notes in their context.
 - **No change in the detector.**
+
+### Entry 33: 2026-12-26, bot lab: two language models play 104 Reddit accounts
+
+- **Idea (owner):** all kinds of bots, motives and levels, long histories, two different models, starting with short comments. Nothing was posted. Full report: docs/15, prompts: docs/16.
+- **Data:** 64 accounts by Claude Opus 5.6 (5,393 comments), 40 by Gemini Helium (High) (3,072 comments), on the places of 40 real accounts.
+- **Detector:** 38 of 40 Gemini bots BOT, 8 of 8 plain Claude bots, 3 of 56 other Claude bots.
+- **All habits together** find 64 of 64 Claude bots never seen in training, at about 1% of random accounts. From one model to the other only 15 of 40 and 13 of 64. On banned accounts 3%. Not adopted.
+- **Changed in the detector:** even length also for short comments that differ, and a new rule for plain style.
+- **Result on 2,843 banned accounts:** 17.8% BOT. Random: 1.9% of 4,000. Before, with fewer days: 11.4% and 1.5%.
+- **Negative:** closeness to the answered comment does not separate banned accounts (AUC 0.51 and 0.50).
+- **Mistake found by the retest:** two rules shared one limit, and two verified people became BOT. Repaired, with a test.
+- **Tests:** 153 pass. The benchmark is unchanged: 84 of 96, and 0 of 209 people.

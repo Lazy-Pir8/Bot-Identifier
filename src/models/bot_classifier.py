@@ -184,6 +184,11 @@ def _build_score_explanation(
             f"Agreeable and Impersonal: Comments of fairly even length that agree more than they disagree, "
             f"and say 'I' in only {linguistic_detail.self_share:.0%} of cases."
         )
+    if linguistic_detail.plain_and_even:
+        specific_reasons.append(
+            f"Plain Style: In 30 comments it never did {linguistic_detail.never_done} of 10 things people do now and then "
+            f"(a number, a question, a quote, a paragraph ...), and its comments are of fairly even length."
+        )
     if linguistic_detail.llm_tone_score >= 0.30:
         specific_reasons.append(
             "Stylometric LLM Markers: Repetitive diplomatic hedging, formal bulleting, or customer-service tone."
@@ -642,7 +647,7 @@ async def analyze_user(
     talks_to_nobody = never_answers([c for c in recent_written if c["id"] not in post_ids])
     if talks_to_nobody:
         custom_notes.append("Never Answers Anyone: Every comment starts a new thread, with fairly even length and few of the words people use.")
-    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or talks_to_nobody:
+    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or linguistic_detail.plain_and_even or talks_to_nobody:
         # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
         boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 

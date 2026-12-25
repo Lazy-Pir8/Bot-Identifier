@@ -32,6 +32,8 @@ Detailed architectural, mathematical, and design reports are available in the [`
 - [Signals and Weights](docs/12_Signals_and_Weights.md): What we measure, how well each signal works, and every version of every rule.
 - [Datasets and References](docs/13_Datasets_and_References.md): Every archive, dataset and bot list used, with source, version and licence.
 - [Label Check](docs/14_Label_Check.md): 50 accounts for a person to label, to test the labels made by a language model.
+- [Bot Lab](docs/15_Bot_Lab.md): 104 bot accounts written by two language models in local files, never posted, and what they teach.
+- [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): The exact prompts and procedure.
 - [Status](docs/STATUS.md): Where the work stands. Start here.
 
 ---
@@ -68,6 +70,8 @@ reddit-bot-identifier/
 │   ├── 12_Signals_and_Weights.md
 │   ├── 13_Datasets_and_References.md
 │   ├── 14_Label_Check.md
+│   ├── 15_Bot_Lab.md
+│   ├── 16_Bot_Lab_Prompts.md
 │   ├── Benchmark Methodology & Real World Validation.md
 │   ├── Bot Behavior Patterns & Indentification.md
 │   ├── Bot Identifer Architecture & Design.md

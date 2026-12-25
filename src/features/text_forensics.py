@@ -271,13 +271,38 @@ def human_words(texts: list[str]) -> float:
 
 def agreeable_and_even(texts: list[str]) -> bool:
     kept = _kept(texts)
-    if len(kept) < AGREEABLE_MIN_COMMENTS or statistics.mean(map(len, kept)) < EVEN_LENGTH_MIN_MEAN:
+    if len(kept) < AGREEABLE_MIN_COMMENTS or statistics.mean(map(len, kept)) < EVEN_LENGTH_SHORT:
         return False
     net, own = writing_habits(kept)
     return (
         length_spread(kept) <= AGREEABLE_SPREAD and net >= AGREEABLE_MIN_NET and own <= AGREEABLE_MAX_SELF
         and human_words(kept) < AGREEABLE_PROTECTED
     )
+
+
+# Things that people do now and then: a number, brackets, quotes, paragraphs, a word in capitals,
+# a question, a link, dots, a colon, a long comment. Bots of every kind do fewer of them (docs/15).
+NOW_AND_THEN = [re.compile(p, re.S) for p in (
+    r"\d", r"\(", '["“”]', r"\n\s*\S", r"\b[A-Z]{2,}\b", r"\?", r"https?://", r"\.\.|…", r":", r"^.{250,}")]
+PLAIN_COMMENTS = 30
+PLAIN_NEVER = 5             # never does this many of the ten
+PLAIN_SPREAD = 0.55         # comments of fairly even length
+PLAIN_HUMAN_WORDS = 0.7     # and few words that people use
+PLAIN_MIN_MEDIAN = 15
+
+
+def never_done(texts: list[str]) -> int:
+    """How many of the ten things none of the newest 30 comments does. 0 with fewer comments."""
+    newest = _kept(texts)[:PLAIN_COMMENTS]
+    if len(newest) < PLAIN_COMMENTS:
+        return 0
+    return sum(not any(thing.search(t) for t in newest) for thing in NOW_AND_THEN)
+
+
+def plain_and_even(texts: list[str]) -> bool:
+    kept = _kept(texts)
+    return (never_done(texts) >= PLAIN_NEVER and length_spread(texts) <= PLAIN_SPREAD
+            and statistics.median(map(len, kept)) >= PLAIN_MIN_MEDIAN and human_words(texts) < PLAIN_HUMAN_WORDS)
 
 
 def link_share(texts: list[str]) -> float:
@@ -313,6 +338,8 @@ class LinguisticScoreDetail:
     agreement: float = 0.0          # share of comments that agree, minus share that disagree
     self_share: float = 1.0         # share of comments that say I, me or my
     agreeable_and_even: bool = False
+    never_done: int = 0             # of ten things people do now and then, how many it never does
+    plain_and_even: bool = False
     human_words: float = 0.0        # 0 to 1, writes like people do. Only protects, never accuses
     final_score: float = 0.0
     matches: list[PhraseMatch] = field(default_factory=list)
@@ -528,6 +555,8 @@ def score_linguistics(
     detail.even_length = even_length(texts)
     detail.agreement, detail.self_share = writing_habits(texts)
     detail.agreeable_and_even = agreeable_and_even(texts)
+    detail.never_done = never_done(texts)
+    detail.plain_and_even = plain_and_even(texts)
     detail.human_words = human_words(texts)
     if detail.agreeable_and_even:
         detail.notes.append(f"Agrees more than it disagrees ({detail.agreement:+.0%}), rarely speaks of itself ({detail.self_share:.0%})")

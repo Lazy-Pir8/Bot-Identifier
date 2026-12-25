@@ -539,6 +539,7 @@ Spread of comment lengths, divided by the mean. AUC, bots against people:
 
 - **Rule:** spread of 0.45 or less with 20 or more comments, 0.35 or less with 10 to 19. The mean length must be 60 characters or more, because one-word comments are even without meaning anything.
 - **Weight:** it lifts the score to just over the BOT line (0.65). Resemblance with a second sign gives 0.70 or more.
+- **Changed on 2026-12-26:** a mean of 15 characters is enough if 90% of the comments differ from each other. This doubles the banned accounts it finds (docs/15, section 3).
 - **It counts alone.** Modern bots show no other sign that we can measure, so asking for a second one would catch almost none of them.
 
 **What it costs: ordinary accounts** (`python scripts/even_length.py`). Of 34,752 random accounts from June 2014 with 20 or more comments, 95 meet the rule. We read three comments of each:
@@ -1011,6 +1012,8 @@ Even one group alone is good enough to clean the random accounts. The final test
 - **Writing very short comments is one of the best single signs so far.** It cannot decide alone, since many people write briefly too.
 - **A looser limit for even length was not adopted.** From 0.45 to 0.50 it finds 7.1% of banned accounts, from 6.0%, but also 1.8% of random ones, from 1.1%.
 
+**Continued as the bot lab:** 104 accounts, two models, all kinds: [docs/15](15_Bot_Lab.md).
+
 ### The list of what to measure
 
 **Decision (owner, 2026-12-24):** keep this for when more data is available. It should be harder to fake than writing style. To measure, with whole threads:
@@ -1071,6 +1074,8 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Never answers anyone | Not measured | Supports, with fairly even length. Human words protect | 23 |
 | Does not reply, or replies within 30 seconds | Not measured | Adds to a score of 0.25 or more. Never lowers one | 23, 24 |
 | Messages of games and apps | Counted as the person's text | Left out, like erased comments | 24 |
+| Even length of short comments | Only from a mean of 60 characters | Also from 15 to 60, if 90% of the comments differ | Bot lab |
+| Plain style | Not measured | Five of ten things people do are never done, with fairly even length and few human words. Decides alone, just over the BOT line | Bot lab |
 | Swearing and numbers | Not used | Two of seven groups of human words. Only protect people | 21 |
 | Wrongly flagged people | Defensive, avoid them | A few are acceptable for many more bots | 7, then 17b |
 | Who labels | Claude Opus 5.6 only | Also lists and datasets made by others. A person will check 50 | 14b, 15c |
@@ -1090,7 +1095,8 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Same comment everywhere, erased comments ignored | 84 / 79 | 0 / 0 |
 | Human words protect in the agreeing rule | 84 / 79 | 0 / 0 |
 | Never answers anyone | 84 / 79 | 0 / 0 |
-| Messages of games left out | **84 / 79** | **0 / 0** |
+| Messages of games left out | 84 / 79 | 0 / 0 |
+| Even length of short comments, plain style | **84 / 79** | **0 / 0** |
 
 ---
 

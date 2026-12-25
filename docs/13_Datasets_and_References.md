@@ -54,6 +54,17 @@ Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" mean
 
 ---
 
+### Made by ourselves: the bot lab
+
+| Set | Size | Made by | Where |
+|---|---|---|---|
+| Lab bots, Claude | 64 accounts, 5,393 comments | Claude Opus 5.6 (Anthropic), 2026-12-26 | `data/external/bot_lab/`, not public, since it holds the real posts that are answered |
+| Lab bots, Gemini | 40 accounts, 3,072 comments | "Gemini Helium (High)", as it names itself, in Antigravity, 2026-12-26 | `data/external/other_ai/`, not public |
+
+Nothing was posted. Method and limits: docs/15. Prompts: docs/16. The places come from `open-index/arctic` and the BotBouncer list.
+
+---
+
 ## 3. Found, not used yet
 
 | Source | Why it matters | Reference |
