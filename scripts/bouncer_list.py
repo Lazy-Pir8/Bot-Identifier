@@ -1,6 +1,6 @@
 """
 Accounts reported to BotBouncer, from the posts in its own subreddit: one post per account,
-"Overview for NAME", and a flair with the outcome (banned, organic, ...). Results: docs/12, section 8.
+"Overview for NAME", and a flair with the outcome (banned, organic, ...). Results: docs/12, section 9.
 
 Reads only four columns of the public post files, over the web. Months already read are skipped.
 Names stay in data/external/, out of git.

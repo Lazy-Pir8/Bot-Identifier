@@ -121,6 +121,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E47 | Accounts reported to BotBouncer, October to December 2025 | 180,842, of which 163,992 banned | `python scripts/bouncer_list.py 2025-10 2025-11 2025-12` |
 | E48 | Detector on newly named banned accounts, 1 to 4 October 2025, preliminary | BOT: 8.9% of 2,392 banned, 1.8% of 4,000 random | `python scripts/month_signals.py FOLDER 10 look` |
 | E49 | All signals together on the same accounts | AUC 0.79. 21% found at 2% of random accounts. Conversations are the best group | `python scripts/banned_signals.py FILE` |
+| E50 | How surely humans can be recognised, preliminary | The detector calls 85.4% of banned accounts HUMAN. Among the 25% of random accounts that look most human, 5.9% of banned slip in | `python scripts/sure_humans.py FILE` |
 
 **Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
 

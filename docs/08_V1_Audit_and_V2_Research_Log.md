@@ -413,3 +413,15 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Wrong turn:** the benchmark was run several times while it was cut off by a time limit, before the cause was looked for.
 - **Research on the web:** no ready list of game messages or of erase texts was found. The list of BotDefense, 144,926 accounts until 2023, is not published as a file, but its posts can be read in the same way.
 - **Tests:** 136 pass. Benchmark: 84 of 96 bots, 0 of 209 people. BotSim-24 and BotBouncer 2026: the same as in entry 26.
+
+### Entry 28: 2026-12-26, all banned accounts are bots
+
+- **Decision (owner):** every account banned by BotBouncer is a BOT in our data (question 25). Reasons and limits are in docs/12, section 9.
+- **No code changed.** The scripts already use exactly the outcome "banned" as the bot group. The results of entry 27 stay valid.
+
+### Entry 29: 2026-12-26, can we recognise a human for sure?
+
+- **Decision (owner):** humans for the comparison are picked by our own signals, not by "nobody reported them" (question 26).
+- **Test:** the detector calls 85.4% of banned accounts HUMAN, so that label is no proof today. Of the 25% of random accounts that look most human, the same limit lets in 5.9% of banned accounts.
+- **Next:** pick humans with some groups of signals and test the others, to avoid a circle. Then repeat on the whole of October.
+- **Mistake corrected:** the model told the owner that the 458 people of BotBouncer 2026 were checked by BotBouncer, and that BotBouncer may ban for reasons outside our definition. The first is wrong: they are verified authors. The second was too strong: its stated scope is close to ours.

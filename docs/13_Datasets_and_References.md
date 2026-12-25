@@ -43,6 +43,9 @@ Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" mean
 
 ### What to be careful about
 
+- **How BotBouncer decides** (README and source code, version `10b56d778f`, read 2026-12-26): it is a program that moderators install in their subreddits, the follower of BotDefense. Accounts are reported by moderators, by users, or by the program itself. The README calls the decision "a mix of automated and human classification". In the code, some automatic checks may ban at once. Accounts that no such check bans stay pending. We cannot see in our data which bans were made by a person.
+- **Its scope:** any bot that comments without being asked, and some accounts with inauthentic promotion. Useful service bots are out, and so are people who promote something "in a human manner". Wrong bans can be appealed, and the account is then marked organic (human).
+- **The people of BotBouncer 2026 were not judged by BotBouncer.** They have a verified tag in subreddits such as r/science. Only the 134 "organic" accounts of the new list were judged human by it.
 - **A ban is not proof of a program.** The BotBouncer authors say so themselves. Their bots may include people who were banned for spam, who are HUMAN by our definition.
 - **BotBouncer 2026 is cut short.** Each bot's history stops when it was reported, and only 15 subreddits are kept. So sleep and speed cannot be measured well there.
 - **BotSim-24 bots are simulated,** and their posting times are made up.

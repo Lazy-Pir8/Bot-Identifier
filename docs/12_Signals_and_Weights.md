@@ -824,7 +824,10 @@ The 14 people score 0.20 or less on everything else.
 
 - **8.9% is far below the 39% on the BotBouncer dataset.** That dataset has whole histories and was used to choose limits. This is a new sample, but only three to four days per account.
 - Some random accounts are bots too, so 1.8% is not the share of errors.
-- 16 of the missed accounts were read. Many look like ordinary people. Others are short sexual compliments, trades of upvotes, or hidden advertising. BotBouncer may ban for reasons that are not in our definition, and may be wrong. The label is noisy.
+- 16 of the missed accounts were read. Many look like ordinary people. Others are short sexual compliments, trades of upvotes, or hidden advertising. BotBouncer can be wrong. Its stated scope is close to our definition: automatic accounts and inauthentic promotion, but not people who promote something by hand (docs/13).
+- **Decision (owner, 2026-12-26, question 25): every account banned by BotBouncer counts as a BOT.** We need a fixed set of modern bots to compare behaviour with, or no signal or weight can be decided. The model had suggested to count only banned accounts with a second sign of automation. That was rejected.
+- What follows: only the outcome "banned" counts. Pending, organic, declined and other outcomes stay out of the bot group. Accounts are never removed from it because they look human.
+- For the paper: this is BotBouncer's judgement, not our own check. Wrong bans would make the detector look worse than it is, and could pull weights towards normal human behaviour.
 
 **Which signals separate them** (`python scripts/banned_signals.py FILE`), AUC on two halves:
 
@@ -854,6 +857,46 @@ So modern banned bots do reply less than random accounts, only much less clearly
 - **Conversations are the best group of signals on modern bots.**
 - **The same measurements, weighed better, would find more than twice as many** at about the same cost. This is the case for new weights, later, on more data.
 - No single signal is strong on modern bots.
+
+### Who are the people? Can we recognise a human for sure?
+
+**Decision (owner, 2026-12-26, question 26):**
+
+- Choose signals and weights on random accounts, but **not on all accounts that nobody reported**, because bots that BotBouncer missed are among them. Pick the humans among them by our own signals, using their history.
+- Accounts that BotBouncer calls human (organic) count as people.
+- The final test uses checked humans and banned bots that were not used for choosing.
+
+**The owner's idea: a human should be easier to recognise than a modern bot.** Test on the first look at October 2025 (`python scripts/sure_humans.py FILE`):
+
+**1. The label HUMAN of the detector is not proof of a human today.** It means "no sign of a bot found".
+
+| Group | Called HUMAN |
+|---|---|
+| Banned accounts | **85.4%** of 2,390 |
+| Banned, 30 or more comments | 79.4% of 690 |
+| Random accounts | 96.6% of 3,974 |
+| Checked people | 98.9% of 94 |
+
+**2. Keeping only the accounts that look most human works much better.** All signals together, fitted on half A, measured on half B (1,234 banned, 1,980 random, 53 checked people):
+
+| Random accounts kept | Banned accounts that slip in | Checked people kept |
+|---|---|---|
+| Most human 10% | 1.9% | 7.5% |
+| **Most human 25%** | **5.9%** | 28.3% |
+| Most human 50% | 15.2% | 58.5% |
+
+- So a group of rather sure humans can be made, but only a part of all people can be recognised that way. The others stay "not sure".
+- More comments did not help here: with 30 or more, 5.9% slip in at 25% as well. This is a few days per account. Longer histories are not tested yet.
+
+**3. Danger: a circle.** If humans are picked by a signal and the same signal is then tested on them, it always looks good. So humans are picked with some groups of signals, and another group is tested on them:
+
+| Humans picked by | Banned that slip in, at 25% |
+|---|---|
+| Conversations only | 7.1% |
+| Text only | 8.7% |
+| Times only | 11.8% |
+
+Even one group alone is good enough to clean the random accounts. The final test on checked humans stays outside of this.
 
 ### The list of what to measure
 
@@ -968,3 +1011,5 @@ Question numbers continue from docs/10.
 | 23 | Should ignoring replies be enough for BOT, or always need a second sign? | **Let bigger data decide. Keep downloading, analysing and deleting while we work, and make signals from what we have. A long run on much more data later fixes weights and signals. No separate night process** (owner, 2026-12-26). Until then it needs a second sign |
 | 24 | Ignore comments that a game or app posts in a person's name? | **Yes, like erased comments. Collect them in a dataset, also with research, and find unknown ones from the rest of the account's history** (owner, 2026-12-26) |
 | 23b | How to use replies? | **Never alone. They raise the score of an account that other signals suspect. Whether it answers and how fast go together, for old bots** (owner, 2026-12-26) |
+| 25 | Which banned accounts count as bots? | **All accounts banned by BotBouncer. We need a fixed set of modern bots to compare with** (owner, 2026-12-26) |
+| 26 | Which accounts are the people? | **Random accounts that our own signals recognise as human, not simply all unreported ones. Accounts that BotBouncer calls human count too. Final test on checked humans and banned bots** (owner, 2026-12-26) |
