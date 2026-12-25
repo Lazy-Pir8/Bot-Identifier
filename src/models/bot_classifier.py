@@ -32,6 +32,7 @@ from src.features.text_forensics import (
     self_identifies_as_bot,
     set_custom_phrases,
 )
+from src.models.learned import learned_score
 from src.features.network_mapper import score_network, NetworkScoreDetail
 from src.db import database as db
 
@@ -647,7 +648,11 @@ async def analyze_user(
     talks_to_nobody = never_answers([c for c in recent_written if c["id"] not in post_ids])
     if talks_to_nobody:
         custom_notes.append("Never Answers Anyone: Every comment starts a new thread, with fairly even length and few of the words people use.")
-    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or linguistic_detail.plain_and_even or talks_to_nobody:
+    # Weights learned from real banned and random accounts (docs/17). Only dated comments, no posts
+    learned = learned_score([c for c in merged_comments if c["id"] not in post_ids and c.get("created_utc") and c.get("subreddit") != "current_page"])
+    if learned.suspect:
+        custom_notes.append(f"{'Writes and Behaves Like Banned Accounts' if learned.bot else 'Somewhat Like Banned Accounts'}: mostly because of {'; '.join(learned.reasons)}.")
+    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or linguistic_detail.plain_and_even or talks_to_nobody or learned.bot:
         # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
         boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 
@@ -673,6 +678,9 @@ async def analyze_user(
         # Strong resemblance without a second sign stays below BOT
         elif linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG:
             bot_score = min(max(bot_score, settings.SUSPECT_THRESHOLD), settings.BOT_THRESHOLD - 0.01)
+
+        if learned.suspect:
+            bot_score = max(bot_score, settings.SUSPECT_THRESHOLD)
 
     added, why = reply_support(profile.reply_habits, bot_score)
     if added:

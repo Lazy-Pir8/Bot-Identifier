@@ -269,8 +269,23 @@ def human_words(texts: list[str]) -> float:
     return sum(shares) / len(shares)
 
 
+_ENGLISH = frozenset("the a an and or but if so of to in on at for with from by as is are was be it this that i you he she we they me my your not no do have can will just like what when who how all".split())
+_ANY_WORD = re.compile(r"[^\W\d_]+")
+
+
+def other_language(texts: list[str]) -> bool:
+    """
+    Written mostly in another language than English. The human words are English, so rules that
+    use them would take every such person for a bot (docs/17). With under 60 words we cannot tell.
+    """
+    words = [w for t in _kept(texts)[:100] for w in _ANY_WORD.findall(t.lower())]
+    return len(words) >= 60 and sum(w in _ENGLISH for w in words) < 0.1 * len(words)
+
+
 def agreeable_and_even(texts: list[str]) -> bool:
     kept = _kept(texts)
+    if other_language(texts):
+        return False
     if len(kept) < AGREEABLE_MIN_COMMENTS or statistics.mean(map(len, kept)) < EVEN_LENGTH_SHORT:
         return False
     net, own = writing_habits(kept)
@@ -301,7 +316,7 @@ def never_done(texts: list[str]) -> int:
 
 def plain_and_even(texts: list[str]) -> bool:
     kept = _kept(texts)
-    return (never_done(texts) >= PLAIN_NEVER and length_spread(texts) <= PLAIN_SPREAD
+    return (not other_language(texts) and never_done(texts) >= PLAIN_NEVER and length_spread(texts) <= PLAIN_SPREAD
             and statistics.median(map(len, kept)) >= PLAIN_MIN_MEDIAN and human_words(texts) < PLAIN_HUMAN_WORDS)
 
 

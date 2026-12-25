@@ -1076,6 +1076,8 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Messages of games and apps | Counted as the person's text | Left out, like erased comments | 24 |
 | Even length of short comments | Only from a mean of 60 characters | Also from 15 to 60, if 90% of the comments differ | Bot lab |
 | Plain style | Not measured | Five of ten things people do are never done, with fairly even length and few human words. Decides alone, just over the BOT line | Bot lab |
+| **Learned model** | Not there | 300 small trees over 46 habits, trained on banned and random accounts. Decides alone, just over the BOT line (docs/17) | 29 |
+| Rules with human words, other languages | Judged by English words | The agreeing rule and the plain rule skip them | 29 |
 | Swearing and numbers | Not used | Two of seven groups of human words. Only protect people | 21 |
 | Wrongly flagged people | Defensive, avoid them | A few are acceptable for many more bots | 7, then 17b |
 | Who labels | Claude Opus 5.6 only | Also lists and datasets made by others. A person will check 50 | 14b, 15c |
@@ -1096,7 +1098,8 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Human words protect in the agreeing rule | 84 / 79 | 0 / 0 |
 | Never answers anyone | 84 / 79 | 0 / 0 |
 | Messages of games left out | 84 / 79 | 0 / 0 |
-| Even length of short comments, plain style | **84 / 79** | **0 / 0** |
+| Even length of short comments, plain style | 84 / 79 | 0 / 0 |
+| Learned model | **84 / 79** | **0 / 0** |
 
 ---
 
@@ -1134,3 +1137,4 @@ Question numbers continue from docs/10.
 | 26 | Which accounts are the people? | **Random accounts that our own signals recognise as human, not simply all unreported ones. Accounts that BotBouncer calls human count too. Final test on checked humans and banned bots** (owner, 2026-12-26) |
 | 27 | What to say when we are not sure? | **"Not sure". Start with a large unsure group and shrink it by finding more sure bots and more sure humans** (owner, 2026-12-26) |
 | 28 | How many bots may slip into the sure humans? | **The middle rule: about 4% of banned accounts, 16% of random ones** (owner, 2026-12-26) |
+| 29 | Study the banned accounts with very short comments first? And can bots that we make ourselves help? | **Yes, study all of them and improve the system. More data is planned anyway. New signals or better weights are wanted** (owner, 2026-12-26). Result: docs/17 |

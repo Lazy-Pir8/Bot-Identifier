@@ -34,6 +34,7 @@ Detailed architectural, mathematical, and design reports are available in the [`
 - [Label Check](docs/14_Label_Check.md): 50 accounts for a person to label, to test the labels made by a language model.
 - [Bot Lab](docs/15_Bot_Lab.md): 104 bot accounts written by two language models in local files, never posted, and what they teach.
 - [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): The exact prompts and procedure.
+- [Learned Model](docs/17_Learned_Model.md): Banned accounts with short comments, weights learned from 36,000 accounts, and tests.
 - [Status](docs/STATUS.md): Where the work stands. Start here.
 
 ---
@@ -72,6 +73,7 @@ reddit-bot-identifier/
 │   ├── 14_Label_Check.md
 │   ├── 15_Bot_Lab.md
 │   ├── 16_Bot_Lab_Prompts.md
+│   ├── 17_Learned_Model.md
 │   ├── Benchmark Methodology & Real World Validation.md
 │   ├── Bot Behavior Patterns & Indentification.md
 │   ├── Bot Identifer Architecture & Design.md
@@ -140,6 +142,8 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 | **$S_{\text{temporal}}$** | `0.25` | Longest time without a real break (a hard rule at 48 hours without 3 hours off, or 96 without 5), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
 | **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
 | **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
+
+Next to the layers, a **learned model** (300 small decision trees over 46 habits, `data/learned_model.json`) can lift an account to SUSPECT or just over the BOT line. It was trained on accounts banned by BotBouncer against random accounts. On accounts it never saw, the detector calls 32.1% of banned and 2.9% of random accounts BOT ([docs/17](docs/17_Learned_Model.md)).
 
 ### Classification Thresholds
 

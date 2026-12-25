@@ -133,6 +133,14 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E59 | Plain style | Half B: 3.8% of 1,534 banned, 0.8% of 1,451 random, beyond even length | `python scripts/plain_rule.py FOLDER` |
 | E60 | Closeness to the answered comment | Rephrasing bots 0.33, real accounts 0.08. Banned against random: AUC 0.51 / 0.50 | `python scripts/lab_context.py`, `python scripts/close_to_parent.py FOLDER` |
 | E61 | Detector after both rules, 1 to 14 October 2025 | BOT: 17.8% of 2,843 banned, 1.9% of 4,000 random | `python scripts/check_labels.py month FILE` |
+| E62 | Banned accounts with short comments | Median under 40 characters: 54% of 10,699 banned, 22% of 25,349 random | `python scripts/short_accounts.py build FOLDER` |
+| E63 | Speed as a sign, short accounts | Gaps under 60 seconds: AUC 0.70 / 0.68, within the same subreddits 0.62 | `python scripts/short_accounts.py look` |
+| E64 | Learned model and text rules, half B | Banned 34.5% of 5,339, random 2.5% of 12,486. Rules alone 14.2% and 1.9% | `python scripts/train_trees.py final` |
+| E65 | Whole detector with the learned model, half B | BOT: 32.1% of 1,500 banned, 2.9% of 1,972 random | `python scripts/check_labels.py month FILE` |
+| E66 | Learned model on accounts that came later | 43.3% of 282 banned, 1.3% of 223 random | `python scripts/later_accounts.py FOLDER` |
+| E67 | Does more data help? | At 2% of random accounts: 23.5%, 32.3%, 37.1%, 39.9% with 159, 533, 1,599, 5,332 banned accounts | `python scripts/train_trees.py study` |
+| E68 | Do own bots help? | Kinds never seen: Claude 4 to 31 of 64, Gemini 16 to 23 of 40. Banned 30.1% to 31.6% | `python scripts/train_trees.py study` |
+| E69 | Unfairness by language | Old text rules flag 6.1% of random accounts in other languages, 1.5% in English. Learned model 0.9% both | `python scripts/train_trees.py study` |
 
 **Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15.
 

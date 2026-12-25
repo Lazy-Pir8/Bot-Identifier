@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-research = ["duckdb>=1.1"]   # building the local archive, see docs/09
+research = ["duckdb>=1.1", "scikit-learn>=1.7"]   # local archive (docs/09), training the learned model (docs/17)
 dev = ["pytest>=8.0"]
 
 [project.scripts]

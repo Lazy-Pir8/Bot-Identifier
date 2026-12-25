@@ -20,13 +20,15 @@ from src.db import database as db
 from src.features.conversation_analyzer import ReplyHabits, never_answers, reply_support, surely_human
 from src.features.platform_messages import is_platform_message, written_by_the_account
 from src.features.text_forensics import (
-    agreeable_and_even, even_length, human_words, is_erased, never_done, plain_and_even, resemblance, same_comment_everywhere,
+    agreeable_and_even, even_length, human_words, is_erased, never_done, other_language, plain_and_even, resemblance, same_comment_everywhere,
 )
 from src.features.temporal_analyzer import burst_gradient, score_temporal
 from src.features.text_forensics import (
     has_bot_disclaimer, score_single_comment, self_identifies_as_bot, set_custom_phrases,
 )
+from src.features.habits import habits
 from src.models.bot_classifier import analyze_user
+from src.models.learned import LearnedScore, _model, learned_score
 
 NOW = time.time()
 TEXT = [
@@ -420,7 +422,7 @@ def with_bodies(make):
     return [{**c, "body": make(i)} for i, c in enumerate(steady(240, 6, sleep_every=12, sleep=12))]
 
 
-def test_resemblance_needs_a_second_sign():
+def test_resemblance_needs_a_second_sign(rules_only):
     # Same words with links every time: a bot
     linked = analyze("alpha", with_bodies(lambda i: f"Here is the mirror of your video: https://example.com/{i * 7919}"))
     # The same phrase around very different lengths, no links, normal sleep: not enough alone
@@ -440,10 +442,17 @@ def test_varied_text_does_not_resemble():
     assert resemblance([varied(i) for i in range(50)]) < 0.5
 
 
+@pytest.fixture
+def rules_only(monkeypatch):
+    """Tests of one rule, without the learned model, which has its own opinion on invented texts"""
+    monkeypatch.setattr("src.models.bot_classifier.learned_score", lambda comments: LearnedScore())
+
+
 def fresh(i, words):
     """New text every time, always with the same number of words."""
     rng = random.Random(i)
-    return " ".join("".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(3, 7))) for _ in range(words))
+    words = (" ".join("".join(rng.choices("etaoinshrdlucmfwypvbgk", k=rng.randint(3, 7))) for _ in range(words))).split()
+    return " ".join("the" if n % 5 == 4 else w for n, w in enumerate(words))     # some English, or it counts as another language
 
 
 def test_even_length_finds_short_comments_that_all_differ():
@@ -480,7 +489,7 @@ def test_agreeable_impersonal_and_fairly_even_is_a_bot():
     lambda i: agreeing(i) + (" I think" if i % 3 == 0 else ""),  # speaks of themselves
     lambda i: ("Exactly, " if i % 5 == 0 else "") + fresh(i, 2 + (i * 7 % 10) ** 2),  # agrees, but short and long
 ])
-def test_agreeing_alone_is_not_enough(make):
+def test_agreeing_alone_is_not_enough(make, rules_only):
     assert analyze("zeta", with_bodies(make)).label == "UNSURE"
 
 
@@ -691,3 +700,51 @@ def test_agreeing_still_needs_comments_of_normal_length():
     """The limit for even length was lowered, and this rule used the same number by mistake."""
     short = [("Yes, " if i % 2 else "") + fresh(i, 3 + i * 7 % 9) for i in range(16)]
     assert not agreeable_and_even(short)
+
+
+# ── The learned model (docs/17) ──────────────────────────────────────────────
+
+PRAISE = ["Beautiful", "So pretty", "Love it", "Wow", "Gorgeous babe", "Perfect", "Yes please", "Stunning view", "nice", "So hot"]
+
+
+def _rapid_praise(n):
+    """Many tiny comments of praise, 12 to 40 seconds apart, all on new posts"""
+    times = [NOW - 86400 * (i // 10) - (i % 10) * (12 + i * 7 % 28) for i in range(n)]
+    return [{**comment(i, t, body=PRAISE[i * 7 % 10] + (" 😍" if i % 2 else "")), "parent_id": f"t3_{i}", "submission_id": f"t3_{i}", "subreddit": f"pics{i % 9}"} for i, t in enumerate(times)]
+
+
+def test_learned_model_suspects_rapid_short_praise_and_says_why():
+    found = learned_score(_rapid_praise(100))
+    assert found.suspect and 1 <= len(found.reasons) <= 3
+    result = analyze("rapid_praise", _rapid_praise(100))
+    assert result.label in ("SUSPECT", "BOT") and any("Banned Accounts" in n for n in result.custom_notes)
+
+
+def test_learned_model_is_stricter_with_people_who_comment_a_lot():
+    busy = [{**c, "created_utc": NOW - (NOW - c["created_utc"]) / 8} for c in _rapid_praise(100)]
+    assert habits(busy)["comments a day"] >= 12 > habits(_rapid_praise(100))["comments a day"]
+    assert all(v["busy"] >= 0 for v in _model()["limits"].values()) and _model()["limits"]["0.01"]["busy"] > 0
+
+
+@pytest.mark.parametrize("bot, label", [(True, "BOT"), (False, "SUSPECT")])
+def test_learned_model_sets_the_label(monkeypatch, bot, label):
+    monkeypatch.setattr("src.models.bot_classifier.learned_score", lambda comments: LearnedScore(True, 0.5, bot, True, ["a reason"]))
+    assert analyze("someone", steady(240, 1, sleep_every=16, sleep=8)).label == label
+
+
+def test_learned_model_is_silent_with_few_comments_or_missing_fields():
+    assert not learned_score(_rapid_praise(14)).measured and not learned_score([]).measured
+    bare = [{"body": c["body"]} for c in _rapid_praise(40)]
+    assert learned_score(bare).measured and "gaps under 60 s" not in habits(bare)
+
+
+def test_learned_model_knows_only_habits_that_are_measured():
+    model = _model()
+    assert set(model["habits"]) <= set(habits(_rapid_praise(100)))  | {"curly apostrophe", "words per comment that are new"}
+    assert len(model["typical"]) == len(model["habits"]) and all(m[a] < m[b] for m in ({k: v["others"] for k, v in model["limits"].items()},) for a, b in (("0.02", "0.01"), ("0.01", "0.005")))
+
+
+def test_rules_on_english_words_leave_other_languages_alone():
+    german = ["Das finde ich auch wirklich sehr schön und gut gemacht, vielen Dank dafür an alle Leute hier im Forum"[: 60 + i * 7 % 40] for i in range(40)]
+    assert other_language(german) and not agreeable_and_even(german) and not plain_and_even(german)
+    assert not other_language(["Wow"] * 40) and not other_language(["I think that is the best one of all"] * 20)

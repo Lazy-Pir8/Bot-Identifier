@@ -8,6 +8,7 @@ Started and first completed 2026-12-26. A side project next to the study of real
 - **The detector calls 38 of 40 Gemini bots BOT, 8 of 8 Claude bots with a plain instruction, and 3 of 56 other Claude bots.** A model that plays a person well is not caught by our rules.
 - **A trained model finds all 64 Claude bots,** of kinds and places it never saw, at 1% of random accounts. But it does not carry over: trained on one model, it finds only 15 of 40 and 13 of 64 of the other.
 - **These bots are not like most banned accounts.** The model trained on Claude bots finds 3% of banned accounts.
+- **Later the same day** the lab bots became training data for the learned model of the detector, and helped (docs/17, section 5). The numbers below are from before that.
 - The lab still paid off: it led to two rule changes that find more **really banned** accounts (sections 3 and 8).
 
 ## 1. The idea

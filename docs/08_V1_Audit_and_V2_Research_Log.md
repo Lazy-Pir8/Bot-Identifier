@@ -462,3 +462,15 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Negative:** closeness to the answered comment does not separate banned accounts (AUC 0.51 and 0.50).
 - **Mistake found by the retest:** two rules shared one limit, and two verified people became BOT. Repaired, with a test.
 - **Tests:** 153 pass. The benchmark is unchanged: 84 of 96, and 0 of 209 people.
+
+### Entry 34: 2026-12-26, short comments, and the first learned weights
+
+- **Owner's request:** study banned accounts with short comments, say how own bots can help, and improve the system. Full report: docs/17.
+- **Size:** 54% of 10,699 banned accounts write mostly under 40 characters, against 22% of 25,349 random ones.
+- **A bot factory:** 301 banned accounts invent names in r/BossFights, 89 of them with the same fault of missing first letters.
+- **New in the detector:** a model of 300 small trees over 46 habits, trained on half of the accounts and the bot lab.
+- **Result on accounts never seen:** banned 32.1% BOT (16.9% before), random 2.9% (1.9% before). Verified people: none of 587 flagged by the model.
+- **More data helps** (23.5% to 39.9% from 159 to 5,332 banned accounts). **Own bots help** (Claude kinds never seen: 31 of 64 instead of 4).
+- **Unfairness repaired:** two rules judged people who write other languages by English words.
+- **Mistake repaired:** busy people were flagged too often, so they have a stricter limit.
+- **Tests:** 160 pass. The benchmark is unchanged.
