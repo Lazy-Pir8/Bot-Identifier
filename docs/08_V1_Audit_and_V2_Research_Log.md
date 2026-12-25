@@ -364,3 +364,52 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 - **Decision (owner):** the label check is done later, by the owner, and the weights after that.
 - **Setup made permanent:** the Python environment and the June 2014 data were in a temporary folder that a restart deletes. They are now in the project folder, outside git. The tests and the results on our own labels are the same there.
+
+### Entry 24: 2026-12-26, human words
+
+- **Decision (owner):** swearing and numbers only protect people. Look at all words and symbols.
+- **Result:** 230 signs point to people and 5 to bots. A score of seven word groups separates people from bots well, also in Palmer's set, which was not used to choose the words (0.92 and 0.90).
+- **In the detector:** it protects people in the agreeing rule only. The limits of that rule could then be made looser.
+- **Modern bots found: 521 of 992, from 413.** People wrong: 29 of 1,355, from 30. Random accounts wrongly called BOT by the rule: 0.30 in 1,000, from 0.84.
+- **Caution:** 107 of the 108 new bots are simulated.
+- **Tried first and dropped:** swearing and numbers alone as support for looser limits. They found 93 more bots for 3 more people, 87 of them simulated.
+- **Trap avoided:** counting words per comment favours long comments, so they are counted per 100 words.
+- **Data:** the comments of 1 to 11 June 2014 were lost in a restart. They were downloaded again (12,227,698 comments, the same number) and are now in `data/external/june_11days`.
+- **Problem met:** `all_sets.py` was cut off by a time limit before its last group. That group was run alone with the new option `--only`.
+- **Tests:** 126 pass.
+
+### Entry 25: 2026-12-26, conversations, and a way to read whole months
+
+- **Decision (owner):** measure behaviour in conversations now. Download, analyse, delete, and take the next piece.
+- **New source:** a copy of the monthly Arctic Shift files up to December 2025, on Hugging Face (docs/13). 37 to 38 GB a month, sorted by time.
+- **New program:** `scripts/stream_month.py` reads a month without storing it. It keeps the comments of labelled accounts and of a random 1 in 300, what they answered, and who answered them.
+- **First result, 2014:** people answer about a third of the replies they get, simple bots none (docs/12, section 9).
+- **Problem met:** the first run would have needed about 1.7 GB for temporary files, with 2.2 GB free. It was stopped, the files made smaller, and a guard added that stops the program when 0.8 GB is left.
+- **The live Arctic Shift search is still down.**
+- **Night runs (owner):** downloads run at night, and signals are discussed during the day. The first run was stopped after 8 hours of Reddit, with too few labelled accounts to say anything.
+- **`scripts/night.sh`** reads one month after another. `scripts/month_signals.py` then computes the verdict, all measurements and the conversation habits of each account, and deletes the comments of most random accounts. Both were tested on January 2006. The random sample is now 1 in 100.
+- **A first look at random accounts of 1 October 2025:** 8 of 148 with 10 or more comments were called BOT or SUSPECT. Read by Claude Opus 5.6: one is an open scoreboard bot, one announces games, two repeat the same advertisement, and four look like people who write short similar comments. The sample is too small for a rate.
+
+### Entry 26: 2026-12-26, never answers anyone
+
+- **Decision (owner):** no separate night runs. The download goes on while we work. A long run on much more data comes later. `night.sh` was renamed `read_months.sh`.
+- **New signal:** accounts that only start threads and never answer a person. With fairly even length and few human words it gives BOT.
+- **Modern bots found: 605 of 992, from 521.** Real banned accounts: 168 of 429, from 149, with no person of that set called BOT. People wrong in both sets: 38 of 1,355, from 29, all in BotSim-24.
+- **First look at October 2025:** modern banned bots answer people nearly as often as people do. The strong signs of 2014 may not carry over, so they were not added.
+- **Unexpected:** a game on Reddit posts comments from its players' own accounts. 15 of 28 random accounts found by the new rule are such players.
+- **The internet connection failed** during the run. The program waited and went on without losing data.
+- **Tests:** 132 pass.
+
+### Entry 27: 2026-12-26, replies, game messages, and 163,992 banned accounts
+
+- **Decisions (owner):** replies never decide alone. Game and app messages are treated like erased comments, with a dataset and a dynamic check.
+- **Replies:** 103 of 117 old bots found, from 97, with no more people flagged.
+- **Game messages:** 11 texts in use, from about five games. Too few yet. The rest of October and December will add more.
+- **New labels:** 180,842 accounts reported to BotBouncer from October to December 2025, 163,992 banned.
+- **Sober result:** on 2,392 of them the detector says BOT for 8.9%, and for 1.8% of random accounts. All signals together could reach 21% at 2%.
+- **October was started again twice,** to keep all these accounts.
+- **Speed:** the benchmark had grown to more than 9 minutes and takes 28 seconds now. Causes: the check for game messages read the whole history again for each repeated text, one text pattern was very slow on long texts with many brackets, and the V1 phrase search compared everything with everything. On 6,973 comments the new phrase search gives the same results as the old one.
+- **New package:** `rapidfuzz`, for that search.
+- **Wrong turn:** the benchmark was run several times while it was cut off by a time limit, before the cause was looked for.
+- **Research on the web:** no ready list of game messages or of erase texts was found. The list of BotDefense, 144,926 accounts until 2023, is not published as a file, but its posts can be read in the same way.
+- **Tests:** 136 pass. Benchmark: 84 of 96 bots, 0 of 209 people. BotSim-24 and BotBouncer 2026: the same as in entry 26.

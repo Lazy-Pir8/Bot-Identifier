@@ -1,6 +1,6 @@
 # Where We Are
 
-Last updated: 2026-12-25. **Start here.** Update this file at the end of each working day.
+Last updated: 2026-12-26. **Start here.** Update this file at the end of each working day.
 
 ---
 
@@ -27,6 +27,7 @@ A research study, possibly a paper, on two questions:
 | Mistakes | A few people wrongly flagged are acceptable if many more bots are caught. Always report both |
 | Very even comment length | Medium signal, in the code. Can decide alone |
 | Agreeing, rarely saying "I" | Weak signal, in the code. Only supports fairly even length |
+| Human words (I, was, would, you, numbers, swearing ...) | In the code. Only protect people, in the agreeing rule. Never label a bot |
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. The owner will free up storage |
 | Live collection | Paused |
@@ -37,16 +38,22 @@ A research study, possibly a paper, on two questions:
 | New data | Use every bot list and dataset we can find, and reference it in docs/13 |
 | Template comments | Signal only. Moderators are HUMAN if they also write ordinary comments |
 | Comments read per account | All available |
+| Messages of games and apps | Ignored, like erased comments (`data/platform_messages.csv`) |
+| Replies: whether and how fast | Only add to a score of 0.25 or more. Never lower one |
 | Erased comments | Ignored. Use the conversation around them |
 | Scoring weights | The four layer weights are **not changed yet**. Single signals have changed, see docs/12, section 10 |
 
 ## Start here next time
 
-**State at the end of 2026-12-25:** questions 1 to 20 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
+**State on 2026-12-26:** questions 1 to 24 are answered, and everything decided so far for single accounts is in the code, except judging erased accounts by the replies they received. Nothing is half done.
 
-**First thing to do:** ask question 21, which signal to work on next. Suggestion: swearing and using numbers. People do both more than modern bots in both modern sets (docs/12, section 9), and neither is used yet. The label check and the weights come later, by the owner's choice.
+**First thing to do:** when October 2025 is complete, run `scripts/banned_signals.py` on its `signals.parquet`, and update `data/platform_messages.csv`. Question 25 is open: which banned accounts count as bots for us, since many look like people (docs/12, section 9)?
 
-**Setup, already on the owner's computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`. Check that all is well with:
+**Running:** `sh scripts/read_months.sh` reads October 2025 in pieces, then December, November and September. See `logs/read_months.log`. If it stopped, start it again in the background: it skips finished months, and starts an unfinished one from its beginning. Results: `scripts/conversations.py stream FOLDER`, and `signals.parquet` in the folder of each finished month.
+
+**Reminder, for later (owner):** a long run over much more data, either on bigger storage or with download, analyse, delete. Then fix the signals and the weights with it.
+
+**Setup, already on the owner's computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`, and all comments of 1 to 11 June in `data/external/june_11days`. Check that all is well with:
 
 ```
 .venv/bin/python -m pytest -q
@@ -59,7 +66,7 @@ A research study, possibly a paper, on two questions:
 1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are a signal only (section 7). Bursts and sleep are gradients in the code (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in the code (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
    - The same-comment rule is in the code and skips erased comments (question 19).
    - **Label check (question 20):** the owner will do it later, before the weights are final (docs/14).
-   - **Planned for later:** behaviour in conversations (docs/12, section 9), when recent threads are available.
+   - **Being tested:** behaviour in conversations (docs/12, section 9). "Never answers anyone" is in the code. Replies only add to other signals. As a group, conversations are the best signals on modern bots.
    - Every version of every rule is in docs/12, section 10.
 2. **Agree on weights**, later, using the `dev` half only.
 3. **Get newer data** in a few weeks, when the owner has more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
@@ -67,7 +74,7 @@ A research study, possibly a paper, on two questions:
 
 ## Known open problems
 
-- **The detector misses most modern bots.** It finds 34% of accounts banned in 2025 and 2026, and 47% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **The detector misses most modern bots.** On 2,392 newly named banned accounts it finds 8.9%, while it flags 1.8% of random accounts. On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
 - Accounts that erased most comments cannot be judged by the replies they received yet. That needs whole threads.
@@ -85,6 +92,6 @@ These stay on the owner's computer, because they contain real people's names and
 |---|---|
 | `data/archive.sqlite` | `botid build-archive` |
 | `data/external/june_2014/` (325 MB) | `python scripts/build_june.py`, see the top of the script |
-| All comments of 1 to 11 June 2014 (1.1 GB). **Only in a temporary folder, a restart deletes it** | `python scripts/identical_comments.py build FOLDER` |
+| `data/external/june_11days/` (1.1 GB) | `python scripts/identical_comments.py build FOLDER`. Run it again if the download breaks off |
 | `data/external/reddit_ira_2018/` | [Download link](https://github.com/ALCC01/reddit-suspicious-accounts) |
 | Full June 2014 window | `python scripts/population_2014.py build FILE` |

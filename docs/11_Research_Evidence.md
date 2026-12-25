@@ -107,6 +107,20 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E33 | Cost of the agreeing signal | 39 of 46,343 random accounts | `python scripts/agreeable.py` |
 | E34 | Detector with the agreeing signal | Modern bots: 413 of 992. People wrong: 29 of 1,355 | `python scripts/all_sets.py`, `--few` |
 | E35 | Same-comment rule as the detector applies it | 17 of 17 bots, 1 of 5 people who erased | `python scripts/identical_comments.py measure` |
+| E36 | 3,473 words, word pairs and symbols, bots against people | 230 point to people, 5 to bots, in both modern sets | `python scripts/word_analysis.py` |
+| E37 | Score of seven groups of human words | A person scores above a bot in 76 to 100% of pairs, 90 to 92% in the set not used to choose the words | `python scripts/word_analysis.py score` |
+| E38 | Cost of the agreeing rule with that protection | 14 of 46,343 random accounts, 256 without it | `python scripts/agreeable.py` |
+| E39 | Detector with human words | Modern bots: 521 of 992. People wrong: 29 of 1,355 | `python scripts/all_sets.py`, `--few` |
+| E40 | 18 conversation habits, threads of June 2014, 117 bots and 531 people | People answer 31% of the replies they get, the median bot 0%. AUC 0.11 | `python scripts/conversations.py 2014 FOLDER` |
+| E41 | Habits from own comments only | Never answers a person: 99 of 429 banned accounts, 1 of 458 people | `python scripts/own_habits.py` |
+| E42 | Detector with "never answers anyone" | Modern bots: 605 of 992. People wrong: 38 of 1,355 | `python scripts/all_sets.py`, `--few` |
+| E43 | First day of October 2025, preliminary | Banned accounts answer 29% of replies, people 34%. 30 and 36 accounts | `python scripts/conversations.py stream FOLDER` |
+| E44 | The rule on random accounts of that day | 28 of 2,097, of which 15 are players of one game | `python scripts/never_answers.py FOLDER --read` |
+| E45 | Replies as support, 2014 | 103 of 117 bots, from 97. People: 0 of 531 | `python scripts/conversations.py 2014 FOLDER`, `reply_support` |
+| E46 | Messages that games post in people's names | 13 texts from 8+ sampled accounts in at most 3 subreddits, 11 in use | `python scripts/platform_messages.py FOLDER` |
+| E47 | Accounts reported to BotBouncer, October to December 2025 | 180,842, of which 163,992 banned | `python scripts/bouncer_list.py 2025-10 2025-11 2025-12` |
+| E48 | Detector on newly named banned accounts, 1 to 4 October 2025, preliminary | BOT: 8.9% of 2,392 banned, 1.8% of 4,000 random | `python scripts/month_signals.py FOLDER 10 look` |
+| E49 | All signals together on the same accounts | AUC 0.79. 21% found at 2% of random accounts. Conversations are the best group | `python scripts/banned_signals.py FILE` |
 
 **Negative results worth reporting:** E1, E4, E7, E8, E9, E11, and the hidden bots in E13 and E15.
 

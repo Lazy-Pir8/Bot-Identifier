@@ -12,12 +12,16 @@ Returns S_linguistic in [0.0, 1.0] — higher = more bot-like.
 """
 import math
 import re
+from collections import Counter
+from functools import lru_cache
 import statistics
 import zlib
 from dataclasses import dataclass, field
 from typing import Optional
 
 import jellyfish
+from rapidfuzz import process
+from rapidfuzz.distance import JaroWinkler
 import textstat
 
 from data.bot_phrases import EXACT_PHRASES, FUZZY_PHRASES, PATTERN_STRINGS
@@ -129,7 +133,12 @@ _ERASED = re.compile(
 
 
 def is_erased(text: str) -> bool:
-    return bool(_ERASED.search(text.strip()))
+    return _is_erased(text.strip()[:600])
+
+
+@lru_cache(maxsize=50000)
+def _is_erased(text: str) -> bool:
+    return bool(_ERASED.search(text))
 
 
 # Hard rule: the same comment every time, for a long time (docs/12, section 3)
@@ -204,10 +213,11 @@ DISAGREE = re.compile(r"^\W*(no|nope|nah|wrong|false|incorrect|bullshit|not (rea
                       r"(that.?s|thats|this is|you.?re|it.?s) (just |simply |completely |totally )?(not|wrong|false|incorrect|bullshit|nonsense))\b"
                       r"|\b(i (respectfully |strongly |have to )?disagree|that.?s not (true|how|what)|you.?re wrong|citation needed)\b", re.I)
 SELF = re.compile(r"\b(i|me|my|i'm|i've)\b", re.I)
-AGREEABLE_SPREAD = 0.70
+AGREEABLE_SPREAD = 0.80
 AGREEABLE_MIN_COMMENTS = 15
-AGREEABLE_MAX_SELF = 0.15
+AGREEABLE_MAX_SELF = 0.25
 AGREEABLE_MIN_NET = 0.05
+AGREEABLE_PROTECTED = 0.6   # this many human words, or more, and the account is left alone
 
 
 def writing_habits(texts: list[str]) -> tuple[float, float]:
@@ -219,12 +229,48 @@ def writing_habits(texts: list[str]) -> tuple[float, float]:
     return (agree - disagree) / len(kept), own / len(kept)
 
 
+# Words that people use more than bots, in every labelled set (scripts/word_analysis.py).
+# Per group: the words, and how many of them people typically use per 100 words.
+# This only protects people. It never makes an account a bot by itself.
+HUMAN_WORDS = {
+    "speaks of itself": ("i me my i'm i've i'd i'll myself", 1.4),
+    "speaks of the past": ("was were had did didn't wasn't said got went been used", 1.5),
+    "weighs things": ("would could wouldn't probably maybe think sure", 0.8),
+    "plans and wants": ("have want going do don't can't", 1.4),
+    "speaks to the reader": ("you you're your", 0.7),
+    "swears": ("fuck fucking shit damn hell crap ass bullshit", 0.14),
+}
+EXACT = re.compile(r"\d+|[%\"/]|\b[A-Z]{2,}\b")   # numbers, quotes, capitals
+EXACT_TYPICAL = 3.2
+_HUMAN_WORDS = [(frozenset(words.split()), typical) for words, typical in HUMAN_WORDS.values()]
+_LINKS = re.compile(r"\[([^\[\]]{0,300})\]\([^()\s]{0,500}\)|https?://\S+")
+_WORDS = re.compile(r"[a-z]+(?:'[a-z]+)?")
+
+
+def human_words(texts: list[str]) -> float:
+    """
+    How much an account writes like people do: 0 (none of the habits) to 1 (all of them
+    at least as often as a typical person). The mean over the seven groups.
+    """
+    plain = [_LINKS.sub(r"\1", t) for t in _kept(texts)]
+    counts = Counter(w for t in plain for w in _WORDS.findall(t.lower().replace("\u2019", "'")))
+    total = sum(counts.values())
+    if not total:
+        return 0.0
+    shares = [min(100 * sum(counts[w] for w in words) / total / typical, 1) for words, typical in _HUMAN_WORDS]
+    shares.append(min(100 * sum(len(EXACT.findall(t)) for t in plain) / total / EXACT_TYPICAL, 1))
+    return sum(shares) / len(shares)
+
+
 def agreeable_and_even(texts: list[str]) -> bool:
     kept = _kept(texts)
     if len(kept) < AGREEABLE_MIN_COMMENTS or statistics.mean(map(len, kept)) < EVEN_LENGTH_MIN_MEAN:
         return False
     net, own = writing_habits(kept)
-    return length_spread(kept) <= AGREEABLE_SPREAD and net >= AGREEABLE_MIN_NET and own <= AGREEABLE_MAX_SELF
+    return (
+        length_spread(kept) <= AGREEABLE_SPREAD and net >= AGREEABLE_MIN_NET and own <= AGREEABLE_MAX_SELF
+        and human_words(kept) < AGREEABLE_PROTECTED
+    )
 
 
 def link_share(texts: list[str]) -> float:
@@ -260,6 +306,7 @@ class LinguisticScoreDetail:
     agreement: float = 0.0          # share of comments that agree, minus share that disagree
     self_share: float = 1.0         # share of comments that say I, me or my
     agreeable_and_even: bool = False
+    human_words: float = 0.0        # 0 to 1, writes like people do. Only protects, never accuses
     final_score: float = 0.0
     matches: list[PhraseMatch] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
@@ -301,6 +348,8 @@ def score_single_comment(
 
     # ── Fuzzy phrase matching (windowed / substring similarity) ───────
     if not matches:
+        words_body = norm.split()
+        windows: dict[int, list[str]] = {}
         for phrase in [*FUZZY_PHRASES, *_custom_phrases["fuzzy"]]:
             norm_p = _normalize(phrase)
             if not norm_p:
@@ -312,10 +361,13 @@ def score_single_comment(
             p_len = len(norm_p)
             if p_len > 10 and len(norm) >= p_len:
                 words_p = norm_p.split()
-                words_body = norm.split()
                 w_len = len(words_p)
-                for i in range(max(len(words_body) - w_len + 1, 1)):
-                    window = " ".join(words_body[i:i + w_len])
+                if w_len not in windows:
+                    windows[w_len] = [" ".join(words_body[i:i + w_len]) for i in range(max(len(words_body) - w_len + 1, 1))]
+                # Fast first look at all windows at once. Only a phrase that can match goes on.
+                if process.extractOne(norm_p, windows[w_len], scorer=JaroWinkler.similarity, score_cutoff=_FUZZY_THRESHOLD - 0.01) is None:
+                    continue
+                for window in windows[w_len]:
                     sim = _jaro(window, norm_p)
                     if sim >= _FUZZY_THRESHOLD:
                         matches.append(PhraseMatch(phrase, "fuzzy", sim, comment_id))
@@ -469,6 +521,7 @@ def score_linguistics(
     detail.even_length = even_length(texts)
     detail.agreement, detail.self_share = writing_habits(texts)
     detail.agreeable_and_even = agreeable_and_even(texts)
+    detail.human_words = human_words(texts)
     if detail.agreeable_and_even:
         detail.notes.append(f"Agrees more than it disagrees ({detail.agreement:+.0%}), rarely speaks of itself ({detail.self_share:.0%})")
     if detail.even_length:

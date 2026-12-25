@@ -21,6 +21,8 @@ from config.settings import settings
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.features.metadata_extractor import score_metadata, MetaScoreDetail
 from src.features.temporal_analyzer import score_temporal, TemporalScoreDetail
+from src.features.conversation_analyzer import never_answers, reply_support
+from src.features.platform_messages import written_by_the_account
 from src.features.text_forensics import (
     LinguisticScoreDetail,
     has_bot_disclaimer,
@@ -570,9 +572,11 @@ async def analyze_user(
         merged.values(), key=lambda c: c.get("created_utc") or float("inf"), reverse=True
     )
     evidence_items = len(merged_comments)
-    left_to_judge = sum(not is_erased(c.get("body") or "") for c in merged_comments)
+    # Messages of games and apps are left out like erased comments. Times still count.
+    written = written_by_the_account(merged_comments)
+    left_to_judge = sum(not is_erased(c.get("body") or "") for c in written)
     post_ids = {normalize_thing_id(p.get("id")) or p.get("id") for p in profile.recent_posts}
-    same_comment = same_comment_everywhere([c for c in merged_comments if c["id"] not in post_ids])
+    same_comment = same_comment_everywhere([c for c in written if c["id"] not in post_ids])
     recent = merged_comments[:settings.RECENT_WINDOW]
 
     custom_notes: list[str] = []
@@ -586,7 +590,8 @@ async def analyze_user(
     set_custom_phrases(await db.get_db_phrases())
     meta_detail = score_metadata(profile)
     temporal_detail = score_temporal(recent, history=merged_comments)
-    linguistic_detail = score_linguistics(recent)
+    recent_written = written[:settings.RECENT_WINDOW]
+    linguistic_detail = score_linguistics(recent_written)
     network_detail = await score_network(username, recent)
 
     # ── Step 4: Context-Aware Dynamic Weight Redistribution ───────────────────
@@ -611,7 +616,7 @@ async def analyze_user(
     # ── Tier 1 Deterministic Verification & Bayesian Boosts ───────────────────
     evidence_tier = "TIER_3_BEHAVIORAL_FORENSICS"
 
-    is_self_identified = self_identifies_as_bot([c.get("body") or "" for c in recent])
+    is_self_identified = self_identifies_as_bot([c.get("body") or "" for c in recent_written])
     is_repeating_bot = (
         linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG
         and bool(second_signs(temporal_detail, linguistic_detail))
@@ -631,7 +636,10 @@ async def analyze_user(
         custom_notes.append(f"Same Comment Everywhere: Posts the same comment nearly every time, for a week or more ('{same_comment[:60]}').")
     if is_repeating_bot:
         boost_factor = max(boost_factor, 0.70)
-    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even:
+    talks_to_nobody = never_answers([c for c in recent_written if c["id"] not in post_ids])
+    if talks_to_nobody:
+        custom_notes.append("Never Answers Anyone: Every comment starts a new thread, with fairly even length and few of the words people use.")
+    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or talks_to_nobody:
         # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
         boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 
@@ -657,6 +665,11 @@ async def analyze_user(
         # Strong resemblance without a second sign stays below BOT
         elif linguistic_detail.resemblance_score >= RESEMBLANCE_STRONG:
             bot_score = min(max(bot_score, settings.SUSPECT_THRESHOLD), settings.BOT_THRESHOLD - 0.01)
+
+    added, why = reply_support(profile.reply_habits, bot_score)
+    if added:
+        bot_score += added
+        custom_notes.append(why)
 
     bot_score = round(min(max(bot_score, 0.0), 1.0), 4)
     label = _apply_label(bot_score)

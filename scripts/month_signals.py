@@ -1,0 +1,132 @@
+"""
+Every signal of every account in a month read by stream_month.py: the detector's verdict and
+all its measurements, plus the conversation habits. One row per account, in signals.parquet.
+
+Then the comments of most random accounts are deleted, to make room for the next month.
+Kept: labelled accounts, accounts called BOT or SUSPECT, and one in five of the others.
+
+Usage: python scripts/month_signals.py FOLDER [LEAST]     LEAST comments per account, 10 if not given
+       python scripts/month_signals.py FOLDER LEAST look      while the month is still being read: at most 4,000
+                                                             accounts of each group, nothing deleted
+"""
+import asyncio
+import dataclasses
+import sys
+import time
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import duckdb
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+import bouncer_list
+import conversations
+from src.benchmark import isolated_database
+from src.collectors.reddit_collector import RedditorProfile, clean_username
+from src.db import database as db
+from src.models.bot_classifier import analyze_user
+
+RANDOM_MOST = 15000     # random accounts analysed per month
+NEWEST = 1000           # comments per account
+
+
+def _numbers(prefix: str, detail) -> dict:
+    return {f"{prefix}: {f.name}": float(v) for f in dataclasses.fields(detail)
+            if isinstance(v := getattr(detail, f.name), (int, float))}
+
+
+async def _chunk(items) -> list[dict]:
+    out = []
+    with isolated_database():
+        await db.init_db()
+        for name, comments, habits in items:
+            counts = habits.pop("counts", None)
+            r = await analyze_user(name, bypass_watchlist=True, profile=RedditorProfile(
+                username=name, recent_comments=comments, archive_source="given history", history_recovered_via_osint=True, reply_habits=counts))
+            out.append({"author": name, "label": r.label, "score": r.bot_score, **_numbers("text", r.linguistic_detail),
+                        **_numbers("time", r.temporal_detail), **{f"talk: {k}": float(v) for k, v in habits.items()}})
+    return out
+
+
+def _work(items):
+    return asyncio.run(_chunk(items))
+
+
+def main(folder: Path, least: int, look: bool = False) -> None:
+    most = 4000 if look else RANDOM_MOST
+    con = duckdb.connect()
+    con.execute("SET threads = 4; SET memory_limit = '4GB'")
+    for t in ("own", "parents", "replies"):
+        files = [str(f) for f in sorted(folder.glob(f"{t}_*.parquet"))]
+        files = files[:-1] if look else files      # the last one may still be being written
+        con.execute(f"CREATE TEMP TABLE {t}_all AS SELECT DISTINCT ON (id) * FROM read_parquet(?)", [files])
+    con.execute(f"""CREATE TEMP TABLE chosen AS SELECT author, bool_or(labelled) AS labelled FROM own_all GROUP BY 1 HAVING count(*) >= {least}
+                    QUALIFY {"false" if look else "bool_or(labelled)"} OR row_number() OVER (PARTITION BY bool_or(labelled) ORDER BY hash(author || 'x')) <= {most}""")
+    authors = con.execute("SELECT author FROM chosen ORDER BY hash(author)").fetchall()
+    print(len(authors), "accounts to analyse", flush=True)
+    sets = {a: f"BotBouncer list, {outcome or 'no outcome'}" for a, outcome in bouncer_list.names().items()}
+    sets |= {a: f"{title}, {label}" for title, groups in conversations_labels().items() for label, users in groups.items() for a in users}
+    started, rows = time.time(), []
+    with ProcessPoolExecutor(6) as pool:
+        for i in range(0, len(authors), 3000):
+            some = [a for (a,) in authors[i:i + 3000]]
+            con.execute(f"""CREATE OR REPLACE TEMP TABLE own AS SELECT * FROM own_all WHERE author IN (SELECT unnest(?))
+                            QUALIFY row_number() OVER (PARTITION BY author ORDER BY created_utc DESC) <= {NEWEST}""", [some])
+            con.execute("CREATE OR REPLACE TEMP TABLE parents AS SELECT * FROM parents_all WHERE id IN (SELECT substr(parent_id, 4) FROM own)")
+            con.execute("CREATE OR REPLACE TEMP TABLE replies AS SELECT * FROM replies_all WHERE substr(parent_id, 4) IN (SELECT id FROM own)")
+            habits = {r.pop("name"): r for r in conversations.gather(con, dict.fromkeys(some, "all"), least)["all"]}
+            history: dict[str, list[dict]] = {}
+            for id_, author, body, subreddit, created, parent, link, score, edited in con.execute(
+                    "SELECT id, author, body, subreddit, created_utc, parent_id, link_id, score, edited FROM own ORDER BY created_utc DESC").fetchall():
+                history.setdefault(author, []).append({"id": id_, "body": body, "subreddit": subreddit, "created_utc": float(created), "score": score or 0,
+                                                       "permalink": "", "submission_id": link, "parent_id": parent, "edited": bool(edited)})
+            items = []
+            for a, comments in history.items():
+                try:
+                    clean_username(a)
+                except ValueError:
+                    continue
+                items.append((a, comments, habits.get(a, {})))
+            for part in pool.map(_work, [items[k::24] for k in range(24) if items[k::24]]):
+                rows += part
+            print(f"{len(rows)} done, {(time.time() - started) / 60:.0f} min", flush=True)
+    for r in rows:
+        r["group"] = sets.get(r["author"], "random")
+    columns = list(dict.fromkeys(k for r in rows for k in r))
+    text = {"author", "label", "group"}
+    con.execute("CREATE TABLE signals (" + ", ".join(f'"{c}" {"VARCHAR" if c in text else "DOUBLE"}' for c in columns) + ")")
+    con.executemany(f"INSERT INTO signals VALUES ({', '.join('?' * len(columns))})", [[r.get(c) for c in columns] for r in rows])
+    con.execute(f"COPY signals TO '{folder}/{'look' if look else 'signals'}.parquet' (FORMAT parquet, COMPRESSION zstd)")
+    for g in sorted({r["group"] for r in rows}):
+        print(f"{g:28s}", dict(Counter(r["label"] for r in rows if r["group"] == g)))
+
+    if look:
+        return
+
+    # Make room. New files are written and counted before the old ones go.
+    con.execute("""CREATE TEMP TABLE stay AS SELECT DISTINCT author FROM own_all WHERE labelled OR hash(author || 'y') % 5 = 0
+                   OR author IN (SELECT author FROM signals WHERE label IN ('BOT', 'SUSPECT'))""")
+    con.execute("CREATE TEMP TABLE own_kept AS SELECT * FROM own_all WHERE author IN (SELECT author FROM stay)")
+    old = [f for t in ("own", "parents", "replies") for f in folder.glob(f"{t}_[0-9]*.parquet")]
+    for t, rule in (("own", "true"), ("parents", "id IN (SELECT substr(parent_id, 4) FROM own_kept)"),
+                    ("replies", "substr(parent_id, 4) IN (SELECT id FROM own_kept)")):
+        source = "own_kept" if t == "own" else f"{t}_all"
+        con.execute(f"COPY (SELECT * FROM {source} WHERE {rule}) TO '{folder}/{t}_kept.parquet' (FORMAT parquet, COMPRESSION zstd)")
+        assert con.execute(f"SELECT count(*) FROM read_parquet('{folder}/{t}_kept.parquet')").fetchone()[0] \
+            == con.execute(f"SELECT count(*) FROM {source} WHERE {rule}").fetchone()[0]
+    for f in old:
+        f.unlink()
+    print("comments of other random accounts deleted", flush=True)
+
+
+def conversations_labels() -> dict:
+    from labelled_sets import load
+    return load()
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    main(Path(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 10, "look" in sys.argv)

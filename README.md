@@ -134,7 +134,7 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 | :--- | :---: | :--- |
 | **$S_{\text{meta}}$** | `0.25` | Auto-generated username patterns (`Adjective-Noun-1234`), sleeper dormancy periods (aged accounts suddenly posting), extreme karma asymmetry, and account age. |
 | **$S_{\text{temporal}}$** | `0.25` | Longest time without a real break (a hard rule at 48 hours without 3 hours off, or 96 without 5), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
-| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, and agreeing far more than disagreeing. |
+| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
 | **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
 
 ### Classification Thresholds
@@ -213,7 +213,7 @@ When Reddit accounts hide their comment or post history:
 | Bots found (BOT) | 87.5% | 84.0% |
 | Humans wrongly called BOT | 0.0% | 0.0% |
 
-- These are openly automated bots from public lists. **The result does not apply to modern bots: the detector finds 148 of 429 accounts (34%) that Reddit banned in 2025 and 2026.**
+- These are openly automated bots from public lists. **The result does not apply to modern bots: the detector finds 168 of 429 accounts (39%) that were banned in 2025 and 2026, and only 8.9% of 2,392 banned accounts in a newer, larger sample.**
 - One simple rule (30% of comments start with the same 3 tokens) finds as many here (87.5%), but most accounts it flags on the whole population are people.
 - The 100% accuracy reported for V1 was not valid, because the watchlist contained every test account.
 

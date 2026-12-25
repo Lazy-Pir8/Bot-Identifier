@@ -590,11 +590,11 @@ Spread of comment lengths, divided by the mean. AUC, bots against people:
 
 - **The owner's idea holds in both sets,** but is weak alone.
 - **Rarely speaking of oneself is the strongest habit.** Modern bots say "I" in 8% and 19% of comments, people in 25% and 33%.
-- Swearing and using numbers also lean the same way in both sets. They are not used yet.
+- Swearing and using numbers also lean the same way in both sets. They became part of the human words below.
 - Long dashes, full stops and questions point different ways in the two sets, so they are not safe signs.
 - On the older sets these habits do not work. Simple bots do not write like this.
 
-**Rule in the detector:** it never decides alone. It supports comments of *fairly* even length (spread 0.70 or less) when all of this holds:
+**First version of the rule** (question 18, changed by question 21 below): it never decides alone. It supports comments of *fairly* even length (spread 0.70 or less) when all of this holds:
 
 - agrees at least 5 percentage points more often than it disagrees,
 - says I, me or my in at most 15% of comments,
@@ -612,9 +612,9 @@ Spread of comment lengths, divided by the mean. AUC, bots against people:
 
 **What it costs:** 39 of 46,343 random accounts from June 2014 (0.8 in 1,000), nearly all ordinary people (`python scripts/agreeable.py`). In the modern sets, 11 people were newly called BOT. All 11 were read, and all look like ordinary people writing short political comments.
 
-**Results now**, names visible:
+**Results of the first version**, names visible:
 
-| Set | Bots, even length only | **Bots, now** | People called BOT, now |
+| Set | Bots, even length only | **Bots, first version** | People called BOT |
 |---|---|---|---|
 | **BotBouncer 2026** | 123 of 429 | **148 of 429 (34%)** | 2 of 458 |
 | **BotSim-24** | 0 of 563 | **265 of 563 (47%)** | 27 of 897 |
@@ -628,7 +628,234 @@ Spread of comment lengths, divided by the mean. AUC, bots against people:
 - **Most of the gain is on simulated bots.** They were all written by one model with one kind of instruction, so they share a style. On real banned accounts the gain is smaller, 25 of 429.
 - Most of these comments are about news and politics. Other topics may differ.
 
-### For later: how accounts behave in conversations
+### Human words: protecting people
+
+**Decision (owner, 2026-12-26):** swearing and numbers are a weak signal, used to protect people and never to label a bot. And do not stop at swearing and numbers: compare all words and symbols.
+
+**Test** (`python scripts/word_analysis.py`): 3,473 words, word pairs and symbols, counted per 100 words so that long comments get no advantage. Links are left out. A sign had to point the same way in both modern sets, on half A of the accounts. Half B then checked it.
+
+- **230 signs point to people, only 5 to bots.** On half B, 228 and 5 point the same way.
+- So words can recognise a person much better than a bot. The owner's idea to use them only as protection fits this.
+- The five of bots are "this", "just", "real", "how" and the curly apostrophe. They are not used.
+
+| Group | Signs used | A typical person, per 100 words |
+|---|---|---|
+| Speaks of itself | I, me, my, I'm, I've, I'd, I'll, myself | 1.4 |
+| Speaks of the past | was, were, had, did, didn't, wasn't, said, got, went, been, used | 1.5 |
+| Weighs things | would, could, wouldn't, probably, maybe, think, sure | 0.8 |
+| Plans and wants | have, want, going, do, don't, can't | 1.4 |
+| Speaks to the reader | you, you're, your | 0.7 |
+| Swears | eight common swear words | 0.14 |
+| Is exact | numbers, %, quotes, slashes, words in capitals | 3.2 |
+
+Words about a topic, such as "year" or "the US", were left out by hand.
+
+**The score** is the mean over the seven groups, each counted up to the typical level. 0 means none of the habits, 1 means all of them.
+
+| Set | Chance that a person scores above a bot, halves A / B | Bots, median | People, median |
+|---|---|---|---|
+| BotSim-24, simulated | 1.00 / 1.00 | 0.22 | 0.77 |
+| BotBouncer 2026, banned | 0.76 / 0.85 | 0.63 | 0.86 |
+| **Palmer 2020, not used to choose the words** | **0.92 / 0.90** | 0.45 | 0.89 |
+
+- This is one of the best signs of a person that we have, and it also works on old bots.
+- Many real banned bots still write with human words. One in twenty scores 0.94 or more.
+- "Is exact" does not hold for old bots, which use many numbers.
+
+**Where to use it.** Accounts left as BOT, bots / people, when 0.6 or more human words protect:
+
+| Rule | Set | No protection | With protection |
+|---|---|---|---|
+| Even length | BotBouncer 2026 | 123 / 0 | 84 / 0 |
+| Even length | BotSim-24 | 0 / 18 | 0 / 14 |
+| Resemblance | Palmer 2020 | 235 / 1 | 201 / 0 |
+| **Agreeing, with looser limits** | BotSim-24 | 372 / 39 | **372 / 11** |
+| **Agreeing, with looser limits** | BotBouncer 2026 | 43 / 19 | **26 / 0** |
+
+- On even length and resemblance it would free far more bots than people, so it is **not used there**. Hard rules are not affected either.
+- **It protects in the weak agreeing rule only.** That allows looser limits there.
+
+**Rule in the detector now:** BOT when an account agrees at least 5 points more often than it disagrees, says I in at most 25% of comments (was 15%), has a length spread of 0.80 or less (was 0.70), has 15 or more comments with a mean of 60 characters, **and has fewer than 0.6 human words.**
+
+**Cost on random accounts** (46,343 from June 2014, `python scripts/agreeable.py`):
+
+| Limits | Accounts called BOT | In 1,000 |
+|---|---|---|
+| First version | 39 | 0.84 |
+| Looser, no protection | 256 | 5.52 |
+| **Looser, with protection, in force** | **14** | **0.30** |
+
+**Results now**, names visible:
+
+| Set | Bots before | **Bots now** | People called BOT, before | Now |
+|---|---|---|---|---|
+| **BotBouncer 2026** | 148 of 429 | **149 of 429 (35%)** | 2 of 458 | **0** |
+| **BotSim-24** | 265 of 563 | **372 of 563 (66%)** | 28 of 897 | 29 |
+| Both modern sets | 413 of 992 | **521 of 992 (53%)** | 30 of 1,355 | 29 |
+
+The benchmark, June 2014, Palmer 2020 and our own labels did not change.
+
+**Limits**
+
+- **On real banned accounts it finds almost no new bots,** one more. The gain there is that no person is called BOT any more. The gain in bots is on simulated ones, which all come from one model.
+- The groups were chosen on half A, but the limits 0.6, 0.80 and 25% after seeing all the data.
+- English only. Other languages have none of these words, so those people are not protected.
+- A bot can be told to write "I" and "was". This will age.
+
+### Behaviour in conversations: first test, on 2014
+
+**Decision (owner, 2026-12-26):** do this now and not later. Download data in pieces, analyse and delete them, and so use a much bigger sample.
+
+**Test** (`python scripts/conversations.py 2014 FOLDER`): complete threads of 1 to 11 June 2014, accounts with 10 or more comments. 117 bots (benchmark and public lists) and 531 people (benchmark and experts). Medians:
+
+| Behaviour | Bots | People | AUC |
+|---|---|---|---|
+| Replies received per comment | 0.06 | 0.57 | 0.07 |
+| Replies that say "bot" or "AI" (mean) | 14% | 0.3% | 0.89 |
+| **Answers those who reply to it** | **0%** | **31%** | **0.11** |
+| **Answers when asked a question** | **0%** | **57%** | **0.13** |
+| Answers that continue a conversation | 0% | 32% | 0.12 |
+| Minutes before answering | 0.8 | 88 | 0.13 |
+| Answers within 30 seconds | 25% | 0% | 0.84 |
+| Starts a thread | 100% | 29% | 0.68 |
+| Shares words with what it answers | 0.18 | 0.16 | 0.51 |
+
+- On simple bots this is among the best things we have measured. The signs about answers need at least 5 replies or answers, so they cover 45 to 63 of the 117 bots.
+- Whether an answer shares words with the comment it answers says nothing.
+- **Never answering is rare for people once enough others have replied,** same accounts:
+
+| Replies received | Bots that never answer | People that never answer | People that answer 20% or more | Bots that answer 20% or more |
+|---|---|---|---|---|
+| 5 or more | 67% of 63 | 3.9% of 509 | 75% | 14% |
+| 10 or more | 60% of 48 | 2.6% of 417 | 75% | 15% |
+| 20 or more | 53% of 36 | 0.4% of 273 | 81% | 17% |
+
+- **These are old, simple bots.** The same test on accounts banned in 2025 and 2026 is running (`sh scripts/read_months.sh`, starting with October 2025). First look below. Nothing is in the detector yet.
+- In the BotBouncer dataset itself, 47% of the comments of banned accounts start a thread, against 22% for people.
+
+### Never answers anyone: in the detector
+
+**Test** (`python scripts/own_habits.py`): some habits need only the account's own comments. Every comment on Reddit answers either a post, which starts a thread, or a person.
+
+| | Bots | People |
+|---|---|---|
+| **BotBouncer 2026: only starts threads, never answers a person** | **99 of 429** | **1 of 458** |
+| BotSim-24, the same | 306 of 563 | 230 of 897 |
+| BotBouncer 2026, share of comments that start a thread, median | 47% | 14% |
+
+- It is not proof. 0.9% of random accounts of June 2014 with 10 or more comments do it too, and 6.4% in the first day of October 2025.
+- BotBouncer: AUC 0.70 and 0.76 on the two halves.
+
+**Rule in the detector:** BOT when all comments start threads (10 or more), **and** the length spread is 0.70 or less with a mean of 40 characters or more, **and** the account has fewer than 0.5 human words. So the main sign needs a second one, and human words protect.
+
+**Results now**, names visible:
+
+| Set | Bots before | **Bots now** | People called BOT, before | Now |
+|---|---|---|---|---|
+| **BotBouncer 2026** | 149 of 429 | **168 of 429 (39%)** | 0 of 458 | **0** |
+| **BotSim-24** | 372 of 563 | **437 of 563 (78%)** | 29 of 897 | 38 |
+| Both modern sets | 521 of 992 | **605 of 992 (61%)** | 29 of 1,355 | 38 |
+| Our own labels, hard cases | 58 of 64 | 59 of 64 | 6 of 231 | 6 |
+
+The benchmark, June 2014 and Palmer 2020 did not change. Random accounts of June 2014: 0.23 in 1,000. The limits were chosen after seeing all these data.
+
+### First day of October 2025: two warnings
+
+Preliminary, about 23 hours of Reddit, accounts with 10 or more comments in that time.
+
+**1. Modern banned bots do answer people.** 30 banned accounts and 36 people from BotBouncer:
+
+| | Banned accounts | People |
+|---|---|---|
+| Answers those who reply to it, mean | 29% | 34% |
+| Minutes before answering, median | 77 | 60 |
+| Answers within 30 seconds | 0% | 0% |
+
+So "ignores replies" and "answers in seconds", which were so strong in 2014, may not work on modern bots. They are **not** in the detector. More days are needed.
+
+**2. Games write comments in a person's name.** The rule for never answering fired on 28 of 2,097 random accounts (`python scripts/never_answers.py FOLDER --read`). Read by Claude Opus 5.6: 15 of them are players of one Reddit game, which posts "New mission discovered by ..." from the player's own account. Others are open tools (removal messages, votes, job advertisements, news summaries), and at least two look like hidden advertising or AI advice. How to treat game messages was question 24, answered below.
+
+### Replies: does it answer, and how fast
+
+**Decision (owner, 2026-12-26):** many people do not reply either, so this is not a signal by itself. It may raise the score of an account that other signals already suspect. Keep it for old bots if it finds some that nothing else finds. It must not work against finding modern bots.
+
+**Test on 2014**, 117 bots and 531 people. The detector missed 20 of these bots:
+
+| Sign | Missed bots that show it | People that show it |
+|---|---|---|
+| Answers under 5% of 10 or more replies | 6 of 20 | 14 of 531 |
+| Half or more of its answers within 2 minutes | 6 of 20 | 1 of 531 |
+| Half or more within 30 seconds | 5 of 20 | 0 of 531 |
+
+The 14 people score 0.20 or less on everything else.
+
+**Rule in the detector:** only when the other signals already give 0.25 or more. Ignoring replies adds 0.25, answering within 30 seconds adds 0.30, both add 0.40. **Answering people never lowers a score,** so a modern bot gains nothing by it.
+
+**Result on these 2014 accounts:** 103 of 117 bots are found, from 97. People called BOT: 0 of 531, as before. The limits were chosen on the same accounts.
+
+- It needs whole threads. The live collectors do not have them, so today it works only on data read by `scripts/stream_month.py`.
+- **The owner expected modern bots to answer faster than people. In our data they do not.** First five days of October 2025: median 85 minutes for 58 banned accounts, 72 for 141 people. One of the 58 gave half of its answers within 2 minutes.
+- Of 8,426 random accounts of 2025, 3 gave 80% or more of their answers within 30 seconds, and all 3 look automated. At 50%, most look like people chatting live.
+
+### Messages of games and apps
+
+**Decision (owner, 2026-12-26):** treat them like erased comments. Collect them in a dataset, and find unknown ones dynamically, also from what the account does elsewhere.
+
+- **How to recognise them:** names, links and numbers are taken out of each text. Game messages come from many accounts in very few subreddits. Common phrases such as "Happy birthday!" also come from many accounts, but from as many subreddits. No text was in between.
+- **The list:** `data/platform_messages.csv`, made by `python scripts/platform_messages.py FOLDER`. A text is listed when 8 or more accounts of our sample of 1 in 100 use it in at most 3 subreddits. First version: 13 texts, 11 in use. Two were switched off by hand, because people type them themselves.
+- **Unknown messages:** a text that an account repeats in one subreddit only is left out when its other comments, 10 or more, read like a person's (0.6 or more human words, little resemblance).
+- **A first version of this was too generous.** It also left out the messages of real bots with several templates, and lost one bot. The condition on the other comments repaired it.
+- Times of game messages still count, because the person was there.
+- Fewer than 5 comments left: UNKNOWN. A tool that does nothing else stays BOT.
+- **Risk:** a group of spam accounts active in one subreddit could get its text on the list. New entries must be read.
+- `scripts/stream_month.py` now searches all comments, not only our sample, for such texts and for accounts that say they are bots.
+
+### A much bigger set of modern bots, and a sober result
+
+**Source:** BotBouncer writes one public post per reported account, with the outcome (`python scripts/bouncer_list.py`). From October to December 2025: **180,842 accounts, 163,992 of them banned.** Before this we had 429 banned accounts with enough comments.
+
+**First look** (`python scripts/month_signals.py FOLDER 10 look`): 1 to 4 October 2025, accounts with 10 or more comments in these days.
+
+| Group | Accounts | BOT | SUSPECT |
+|---|---|---|---|
+| **Banned** | 2,392 | **8.9%** | 5.6% |
+| Random | 4,000 | 1.8% | 1.6% |
+| People of BotBouncer 2026 | 78 | 0% | 0% |
+
+- **8.9% is far below the 39% on the BotBouncer dataset.** That dataset has whole histories and was used to choose limits. This is a new sample, but only three to four days per account.
+- Some random accounts are bots too, so 1.8% is not the share of errors.
+- 16 of the missed accounts were read. Many look like ordinary people. Others are short sexual compliments, trades of upvotes, or hidden advertising. BotBouncer may ban for reasons that are not in our definition, and may be wrong. The label is noisy.
+
+**Which signals separate them** (`python scripts/banned_signals.py FILE`), AUC on two halves:
+
+| Signal | AUC | Banned, median | Random, median |
+|---|---|---|---|
+| Resemblance of comments | 0.71 / 0.70 | 0.42 | 0.35 |
+| Next comment within 60 seconds | 0.67 / 0.67 | 13% | 5% |
+| Answers that continue a conversation | 0.35 / 0.35 | 17% | 33% |
+| Replies received per comment | 0.36 / 0.35 | 0.28 | 0.42 |
+| Human words | 0.37 / 0.35 | 0.66 | 0.77 |
+| Answers those who reply to it | 0.38 / 0.37 | 21% | 33% |
+| Length spread | 0.41 / 0.38 | 0.75 | 0.85 |
+| Minutes before answering | 0.54 / 0.56 | 49 | 38 |
+
+So modern banned bots do reply less than random accounts, only much less clearly than old bots.
+
+**All signals together,** fitted on half A and tested on half B:
+
+| Signals used | AUC | Banned accounts found when 2% of random ones are flagged |
+|---|---|---|
+| **All** | **0.79** | **21%** |
+| Conversations only | 0.77 | 17% |
+| Text only | 0.73 | 16% |
+| Times only | 0.69 | 12% |
+| The detector today | 0.67 | about 9%, at 1.8% |
+
+- **Conversations are the best group of signals on modern bots.**
+- **The same measurements, weighed better, would find more than twice as many** at about the same cost. This is the case for new weights, later, on more data.
+- No single signal is strong on modern bots.
+
+### The list of what to measure
 
 **Decision (owner, 2026-12-24):** keep this for when more data is available. It should be harder to fake than writing style. To measure, with whole threads:
 
@@ -683,7 +910,12 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Bot-like name | With any odd timing, gave BOT | Small signal, never enough | 15 |
 | Comments read | Newest 100 | All, with no limit | 14 |
 | Even comment length | Not measured | Added as a second sign, then allowed to decide alone | 17 |
-| Agreeing, not saying "I" | Not measured | Weak signal, supports fairly even length | 18 |
+| Agreeing, not saying "I" | Not measured | Weak signal, supports fairly even length. Limits: spread 0.70, "I" in 15% of comments | 18 |
+| The same rule, with protection | No protection | Limits 0.80 and 25%, but accounts with 0.6 or more human words are left alone | 21 |
+| Never answers anyone | Not measured | Supports, with fairly even length. Human words protect | 23 |
+| Does not reply, or replies within 30 seconds | Not measured | Adds to a score of 0.25 or more. Never lowers one | 23, 24 |
+| Messages of games and apps | Counted as the person's text | Left out, like erased comments | 24 |
+| Swearing and numbers | Not used | Two of seven groups of human words. Only protect people | 21 |
 | Wrongly flagged people | Defensive, avoid them | A few are acceptable for many more bots | 7, then 17b |
 | Who labels | Claude Opus 5.6 only | Also lists and datasets made by others. A person will check 50 | 14b, 15c |
 
@@ -699,7 +931,10 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Resemblance, sleep rule version 3 | 80 / 73 | 0 / 0 |
 | Even length, sleep rule version 4 | 84 / 79 | 0 / 0 |
 | Agreeing and not saying "I" | 84 / 79 | 0 / 0 |
-| Same comment everywhere, erased comments ignored | **84 / 79** | **0 / 0** |
+| Same comment everywhere, erased comments ignored | 84 / 79 | 0 / 0 |
+| Human words protect in the agreeing rule | 84 / 79 | 0 / 0 |
+| Never answers anyone | 84 / 79 | 0 / 0 |
+| Messages of games left out | **84 / 79** | **0 / 0** |
 
 ---
 
@@ -728,3 +963,8 @@ Question numbers continue from docs/10.
 | 18 | Where to look next for modern bots: writing style, or behaviour in conversations? | **Writing style now, as a weak signal. Bots agree very much, while people using AI still disagree politely.** Behaviour in conversations is kept for later, because it needs more data (owner, 2026-12-24) |
 | 19 | How should the same-comment rule treat people who erased their comments? | **The same comment everywhere is BOT only when it is an actual comment. What is shown after erasing does not count** (owner, 2026-12-24) |
 | 20 | Who checks the labels, and when? Did the lists made by others not make this unnecessary? | **The owner will do it later, and the weights after that.** The lists did help: about 3,000 accounts labelled by others now test the detector. The check is still needed for our own 305 benchmark accounts and hard cases, which only a language model labelled (owner, 2026-12-25) |
+| 21 | Should swearing and few numbers support the search for modern bots? | **Not to label bots, only to protect people, and weak. Compare all words and symbols, not only these two** (owner, 2026-12-26) |
+| 22 | Get recent whole threads now, to test behaviour in conversations? | **Yes, and a big sample: download, analyse, delete, repeat** (owner, 2026-12-26) |
+| 23 | Should ignoring replies be enough for BOT, or always need a second sign? | **Let bigger data decide. Keep downloading, analysing and deleting while we work, and make signals from what we have. A long run on much more data later fixes weights and signals. No separate night process** (owner, 2026-12-26). Until then it needs a second sign |
+| 24 | Ignore comments that a game or app posts in a person's name? | **Yes, like erased comments. Collect them in a dataset, also with research, and find unknown ones from the rest of the account's history** (owner, 2026-12-26) |
+| 23b | How to use replies? | **Never alone. They raise the score of an account that other signals suspect. Whether it answers and how fast go together, for old bots** (owner, 2026-12-26) |

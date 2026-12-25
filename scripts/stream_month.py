@@ -1,0 +1,160 @@
+"""
+Read a whole month of Reddit comments without storing it: download a piece, keep what we
+need, delete the piece, take the next one. A month is about 38 GB compressed, and what we
+keep is about 1% of it. Results: docs/12, section 9.
+
+Kept, for every account in a public labelled set or reported to BotBouncer, and for a random 1 in 100 of all accounts:
+  own       their comments
+  parents   the comments they answered (when posted less than about 20 hours before; first 150 characters)
+  replies   the comments that answered them
+
+Kept from all comments:
+  shared    texts, without names, links and numbers, that several accounts post (scripts/platform_messages.py)
+  declared  accounts whose comments say that they are a bot
+
+Source: docs/13 (monthly comment files of the Arctic Shift project, copy on Hugging Face).
+
+Usage: python scripts/stream_month.py 2025-10 FOLDER [DAYS]
+Needs: zstd, and pip install -e ".[research]"
+"""
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.request
+from pathlib import Path
+
+import duckdb
+
+sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
+import bouncer_list
+from labelled_sets import load
+
+URL = "https://huggingface.co/datasets/Binxk/pushshift-reddit/resolve/main/original_dump/comments/RC_{}.zst"
+PIECE = 400 * 2**20      # bytes of text per piece, about half an hour of Reddit
+WINDOW = 40              # pieces of slim text kept to look up what somebody answered, most of a day
+SAMPLE = 100
+KEEP_FREE = 0.8 * 1e9     # stop before the disk is fuller than this
+# The same as message_key in src/features/platform_messages.py, for the first 400 characters
+KEY = r"""trim(left(array_to_string(regexp_extract_all(lower(regexp_replace(regexp_replace(regexp_replace(left(body, 400),
+    '\[([^\]]*)\]\([^)]*\)|https?://\S+', 'LINK', 'g'), '/?\bu/[\w-]+', 'USER', 'g'), '[0-9][0-9.,:/]*', '0', 'g')), '[\p{L}\p{N}_]+'), ' '), 60))"""
+DECLARED = r"(\bi''?m a bot\b|\bi am a bot\b|this action was performed automatically|\bbeep boop\b|\bbleep bloop\b)"
+COLUMNS = ("{id: 'VARCHAR', author: 'VARCHAR', body: 'VARCHAR', subreddit: 'VARCHAR', created_utc: 'BIGINT', parent_id: 'VARCHAR', "
+           "link_id: 'VARCHAR', score: 'BIGINT', is_submitter: 'BOOLEAN', edited: 'VARCHAR', distinguished: 'VARCHAR'}")
+
+
+def download(url: str, sink, state: dict) -> None:
+    """Feed the file to `sink`; go on where we were when the connection breaks."""
+    done, failures = 0, 0
+    try:
+        while True:
+            try:
+                request = urllib.request.Request(url, headers={"Range": f"bytes={done}-", "User-Agent": "research-script"})
+                with urllib.request.urlopen(request, timeout=60) as r:
+                    if done and r.status != 206:
+                        raise RuntimeError("the server cannot continue a download")
+                    total = done + int(r.headers["Content-Length"])
+                    while block := r.read(2**20):
+                        sink.write(block)
+                        done += len(block)
+                        state["done"], failures = done, 0
+                if done >= total:
+                    state["complete"] = True
+                    return
+            except BrokenPipeError:
+                return
+            except Exception as e:
+                failures += 1
+                print(f"connection problem at {done / 1e9:.2f} GB: {e}", flush=True)
+                if failures > 30:
+                    return
+                time.sleep(min(10 * failures, 120))
+    finally:
+        try:
+            sink.close()
+        except BrokenPipeError:
+            pass
+
+
+def run(month: str, out: Path, days: float) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.glob("own_*.parquet")):
+        sys.exit(f"{out} already holds results; choose another folder")
+    slim = out / "temporary"
+    slim.mkdir(exist_ok=True)
+    con = duckdb.connect()
+    con.execute(f"SET threads = 4; SET memory_limit = '3GB'; SET temp_directory = '{slim}'")
+    con.execute("CREATE TABLE known (author VARCHAR PRIMARY KEY)")
+    names = {a for title, groups in load().items() for users in groups.values() for a in users}
+    names |= set(bouncer_list.names())
+    con.execute("INSERT OR IGNORE INTO known SELECT DISTINCT unnest(?)", [list(names)])
+    print(len(names), "known accounts", flush=True)
+    con.execute("CREATE TABLE mine (id VARCHAR)")    # ids of all comments of our accounts so far
+
+    zstd = subprocess.Popen(["zstd", "-dc", "--long=31"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    state = {"done": 0, "complete": False}
+    threading.Thread(target=download, args=(URL.format(month), zstd.stdin, state), daemon=True).start()
+
+    start, first, n, rest, raw = time.time(), None, 0, b"", Path(tempfile.mkdtemp()) / "piece.jsonl"
+    while True:
+        size = 0
+        with open(raw, "wb") as f:
+            f.write(rest)
+            while size < PIECE and (block := zstd.stdout.read(2**22)):
+                size += len(block)
+                f.write(block)
+            rest = zstd.stdout.readline() if size >= PIECE else b""
+            f.write(rest)        # finish the last line
+            rest = b""
+        if not size:
+            break
+        part = slim / f"slim_{n:05d}.parquet"
+        con.execute(f"""CREATE OR REPLACE TABLE piece AS
+            SELECT id, author, left(body, 3000) AS body, subreddit, created_utc, parent_id, link_id, score, is_submitter,
+                   edited NOT IN ('false', '') AS edited, distinguished
+            FROM read_ndjson('{raw}', columns = {COLUMNS}, ignore_errors = true, maximum_object_size = 50000000)
+            WHERE author <> '[deleted]'""")
+        raw.unlink()
+        con.execute(f"COPY (SELECT id, author, left(body, 150) AS body, length(body) AS size, created_utc FROM piece) TO '{part}' (FORMAT parquet, COMPRESSION zstd)")
+        con.execute(f"""CREATE OR REPLACE TABLE own AS SELECT *, author IN (SELECT author FROM known) AS labelled FROM piece
+            WHERE author IN (SELECT author FROM known) OR hash(author) % {SAMPLE} = 0""")
+        con.execute("INSERT INTO mine SELECT id FROM own")
+        con.execute(f"COPY own TO '{out}/own_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)")
+        con.execute(f"""COPY (SELECT id, author, left(body, 1000) AS body, created_utc, parent_id, score FROM piece
+            WHERE parent_id LIKE 't1_%' AND substr(parent_id, 4) IN (SELECT id FROM mine)) TO '{out}/replies_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+        con.execute(f"""COPY (SELECT * FROM read_parquet('{slim}/slim_*.parquet')
+            WHERE id IN (SELECT substr(parent_id, 4) FROM own WHERE parent_id LIKE 't1_%')) TO '{out}/parents_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+        con.execute(f"""COPY (SELECT key, count(*) AS comments, list(DISTINCT (hash(author) % 1000000)::INTEGER) AS accounts, list(DISTINCT subreddit) AS subreddits FROM
+            (SELECT {KEY} AS key, subreddit, author FROM piece) WHERE length(key) >= 12
+            GROUP BY 1 HAVING count(DISTINCT author) >= 3) TO '{out}/shared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+        con.execute(f"""COPY (SELECT author, count(*) AS comments, any_value(subreddit) AS subreddit, any_value(left(body, 300)) AS body FROM piece
+            WHERE regexp_matches(body, '{DECLARED}', 'i') GROUP BY 1) TO '{out}/declared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+        last, rows = con.execute("SELECT max(created_utc), count(*) FROM piece").fetchone()
+        first = first or last
+        (slim / f"slim_{n - WINDOW:05d}.parquet").unlink(missing_ok=True)
+        n += 1
+        own, labelled = con.execute("SELECT count(*), count(*) FILTER (labelled) FROM own").fetchone()
+        print(f"piece {n}: {rows:,} comments, up to {time.strftime('%Y-%m-%d %H:%M', time.gmtime(last))}, kept {own} ({labelled} labelled), "
+              f"{state['done'] / 1e9:.1f} GB, {(time.time() - start) / 60:.0f} min", flush=True)
+        if shutil.disk_usage(out).free < KEEP_FREE:
+            print("stopped: the disk is nearly full", flush=True)
+            break
+        if last - first > days * 86400:
+            break
+    if not state["complete"]:
+        zstd.kill()
+    shutil.rmtree(raw.parent)
+    for f in slim.glob("*"):
+        f.unlink()
+    slim.rmdir()
+    if state["complete"] and zstd.wait() == 0:
+        (out / "complete").touch()
+    print("finished", "the whole month" if state["complete"] else f"after {(last - first) / 86400:.1f} days", flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    run(sys.argv[1], Path(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 99)

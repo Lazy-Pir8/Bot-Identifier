@@ -16,6 +16,7 @@ dependencies = [
     "click>=8.1",
     "python-dotenv>=1.0",
     "jellyfish>=1.1",      # fuzzy string matching
+    "rapidfuzz>=3.9",
     "textstat>=0.7",        # readability / Flesch metrics
     "numpy>=2.1",
 ]

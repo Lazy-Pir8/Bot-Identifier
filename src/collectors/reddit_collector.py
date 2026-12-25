@@ -82,6 +82,7 @@ class RedditorProfile:
     archive_source: Optional[str] = None
     fetch_error: Optional[str] = None
     source_errors: list[str] = field(default_factory=list)  # one entry per failed source
+    reply_habits: Optional[object] = None  # ReplyHabits, when whole threads are known
 
 
 @dataclass

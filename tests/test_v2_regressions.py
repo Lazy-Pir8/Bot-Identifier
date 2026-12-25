@@ -17,7 +17,9 @@ from src.cli import cli
 from src.collectors import local_archive, reddit_collector as rc
 from src.collectors.reddit_collector import RedditorProfile, clean_username, normalize_thing_id
 from src.db import database as db
-from src.features.text_forensics import even_length, is_erased, resemblance, same_comment_everywhere
+from src.features.conversation_analyzer import ReplyHabits, never_answers, reply_support
+from src.features.platform_messages import is_platform_message, written_by_the_account
+from src.features.text_forensics import agreeable_and_even, even_length, human_words, is_erased, resemblance, same_comment_everywhere
 from src.features.temporal_analyzer import burst_gradient, score_temporal
 from src.features.text_forensics import (
     has_bot_disclaimer, score_single_comment, self_identifies_as_bot, set_custom_phrases,
@@ -510,3 +512,102 @@ def test_same_comment_rule_leaves_people_alone(comments):
 ])
 def test_real_comments_are_not_erased(body):
     assert not is_erased(body)
+
+
+# ── Human words protect people (docs/12, section 9) ──────────────────────────
+
+def test_human_words_tell_people_from_impersonal_text():
+    person = ["I was going to say it would probably take you 2 days, but shit, we didn't have time"] * 10
+    assert human_words(person) > 0.8
+    assert human_words([fresh(i, 20) for i in range(10)]) == 0.0
+    assert human_words([]) == 0.0
+
+
+def test_human_words_protect_from_the_agreeing_signal():
+    texts = [agreeing(i) + (" was would have you 7" if i % 2 else "") for i in range(30)]
+    assert human_words(texts) >= 0.6
+    assert agreeable_and_even([agreeing(i) for i in range(30)]) and not agreeable_and_even(texts)
+
+
+def test_human_words_do_not_protect_from_hard_rules():
+    body = "I was going to say you would probably have 7 of them, shit"
+    assert human_words([body]) > 0.8
+    assert analyze("same_words_two", days_of(body)).label == "BOT"
+
+
+# ── Never answers anyone (docs/12, section 9) ────────────────────────────────
+
+def threads(make, parent=lambda i: "t3_post", count=20):
+    return [{**comment(i, NOW - i * 40000, sub=f"sub{i % 5}", body=make(i)), "parent_id": parent(i)} for i in range(count)]
+
+
+def uneven(i):
+    return fresh(i, 4 + i * 11 % 37)
+
+
+def test_never_answering_with_a_second_sign_is_a_bot():
+    result = analyze("eta", threads(uneven))
+    assert not result.linguistic_detail.even_length and result.label == "BOT"
+
+
+@pytest.mark.parametrize("comments", [
+    threads(uneven, parent=lambda i: "t1_someone" if i == 7 else "t3_post"),    # answered one person
+    threads(uneven, parent=lambda i: ""),                                       # we do not know
+    threads(uneven, count=9),                                                   # too few
+    threads(lambda i: uneven(i) + " I was told you would have 3"),              # human words protect
+    threads(lambda i: fresh(i, 2 + (i * 7 % 10) ** 2)),                         # short and long
+])
+def test_never_answering_is_not_enough_alone(comments):
+    assert not never_answers(comments)
+
+
+# ── Messages of games and apps (docs/12, section 9) ──────────────────────────
+
+def mission(i):
+    return f"New mission discovered by u/player_{i}: [Path number {i}](https://redd.it/1n{i})"
+
+
+def test_game_messages_are_not_written_by_the_player():
+    assert is_platform_message(mission(1)) and is_platform_message(mission(77))
+    assert not is_platform_message("New mission discovered, this game is great")
+    assert not is_platform_message("Happy birthday!")
+    # only game messages: nothing to judge
+    assert analyze("player_one", threads(mission)).label == "UNKNOWN"
+    # an ordinary person who also plays
+    assert analyze("player_two", threads(mission) + [comment(500 + i, NOW - i * 70000, body=varied(i)) for i in range(15)]).label == "HUMAN"
+
+
+def test_unknown_game_is_recognised_from_the_rest_of_the_history():
+    game = [comment(i, NOW - i * 5000, sub="NewGame", body=f"Dungeon cleared in {i} turns by u/me, loot sent") for i in range(30)]
+    elsewhere = [comment(500 + i, NOW - i * 70000, sub=f"sub{i % 6}",
+                         body=f"I was going to say {fresh(i, 5 + i * 7 % 23)}, but you would probably want {i} of them, damn") for i in range(15)]
+    other_templates = [comment(500 + i, NOW - i * 70000, sub=f"sub{i % 6}", body=f"Your post {fresh(i, 2)} in r/sub{i % 6} was removed, see the rules")
+                       for i in range(15)]
+    assert len(written_by_the_account(game + other_templates)) == 45     # a bot with two templates
+    assert len(written_by_the_account(game + elsewhere)) == 15
+    assert len(written_by_the_account(game)) == 30               # nothing else to go by: a tool stays a tool
+    everywhere = [{**c, "subreddit": f"sub{i % 7}"} for i, c in enumerate(game)]
+    assert len(written_by_the_account(everywhere + elsewhere)) == 45   # spam in many places stays
+
+
+# ── Replies: does it answer, and how fast (docs/12, section 9) ───────────────
+
+def test_replies_only_add_to_a_score_that_others_raised():
+    ignores, fast = ReplyHabits(40, 0, 20, 0), ReplyHabits(0, 0, 20, 19)
+    assert reply_support(ignores, 0.40)[0] == 0.25 and reply_support(fast, 0.40)[0] == 0.30
+    assert reply_support(ReplyHabits(40, 0, 20, 19), 0.30)[0] == 0.40
+    for habits in (ignores, fast):
+        assert reply_support(habits, 0.20)[0] == 0.0        # nothing else is suspicious
+    # answers like people do, too few to say, not known: never lowers and never raises
+    for habits in (ReplyHabits(40, 12, 20, 1), ReplyHabits(9, 0, 4, 4), None):
+        assert reply_support(habits, 0.60) == (0.0, "")
+
+
+def test_long_texts_full_of_brackets_are_fast():
+    import time
+    start = time.perf_counter()
+    for text in ("[" * 10000, "[a](" * 2500, "[a] " * 2500):
+        is_platform_message(text)
+        human_words([text])
+        is_erased(text)
+    assert time.perf_counter() - start < 1
