@@ -1,0 +1,8 @@
+listed accounts seen: 15921
+4 10 accounts, listed, of the random 1%: (3145, 451, 35)
+5 10 accounts, listed, of the random 1%: (1136, 268, 16)
+8 10 accounts, listed, of the random 1%: (279, 86, 3)
+listed batch accounts 268 with 10+ comments 59 model says BOT 56
+comments, all of a batch vs the others: [(True, 885, 7.96045197740113, 0.3331496580737952, 107.41157108687351, 0.6469397933922536), (False, 528947, 7.538804454888675, 0.47239430507162017, 109.83797891515555, 0.6525851976093024)]
+unlisted in batches: [(10.268433179723502, 0.3546466750067953, 109.00769020418377, 0.6568348746621809)]
+batches by share listed: [(357, 152, 87, 118)]

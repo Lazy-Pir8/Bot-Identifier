@@ -256,3 +256,37 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 - A new account of a real person must not become BOT for being new. **The next model gets an own limit for young accounts**, as for other languages. How strict is chosen on half A, and the false flags among young accounts are always shown apart.
 - Some of the flagged young "random" accounts may be bots nobody reported. We have not checked this.
 - Two days give short histories, so all rates are lower than for whole months. The settings were not tuned. The place table was counted in the same days, which may help the crowd rows a little.
+
+## 14. Batches: a group signal that needs no text
+
+**The idea.** A factory makes its accounts one after the other and sends them to the same places. So we look for subreddits where many accounts were made **within the same hour**. Counted over everybody who wrote on 1 to 3 November 2025, without names (4.2 million accounts made since July 2018).
+
+**A batch** is at least N accounts of one hour in one subreddit, and at least 10 times what we expect. "Expected" is the larger of two: what the ages of all Reddit accounts give, and the 72 hours before and after in the same subreddit. So a place that just attracts new people is not a batch. Scripts: `scripts/batches.py FOLDER [chance]`, `scripts/batch_test.py`. Output: [against the list](results/2025-11/batches_against_list.txt), [chance](results/2025-11/batches_chance.txt).
+
+| | Accounts | On BotBouncer's list | Explained by chance |
+|---|---|---|---|
+| All accounts | 4,162,101 | 0.39% | |
+| Made in the last 180 days | | 1.75% | |
+| Batch of 4 or more | 3,215 | 14.1% | 45% |
+| **Batch of 5 or more** | **1,143** | **23.4%** | **13%** |
+| Batch of 5, 30 times the expected | 441 | 29.7% | 1% |
+| **Batch of 8 or more** | 281 | 30.6% | **0%** |
+| Batch of 12 or more | 59 | 57.6% | 0% |
+
+"Chance": every creation time is moved at random by up to 36 hours, and the batches are counted again (on slightly newer data, so the counts differ a little).
+
+**What it means**
+
+- Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. The program looked at no text and no label.
+- About three in four are **not** on the list. Hardly any of these batches are chance, so many may be bots nobody reported. **This is not proven:** a viral post can also bring many new people to one place in one hour. Of 357 batches 152 have nobody on the list (r/LivingAlone, r/ExNoContact), 118 have half or more (r/labrador: 11 of 13). The unlisted ones must be read before we call them bots.
+- **It works with one comment per account.** Of 268 listed accounts in batches, 209 have fewer than 10 comments in these days, too few for the learned model. Of the other 59 the model calls 56 BOT (some may have been in its training). So the two fit together: the model for long histories, batches for short ones.
+
+**What it does not do**
+
+- **Reach is small:** 268 of 15,921 listed accounts, 1.7%, in three days. A whole month will show more or not.
+- It cannot be used for one account alone. The detector needs a table of the batches of a month (hour and place, no names).
+- As a number for single accounts it is weak: AUC 0.65 for all, 0.64 among young accounts, 1% of random flagged finds 8.8% of the banned ([output](results/2025-11/batches_first_days.txt)).
+
+**Tried and dropped: companions** (`scripts/companions.py`, [output](results/2025-11/companions_first_days.txt)). Accounts of the same hour that share two or more places. Chance explains 51% to 75% of them, and only 3% to 11% are on the list: people of one country or hobby share places too.
+
+**A mistake on the way.** Our first table said 33% for batches of 5 and 61% for 12. It counted an account once for each of its batches. Counted once per account it is 23% and 58%.

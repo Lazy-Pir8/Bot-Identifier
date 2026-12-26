@@ -1,0 +1,14 @@
+145 pieces; (11081470, 4258234) rows and accounts since July 2018
+  made within 1 hours, mean  AUC all 0.565, young 0.600, old 0.525;  1% of random flagged: banned 6.7%
+  made within 1 hours, most  AUC all 0.624, young 0.632, old 0.599;  1% of random flagged: banned 8.1%
+     largest surprises: [('GOONED', 29, 629, 68), ('indianincesthot', 9, 95, 2), ('BossFights', 9, 81, 2), ('ratemycock', 4, 46, 3), ('GayGermany', 5, 43, 1), ('OneOrangeBraincell', 5, 42, 1), ('pornrelapsed', 4, 44, 3), ('MeJulgue', 4, 36, 2), ('indianmiso', 4, 32, 1), ('jerkbudsHentai', 3, 28, 1), ('SipsTea', 3, 28, 1), ('offmychest', 3, 27, 1)]
+  made within 6 hours, mean  AUC all 0.607, young 0.627, old 0.526;  1% of random flagged: banned 7.5%
+  made within 6 hours, most  AUC all 0.655, young 0.651, old 0.584;  1% of random flagged: banned 8.4%
+     largest surprises: [('GOONED', 9, 992, 126), ('indianincesthot', 20, 404, 21), ('ratemycock', 12, 381, 40), ('18above_Roleplay', 16, 330, 26), ('gay_4_celebrities', 15, 259, 13), ('FemaleInferiorityCap', 12, 257, 22), ('desigoonettehub', 14, 243, 13), ('GayGermany', 9, 218, 14), ('Incestconfessions', 12, 209, 19), ('GOONEDmeetup', 12, 203, 14), ('BossFights', 6, 193, 7), ('pornrelapsed', 5, 188, 23)]
+  made within 24 hours, mean  AUC all 0.603, young 0.611, old 0.511;  1% of random flagged: banned 5.7%
+  made within 24 hours, most  AUC all 0.652, young 0.641, old 0.566;  1% of random flagged: banned 7.4%
+     largest surprises: [('GOONED', 4, 1302, 183), ('indianincesthot', 8, 464, 29), ('18above_Roleplay', 10, 477, 47), ('ratemycock', 5, 463, 53), ('FemaleInferiorityCap', 7, 387, 40), ('desigoonettehub', 7, 318, 21), ('gay_4_celebrities', 7, 305, 18), ('GOONEDmeetup', 7, 310, 27), ('SluttyConfessions', 4, 292, 34), ('Incestconfessions', 5, 285, 29), ('EdgeTogether', 6, 279, 27), ('jerkbudsHentai', 4, 282, 34)]
+  made within 72 hours, mean  AUC all 0.598, young 0.606, old 0.491;  1% of random flagged: banned 4.4%
+  made within 72 hours, most  AUC all 0.654, young 0.642, old 0.552;  1% of random flagged: banned 6.4%
+     largest surprises: [('GOONED', 1, 853, 115), ('indianincesthot', 4, 526, 39), ('ratemycock', 2, 489, 62), ('18above_Roleplay', 3, 445, 44), ('FemaleInferiorityCap', 3, 437, 48), ('desigoonettehub', 3, 343, 24), ('jerkbudsHentai', 2, 363, 49), ('GOONEDmeetup', 3, 344, 32), ('gay_4_celebrities', 3, 330, 22), ('SluttyConfessions', 2, 338, 41), ('TradeNudessssssssss', 2, 303, 38), ('wifejerk', 2, 304, 42)]
+16314 banned, 42221 random

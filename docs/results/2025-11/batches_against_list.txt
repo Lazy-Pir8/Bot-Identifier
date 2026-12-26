@@ -1,0 +1,37 @@
+4,162,101 accounts made since July 2018, 0.39% of them on the list; under 180 days old: 1.75%
+batch: at least N accounts and TIMES the expected number.   accounts, on the list; without adult places: accounts, on the list, places
+    3  10x    18,892   4.4%       16,993   4.6%   1468
+    3  30x     5,007   6.3%        4,507   6.4%   1043
+    4  10x     3,215  14.1%        2,882  14.7%    397
+    4  30x       890  20.6%          784  20.0%    199
+    5  10x     1,143  23.4%        1,035  24.4%    187
+    5  30x       441  29.7%          414  28.7%    108
+    8  10x       281  30.6%          248  31.5%     68
+    8  30x       162  34.6%          145  33.1%     45
+   12  10x        59  57.6%           57  57.9%      8
+largest batches, without adult places: place, accounts, expected, on the list
+   whatisit 19 1.33 0.63
+   cats 16 1.12 0.56
+   labrador 13 0.09 0.85
+   cute 13 0.23 0.69
+   dadjokes 12 0.1 0.58
+   Eyebleach 12 0.03 0.58
+   TooAfraidToAsk 12 0.3 0.33
+   meirl 12 0.65 0.58
+   Dachshund 11 0.12 0.64
+   movies 11 0.81 0.73
+   povertyfinance 11 0.41 0.0
+   Awww 11 0.19 0.36
+   LivingAlone 11 0.07 0.09
+   ExNoContact 11 0.08 0.0
+   SipsTea 11 0.67 0.55
+   LivingAlone 11 0.13 0.09
+   shitposting 10 0.21 0.1
+   LinkedInLunatics 10 0.13 0.1
+   offmychest 10 0.39 0.4
+   Wellthatsucks 10 0.94 0.4
+   wanabepilot 10 0.02 0.0
+   DOG 10 0.17 0.6
+   Presidents 10 0.08 0.2
+   careerguidance 10 0.2 0.5
+   clevercomebacks 10 0.33 0.6
