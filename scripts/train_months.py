@@ -29,7 +29,7 @@ FILES = sorted(str(f) for f in (ROOT / "data" / "external").glob("stream_2025-*/
 SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples_leaf=60, l2_regularization=10.0, early_stopping=False, max_features=0.5)
 RANDOM_WEIGHT, LAB_WEIGHT = 3.0, 3.0
 OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}
-NUMBERS = ROOT / "data" / "external" / "account_numbers.parquet"      # scripts/account_numbers.py
+EXTRA = ROOT / "data" / "external" / "account_extra.parquet"      # scripts/account_extra.py
 LIMITS = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10)
 
 
@@ -49,13 +49,10 @@ def load():
     names = [c for c in lab if c != "author"]
     key = {OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: ")): c for c in t if not c.startswith(("word:", "talk:", "rule:"))}
     f = lambda v: np.ma.filled(v.astype(float), np.nan)
-    if "account age" not in key:
-        key["account age"] = "account age"
-        ages = dict(duckdb.execute("SELECT author || ' ' || month, age FROM read_parquet(?)", [str(NUMBERS)]).fetchall())
-        t["account age"] = np.array([ages.get(f"{a} {x.split('stream_')[1][:7]}", np.nan) for a, x in zip(t["author"], t["filename"])], float)
-        if "account age" not in names:
-            names.append("account age")
-            lab["account age"] = np.full(len(lab["author"]), np.nan)
+    extra = {f"{a} {m}": v for a, m, *v in duckdb.execute("SELECT * FROM read_parquet(?)", [str(EXTRA)]).fetchall()}
+    for j, c in enumerate(("account age", "young accounts in its places", "short writers in its places")):
+        key[c] = c
+        t[c] = np.array([np.nan if (v := extra.get(f"{a} {x.split('stream_')[1][:7]}", (None,) * 3)[j]) is None else v for a, x in zip(t["author"], t["filename"])], float)
     m = np.vstack([np.column_stack([f(t[key[c]]) for c in names]), np.column_stack([f(lab[c]) for c in names])])
     return t, names, m, len(lab["author"]), np.concatenate([np.asarray(t["author"]).astype(str), np.asarray(lab["author"]).astype(str)])
 

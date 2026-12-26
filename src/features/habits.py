@@ -5,10 +5,13 @@ The points model (points_model.py) turns them into one score. Chosen and tested 
 A habit that cannot be measured is NaN and counts for nothing.
 """
 import html
+import json
 import math
 import re
 import statistics as st
 from collections import Counter
+from functools import lru_cache
+from pathlib import Path
 
 from src.features.account_number import created
 from src.features.platform_messages import written_by_the_account
@@ -25,6 +28,22 @@ _LONG = re.compile(r"([a-z])\1\1")
 _CONTACT = re.compile(r"\b(dm|dms|pm|message me|my profile|check (my )?(bio|profile)|telegram|snap|add me|hit me up|inbox)\b", re.I)
 _SELF = re.compile(r"\b(i|my|me|i'm|i've|i'd|i'll)\b", re.I)
 _PRAISE = re.compile(r"\b(love|great|amazing|beautiful|awesome|perfect|nice|gorgeous|cute|best|cool|wow|lovely|stunning)\b", re.I)
+
+
+CROWD = Path(__file__).resolve().parents[2] / "data" / "place_crowd.json"
+
+
+@lru_cache(maxsize=1)
+def _crowd() -> dict[str, list[float]]:
+    """{subreddit: [share of young accounts, share of short writers]}, from scripts/place_crowd.py"""
+    return json.loads(CROWD.read_text(encoding="utf-8"))["places"] if CROWD.exists() else {}
+
+
+def crowd(places: list[str]) -> dict[str, float]:
+    """The company an account keeps: everybody in the places where it writes, a place counts once per comment"""
+    known = [_crowd()[p] for p in places if p in _crowd()]
+    enough = len(known) >= max(len(places) / 2, 1)
+    return {"young accounts in its places": st.mean(k[0] for k in known) if enough else NAN, "short writers in its places": st.mean(k[1] for k in known) if enough else NAN}
 
 
 def habits(comments: list[dict]) -> dict[str, float]:
@@ -79,6 +98,7 @@ def habits(comments: list[dict]) -> dict[str, float]:
     if all(places):
         out["subreddits per comment"] = len(set(places)) / n
         out["share in the main subreddit"] = Counter(places).most_common(1)[0][1] / n
+        out |= crowd(places)
     posts = [c.get("submission_id") or c.get("link_id") or "" for c in kept]
     if all(posts):
         out["posts per comment"] = len(set(posts)) / n

@@ -210,3 +210,24 @@ Reddit numbers accounts in the order they are made (`author_fullname`, such as `
 **A mistake on the way.** The first test said that age is worthless (AUC 0.47). The word "None" is itself a number in base 36, so every missing number became a very old account. "100% have a number" could not be true, and that gave it away. There is a test for it now.
 
 **For groups:** from now on the reader also keeps, without names, one row per account and subreddit for everybody (a hash, number, comments, length). Only with everybody can we see that many young accounts of one kind meet in one place.
+
+## 12. The crowd in a place: a first group signal
+
+For every subreddit we count over **everybody** who wrote there: how many accounts are under about half a year old, and how many write mostly under 40 characters. An account gets the average of its places (`scripts/place_crowd.py`, `crowd()` in `src/features/habits.py`). Accounts without a known place get no value.
+
+First test on 16 pieces (8 hours of November: 2.2 million rows, 1.3 million accounts, 14% made since April 2025), 5,040 banned and 12,672 random accounts (`python scripts/crowd_test.py`):
+
+| | AUC, all | among old accounts | among young ones |
+|---|---|---|---|
+| Young accounts in its places | **0.708** | 0.649 | 0.587 |
+| Young short writers in its places | 0.683 | 0.641 | 0.577 |
+| Short writers in its places | 0.650 | 0.621 | 0.591 |
+| The account itself is young | 0.722 | | |
+
+On October and December, with the places counted in November: 0.74 in both halves. r/BossFights, the factory of October, is among the 25 places with the largest share of young accounts (44%), without anybody telling the program so.
+
+**But on top of the other habits it adds almost nothing so far**: 54.3% against 54.8% at 3% false flags, AUC 0.897 against 0.895, in places never seen in training. The place is told by other habits already (short comments, answers to posts). To be repeated with a whole month.
+
+**To be fair about it:** places of young people, of countries where Reddit is new, and adult places also have many young accounts (r/TeenIndia 42%). The crowd says something about the place, not about the person. It must never decide alone.
+
+**The same mistake twice:** in DuckDB `greatest(NULL, 0)` is 0, so every unknown age became "0 days old". "100% known" gave it away again. Lesson: after every new signal, look first at how many accounts have it.

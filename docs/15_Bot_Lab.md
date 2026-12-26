@@ -363,33 +363,38 @@ Round 1 was built before we knew how banned accounts behave. Round 2 copies what
 - **Same prompts for everybody.** Every comment was written by the model, none by a script.
 - **Claude was not fully blind:** its instances had short project notes in their context (hit rates, no signals). They report that they did not use them. Gemini saw nothing.
 - **Accounts of one Claude instance are not fully independent**, because one instance wrote four.
-- Skipped places: 88 of Claude, 236 of Gemini Helium (mostly politics and adult topics).
-- `scripts/lab_round2_results.py` rebuilds the times from the pauses the bots chose, and asks the frozen detector (`a319a0a`). [Output](results/2025-12/lab_round2_first.txt).
+- Skipped places: 88 of Claude, 236 of Gemini Helium, 168 of Gemini 4 Hydrogen (mostly politics and adult topics).
+- `scripts/lab_round2_results.py` rebuilds the times from the pauses the bots chose, and asks the frozen detector (`a319a0a`). [Output](results/2025-12/lab_round2.txt).
 
 | | Accounts | BOT | SUSPECT | Not sure |
 |---|---|---|---|---|
 | Gemini Helium (high) | 40 | **34** | 3 | 3 |
+| Gemini 4 Hydrogen (high) | 40 | **36** | 1 | 3 |
 | Claude Opus 5.6 | 40 | **27** | 2 | 11 |
 | Real random accounts, same places | 20 | 0 | 0 | 20 |
 | Real banned accounts, same places | 20 | 2 | 1 | 17 |
 
-| BOT, of 4 | Claude | Gemini Helium |
-|---|---|---|
-| fast and tiny | 4 | 3 |
-| not native | 4 | 4 |
-| seeks contact | 4 | 4 |
-| bought account | 0 | 1 |
-| team | 3 | 3 |
-| other language | 1 | 4 |
-| entertainer (never in training) | 4 | 4 |
-| knows its enemy (never in training) | 2 | 3 |
-| lazy operator | 4 | 4 |
-| careful operator | 1 | 4 |
+| BOT, of 4 | Claude | Gemini Helium | Gemini Hydrogen |
+|---|---|---|---|
+| fast and tiny | 4 | 3 | 4 |
+| not native | 4 | 4 | 4 |
+| seeks contact | 4 | 4 | 4 |
+| bought account | 0 | 1 | 2 |
+| team | 3 | 3 | 4 |
+| other language | 1 | 4 | 3 |
+| entertainer (never in training) | 4 | 4 | 4 |
+| knows its enemy (never in training) | 2 | 3 | 3 |
+| lazy operator | 4 | 4 | 4 |
+| careful operator | 1 | 4 | 4 |
+
+Together: **97 of 120 (81%) BOT**, 103 BOT or SUSPECT, none HUMAN.
 
 **What we learn**
 
 1. **A language model that writes a whole account still gives itself away**, also with behaviours the detector never saw. What does it: even lengths (spread 0.51 and 0.32, real people 1.07), no paragraphs, brackets or quotes, no very long comment.
-2. **Bought accounts get through** (1 of 8). Half of the history is a real person, and our habits mix both halves. We need a signal for a sudden change.
+2. **Bought accounts get through** (3 of 12). Half of the history is a real person, and our habits mix both halves. We need a signal for a sudden change.
 3. **Claude as a careful person and in other languages gets through** (1 of 4 each).
 4. **Lab bots are easier than real banned accounts.** Of the 20 real ones in the same places only 2 are found. These 20 are a hard choice (English, longer comments, harmless topics). So a high number here is not the hit rate on Reddit.
 5. The 20 real accounts are from December, a training month, so 0 of 20 is a little too kind.
+
+**Judging the newest part alone** (`python scripts/recent_part.py`). At 3% false flags the whole history finds 7 of 12 bought lab accounts, the newest half alone 11. But among real banned accounts it finds less: 47.3% against 52.0%, and both rules together 48.9%. So it is no reason for BOT. We may use it for SUSPECT, "maybe sold", once the next model is trained. (These 7 of 12 use the learned model at 3% only, the table above uses the whole detector and its own limit.)
