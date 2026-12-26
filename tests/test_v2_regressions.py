@@ -795,3 +795,16 @@ def test_account_number_gives_the_creation_date():
     assert created("t2_abc") == day(2018, 7)                                # older than the table
     assert day(2025, 10) < created("t2_20abcdefgh") < day(2025, 11)
     assert created("t2_2434ej8le2") > day(2025, 12)                         # newer than the table
+
+
+def test_an_alike_batch_counts_even_with_one_comment(monkeypatch):
+    from src.features import batches
+    from src.features.account_number import created
+    number = "t2_1zzzzzzzzz"
+    hour = int(created(number) // 3600)
+    monkeypatch.setattr(batches, "_batches", lambda: {"cats": frozenset({hour})})
+    mine = [{**c, "subreddit": "cats", "author_fullname": number} for c in _own_words(30)]
+    assert batches.in_batch(mine) == "cats"
+    assert not batches.in_batch([{**c, "subreddit": "dogs"} for c in mine])
+    assert not batches.in_batch([{**c, "author_fullname": None} for c in mine])
+    assert analyze("some_writer", mine).label == "BOT" and analyze("some_writer", mine[:1]).label == "SUSPECT"

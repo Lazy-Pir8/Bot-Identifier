@@ -1,0 +1,21 @@
+4000 banned, 1436 random, the same accounts for both versions
+  all                          banned  4000   BOT before 50.00% (48.5% to 51.6%)   now 59.85% (58.3% to 61.4%)   BOT or SUSPECT before 58.5%, now 67.0%
+  all                          random  1436   BOT before  2.72% (1.9% to 3.6%)   now  2.86% (2.0% to 3.8%)   BOT or SUSPECT before 4.9%, now 6.1%
+  only r/AskReddit             banned   143   BOT before 59.44% (51.7% to 67.1%)   now 62.94% (55.2% to 70.6%)   BOT or SUSPECT before 65.7%, now 68.5%
+  only r/AskReddit             random    17   BOT before  0.00% (0.0% to 0.0%)   now  0.00% (0.0% to 0.0%)   BOT or SUSPECT before 0.0%, now 0.0%
+  without r/AskReddit          banned  3857   BOT before 49.65% (48.1% to 51.2%)   now 59.74% (58.2% to 61.3%)   BOT or SUSPECT before 58.2%, now 67.0%
+  without r/AskReddit          random  1419   BOT before  2.75% (2.0% to 3.7%)   now  2.89% (2.0% to 3.7%)   BOT or SUSPECT before 5.0%, now 6.2%
+  English                      banned  3266   BOT before 53.64% (51.9% to 55.3%)   now 59.37% (57.7% to 61.1%)   BOT or SUSPECT before 60.1%, now 65.6%
+  English                      random  1273   BOT before  2.59% (1.8% to 3.5%)   now  2.20% (1.5% to 3.1%)   BOT or SUSPECT before 3.8%, now 4.6%
+  other language               banned   185   BOT before 55.68% (48.6% to 62.7%)   now 64.32% (57.3% to 70.8%)   BOT or SUSPECT before 69.2%, now 73.0%
+  other language               random   112   BOT before  3.57% (0.9% to 7.1%)   now  5.36% (1.8% to 9.8%)   BOT or SUSPECT before 8.0%, now 8.9%
+  under 60 words               banned   549   BOT before 26.41% (22.8% to 30.1%)   now 61.20% (57.2% to 65.2%)   BOT or SUSPECT before 45.4%, now 73.4%
+  under 60 words               random    51   BOT before  3.92% (0.0% to 9.8%)   now 13.73% (5.9% to 23.5%)   BOT or SUSPECT before 25.5%, now 37.3%
+  median under 40 characters   banned  2205   BOT before 40.91% (38.9% to 42.9%)   now 58.55% (56.5% to 60.7%)   BOT or SUSPECT before 54.1%, now 68.7%
+  median under 40 characters   random   354   BOT before  3.11% (1.4% to 5.1%)   now  5.93% (3.7% to 8.5%)   BOT or SUSPECT before 10.2%, now 16.4%
+  10 to 14 comments            banned   750   BOT before 46.40% (42.7% to 49.7%)   now 53.73% (50.3% to 57.3%)   BOT or SUSPECT before 53.5%, now 61.2%
+  10 to 14 comments            random   326   BOT before  1.84% (0.6% to 3.4%)   now  1.84% (0.6% to 3.4%)   BOT or SUSPECT before 3.1%, now 3.7%
+  15 or more                   banned  3250   BOT before 50.83% (49.1% to 52.6%)   now 61.26% (59.7% to 62.9%)   BOT or SUSPECT before 59.7%, now 68.4%
+  15 or more                   random  1110   BOT before  2.97% (2.0% to 4.0%)   now  3.15% (2.3% to 4.2%)   BOT or SUSPECT before 5.5%, now 6.8%
+  banned: newly BOT 443, no longer BOT 49;  HUMAN before 1.7%, now 1.8%
+  random: newly BOT 10, no longer BOT 8;  HUMAN before 11.6%, now 11.7%

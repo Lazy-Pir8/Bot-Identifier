@@ -85,8 +85,8 @@ Only the same accounts are compared in the first three rows.
 1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 168 tests pass.
 3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/19.
-4. **November is complete, its tables are made.** Build the batch signal into the detector. Then the limits of question 32 in `train_months.py`, `train_months.py final`, and compare old and new (`compare_versions.py`, all outside sets) before the detector changes.
-5. **Freeze the model, then test on September,** which nobody has looked at. Then August.
+4. **The new detector is built** (docs/18, section 21): three months, limits of question 32, batches. Repeat the comparison of old and new on half B of the three months with all changes in it (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), and the outside sets.
+5. **Freeze the model, then test on September,** which nobody has looked at. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
 7. **Open for discussion:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.

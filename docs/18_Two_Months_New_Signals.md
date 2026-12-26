@@ -422,3 +422,36 @@ The first training on October, November and December looked better than before (
 
 **Question 32, open:** how much more often may new accounts, short writers and busy people be flagged by mistake than others? Until it is answered we build the next detector with "up to 2 times".
 
+## 21. The new detector: three months, new limits, batches (2026-12-27)
+
+**What changed:** the model is trained on half A of October, November and December, with account age. A group may be flagged up to 2 times as often as everybody (working answer to question 32). Alike batches are in.
+
+**Whole detector, old and new, on the same accounts of half B** (`scripts/compare_versions.py`; [October](results/2025-10/half_b_cap2.txt), [November](results/2025-11/half_b_cap2.txt), [December](results/2025-12/half_b_cap2.txt)). 4,000 banned and about 1,450 random accounts per month. The ages of October and December are not known here, only those of November.
+
+| Month | Banned: BOT before | now | Random: BOT before | now |
+|---|---|---|---|---|
+| October | 46.3% | **60.6%** | 3.8% | 5.8% |
+| November | 50.0% | **59.9%** | 2.7% | 2.9% |
+| December | 56.6% | **69.2%** | 3.3% | 4.3% |
+
+- These runs were made before the last two changes (few words, batches). **They must be repeated.**
+- Half B was never learned from, but we chose the limits after seeing it. The fair test is September.
+- **Weak spot found here:** random accounts with under 60 words in all were called BOT in 13.7% to 35.8% of cases (43 to 53 accounts per month). They are now a group with an own limit. For the model alone that is 4.1%, with the text rules 5.7%.
+
+**Older test sets** (new model with all limits, before batches):
+
+| Set | Bots found, before | now | People called BOT, before | now |
+|---|---|---|---|---|
+| Benchmark 2014 | 83 of 96 | 83 | 0 of 209 | 1 |
+| June 2014 | 92 of 106 | 91 | 0 of 120 | 0 |
+| Palmer 2020 | 232 of 315 | 235 | 2 of 109 | 3 |
+| BotSim-24 | 369 of 426 | 367 | 28 of 600 | 25 |
+| BotBouncer 2026 | 87 of 202 | 82 | 0 of 290 | 0 |
+| Our own labels | 58 of 64 | 58 | 6 of 231 | **11** |
+
+No gain there. These accounts have no known age, and most are from other years. Five more people of our own labels are called BOT: a price to watch.
+
+**Tried and taken back: text rules only when the model leans the same way.** On modern accounts it looked right (`scripts/rules_and_model.py`, [output](results/2025-11/rules_and_model.txt)): 56.9% banned at 3.0% random, against 57.3% at 3.8%. But of the simulated language model bots of BotSim-24 it found 15 of 426 instead of 367. The text rules find kinds of bots that our banned accounts do not contain. **Lesson:** never judge a change on banned accounts alone.
+
+**Batches in the detector.** `data/batches.json` (made by `scripts/batch_table.py`) lists 2,482 alike batches of November in 979 subreddits: only subreddit and hour of creation, no account. An account made in that hour that writes in that place is BOT, or SUSPECT when it has too few comments to be judged. Check on 78,208 accounts: the detector finds 626 of the 627 accounts the study found, and no other. The table must be made again for every new month. November is no fair test for this signal, because the table comes from it.
+

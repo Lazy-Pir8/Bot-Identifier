@@ -572,3 +572,11 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Find:** treating every group equally costs 21 points of banned accounts at the same share of random accounts flagged. Allowing a group twice the usual rate gets back 16 of them (section 20). Question 32 asks how far we want to go.
 - Account age helps for new accounts, more months help little.
 
+### Entry 47: 2026-12-27, the new detector
+
+- **Built in:** model of three months with account age, groups flagged at most 2 times as often, own limit for accounts with few words, alike batches (docs/18, section 21).
+- **Result, half B, before the last two changes:** banned accounts found 46 to 57% before, 60 to 69% now. Random accounts flagged 2.7 to 3.8% before, 2.9 to 5.8% now. To be repeated with everything in it, then the test on September.
+- **Taken back:** text rules only together with the model. It lost nearly all simulated bots of BotSim-24.
+- **Repaired:** the scripts that judge a month did not pass on the account number, so the detector could not know the age.
+- **Tests:** 169 pass.
+

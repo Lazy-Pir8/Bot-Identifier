@@ -61,8 +61,9 @@ def learned_score(comments: list[dict]) -> LearnedScore:
     total = _sum(values)
     busy = found.get("comments a day", 0) >= BUSY
     other = found["English words"] < OTHER_LANGUAGE         # not measured (NaN) is not "other"
+    few = math.isnan(found["English words"])                 # under 60 words in all
     young = found.get("account age", math.nan) < YOUNG      # unknown (NaN) is not young
-    bot, suspect, leaning = (model["limits"][q][group] + busy * model["limits"][q]["busy"] + other * model["limits"][q]["other language"] + young * model["limits"][q].get("young", 0)
+    bot, suspect, leaning = (model["limits"][q][group] + busy * model["limits"][q]["busy"] + other * model["limits"][q]["other language"] + young * model["limits"][q].get("young", 0) + few * model["limits"][q].get("few words", 0)
                              for q in (BOT_LIMIT, SUSPECT_LIMIT, LEANING_LIMIT))
     out = LearnedScore(True, round(total - bot, 3), total > bot, total > min(bot, suspect), total > min(bot, suspect, leaning), found["English words"] >= OTHER_LANGUAGE)
     if out.suspect:

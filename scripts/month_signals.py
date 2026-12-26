@@ -93,11 +93,13 @@ def main(folder: Path, least: int, look: bool = False) -> None:
             con.execute("CREATE OR REPLACE TEMP TABLE parents AS SELECT * FROM parents_all WHERE id IN (SELECT substr(parent_id, 4) FROM own)")
             con.execute("CREATE OR REPLACE TEMP TABLE replies AS SELECT * FROM replies_all WHERE substr(parent_id, 4) IN (SELECT id FROM own)")
             habits = {r.pop("name"): r for r in conversations.gather(con, dict.fromkeys(some, "all"), least)["all"]}
+            # The account number shows the age. Months read before 2026-12-26 lack it
+            number = "author_fullname" if any(c == "author_fullname" for c, *_ in con.execute("DESCRIBE own").fetchall()) else "NULL"
             history: dict[str, list[dict]] = {}
-            for id_, author, body, subreddit, created, parent, link, score, edited, own_thread in con.execute(
-                    "SELECT id, author, body, subreddit, created_utc, parent_id, link_id, score, edited, is_submitter FROM own ORDER BY created_utc DESC").fetchall():
+            for id_, author, body, subreddit, created, parent, link, score, edited, own_thread, full in con.execute(
+                    f"SELECT id, author, body, subreddit, created_utc, parent_id, link_id, score, edited, is_submitter, {number} FROM own ORDER BY created_utc DESC").fetchall():
                 history.setdefault(author, []).append({"id": id_, "body": body, "subreddit": subreddit, "created_utc": float(created), "score": score or 0,
-                                                       "permalink": "", "submission_id": link, "parent_id": parent, "edited": bool(edited), "is_submitter": own_thread})
+                                                       "permalink": "", "submission_id": link, "parent_id": parent, "edited": bool(edited), "is_submitter": own_thread, "author_fullname": full})
             items = []
             for a, comments in history.items():
                 try:

@@ -30,6 +30,7 @@ SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples
 BANNED_PER_RANDOM, LAB_WEIGHT = 2.7, 3.0      # weight of banned to random accounts, the same in every month
 OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}
 EXTRA = ROOT / "data" / "external" / "account_extra.parquet"      # scripts/account_extra.py
+CAP = float(os.environ.get("CAP", 2))      # how many times as often as everybody a group may be flagged by mistake
 SCORES = ROOT / "data" / "external" / "train_scores.npz"
 LIMITS = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10)
 
@@ -135,23 +136,31 @@ def scores():
     return inside, final
 
 
+def _limit(x, w, q: float) -> float:
+    """a share q of the weight is over it"""
+    o = np.argsort(-x)
+    return float(x[o][min(np.searchsorted(np.cumsum(w[o]), q * w.sum()), len(o) - 1)])
+
+
 def limits(inside, q: float) -> dict[str, float]:
-    """Own limits for short writers and others. Busy people, new accounts and people of other languages get a stricter one if they need it"""
+    """One limit, over which a share q of the random accounts of half A are, every month with the same weight. Groups that would be flagged
+    more than CAP times as often as that get a stricter one (question 32, docs/18, section 20)"""
     r = A & RND
-    extra = {"busy": (BUSY, 0.0), "young": (YOUNG, 0.0), "other language": (OTHER, 0.0)}
-    # An account can be in several groups, so the limits are fitted in turns until every group is flagged as often as it should be
-    for _ in range(30):
-        add = sum(v * g for g, v in extra.values())
-        lo, hi = (float(np.quantile((inside - add)[r & p], 1 - q)) for p in (SHORT, ~SHORT))
+    w = np.zeros(len(M))
+    for m in sorted(set(MONTH[:N])):
+        w[r & (MONTH == m)] = 1 / (r & (MONTH == m)).sum()
+    extra = {"short": (SHORT, 0.0), "busy": (BUSY, 0.0), "young": (YOUNG, 0.0), "other language": (OTHER, 0.0), "few words": (FEW, 0.0)}
+    for _ in range(40):         # an account can be in several groups, so the limits are fitted in turns
+        base = _limit((inside - sum(v * g for g, v in extra.values()))[r], w[r], q)
         for name, (g, v) in extra.items():
-            rest = np.where(SHORT, lo, hi) + sum(w * h for k, (h, w) in extra.items() if k != name)
-            extra[name] = (g, max(0.0, float(np.quantile((inside - rest)[r & g], 1 - q))) if (r & g).sum() >= 50 else 0.0)
-    busy, young, other = (extra[k][1] for k in ("busy", "young", "other language"))
-    return {"short": lo, "others": hi, "busy": busy, "other language": other, "young": young}
+            rest = base + sum(x * h for k, (h, x) in extra.items() if k != name)
+            u = r & g
+            extra[name] = (g, max(0.0, _limit((inside - rest)[u], w[u], CAP * q)) if u.sum() >= 50 else 0.0)
+    return {"others": base, **{k: v for k, (_, v) in extra.items()}, "short": base + extra["short"][1]}
 
 
 def over(s, v: dict[str, float]) -> np.ndarray:
-    return s > np.where(SHORT, v["short"], v["others"]) + v["busy"] * BUSY + v["other language"] * OTHER + v["young"] * YOUNG
+    return s > np.where(SHORT, v["short"], v["others"]) + v["busy"] * BUSY + v["other language"] * OTHER + v["young"] * YOUNG + v["few words"] * FEW
 
 
 def places(use, times: float, least: int) -> set[str]:

@@ -55,8 +55,10 @@ def run(code: str, folder: Path, out: Path, half_b: bool = False) -> None:
     con.execute("CREATE TEMP TABLE replies AS SELECT * FROM read_parquet(?) WHERE substr(parent_id, 4) IN (SELECT id FROM own)", [str(folder / "replies_kept.parquet")])
     habits = {r.pop("name"): r for r in conversations.gather(con, dict.fromkeys(names, "all"), 10)["all"]}
     hist: dict = {}
-    for i, a, b, s, t, p, l, score, ed, own in con.execute("SELECT id, author, body, subreddit, created_utc, parent_id, link_id, score, edited, is_submitter FROM own ORDER BY created_utc DESC").fetchall():
-        hist.setdefault(a, []).append({"id": i, "body": b, "subreddit": s, "created_utc": float(t), "score": score or 0, "permalink": "", "submission_id": l, "parent_id": p, "edited": bool(ed), "is_submitter": own})
+    # The account number shows the age. Months read before 2026-12-26 lack it
+    number = "author_fullname" if any(c == "author_fullname" for c, *_ in con.execute("DESCRIBE own").fetchall()) else "NULL"
+    for i, a, b, s, t, p, l, score, ed, own, full in con.execute(f"SELECT id, author, body, subreddit, created_utc, parent_id, link_id, score, edited, is_submitter, {number} FROM own ORDER BY created_utc DESC").fetchall():
+        hist.setdefault(a, []).append({"id": i, "body": b, "subreddit": s, "created_utc": float(t), "score": score or 0, "permalink": "", "submission_id": l, "parent_id": p, "edited": bool(ed), "is_submitter": own, "author_fullname": full})
     items = [(a, c, habits.get(a, {})) for a, c in hist.items()]
     with ProcessPoolExecutor(6) as pool:
         got = [x for part in pool.map(_work, [(code, items[k::24]) for k in range(24)]) for x in part]

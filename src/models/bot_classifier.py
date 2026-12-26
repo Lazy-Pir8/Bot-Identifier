@@ -22,6 +22,7 @@ from src.collectors.reddit_collector import RedditorProfile, clean_username, nor
 from src.features.metadata_extractor import score_metadata, MetaScoreDetail
 from src.features.temporal_analyzer import score_temporal, TemporalScoreDetail
 from src.features.conversation_analyzer import never_answers, reply_support, surely_human
+from src.features.batches import in_batch
 from src.features.platform_messages import written_by_the_account
 from src.features.text_forensics import (
     LinguisticScoreDetail,
@@ -669,7 +670,10 @@ async def analyze_user(
     place = bot_place(dated) if learned.leaning else ""
     if place:
         custom_notes.append(f"Bot Place: Writes mostly in r/{place}, where many banned accounts write. Only counts next to other signs.")
-    if learned.bot or (text_rule and rules_count) or place:
+    batch = in_batch([c for c in merged_comments if c["id"] not in post_ids])
+    if batch:
+        custom_notes.append(f"Batch: Made in the same hour as several other accounts that write in r/{batch} and behave alike.")
+    if learned.bot or batch or (text_rule and rules_count) or place:
         # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
         boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 
@@ -714,7 +718,7 @@ async def analyze_user(
         left_to_judge < settings.MIN_EVIDENCE_ITEMS and evidence_tier != "TIER_1_DETERMINISTIC"
     )
     if too_little:
-        label = "UNKNOWN"
+        label = "SUSPECT" if batch else "UNKNOWN"      # a batch says something even about an account with one comment
 
     result = BotAnalysisResult(
         username=username,
