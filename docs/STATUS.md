@@ -19,6 +19,29 @@ A research study, possibly a paper, on two questions:
 - Each current signal measured alone ([docs/12](12_Signals_and_Weights.md), section 2).
 - Datasets, earlier studies and news recorded for a paper ([docs/11](11_Research_Evidence.md)).
 
+## How far we are (2026-12-26)
+
+Only the same accounts are compared in the first three rows.
+
+| Test | Early version | Now |
+|---|---|---|
+| Accounts banned in 2025 and 2026, 20+ comments (BotBouncer 2026) | 0 of 202 | 84 of 202 |
+| Openly automated bots of 2014, names hidden | 58 of 94 | 79 of 94 |
+| People in the 2014 benchmark called BOT | 2 of 209 | 0 of 209 |
+| Banned accounts of October 2025 | 8.9% (first four days of the month) | 42.7% (whole month, half B) |
+| Random accounts of October 2025 | 1.8% (first four days) | 3.3% (whole month, half B) |
+
+| Goal | State |
+|---|---|
+| 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: under half. The test on an unseen month is missing |
+| 2. How much of Reddit is human with human | Definition and plan exist (docs/10), no measurement yet. It needs a known error rate, and a way to correct for it |
+
+## Standing wishes of the owner
+
+- New signals and new weights from data and analysis, continuously.
+- New behaviours for our own bots, then analyse their data. Plan: docs/15, section 12.
+- After every result, say where it is saved.
+
 ## Decisions in force
 
 | Topic | Decision |

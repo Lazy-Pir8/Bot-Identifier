@@ -321,3 +321,27 @@ Benchmark: 84 of 96 bots with names, 79 of 94 without, 0 of 209 people. The same
 3. Look for sudden changes of style inside real banned accounts.
 4. Keep the trained model as an idea for the time when weights are fixed on much more data.
 5. Banned accounts mostly write very short comments. The lab does not explain them, so they need their own study (question 29).
+
+## 12. Plan for round 2: new behaviours
+
+**Owner, 2026-12-26:** our bots need new behaviours, and their data must be analysed. Nothing of this has been made yet.
+
+Round 1 was built before we knew how banned accounts behave. Round 2 copies what we saw in October (docs/17), and what the detector misses:
+
+| Behaviour | Why |
+|---|---|
+| Very short comments, seconds apart, on new posts | Over half of the banned accounts write like this. None of 4 such lab bots was found when they were left out of training |
+| Name inventors who share one fault | The factory in r/BossFights |
+| Asks for contact, in few words | One of the groups of banned accounts |
+| Human first, bot later, with a change of topic and hours | Sold accounts (question 5 in docs/10) |
+| Two to five accounts that support each other | "One will, several accounts" is BOT, and we cannot find it yet |
+| Writes another language | Our rules were unfair here, and we have no such bots |
+| Knows our 46 habits and avoids them | Sparring: the detector learns from what gets past it |
+
+**Rules for a fair test**
+
+- At least one language model whose bots are never used for training.
+- Some behaviours are also left out of training, to see whether the detector finds kinds it never saw.
+- Times are part of the behaviour. In round 1 they were borrowed from real accounts, so speed could not be studied.
+- Local files only. Nothing is posted.
+- Places to write come from December, once it is read.

@@ -510,3 +510,8 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Rejected:** one common score for all. It finds more, but flags 11.1% of random people who write short comments.
 - **Changed plan:** the detector was to stay untouched until the December test. The limits were changed before any December result was seen, and the old answer is saved next to the new one, so the test stays fair.
 - **Tests:** 161 pass, one is new.
+
+### Entry 39: 2026-12-26, where we stand, and round 2 of the bot lab
+
+- **Overview** of the progress on both goals added to docs/STATUS.md.
+- **Wish (owner):** keep looking for new signals and weights, and give our own bots new behaviours. Plan in docs/15, section 12. No bots made yet.
