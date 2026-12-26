@@ -16,6 +16,7 @@ MODEL = Path(__file__).resolve().parents[2] / "data" / "learned_model.json"
 SHORT = 40                              # median characters. Short writers have their own limit
 BUSY = 12                               # comments a day. People who comment a lot look more like bots, so they get a stricter limit
 OTHER_LANGUAGE = 0.15                   # share of very common English words. Below it people get their own, stricter limit
+YOUNG = 180                             # days. New accounts get their own, stricter limit, or many newcomers are flagged (docs/18, section 13)
 BOT_LIMIT, SUSPECT_LIMIT = "0.03", "0.05"   # share of random accounts over the limit, in training (question 31, docs/17)
 LEANING_LIMIT = "0.08"                  # over this, a text rule or a bot place is enough for BOT (docs/18)
 
@@ -60,7 +61,8 @@ def learned_score(comments: list[dict]) -> LearnedScore:
     total = _sum(values)
     busy = found.get("comments a day", 0) >= BUSY
     other = found["English words"] < OTHER_LANGUAGE         # not measured (NaN) is not "other"
-    bot, suspect, leaning = (model["limits"][q][group] + busy * model["limits"][q]["busy"] + other * model["limits"][q]["other language"]
+    young = found.get("account age", math.nan) < YOUNG      # unknown (NaN) is not young
+    bot, suspect, leaning = (model["limits"][q][group] + busy * model["limits"][q]["busy"] + other * model["limits"][q]["other language"] + young * model["limits"][q].get("young", 0)
                              for q in (BOT_LIMIT, SUSPECT_LIMIT, LEANING_LIMIT))
     out = LearnedScore(True, round(total - bot, 3), total > bot, total > min(bot, suspect), total > min(bot, suspect, leaning), found["English words"] >= OTHER_LANGUAGE)
     if out.suspect:

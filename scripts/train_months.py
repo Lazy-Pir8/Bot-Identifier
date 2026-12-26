@@ -46,7 +46,7 @@ def lab_table() -> None:
 def load():
     t = duckdb.execute("SELECT * FROM read_parquet(?, union_by_name = true, filename = true)", [FILES]).fetchnumpy()
     lab = duckdb.execute("SELECT * FROM read_parquet(?)", [str(LAB_FILE)]).fetchnumpy()
-    names = [c for c in lab if c != "author"]
+    names = [c for c in lab if c not in ("author", "young accounts in its places", "short writers in its places")]      # the crowd added nothing (docs/18, section 12)
     key = {OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: ")): c for c in t if not c.startswith(("word:", "talk:", "rule:"))}
     f = lambda v: np.ma.filled(v.astype(float), np.nan)
     extra = {f"{a} {m}": v for a, m, *v in duckdb.execute("SELECT * FROM read_parquet(?)", [str(EXTRA)]).fetchall()}
@@ -74,6 +74,7 @@ SUB = pad(np.ma.filled(t["sub"], "").astype(str), "")
 ENGLISH = M[:, NAMES.index("English words")]
 OTHER = ENGLISH < 0.15                      # nan (under 60 words) is not "other"
 FEW = np.isnan(ENGLISH)
+YOUNG = M[:, NAMES.index("account age")] < 180      # before lab bots get borrowed ages; unknown is not young
 FOLD = np.array([int(hashlib.sha1(a.encode()).hexdigest(), 16) % 5 for a in AUTHOR])
 
 
@@ -119,18 +120,20 @@ def scores():
 
 
 def limits(inside, q: float) -> dict[str, float]:
-    """Own limits for short writers and others. Busy people and people of other languages get a stricter one if they need it"""
+    """Own limits for short writers and others. Busy people, new accounts and people of other languages get a stricter one if they need it"""
     r = A & RND
     lo, hi = (float(np.quantile(inside[r & p], 1 - q)) for p in (SHORT, ~SHORT))
     base = np.where(SHORT, lo, hi)
     busy = max(0.0, float(np.quantile((inside - base)[r & BUSY], 1 - q)))
     base = base + busy * BUSY
+    young = max(0.0, float(np.quantile((inside - base)[r & YOUNG], 1 - q))) if (r & YOUNG).sum() >= 200 else 0.0
+    base = base + young * YOUNG
     other = max(0.0, float(np.quantile((inside - base)[r & OTHER], 1 - q)))
-    return {"short": lo, "others": hi, "busy": busy, "other language": other}
+    return {"short": lo, "others": hi, "busy": busy, "other language": other, "young": young}
 
 
 def over(s, v: dict[str, float]) -> np.ndarray:
-    return s > np.where(SHORT, v["short"], v["others"]) + v["busy"] * BUSY + v["other language"] * OTHER
+    return s > np.where(SHORT, v["short"], v["others"]) + v["busy"] * BUSY + v["other language"] * OTHER + v["young"] * YOUNG
 
 
 def places(use, times: float, least: int) -> set[str]:
@@ -165,7 +168,7 @@ def test() -> None:
         print(f"  {name:32s} " + "   ".join(f"{g}: {(x & BAN & u).sum():4d} ({x[BAN & u].mean():.1%}) / {(x & RND & u).sum():2d} ({x[RND & u].mean():.2%})" for g, u in groups.items()))
     print("\nWho is flagged, half B: detector as it was (its data included October half A) / new model alone / model or text rules. Random, then banned")
     either = model | np.any(list(rules().values()), axis=0)
-    for g, u in {**groups, "short comments": B & SHORT, "12+ comments a day": B & BUSY, "10 to 14 comments": B & (np.concatenate([col("rule: usable"), np.full(LABS, 99)]) < 15),
+    for g, u in {**groups, "short comments": B & SHORT, "12+ comments a day": B & BUSY, "account under 180 days": B & YOUNG, "10 to 14 comments": B & (np.concatenate([col("rule: usable"), np.full(LABS, 99)]) < 15),
                  "only emoji, half or more": B & (M[:, NAMES.index("only emoji or marks")] >= .5)}.items():
         print(f"  {g:26s} random {(u & RND).sum():5d}: " + " / ".join(rate(f, u & RND) for f in (before, model, either)) + f"    banned {(u & BAN).sum():6d}: " + " / ".join(rate(f, u & BAN) for f in (before, model, either)))
 

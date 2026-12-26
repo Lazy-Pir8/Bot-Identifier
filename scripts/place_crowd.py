@@ -24,6 +24,7 @@ if __name__ == "__main__":
     files = [str(f) for f in sorted(folder.glob("crowd_[0-9]*.parquet"))]
     files = files if (folder / "complete").exists() else files[:-1]
     con = duckdb.connect()
+    con.execute(f"SET temp_directory = '{folder.resolve().parent / 'temporary_place_crowd'}'")      # beside the data, where there is space
     con.execute("SET threads = 3; SET memory_limit = '2500MB'; SET preserve_insertion_order = false")
     # base 36 numbers without leading zeros: the longer one is larger, equal lengths compare like text
     rows = con.execute("""

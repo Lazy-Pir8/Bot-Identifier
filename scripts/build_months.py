@@ -91,6 +91,7 @@ def _one(item):
 
 def main(folder: Path) -> None:
     con = duckdb.connect()
+    con.execute(f"SET temp_directory = '{folder.resolve().parent / 'temporary_build_months'}'")      # beside the data, where there is space
     con.execute("SET threads = 4; SET memory_limit = '3GB'")
     con.execute(f"""CREATE TEMP TABLE who AS SELECT *, "group" = 'BotBouncer list, banned' AS banned FROM read_parquet(?)
                    WHERE "group" = 'BotBouncer list, banned' OR "group" = 'random' AND ({(folder / "everything").exists()} OR hash(author || 'y') % 5 = 0)""", [str(folder / "signals.parquet")])

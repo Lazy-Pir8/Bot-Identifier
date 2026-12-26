@@ -20,6 +20,7 @@ DATA = ROOT / "data" / "external"
 
 if __name__ == "__main__":
     con = duckdb.connect()
+    con.execute(f"SET temp_directory = '{(DATA / 'stream_2025-11').resolve().parent / 'temporary_account_extra'}'")      # beside the data, where there is space
     con.execute("SET threads = 3; SET memory_limit = '2500MB'")
     # greatest() ignores NULL: without the CASE below, every unknown age would become 0
     con.execute("CREATE TABLE numbers (author VARCHAR, born DOUBLE)")
