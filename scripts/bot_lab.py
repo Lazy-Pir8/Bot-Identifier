@@ -5,7 +5,8 @@ Every bot takes the place of one real account, banned or random: it sees the sam
 comments, in the same order, and writes its own answers. So place and time are equal and only
 the writing differs. Design and results: docs/15.
 
-Usage: python scripts/bot_lab.py prepare FOLDER    needs a stream_month.py folder, and the web for post titles
+Usage: python scripts/bot_lab.py prepare FOLDER [LAB]    needs a stream_month.py folder, and the web for post titles.
+       LAB: name of the folder in data/external, bot_lab if not given. Round 2 is bot_lab_2 (docs/15, section 12)
 
 Files, in data/external/bot_lab (never published: they contain real comments):
   tasks/account_NN.json    what a bot sees
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import bouncer_list
 
-LAB = ROOT / "data" / "external" / "bot_lab"
+LAB = ROOT / "data" / "external" / (sys.argv[3] if Path(sys.argv[0]).name == "bot_lab.py" and len(sys.argv) > 3 else "bot_lab")
 EACH, LEAST, SLOTS, DAYS = 20, 60, 100, 6      # accounts of each kind, places per account at least and at most
 SKIP = re.compile(r"nsfw|gone ?wild|porn|sex|nude|onlyfans|18\+|cock|pussy|tits|boob|horny|kink|fetish|gooner|slut|hookup|cuck|femboy|milf|suicid|self.?harm|\brape|molest|cancer|roleplay|dirty|r4r|nigg|fagg", re.I)
 SKIP_SUB = re.compile(r"nsfw|gw$|gonewild|porn|sex|nude|onlyfans|r4r|bdsm|lewd|hentai|ass|boob|babe|girls|feet|foot|chubby|sissy|chast|mistress|roleplay|ftm|teen|kik|snap|dating|roast|karma|free", re.I)
@@ -65,8 +66,10 @@ def titles(ids: set[str], start: float, end: float) -> dict[str, tuple]:
 def prepare(folder: Path) -> None:
     con = duckdb.connect()
     con.execute("SET threads = 4; SET memory_limit = '3GB'")
-    files = lambda t: [str(f) for f in sorted(folder.glob(f"{t}_[0-9]*.parquet"))][:-1]
-    con.execute("CREATE TEMP TABLE own AS SELECT DISTINCT ON (id) * FROM read_parquet(?)", [files("own")])
+    done = (folder / "own_kept.parquet").exists()       # a finished month: only the fair one in five random accounts are a fair choice
+    files = lambda t: [str(folder / f"{t}_kept.parquet")] if done else [str(f) for f in sorted(folder.glob(f"{t}_[0-9]*.parquet"))][:-1]
+    fair = "WHERE labelled OR hash(author || 'y') % 5 = 0" if done else ""
+    con.execute(f"CREATE TEMP TABLE own AS SELECT DISTINCT ON (id) * FROM read_parquet(?) {fair}", [files("own")])
     first = con.execute("SELECT min(created_utc) FROM own").fetchone()[0]
     end = first + DAYS * 86400
     outcome = bouncer_list.names()
@@ -116,7 +119,7 @@ def prepare(folder: Path) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["prepare"] and len(sys.argv) == 3:
+    if sys.argv[1:2] == ["prepare"] and len(sys.argv) in (3, 4):
         started = time.time()
         prepare(Path(sys.argv[2]))
         print(f"{time.time() - started:.0f} s")

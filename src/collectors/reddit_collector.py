@@ -139,6 +139,7 @@ async def fetch_redditor_profile(
                     "id": comment.id,
                     "body": comment.body,
                     "edited": bool(getattr(comment, "edited", False)),
+                    "is_submitter": getattr(comment, "is_submitter", None),
                     "subreddit": str(comment.subreddit),
                     "created_utc": comment.created_utc,
                     "score": comment.score,
@@ -281,6 +282,7 @@ def _to_comment(c: dict) -> dict:
         "submission_id": c.get("link_id", ""),
         "parent_id": c.get("parent_id", ""),
         "edited": bool(c.get("edited")),
+        "is_submitter": c.get("is_submitter"),
     }
 
 

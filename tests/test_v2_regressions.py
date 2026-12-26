@@ -733,7 +733,7 @@ def test_learned_model_sets_the_label(monkeypatch, bot, label):
 
 
 def test_learned_model_is_silent_with_few_comments_or_missing_fields():
-    assert not learned_score(_rapid_praise(14)).measured and not learned_score([]).measured
+    assert not learned_score(_rapid_praise(9)).measured and not learned_score([]).measured
     bare = [{"body": c["body"]} for c in _rapid_praise(40)]
     assert learned_score(bare).measured and "gaps under 60 s" not in habits(bare)
 
@@ -748,6 +748,33 @@ def test_rules_on_english_words_leave_other_languages_alone():
     german = ["Das finde ich auch wirklich sehr schön und gut gemacht, vielen Dank dafür an alle Leute hier im Forum"[: 60 + i * 7 % 40] for i in range(40)]
     assert other_language(german) and not agreeable_and_even(german) and not plain_and_even(german)
     assert not other_language(["Wow"] * 40) and not other_language(["I think that is the best one of all"] * 20)
+
+
+@pytest.mark.parametrize("english, leaning, label", [(True, False, "BOT"), (False, False, "UNSURE"), (False, True, "BOT")])
+def test_text_rules_need_the_model_when_the_text_is_not_english(monkeypatch, english, leaning, label):
+    monkeypatch.setattr("src.models.bot_classifier.learned_score", lambda comments: LearnedScore(True, -1.0, False, False, leaning, english))
+    monkeypatch.setattr("src.models.bot_classifier.never_answers", lambda comments: True)
+    assert analyze("some_writer", _own_words(30)).label == label
+
+
+def test_a_bot_place_only_supports(monkeypatch):
+    monkeypatch.setattr("src.models.bot_classifier.bot_place", lambda comments: "somewhere")
+    for leaning, label in ((False, "UNSURE"), (True, "BOT")):
+        monkeypatch.setattr("src.models.bot_classifier.learned_score", lambda comments: LearnedScore(True, -1.0, False, False, leaning, True))
+        assert analyze("some_writer", _own_words(30)).label == label
+
+
+def test_copies_count_in_every_language():
+    from src.models.bot_classifier import nearly_copies
+    text = ["dieser lange Text steht in jedem Kommentar und ist immer derselbe"] * 30
+    assert nearly_copies(0.9, text) and not nearly_copies(0.6, text) and not nearly_copies(0.9, ["ok"] * 50)
+
+
+def test_a_missing_field_does_not_make_a_bot():
+    """The first model of docs/18 took a missing field for a sign of a bot"""
+    people = [{**c, "created_utc": c["created_utc"] - 5000 * i} for i, c in enumerate(_own_words(40))]
+    known = learned_score([{**c, "is_submitter": False, "edited": False} for c in people])
+    assert abs(known.score - learned_score([{k: v for k, v in c.items() if k not in ("is_submitter", "edited")} for c in people]).score) < 1
 
 
 def test_learned_model_has_a_strict_limit_for_bot_and_a_looser_one_for_suspect():

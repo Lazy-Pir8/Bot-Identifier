@@ -527,3 +527,12 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Problem found:** random accounts in other languages are called BOT in 9.4% of cases (10 of 106), against 3.3% for English. Mostly the text rules. To be repaired next, and tested on November.
 - **Place as support** holds, with a smaller gain (+1.4 points banned, +0.16 random). Not in the detector yet.
 - **Repair of a script:** the first run of `later_month_test.py` stopped at the place part, because it read the limits in the wrong form. The main numbers were not affected.
+
+### Entry 42: 2026-12-26, two months together: new signals, new model, fairer rules
+
+- **Decision:** we do not wait for November. The model is trained on October and December, and November stays the unseen test.
+- **Result, half B of both months:** banned 42.5% → 51.7%, random 2.8% → 3.3%. Random accounts of other languages 4.7% → 1.4% (docs/18).
+- **18 new signals,** the model works from 10 comments, text rules need the model outside English, places are now support in the detector (question 30).
+- **Mistake found and repaired:** a field that only our lab bots lacked made the first model call 137 of 209 people BOT. The older test sets showed it, half B did not (docs/18, section 6).
+- **Frozen before November:** the last change of the detector was at 20:51, the analysis of November began at 20:52. This entry was written and pushed before any November result was read. November stopped after 11.6 days, because the disk was nearly full.
+- **Tests:** 167 pass, 6 are new.

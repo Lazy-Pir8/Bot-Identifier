@@ -11,22 +11,23 @@ import statistics as st
 from collections import Counter
 
 from src.features.platform_messages import written_by_the_account
-from src.features.text_forensics import NOW_AND_THEN, human_words, is_erased, resemblance
+from src.features.text_forensics import _ENGLISH, NOW_AND_THEN, human_words, is_erased, resemblance
 
-LEAST, MOST = 15, 100       # comments: with fewer nothing is measured, only the newest 100 count
+LEAST, MOST = 10, 100       # comments: with fewer nothing is measured, only the newest 100 count
 SESSION = 3600              # a longer pause ends a session
 
 NAN = float("nan")
 _WORD = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
 _EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2764]")
 _LINK = re.compile(r"\[([^\[\]]{0,300})\]\([^()\s]{0,500}\)|https?://\S+")
+_LONG = re.compile(r"([a-z])\1\1")
 _CONTACT = re.compile(r"\b(dm|dms|pm|message me|my profile|check (my )?(bio|profile)|telegram|snap|add me|hit me up|inbox)\b", re.I)
 _SELF = re.compile(r"\b(i|my|me|i'm|i've|i'd|i'll)\b", re.I)
 _PRAISE = re.compile(r"\b(love|great|amazing|beautiful|awesome|perfect|nice|gorgeous|cute|best|cool|wow|lovely|stunning)\b", re.I)
 
 
 def habits(comments: list[dict]) -> dict[str, float]:
-    """comments: newest first. Empty with fewer than 15 usable comments."""
+    """comments: newest first. Empty with fewer than 10 usable comments."""
     kept = [c for c in written_by_the_account(comments) if (c.get("body") or "").strip() and not is_erased(c["body"])][:MOST]
     raw = [html.unescape(c["body"]) for c in kept]
     text = [_LINK.sub(r"\1", r).replace("\u2019", "'").strip() for r in raw]
@@ -58,6 +59,7 @@ def habits(comments: list[dict]) -> dict[str, float]:
         "used once": sum(v == 1 for v in Counter(flat).values()) / len(set(flat)) if flat else NAN,
         "human words": human_words(raw), "resemblance": resemblance(raw),
     }
+    out |= _more(kept, text, words, flat, length)
     times = sorted(t for c in kept if (t := float(c.get("created_utc") or 0)) > 0)
     gaps = [b - a for a, b in zip(times, times[1:])]
     inside = [g for g in gaps if g < SESSION]
@@ -80,4 +82,41 @@ def habits(comments: list[dict]) -> dict[str, float]:
     parents = [c.get("parent_id") or "" for c in kept]
     if all(parents):
         out["answers posts"] = sum(p.startswith("t3_") for p in parents) / n
+    return out
+
+
+NO_APOSTROPHE = "dont cant im ive didnt doesnt isnt wont thats whats youre".split()
+
+
+def _more(kept: list[dict], text: list[str], words: list[list[str]], flat: list[str], length: list[int]) -> dict[str, float]:
+    """Found with October and December 2025 (docs/18): repeated beginnings and shapes, hours and days, own threads, language"""
+    n, many, count = len(kept), len(flat) >= 60, Counter(flat)
+    top = lambda c: max(c.values(), default=0) / n
+    three = Counter(g for ws in words for g in {" ".join(ws[i:i + 3]) for i in range(len(ws) - 2)})
+    shape = Counter(re.sub(r"\w+", "w", t)[:40] for t in text)
+    order = sorted(length)
+    says_i = sum(bool(re.search(r"\bi\b", x, re.I)) for x in text)
+    varied = n >= 15 and len(set(length[:-1])) > 1 and len(set(length[1:])) > 1
+    known = lambda key: sum(bool(c[key]) for c in kept) / n if all(c.get(key) is not None for c in kept) else NAN
+    out = {
+        "English words": sum(count[w] for w in _ENGLISH) / len(flat) if many else NAN,
+        "letters outside ASCII": sum(ord(c) > 127 and c.isalpha() for x in text for c in x) / max(sum(length), 1),
+        "same first two words": top(Counter(" ".join(ws[:2]) for ws in words if len(ws) >= 2)), "same last word": top(Counter(ws[-1] for ws in words if ws)),
+        "three words used again": sum(v >= 2 for v in three.values()) / len(three) if len(three) >= 30 else NAN,
+        "same shape": top(shape), "different shapes": len(shape) / n,
+        "in its own thread": known("is_submitter"), "edited": known("edited"),
+        "length follows the last": st.correlation(length[:-1], length[1:]) if varied else NAN,
+        "spread of middle lengths": (order[3 * n // 4] - order[n // 4]) / max(st.median(length), 1),
+        "letters repeated (soooo)": sum(bool(_LONG.search(x.lower())) for x in text) / n,
+        "small i": sum(bool(re.search(r"\bi\b", x)) for x in text) / says_i if says_i >= 3 else NAN,
+        "no apostrophe (dont)": sum(count[w] for w in NO_APOSTROPHE) / max(len(flat), 1) if many else NAN,
+    }
+    times = [t for c in kept if (t := float(c.get("created_utc") or 0)) > 0]
+    if len(times) >= LEAST - 1:
+        hours, days = Counter(int(t // 3600 % 24) for t in times), Counter(int(t // 86400) for t in times)
+        out |= {
+            "hours used": -sum(v / len(times) * math.log(v / len(times)) for v in hours.values()),
+            "busiest 8 hours": max(sum(hours[(h + k) % 24] for k in range(8)) for h in range(24)) / len(times),
+            "days used": len(days) / max((max(times) - min(times)) / 86400, 1), "busiest day": max(days.values()) / len(times),
+        }
     return out

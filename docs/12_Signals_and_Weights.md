@@ -1108,6 +1108,14 @@ All four also need 95% different messages. The last one would call many more peo
 
 Every version, so that nothing has to be pieced together. Dates are 2026-12-24 unless noted.
 
+### Which text rules may decide alone (2026-12-26)
+
+| Version | Rule | Why it changed |
+|---|---|---|
+| Until now | Resemblance with a second sign, even length, agreeable, plain style and never answers decided alone in every language | 4.7% of random accounts of other languages were called BOT |
+| Tried | They always need the learned model | BotSim fell from 372 to 40 of 426 bots |
+| **In force** | **Alone only in English with 60 or more words. Otherwise the model must be over its 8% limit. Copies (0.70, 1,000 characters) count in every language** (docs/18) | |
+
 ### Never sleeps
 
 | Version | Rule for BOT | Why it changed |

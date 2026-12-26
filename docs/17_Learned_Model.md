@@ -1,5 +1,7 @@
 # Short Comments and the Learned Model
 
+> This is the first version of the model (October only, 46 habits). The model in force is in [docs/18](18_Two_Months_New_Signals.md).
+
 Date: 2026-12-26. Question 29, and the first weights learned from data.
 
 **In short**

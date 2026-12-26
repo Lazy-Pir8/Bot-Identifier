@@ -1,0 +1,177 @@
+"""
+Trains the learned model on every finished month (table.parquet, build_months.py) and the bot lab. Results: docs/18.
+Half A learns, half B tests. The limits come from half A, each account scored by trees that did not see it.
+
+Usage: python scripts/train_months.py test       which data, which limits, which text rules are still needed, fair to whom?
+       python scripts/train_months.py final      writes data/learned_model.json
+"""
+import hashlib
+import json
+import os
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+
+import duckdb
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from word_analysis import auc, half
+
+MODEL = ROOT / "data" / "learned_model.json"
+LAB_FILE = ROOT / "data" / "external" / "bot_lab" / "lab_table.parquet"
+FILES = sorted(str(f) for f in (ROOT / "data" / "external").glob("stream_2025-*/table.parquet"))
+SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples_leaf=60, l2_regularization=10.0, early_stopping=False, max_features=0.5)
+RANDOM_WEIGHT, LAB_WEIGHT = 3.0, 3.0
+OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}
+LIMITS = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10)
+
+
+def lab_table() -> None:
+    from lab_results import histories
+    from src.features.habits import habits
+    rows = [{"author": f"{w}_{n}", **habits(c)} for (w, n), c in histories().items() if w.startswith(("claude", "gemini"))]
+    names = list(dict.fromkeys(k for r in rows for k in r))
+    con = duckdb.connect()
+    con.execute("CREATE TABLE f AS SELECT " + ", ".join(f'unnest(?::{"VARCHAR" if c == "author" else "DOUBLE"}[]) AS "{c}"' for c in names), [[r.get(c) for r in rows] for c in names])
+    con.execute(f"COPY f TO '{LAB_FILE}' (FORMAT parquet)")
+
+
+def load():
+    t = duckdb.execute("SELECT * FROM read_parquet(?, union_by_name = true, filename = true)", [FILES]).fetchnumpy()
+    lab = duckdb.execute("SELECT * FROM read_parquet(?)", [str(LAB_FILE)]).fetchnumpy()
+    names = [c for c in lab if c != "author"]
+    key = {OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: ")): c for c in t if not c.startswith(("word:", "talk:", "rule:"))}
+    f = lambda v: np.ma.filled(v.astype(float), np.nan)
+    m = np.vstack([np.column_stack([f(t[key[c]]) for c in names]), np.column_stack([f(lab[c]) for c in names])])
+    return t, names, m, len(lab["author"]), np.concatenate([np.asarray(t["author"]).astype(str), np.asarray(lab["author"]).astype(str)])
+
+
+if not LAB_FILE.exists():
+    lab_table()
+t, NAMES, M, LABS, AUTHOR = load()
+N = len(M) - LABS
+pad = lambda v, x=False: np.concatenate([v, np.full(LABS, x)])
+col = lambda c: np.ma.filled(t[c].astype(float), np.nan)
+LAB = pad(np.zeros(N, bool), True)
+BAN, RND = pad(col("banned") == 1), pad(col("banned") == 0)
+A = pad(col("h") == 0)
+B = ~A & ~LAB
+MONTH = pad(np.array([f.split("stream_")[1][:7] for f in t["filename"]]), "lab")
+SHORT = M[:, NAMES.index("median length")] < 40
+BUSY = np.nan_to_num(M[:, NAMES.index("comments a day")]) >= 12
+SUB = pad(np.ma.filled(t["sub"], "").astype(str), "")
+ENGLISH = M[:, NAMES.index("English words")]
+OTHER = ENGLISH < 0.15                      # nan (under 60 words) is not "other"
+FEW = np.isnan(ENGLISH)
+FOLD = np.array([int(hashlib.sha1(a.encode()).hexdigest(), 16) % 5 for a in AUTHOR])
+
+
+# Not every source has these fields, and lab bots never do. "Missing" must not mean "bot": lab bots get the values of
+# random accounts, and in training the fields are hidden for 3 in 10 accounts of every kind (docs/18, "A mistake")
+OFTEN_MISSING = [NAMES.index(c) for c in ("in its own thread", "edited")]
+_rng = np.random.default_rng(1)
+M[np.ix_(LAB, OFTEN_MISSING)] = M[np.ix_(_rng.choice(np.flatnonzero(A & RND), LABS), OFTEN_MISSING)]
+TRAIN = M.copy()
+for _j in OFTEN_MISSING:
+    TRAIN[_rng.random(len(M)) < 0.3, _j] = np.nan
+
+
+def fit(use, cols=None, seed: int = 1):
+    use = use | LAB
+    x = TRAIN if cols is None else TRAIN[:, cols]
+    w = np.where(RND, RANDOM_WEIGHT, np.where(LAB, LAB_WEIGHT, 1.0))
+    return HistGradientBoostingClassifier(random_state=seed, **SETTINGS).fit(x[use], ~RND[use], sample_weight=w[use])
+
+
+def _fold(k: int):
+    use = A & (BAN | RND)
+    return k, fit(use & (FOLD != k)).decision_function(M[use & (FOLD == k)]) if k < 5 else fit(use).decision_function(M)
+
+
+def scores():
+    """(half A by trees that did not see the account, everybody by the final trees)"""
+    inside, use = np.full(len(M), np.nan), A & (BAN | RND)
+    with ProcessPoolExecutor(3) as pool:
+        for k, s in pool.map(_fold, range(6)):
+            if k < 5:
+                inside[use & (FOLD == k)] = s
+            else:
+                final = s
+    return inside, final
+
+
+def limits(inside, q: float) -> dict[str, float]:
+    """Own limits for short writers and others. Busy people and people of other languages get a stricter one if they need it"""
+    r = A & RND
+    lo, hi = (float(np.quantile(inside[r & p], 1 - q)) for p in (SHORT, ~SHORT))
+    base = np.where(SHORT, lo, hi)
+    busy = max(0.0, float(np.quantile((inside - base)[r & BUSY], 1 - q)))
+    base = base + busy * BUSY
+    other = max(0.0, float(np.quantile((inside - base)[r & OTHER], 1 - q)))
+    return {"short": lo, "others": hi, "busy": busy, "other language": other}
+
+
+def over(s, v: dict[str, float]) -> np.ndarray:
+    return s > np.where(SHORT, v["short"], v["others"]) + v["busy"] * BUSY + v["other language"] * OTHER
+
+
+def places(use, times: float, least: int) -> set[str]:
+    """Subreddits where many more banned than random accounts write most. No profile pages: those are names of people"""
+    b, r = Counter(SUB[BAN & use]), Counter(SUB[RND & use])
+    base = (RND & use).sum() / (BAN & use).sum()
+    return {s for s, n in b.items() if s and not s.lower().startswith("u_") and n >= least and n * base / (r[s] + 1) >= times}
+
+
+def rules() -> dict[str, np.ndarray]:
+    r = lambda c: pad(np.nan_to_num(col(c)))
+    second = (r("rule: links") >= .8) | (r("rule: spread") <= .45) | (r("time: circadian_score") >= .25)
+    return {"resemblance and a second sign": (r("rule: resemblance") >= .65) & second, "even length": r("rule: even length") > 0, "agreeable and even": r("rule: agreeable") > 0,
+            "plain and even": r("rule: plain") > 0, "never answers": r("rule: never answers") > 0}
+
+
+def test() -> None:
+    print({m: (int((BAN & (MONTH == m)).sum()), int((RND & (MONTH == m)).sum())) for m in sorted(set(MONTH[:N]))}, "(banned, random);", LABS, "lab bots;", len(NAMES), "habits")
+    inside, s = scores()
+    before = pad(np.asarray(t["label"]).astype(str) == "BOT")
+    rate = lambda f, u: f"{f[u].mean():6.1%}"
+    print(f"AUC, half B: {auc(s[BAN & B], s[RND & B]):.3f}")
+    print("\nThe model alone, half B: banned / random, both months, then each month")
+    for q in LIMITS:
+        f = over(s, limits(inside, q))
+        print(f"  {q:5.1%}: {rate(f, BAN & B)} / {f[RND & B].mean():5.2%}   " + "   ".join(f"{m} {rate(f, BAN & B & (MONTH == m))} / {f[RND & B & (MONTH == m)].mean():5.2%}" for m in sorted(set(MONTH[:N]))))
+    print("\nText rules on top of the model at 3%, all accounts of half B not flagged by it: more banned / more random, by language (English, other, under 60 words)")
+    model = over(s, limits(inside, 0.03))
+    groups = {"all": B, "English": B & ~OTHER & ~FEW, "other": B & OTHER, "few words": B & FEW}
+    for name, f in rules().items():
+        x = f & ~model
+        print(f"  {name:32s} " + "   ".join(f"{g}: {(x & BAN & u).sum():4d} ({x[BAN & u].mean():.1%}) / {(x & RND & u).sum():2d} ({x[RND & u].mean():.2%})" for g, u in groups.items()))
+    print("\nWho is flagged, half B: detector as it was (its data included October half A) / new model alone / model or text rules. Random, then banned")
+    either = model | np.any(list(rules().values()), axis=0)
+    for g, u in {**groups, "short comments": B & SHORT, "12+ comments a day": B & BUSY, "10 to 14 comments": B & (np.concatenate([col("rule: usable"), np.full(LABS, 99)]) < 15),
+                 "only emoji, half or more": B & (M[:, NAMES.index("only emoji or marks")] >= .5)}.items():
+        print(f"  {g:26s} random {(u & RND).sum():5d}: " + " / ".join(rate(f, u & RND) for f in (before, model, either)) + f"    banned {(u & BAN).sum():6d}: " + " / ".join(rate(f, u & BAN) for f in (before, model, either)))
+
+
+def final() -> None:
+    inside, s = scores()
+    model = fit(A & (BAN | RND))
+    lims = {str(q): limits(inside, q) for q in LIMITS}
+    trees = [[[int(n["feature_idx"]), round(float(n["num_threshold"]), 6), int(n["missing_go_to_left"]), int(n["left"]), int(n["right"])]
+              if not n["is_leaf"] else [-1, round(float(n["value"]), 5)] for n in p.nodes] for (p,) in model._predictors]
+    months = ", ".join(sorted(set(MONTH[:N])))
+    MODEL.write_text(json.dumps({"trained_on": f"{months}, half A: accounts banned by BotBouncer against random accounts, and the bot lab (docs/18)", "habits": NAMES,
+                                 "start": float(model._baseline_prediction.ravel()[0]), "places": sorted(places(A, 5, 5)), "typical": [float(np.nanmedian(M[RND & A, j])) for j in range(len(NAMES))],
+                                 "limits": {q: {k: round(x, 4) for k, x in v.items()} for q, v in lims.items()}, "trees": trees}, separators=(",", ":")))
+    print(len(places(A, 5, 5)), "bot places;", len(trees), "trees,", MODEL.stat().st_size // 1000, "kB;", {q: lims[q] for q in ("0.03", "0.05")})
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] not in (["test"], ["final"]):
+        sys.exit(__doc__)
+    globals()[sys.argv[1]]()

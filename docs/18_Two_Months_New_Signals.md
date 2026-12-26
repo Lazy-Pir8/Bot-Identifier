@@ -1,0 +1,137 @@
+# Two Months: New Signals, a New Model, and Fairer Rules
+
+2026-12-26. October and December 2025 together. November was still being downloaded and was not looked at, so it is the fair test of everything here.
+
+**In short**
+
+- **18 new signals** went into the learned model. They help in both months.
+- The model now judges accounts **from 10 comments** (before: 15).
+- **Other languages:** 4.7% of random accounts were called BOT, now 1.4% (half B, 215 accounts).
+- **Whole detector, half B of both months:** banned accounts found 42.5% → **51.7%**, random accounts flagged 2.8% → **3.3%**.
+- The older test sets stay where they were. A serious mistake was found by them and repaired (section 6).
+
+## 1. Data
+
+`python scripts/build_months.py FOLDER` makes one table per month: all banned accounts, and the fair one in five of the random ones, with 10 or more comments.
+
+| | Banned | Random |
+|---|---|---|
+| October 2025 | 19,367 | 2,950 |
+| December 2025 | 24,781 | 3,050 |
+
+Half A (by a hash of the name) learns and chooses, half B tests. An account that is in both months is always in the same half. Only a fifth of the random accounts can be used, because the comments of the others were deleted before these signals existed. From November on, every random account gets the new signals before deletion.
+
+## 2. Why other languages were flagged
+
+The rules that use English words already left other languages alone. The flags came from two others:
+
+- **Resemblance of comments, with even length as the second sign.** It goes wrong with very short comments: an account that writes one emoji gets 0.97 of 1.
+- **Even length alone,** which needs only 10 comments.
+
+Accounts with under 60 words had the same problem in every language.
+
+## 3. New signals
+
+AUC in half A and half B of each month (0.5 = no difference). Full list: [new_signals_single.txt](results/2025-12/new_signals_single.txt).
+
+| Signal | October A, B | December A, B | Banned, median | Random, median |
+|---|---|---|---|---|
+| Spread of the middle half of lengths | 0.35, 0.35 | 0.31, 0.31 | 0.96 | 1.33 |
+| Different shapes (words replaced by "w") | 0.36, 0.35 | 0.32, 0.32 | 0.82 | 0.94 |
+| Hours of the day used | 0.36, 0.35 | 0.36, 0.37 | 1.94 | 2.21 |
+| Same shape again | 0.63, 0.63 | 0.65, 0.65 | 0.11 | 0.08 |
+| Days used, of the days it was active | 0.61, 0.63 | 0.64, 0.64 | 0.69 | 0.52 |
+| Same last word | 0.61, 0.61 | 0.62, 0.63 | 0.10 | 0.08 |
+| Busiest 8 hours | 0.61, 0.62 | 0.60, 0.60 | 0.74 | 0.67 |
+| Same first two words | 0.59, 0.58 | 0.61, 0.60 | 0.08 | 0.06 |
+
+Also added: share of English words, letters outside ASCII, three words used again, busiest day, comments in its own thread, edited comments, whether length follows the length before, repeated letters ("soooo"), small "i", no apostrophe ("dont").
+
+**Banned accounts use fewer hours of the day, but more of the days.** People come and go. These accounts work a shift nearly every day.
+
+**What each group adds to the 46 old habits** (half B, banned found when 3% of random accounts are flagged, [full table](results/2025-12/new_signals_groups.txt)):
+
+| Added | October | December |
+|---|---|---|
+| Nothing | 49.8% | 63.6% |
+| Language | 48.7% | 63.9% |
+| Hours and days | 51.3% | 64.0% |
+| Votes | 48.9% | 63.9% |
+| Own thread, edited | 50.1% | 65.2% |
+| **All new, without votes** | **52.3%** | **66.5%** |
+| 90 common words | 51.0% | 65.2% |
+| Conversations | 50.1% | 65.4% |
+| Everything | 53.9% | 69.9% |
+
+These limits are set on half B itself, with about 1,470 random accounts a month. That is good for comparing rows, but too kind as a result, and differences of about one point can be chance.
+
+**Left out:** votes (they depend on when Reddit was read), the number of comments (depends on how we sample a month), common words (about 90 more numbers, English only, for a small gain), conversations (small gain, need whole threads).
+
+## 4. The new model
+
+300 trees over 64 habits, trained on half A of both months and the 104 lab bots (`python scripts/train_months.py test`, then `final`). Output: [train_months.txt](results/2025-12/train_months.txt).
+
+| Limit in training | Banned, half B | Random, half B |
+|---|---|---|
+| 1% | 30.8% | 0.6% |
+| 2% | 42.7% | 1.7% |
+| **3%, for BOT** | **47.4%** | **2.1%** |
+| 5%, for SUSPECT | 56.1% | 4.3% |
+| 8%, "leaning", new | 62.9% | 6.9% |
+
+The model alone now finds more than the whole detector did before (42.5%), with fewer random accounts flagged. **People of other languages have their own limit** if they need a stricter one. With the present trees they do not.
+
+**It carries over to another month:** trained on one month and tested on the other, the 46 old habits have an AUC of 0.857 (October) and 0.899 (December). With the new signals and conversations it is 0.867 and 0.908.
+
+## 5. Text rules and places
+
+All choices were made on half A ([support_study.txt](results/2025-12/support_study.txt)). The new rule for the text rules:
+
+1. **In English, with 60 or more words,** they decide alone, as before.
+2. **In other languages, or with fewer words,** they count only if the model is over its 8% limit. Otherwise the account is at most SUSPECT.
+3. **Copies count in every language:** resemblance of 0.70 or more, a second sign, and at least 1,000 characters. No random account of either half was flagged by this in addition.
+4. **A bot place** (question 30) counts only if the model is over the 8% limit. The list has 24 subreddits, in `data/learned_model.json`. Profile pages are left out, because they are names of people.
+
+Half B, banned / random called BOT:
+
+| | Before | Now |
+|---|---|---|
+| **All** | 42.5% / 2.8% | **51.7% / 3.3%** |
+| Other language | 48.5% / 4.7% | 40.0% / **1.4%** |
+| Under 60 words | 34.5% / 4.5% | 37.1% / 5.5% |
+| Short comments | 38.6% / 4.7% | 42.8% / 4.3% |
+
+- **The price:** fewer bots are found in other languages.
+- **Not solved:** accounts with under 60 words. Only 110 random ones, so 4.5% and 5.5% are 5 and 6 accounts.
+
+**Tried and rejected: text rules always need the model.** On the two months it looked best (50.9% / 2.3%). But BotSim fell from 372 to 40 of 426 bots, because the model has never seen that kind. A model only knows the bots it was trained on. Rules cover others.
+
+## 6. A mistake, found by the older test sets
+
+The first new model was excellent on both months, and called **137 of 209 people of our benchmark BOT**, 61 of 120 in June 2014 and 72 of 109 in Palmer 2020.
+
+**Cause:** two new signals, "in its own thread" and "edited", were missing for all lab bots and present for all real accounts. The trees learned "missing means bot". The older sets do not have these fields either. A random account rose from -0.55 to 2.0 when the two fields were taken away.
+
+**Repair:** lab bots get the values of random accounts, and in training the two fields are hidden for 3 in 10 accounts of every kind. A test now checks that a missing field changes little.
+
+**Lesson:** half B could not show this, because it comes from the same source as half A. Always test on sets made by others.
+
+## 7. The older test sets
+
+| Set | Bots before | Bots now | People called BOT, before | Now |
+|---|---|---|---|---|
+| Our benchmark | 84 of 96 | 83 of 96 | 0 of 209 | 1 of 209 |
+| June 2014 | 94 of 106 | 92 of 106 | 0 of 120 | 0 of 120 |
+| Palmer 2020 | 232 of 315 | 232 of 315 | 3 of 109 | 2 of 109 |
+| BotSim-24 | 372 of 426 | 369 of 426 | 30 of 600 | 28 of 600 |
+| BotBouncer 2026, 20+ comments | 84 of 202 | 87 of 202 | 0 of 290 | 0 of 290 |
+| Our own labels | 60 of 64 | 58 of 64 | 6 of 231 | 6 of 231 |
+
+New signals from 2025 do not help on these sets. They keep them where they were.
+
+## 8. Limits
+
+- **Half B is the same months as half A.** November is the real test, and nothing here may be changed because of it.
+- **Few random accounts:** 6,000, half of them in half B. There, 215 write another language and 110 have under 60 words, so one percent is one or two people.
+- **The rule for the split by language was chosen after the first look at half B and at the older sets.** So those numbers are a little too kind.
+- "Banned" means banned by BotBouncer, not proven automation.

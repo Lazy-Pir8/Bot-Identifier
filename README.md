@@ -143,7 +143,7 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 | **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
 | **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
 
-Next to the layers, a **learned model** (300 small decision trees over 46 habits, `data/learned_model.json`) can lift an account to SUSPECT or just over the BOT line. It was trained on accounts banned by BotBouncer against random accounts. On accounts it never saw, the detector calls 42.7% of banned and 3.3% of random accounts BOT ([docs/17](docs/17_Learned_Model.md)).
+Next to the layers, a **learned model** (300 small decision trees over 64 habits, `data/learned_model.json`) can lift an account to SUSPECT or just over the BOT line. It was trained on accounts banned by BotBouncer against random accounts. On accounts it never saw, from October and December 2025, the detector calls 51.7% of banned and 3.3% of random accounts BOT ([docs/17](docs/17_Learned_Model.md), [docs/18](docs/18_Two_Months_New_Signals.md)).
 
 ### Classification Thresholds
 

@@ -1,0 +1,29 @@
+{np.str_('2025-10'): (19367, 2950), np.str_('2025-12'): (24781, 3050)} (banned, random); 104 lab bots; 64 habits
+AUC, half B: 0.895
+
+The model alone, half B: banned / random, both months, then each month
+   0.5%:  24.8% / 0.41%   2025-10  20.7% / 0.35%   2025-12  28.0% / 0.47%
+   1.0%:  30.8% / 0.58%   2025-10  26.5% / 0.56%   2025-12  34.3% / 0.60%
+   2.0%:  42.7% / 1.71%   2025-10  36.7% / 1.74%   2025-12  47.4% / 1.67%
+   3.0%:  47.4% / 2.08%   2025-10  41.1% / 2.09%   2025-12  52.4% / 2.07%
+   4.0%:  52.5% / 2.93%   2025-10  46.3% / 3.13%   2025-12  57.4% / 2.74%
+   5.0%:  56.1% / 4.30%   2025-10  49.9% / 4.60%   2025-12  61.0% / 4.01%
+   8.0%:  62.9% / 6.92%   2025-10  56.9% / 7.17%   2025-12  67.6% / 6.68%
+  10.0%:  65.0% / 8.36%   2025-10  59.1% / 8.43%   2025-12  69.6% / 8.29%
+
+Text rules on top of the model at 3%, all accounts of half B not flagged by it: more banned / more random, by language (English, other, under 60 words)
+  resemblance and a second sign    all:  470 (2.1%) / 15 (0.51%)   English:  131 (0.7%) / 10 (0.38%)   other:   78 (9.4%) /  2 (0.93%)   few words:  261 (8.9%) /  3 (2.73%)
+  even length                      all:  355 (1.6%) / 16 (0.55%)   English:  194 (1.1%) / 15 (0.58%)   other:   50 (6.0%) /  0 (0.00%)   few words:  111 (3.8%) /  1 (0.91%)
+  agreeable and even               all:   13 (0.1%) /  6 (0.20%)   English:   12 (0.1%) /  6 (0.23%)   other:    0 (0.0%) /  0 (0.00%)   few words:    1 (0.0%) /  0 (0.00%)
+  plain and even                   all:  147 (0.7%) /  9 (0.31%)   English:  133 (0.7%) /  6 (0.23%)   other:   13 (1.6%) /  3 (1.40%)   few words:    1 (0.0%) /  0 (0.00%)
+  never answers                    all:   82 (0.4%) /  4 (0.14%)   English:   31 (0.2%) /  2 (0.08%)   other:   23 (2.8%) /  2 (0.93%)   few words:   28 (1.0%) /  0 (0.00%)
+
+Who is flagged, half B: detector as it was (its data included October half A) / new model alone / model or text rules. Random, then banned
+  all                        random  2932:   2.8% /   2.1% /   3.4%    banned  21987:  42.5% /  47.4% /  51.3%
+  English                    random  2607:   2.6% /   2.1% /   3.3%    banned  18229:  43.5% /  51.4% /  53.5%
+  other                      random   215:   4.7% /   0.9% /   3.7%    banned    827:  48.5% /  30.7% /  43.9%
+  few words                  random   110:   4.5% /   2.7% /   6.4%    banned   2931:  34.5% /  27.2% /  39.8%
+  short comments             random   743:   4.7% /   2.3% /   4.8%    banned  12117:  38.6% /  35.9% /  42.4%
+  12+ comments a day         random   159:   8.2% /   3.8% /   8.2%    banned   2614:  47.8% /  30.6% /  43.0%
+  10 to 14 comments          random   718:   1.4% /   1.9% /   3.2%    banned   5052:  22.7% /  48.8% /  54.0%
+  only emoji, half or more   random    14:   0.0% /   0.0% /   0.0%    banned    327:  63.6% /  38.5% /  62.1%

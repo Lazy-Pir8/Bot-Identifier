@@ -32,7 +32,7 @@ from src.features.text_forensics import (
     self_identifies_as_bot,
     set_custom_phrases,
 )
-from src.models.learned import learned_score
+from src.models.learned import bot_place, learned_score
 from src.features.network_mapper import score_network, NetworkScoreDetail
 from src.db import database as db
 
@@ -263,6 +263,15 @@ def _build_score_explanation(
 
 # Resemblance of 0.65 or more (docs/12, section 9)
 RESEMBLANCE_STRONG = 0.5
+
+
+# In any language: comments this alike, with this much text (first 300 characters of the newest 50), are copies.
+# None of 6,000 random accounts did it (docs/18)
+COPIES, COPIES_CHARACTERS = 0.70, 1000
+
+
+def nearly_copies(resemblance: float, texts: list[str]) -> bool:
+    return resemblance >= COPIES and sum(min(len(t.strip()), 300) for t in [t for t in texts if not is_erased(t)][:50]) >= COPIES_CHARACTERS
 
 
 def second_signs(temporal: TemporalScoreDetail, linguistic: LinguisticScoreDetail) -> list[str]:
@@ -643,16 +652,24 @@ async def analyze_user(
         boost_factor = max(boost_factor, 0.90)
         evidence_tier = "TIER_1_DETERMINISTIC"
         custom_notes.append(f"Same Comment Everywhere: Posts the same comment nearly every time, for a week or more ('{same_comment[:60]}').")
-    if is_repeating_bot:
-        boost_factor = max(boost_factor, 0.70)
     talks_to_nobody = never_answers([c for c in recent_written if c["id"] not in post_ids])
     if talks_to_nobody:
         custom_notes.append("Never Answers Anyone: Every comment starts a new thread, with fairly even length and few of the words people use.")
     # Weights learned from real banned and random accounts (docs/17). Only dated comments, no posts
-    learned = learned_score([c for c in merged_comments if c["id"] not in post_ids and c.get("created_utc") and c.get("subreddit") != "current_page"])
+    dated = [c for c in merged_comments if c["id"] not in post_ids and c.get("created_utc") and c.get("subreddit") != "current_page"]
+    learned = learned_score(dated)
     if learned.suspect:
         custom_notes.append(f"{'Writes and Behaves Like Banned Accounts' if learned.bot else 'Somewhat Like Banned Accounts'}: mostly because of {'; '.join(learned.reasons)}.")
-    if linguistic_detail.even_length or linguistic_detail.agreeable_and_even or linguistic_detail.plain_and_even or talks_to_nobody or learned.bot:
+    # The text rules were made with English comments and are unfair to other languages and very few words (docs/18).
+    # There they need the learned model to lean the same way.
+    rules_count = learned.english or learned.leaning or not learned.measured
+    if is_repeating_bot and (rules_count or nearly_copies(linguistic_detail.resemblance, [c.get("body") or "" for c in recent_written])):
+        boost_factor = max(boost_factor, 0.70)
+    text_rule = linguistic_detail.even_length or linguistic_detail.agreeable_and_even or linguistic_detail.plain_and_even or talks_to_nobody
+    place = bot_place(dated) if learned.leaning else ""
+    if place:
+        custom_notes.append(f"Bot Place: Writes mostly in r/{place}, where many banned accounts write. Only counts next to other signs.")
+    if learned.bot or (text_rule and rules_count) or place:
         # Just enough for BOT. Finds modern bots, whose comments do not resemble each other
         boost_factor = max(boost_factor, settings.BOT_THRESHOLD)
 
