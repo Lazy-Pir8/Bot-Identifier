@@ -587,3 +587,4 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Checked before use:** "24% AI text on Reddit" from a search summary was wrong. That study measures accusations.
 - **The long story added** (docs/19, section 2): how bots came, how they became hard to recognise, how the public record was closed, with sources and how far each was checked. Many are search summaries and must be opened before the paper cites them.
 - **Thanks to the archives added** (docs/19, section 5), with the history of those who saved the web, from 1996 to 2025.
+- **The story of the open record** (docs/20): the same history told in full, 1980 to 2026, to be read from beginning to end. We opened 23 original pages for it, and 4 of them could not be read.

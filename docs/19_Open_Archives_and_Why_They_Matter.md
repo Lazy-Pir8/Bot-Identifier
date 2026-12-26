@@ -1,6 +1,6 @@
 # Open Archives, and Why This Project Needs Them
 
-Written 2026-12-27, from our discussion. The paper can use sections 1 to 6 for its introduction and its discussion. Each source says how far we checked it.
+Written 2026-12-27, from our discussion. **The long version, to be read as a story: [docs/20](20_The_Story_of_the_Open_Record.md).** The paper can use sections 1 to 6 for its introduction and its discussion. Each source says how far we checked it.
 
 ## 1. The point
 
@@ -21,7 +21,7 @@ Our motive in one paragraph: **bots became good at sounding like people. At the 
 |---|---|---|---|
 | 2014 | Reddit bots are mostly open helpers. In our own data of June 2014 the known ones are easy to find by repeated text | docs/09, docs/10 | Ours |
 | 2018-04 | Reddit publishes 944 accounts tied to a Russian influence operation: people and programs posing as ordinary users | docs/11, section 5 | Dataset used |
-| 2020-10 | An account run with GPT-3 answers questions in r/AskReddit for about a week before it is noticed, some answers with hundreds of upvotes. **It was given away by its speed and length, not by its words** | [The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/), [The Next Web](https://thenextweb.com/news/someone-let-a-gpt-3-bot-loose-on-reddit-it-didnt-end-well) | Search summary |
+| 2020-10 | An account run with GPT-3 answers questions in r/AskReddit for about a week before it is noticed, some answers with hundreds of upvotes. **It was given away by its history: "I looked at the history and saw they were posting once per minute"** | [The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/), [The Next Web](https://thenextweb.com/news/someone-let-a-gpt-3-bot-loose-on-reddit-it-didnt-end-well) | Opened, in part |
 | 2021 | The "dead internet theory" gets its name in a forum post. The Atlantic makes it widely known, and calls it far-fetched with some truth in it | [Wikipedia](https://en.wikipedia.org/wiki/Dead_Internet_theory), survey: [Muzumdar et al. 2025](https://arxiv.org/abs/2502.00007) | Search summary |
 | 2022-11 | ChatGPT is released. Fluent text now costs almost nothing | General knowledge | |
 | 2024 | A security company counts 51% of web **traffic** as automated, the first time in ten years that it passes people. 53% in 2025. **Traffic is not posts:** search engines and scrapers are in it | [Thales/Imperva 2025](https://cpl.thalesgroup.com/about-us/newsroom/2025-imperva-bad-bot-report-ai-internet-traffic), [2026](https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/) | Search summary. The company sells bot protection |
@@ -33,7 +33,7 @@ Our motive in one paragraph: **bots became good at sounding like people. At the 
 | Date | What was found | Source | Checked |
 |---|---|---|---|
 | 2023-03 | 4,600 people in six experiments could not tell AI-written self-descriptions from human ones. They trusted signs such as "I" and family topics, and a model can use those signs to seem "more human than human" | [Jakesch et al., PNAS](https://arxiv.org/abs/2206.07271) | Abstract |
-| 2023-07 | OpenAI withdraws its own detector of AI text for low accuracy. At its start it had found 26% of AI text and wrongly flagged 9% of human text | [TechCrunch](https://techcrunch.com/2023/07/25/openai-scuttles-ai-written-text-detector-over-low-rate-of-accuracy/) | Search summary |
+| 2023-07 | OpenAI withdraws its own detector of AI text for low accuracy. At its start it had found 26% of AI text and wrongly flagged 9% of human text | [TechCrunch](https://techcrunch.com/2023/07/25/openai-scuttles-ai-written-text-detector-over-low-rate-of-accuracy/) | Opened, in part |
 | 2023 to 2025 | Rewriting AI text a few times greatly lowers the hit rate of many kinds of detectors, and hardly harms the text | [Can AI-Generated Text be Reliably Detected?](https://arxiv.org/abs/2303.11156) | Abstract |
 | 2023 to 2025 | 15 Reddit moderators: no robust tools, their own signs are slow and inaccurate, "there has to be a lot that we're missing" | [Moderating AI-Generated Content on Reddit](https://arxiv.org/abs/2311.12702) | Abstract |
 | 2025-03 | In five-minute talks with a person and a machine at once, GPT-4.5 with a persona was taken for the human 73% of the time, more often than the real people | [Large Language Models Pass the Turing Test](https://arxiv.org/abs/2503.23674) | Abstract |
@@ -46,11 +46,11 @@ Our motive in one paragraph: **bots became good at sounding like people. At the 
 
 | Date | What happened | Source | Checked |
 |---|---|---|---|
-| 2013 to 2023 | 38% of a sample of web pages from 2013 were gone ten years later. Of all sampled pages of these years, a quarter | [Pew Research Center 2024](https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/) | Search summary |
-| 2023-02 | Twitter ends free API access. In a survey of 167 researchers: 30 projects cancelled, 47 stalled, 27 moved to another platform, **most often to Reddit** | [Columbia Journalism Review](https://cjr.org/tow_center/qa-what-happened-to-academic-research-on-twitter.php) | Search summary |
+| 2013 to 2023 | 38% of a sample of web pages from 2013 were gone ten years later. Of all sampled pages of these years, a quarter | [Pew Research Center 2024](https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/) | Opened, in part |
+| 2023-02 | Twitter ends free API access. In a survey of 167 researchers: 30 projects cancelled, 47 stalled, 27 moved to another platform, **most often to Reddit** | [Columbia Journalism Review](https://cjr.org/tow_center/qa-what-happened-to-academic-research-on-twitter.php) | Opened, in part |
 | 2023-05 | Reddit cuts off Pushshift | docs/11, section 5 | Secondary source |
 | 2024 onwards | Reddit licenses its users' posts to Google and OpenAI for AI. The same content becomes a paid good | [Built In](https://builtin.com/articles/reddit-perplexity-data-scraping-lawsuit) | Search summary |
-| 2024-08 | Meta closes CrowdTangle, against the wish of researchers. Its replacement is open only to approved institutions | [NPR](https://www.npr.org/2024/08/14/nx-s1-5074143/meta-shutters-tool-used-to-fight-disinformation-despite-outcry) | Search summary |
+| 2024-08 | Meta closes CrowdTangle, against the wish of researchers. Its replacement is open only to approved institutions | [NPR](https://www.npr.org/2024/08/14/nx-s1-5074143/meta-shutters-tool-used-to-fight-disinformation-despite-outcry) | Opened, in part |
 | 2024-10 | The Internet Archive is attacked, data of 31 million user accounts is stolen | [NPR](https://www.npr.org/2024/10/20/nx-s1-5159000/internet-archive-hack-leak-wayback-machine) | Search summary |
 | 2025 | Reddit sues Anthropic (June), then Perplexity and three data companies (October), over taking its data | [PBS](https://www.pbs.org/newshour/nation/reddit-sues-ai-company-over-alleged-industrial-scale-scraping-of-its-users-comments) | Search summary |
 | 2025-08 | Reddit limits the Wayback Machine to its homepage | Section 3 | |
@@ -134,13 +134,13 @@ This is our second research question (docs/10, section 5).
 | 1996 | Brewster Kahle founds the **Internet Archive**. In 2001 its Wayback Machine opens to everybody | [Wikipedia](https://en.wikipedia.org/wiki/Wayback_Machine) | Search summary |
 | 2004 onwards | Libraries and the Internet Archive save US government websites at each change of president (**End of Term Archive**) | [Internet Archive blog](https://blog.archive.org/2026/08/24/archiving-democracy-how-the-u-s-end-of-term-web-archive-preserves-government-history/), [eotarchive.org](https://eotarchive.org/) | Search summary |
 | 2007 | Gil Elbaz founds **Common Crawl**, a free copy of large parts of the web for anybody. It says over 10,000 papers cite it. Pew's count of lost pages in section 2 used it. AI companies use it too, which shows both sides of open data | [commoncrawl.org](https://commoncrawl.org/), [Wikipedia](https://en.wikipedia.org/wiki/Common_Crawl) | Search summary |
-| 2009 to 2010 | Yahoo closes GeoCities, home of millions of early personal pages. Volunteers of **Archive Team** around Jason Scott copy what they can and give it away a year later, about 1 TB | [Archive Team](https://wiki.archiveteam.org/index.php/GeoCities), [Techdirt](https://www.techdirt.com/articles/20101029/03055711647/archive-of-geocities-released-as-a-1tb-torrent.shtml) | Search summary |
-| 2015-07 | Jason Baumgartner finishes 14 months of collecting all public text of Reddit | [Archive Team wiki](https://wiki.archiveteam.org/index.php/Reddit) | Search summary |
+| 2009 to 2010 | Yahoo closes GeoCities, home of millions of early personal pages. Volunteers of **Archive Team** around Jason Scott copy what they can and give it away a year later, about 1 TB | [Archive Team](https://wiki.archiveteam.org/index.php/GeoCities), [Techdirt](https://www.techdirt.com/articles/20101029/03055711647/archive-of-geocities-released-as-a-1tb-torrent.shtml) | Opened, in part |
+| 2015-07 | Jason Baumgartner finishes 14 months of collecting all public text of Reddit | [Archive Team wiki](https://wiki.archiveteam.org/index.php/Reddit) | Opened, in part |
 | 2023 | After Pushshift is cut off, **Arctic Shift** begins in August | [GitHub](https://github.com/ArthurHeitmann/arctic_shift) | Read |
-| 2025-02 | US government data disappears from websites. Volunteers form the **Data Rescue Project**. After a year it reports over 2,500 datasets saved by over 900 volunteers | [A Year in Data Rescue](https://www.datarescueproject.org/a-year-in-data-rescue/) | Search summary, its own count |
-| 2025-10 | The Wayback Machine reaches **one trillion saved pages**, a year after the attack on it, and two months after Reddit shut it out | [Internet Archive blog](https://blog.archive.org/2025/10/31/one-trillion-web-pages-archived-internet-archive-celebrates-a-civilization-scale-milestone/) | Search summary |
+| 2025-02 | US government data disappears from websites. Volunteers form the **Data Rescue Project**. After a year it reports over 2,500 datasets saved by over 900 volunteers | [A Year in Data Rescue](https://www.datarescueproject.org/a-year-in-data-rescue/) | Opened. Its own count |
+| 2025-10 | The Wayback Machine reaches **one trillion saved pages**, a year after the attack on it, and two months after Reddit shut it out | [Internet Archive blog](https://blog.archive.org/2025/10/31/one-trillion-web-pages-archived-internet-archive-celebrates-a-civilization-scale-milestone/) | Opened, in part |
 
-**What this history teaches.** The record was rarely saved by the company that owned it. It was saved by a few people who began in time. Several of the archives above hang on one person or a handful, and in December 2026 the one we depend on stood still: Reddit had blocked something, the site broke, and its only maintainer was travelling. **So the best thanks is to help carry the load:** keep copies, share what may be shared, cite them, and donate where one can.
+**What this history teaches (our own conclusion).** The record was rarely saved by the company that owned it. It was saved by a few people who began in time. Several of the archives above hang on one person or a handful, and in December 2026 the one we depend on stood still: Reddit had blocked something, the site broke, and its only maintainer was travelling. **So the best thanks is to help carry the load:** keep copies, share what may be shared, cite them, and donate where one can.
 
 **How we thank them:** by name in the paper, with a full reference for each source (docs/13), and by keeping our own results as open as theirs.
 

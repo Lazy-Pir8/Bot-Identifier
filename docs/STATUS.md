@@ -41,7 +41,7 @@ Only the same accounts are compared in the first three rows.
 
 ## Standing wishes
 
-- **Leave something behind for the open internet:** an open bot index of Reddit with an honest range, an open detector, and data without names (docs/19).
+- **Leave something behind for the open internet:** an open bot index of Reddit with an honest range, an open detector, and data without names (docs/19, and as a story docs/20).
 - New signals and new weights from data and analysis, continuously.
 - New behaviours for our own bots, then analyse their data. Plan: docs/15, section 12.
 - After every result, say where it is saved.
@@ -85,7 +85,7 @@ Only the same accounts are compared in the first three rows.
 
 1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 168 tests pass.
-3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/20.
+3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/21.
 4. **The new detector is built** (docs/18, section 21): three months, limits of question 32, batches. Repeat the comparison of old and new on half B of the three months with all changes in it (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), and the outside sets.
 5. **Freeze the model, then test on September,** which nobody has looked at. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
