@@ -292,3 +292,12 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 **A mistake on the way.** Our first table said 33% for batches of 5 and 61% for 12. It counted an account once for each of its batches. Counted once per account it is 23% and 58%.
 
 **Our decision, 2026-12-26:** the batch signal stays and goes into the detector. Still to do: build the table of batches from a whole month, and choose how much a batch counts for one account.
+
+## 15. Discussion: is this the right way, and what can we expect? (2026-12-26)
+
+- **One account at a time is near its ceiling.** 16 model variants gave the same result (section 10), and age adds little once newcomers are treated fairly (section 13). A strong language model that reads the same accounts is, so far, about as good as ours.
+- **So the next gains should come from groups and from more months**, not from a cleverer model. Groups also reach accounts with few comments.
+- **Expectation, a guess and not a measurement:** from about 50% to 55-65% of banned accounts found, at 3 to 4% of random accounts flagged. 90% is not realistic with public comments alone.
+- **Second goal:** we agree that it waits for the better model. But it needs known error rates more than a perfect model: with them the share of bots can be corrected for what we miss and for what we flag wrongly.
+- **Labels:** we take them as they are. Two things do not depend on them: our own bots, where the truth is certain, and batches, where chance is the comparison.
+- **When to stop:** if groups and new months add less than about 3 points on an unseen month, we stop improving the detector and answer the second goal with it.
