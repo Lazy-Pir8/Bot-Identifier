@@ -5,6 +5,8 @@
 # A month cut off by a restart starts again from its beginning.
 #
 # Usage: sh scripts/read_months.sh [MONTH ...]     log: logs/read_months.log
+# BIG_DISK=/another/disk/folder sh scripts/read_months.sh ...     the months go there, with a link in data/external,
+#                                                              and all comments are kept
 cd "$(dirname "$0")/.." || exit 1
 [ $# -gt 0 ] || set -- 2025-10 2025-12 2025-11 2025-09
 if [ -z "$AWAKE" ]; then
@@ -14,8 +16,14 @@ for month in "$@"; do
     folder="data/external/stream_$month"
     [ -f "$folder/signals.parquet" ] && echo "$month is already done" && continue
     if [ ! -f "$folder/complete" ]; then
-        rm -rf "$folder"      # an unfinished run of this script
+        if [ -n "$BIG_DISK" ]; then
+            [ -d "$BIG_DISK" ] || { echo "$BIG_DISK is not there"; exit 1; }
+            rm -rf "$BIG_DISK/stream_$month" "$folder"      # an unfinished run of this script
+            mkdir "$BIG_DISK/stream_$month" && ln -s "$BIG_DISK/stream_$month" "$folder" || exit 1
+        else
+            rm -rf "$folder"
+        fi
         .venv/bin/python scripts/stream_month.py "$month" "$folder" || exit 1
     fi
-    .venv/bin/python scripts/month_signals.py "$folder" || exit 1
+    KEEP_ALL=$BIG_DISK .venv/bin/python scripts/month_signals.py "$folder" || exit 1
 done >> logs/read_months.log 2>&1

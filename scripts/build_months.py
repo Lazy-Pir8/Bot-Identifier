@@ -1,6 +1,6 @@
 """
 One table from finished months, to find new signals and train again. Results: docs/18.
-Accounts: all banned ones and the fair one in five of the random ones (their comments are all kept), with 10 or
+Accounts: all banned ones and the fair one in five of the random ones (all of them if the month kept everything), with 10 or
 more comments. Columns: the 46 habits (NaN pieces as usual, now from 10 comments), new candidate signals, the
 parts of the text rules, the conversation habits of signals.parquet, language, main subreddit.
 
@@ -92,8 +92,8 @@ def _one(item):
 def main(folder: Path) -> None:
     con = duckdb.connect()
     con.execute("SET threads = 4; SET memory_limit = '3GB'")
-    con.execute("""CREATE TEMP TABLE who AS SELECT *, "group" = 'BotBouncer list, banned' AS banned FROM read_parquet(?)
-                   WHERE "group" = 'BotBouncer list, banned' OR "group" = 'random' AND hash(author || 'y') % 5 = 0""", [str(folder / "signals.parquet")])
+    con.execute(f"""CREATE TEMP TABLE who AS SELECT *, "group" = 'BotBouncer list, banned' AS banned FROM read_parquet(?)
+                   WHERE "group" = 'BotBouncer list, banned' OR "group" = 'random' AND ({(folder / "everything").exists()} OR hash(author || 'y') % 5 = 0)""", [str(folder / "signals.parquet")])
     rows = []
     with ProcessPoolExecutor(6) as pool:
         for part in range(PARTS):

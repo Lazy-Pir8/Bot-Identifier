@@ -35,3 +35,6 @@ include = ["src*", "config*", "data*"]
 [tool.setuptools.package-data]
 data = ["*.json"]
 
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

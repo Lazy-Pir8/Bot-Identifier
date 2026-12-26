@@ -345,3 +345,13 @@ Round 1 was built before we knew how banned accounts behave. Round 2 copies what
 - Times are part of the behaviour. In round 1 they were borrowed from real accounts, so speed could not be studied.
 - Local files only. Nothing is posted.
 - Places to write come from December, once it is read.
+
+**Design, fixed 2026-12-26 before any bot was written**
+
+- **Places:** 40 new accounts of 1 to 6 December 2025, 20 random and 20 banned (`python scripts/bot_lab.py prepare FOLDER bot_lab_2`).
+- **Kinds:** ten, four accounts each. The prompt is in docs/16, section 7.
+- **Times:** the bot chooses the pause before every comment.
+- **Bought accounts:** the first half is the real account, which the bot does not see. The second half is the bot. So the change is a real one.
+- **Never used for training:** all bots of Gemini in round 2, and the kinds "entertainer" and "knows its enemy" of every model.
+- **Main questions:** how many does the frozen detector find, per kind? Does it find other languages? Do chosen times look like those of banned accounts?
+- **Limit:** a team in different threads shows shared opinions only. Accounts that answer each other need threads made for them.

@@ -27,7 +27,8 @@ def _work(item):
     for r, (a, comments, _) in zip(asyncio.run(_chunk(items)), items):
         w = [x for t in _kept([c["body"] for c in comments])[:100] for x in _ANY_WORD.findall(t.lower())]
         kind = "under 60 words" if len(w) < 60 else "other language" if sum(x in _ENGLISH for x in w) < .15 * len(w) else "English"
-        out.append((r["author"], r["label"], kind, float(np.median([len(c["body"]) for c in comments])), len(comments)))
+        places = [c["subreddit"] for c in comments]
+        out.append((r["author"], r["label"], kind, float(np.median([len(c["body"]) for c in comments])), len(comments), max(set(places), key=places.count)))
     return out
 
 
@@ -73,7 +74,10 @@ def show(old: Path, new: Path) -> None:
         return f"{x.mean():6.2%} ({np.quantile(d, .025):.1%} to {np.quantile(d, .975):.1%})"
 
     print(f"{(~rnd).sum()} banned, {rnd.sum()} random, the same accounts for both versions")
-    for name, u in (("all", rnd | True), ("English", kind == "English"), ("other language", kind == "other language"), ("under 60 words", kind == "under 60 words"), ("median under 40 characters", length < 40), ("10 to 14 comments", count < 15), ("15 or more", count >= 15)):
+    # One factory can decide the whole result, so the largest places of banned accounts are also shown apart
+    place = np.array([n[a][6] for a in names])
+    largest = max(set(place[~rnd]), key=lambda p: (place[~rnd] == p).sum())
+    for name, u in (("all", rnd | True), (f"only r/{largest}", place == largest), (f"without r/{largest}", place != largest), ("English", kind == "English"), ("other language", kind == "other language"), ("under 60 words", kind == "under 60 words"), ("median under 40 characters", length < 40), ("10 to 14 comments", count < 15), ("15 or more", count >= 15)):
         for g, r in (("banned", ~rnd), ("random", rnd)):
             print(f"  {name:28s} {g} {(u & r).sum():5d}   BOT before {pct(lo[u & r] == 'BOT')}   now {pct(ln[u & r] == 'BOT')}   BOT or SUSPECT before {np.isin(lo[u & r], ('BOT', 'SUSPECT')).mean():.1%}, now {np.isin(ln[u & r], ('BOT', 'SUSPECT')).mean():.1%}")
     for g, r in (("banned", ~rnd), ("random", rnd)):

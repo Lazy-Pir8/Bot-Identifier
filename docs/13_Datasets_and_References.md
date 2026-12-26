@@ -87,3 +87,25 @@ python scripts/all_sets.py --june FOLDER     # runs the detector on all of them
 ```
 
 The data stays out of this repository, because it holds real people's names and comments.
+
+## Where our data is kept, and the plan for Kaggle
+
+**Decided 2026-12-26.** Until now months were read, analysed and mostly deleted, because the Linux disk is small. Now there is a separate folder on a second disk (40 GB free), called `reddit-bot-data`:
+
+| Folder | Content |
+|---|---|
+| `months/` | One folder per month. **All comments are kept** from now on: reported accounts, 1 in 100 other accounts, what they answered, and the answers they got |
+| `other_sets/` | Copies of datasets made by others |
+| `tables/` | Tables of measurements without text, ready for training |
+
+The repository links to the months from `data/external`, so all scripts work as before: `BIG_DISK=<folder>/months sh scripts/read_months.sh MONTH ...`. October and December 2025 were read before this and hold only a fifth of the random accounts. They have to be read again to be complete.
+
+**Plan:** upload the collection to Kaggle, so that it is never lost and can be used at any time. Then the copy on the disk can be deleted. Nothing has been uploaded yet.
+
+### Before an upload
+
+1. **Private first.** The months hold real user names, their words, and the label "banned as a bot", which is not proof. In public that could harm people, and comments they have deleted since would stay online. A private Kaggle dataset does what we need: a backup we can use.
+2. **A public version only without people:** the tables of measurements, no comments, no user names (random numbers instead, and the key is not published), no exact times.
+3. **Sets made by others are not ours to publish.** Several have no licence (see the tables above). We link to them.
+4. **Check** Kaggle's size limits and rules, and Reddit's terms for data, on the day of the upload.
+5. **Test the copy:** download it again and compare before anything is deleted here.

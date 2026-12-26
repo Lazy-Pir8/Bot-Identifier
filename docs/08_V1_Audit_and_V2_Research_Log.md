@@ -536,3 +536,11 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Mistake found and repaired:** a field that only our lab bots lacked made the first model call 137 of 209 people BOT. The older test sets showed it, half B did not (docs/18, section 6).
 - **Frozen before November:** the last change of the detector was at 20:51, the analysis of November began at 20:52. This entry was written and pushed before any November result was read. November stopped after 11.6 days, because the disk was nearly full.
 - **Tests:** 167 pass, 6 are new.
+
+### Entry 43: 2026-12-26, the November test, a cat name factory, and a second disk
+
+- **Fair test on 11.6 days of November,** accounts never seen before: banned accounts found 56.4% → 47.8%, so the new detector is **worse** there. Without one factory (561 accounts in r/Catnames) it is 47.7% → 57.4%. Random accounts 6.0% → 6.3% (docs/18, section 9).
+- **Decision:** the rule is not tuned on this. Next come signals for groups of accounts, and training with November. September, August and the rest of November stay unseen until then.
+- **Data:** months are now kept whole on a second disk, with a plan for a private Kaggle copy (docs/13, last section). November is read again from the start, then September and August.
+- **Round 2 of the bot lab** is designed, with a prompt for Gemini (docs/15, section 12, and docs/16, section 7).
+- **Small repairs:** `month_signals.py` saves its tables in seconds instead of minutes. pytest now looks only in `tests`.

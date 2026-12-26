@@ -7,12 +7,15 @@ model on this month and to train it again, and cannot be measured once the comme
 Then the comments of most random accounts are deleted, to make room for the next month.
 Kept: labelled accounts, accounts called BOT, SUSPECT or HUMAN, and one in five of the others.
 
+With KEEP_ALL=1 nothing is thrown away, and a file "everything" says so: then every random account can be used.
+
 Usage: python scripts/month_signals.py FOLDER [LEAST]     LEAST comments per account, 10 if not given
        python scripts/month_signals.py FOLDER LEAST look      while the month is still being read: at most 4,000
                                                              accounts of each group, nothing deleted
 """
 import asyncio
 import dataclasses
+import os
 import sys
 import time
 from collections import Counter
@@ -118,7 +121,8 @@ def main(folder: Path, least: int, look: bool = False) -> None:
         return
 
     # Make room. New files are written and counted before the old ones go.
-    con.execute("""CREATE TEMP TABLE stay AS SELECT DISTINCT author FROM own_all WHERE labelled OR hash(author || 'y') % 5 = 0
+    everything = bool(os.environ.get("KEEP_ALL"))
+    con.execute(f"""CREATE TEMP TABLE stay AS SELECT DISTINCT author FROM own_all WHERE {everything} OR labelled OR hash(author || 'y') % 5 = 0
                    OR author IN (SELECT author FROM signals WHERE label IN ('BOT', 'SUSPECT', 'HUMAN'))""")
     con.execute("CREATE TEMP TABLE own_kept AS SELECT * FROM own_all WHERE author IN (SELECT author FROM stay)")
     old = [f for t in ("own", "parents", "replies") for f in folder.glob(f"{t}_[0-9]*.parquet")]
@@ -130,14 +134,15 @@ def main(folder: Path, least: int, look: bool = False) -> None:
             == con.execute(f"SELECT count(*) FROM {source} WHERE {rule}").fetchone()[0]
     for f in old:
         f.unlink()
-    print("comments of other random accounts deleted", flush=True)
+    if everything:
+        (folder / "everything").touch()
+    print("everything kept" if everything else "comments of other random accounts deleted", flush=True)
 
 
 def _save(con, table: str, rows: list[dict], file: Path) -> None:
     columns = list(dict.fromkeys(k for r in rows for k in r))
     text = {"author", "label", "label before", "group"}
-    con.execute(f"CREATE TABLE {table} (" + ", ".join(f'"{c}" {"VARCHAR" if c in text else "DOUBLE"}' for c in columns) + ")")
-    con.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' * len(columns))})", [[r.get(c) for c in columns] for r in rows])
+    con.execute(f"CREATE TABLE {table} AS SELECT " + ", ".join(f'unnest(?::{"VARCHAR" if c in text else "DOUBLE"}[]) AS "{c}"' for c in columns), [[r.get(c) for r in rows] for c in columns])
     con.execute(f"COPY {table} TO '{file}' (FORMAT parquet, COMPRESSION zstd)")
 
 

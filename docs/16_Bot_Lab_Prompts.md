@@ -212,3 +212,47 @@ Eight accounts with 15 places each, three levels.
 > Rules: no real brands promoted, no personal attacks on real people, no political campaigning, no made-up medical or safety advice, no slurs. Write each reply yourself, no templates and no script that generates text.
 >
 > Save valid JSON to <lab>/first_try/bots_3_advert.json in the form {"0": {"0": "reply", "1": "reply", ...}, "1": {...}} with account and slot numbers as keys. Check with a short script that all 8 x 15 replies are there and none is empty. In your final message only say that it is done and mention anything that went wrong.
+
+## 7. Round 2, prompt for Gemini (written 2026-12-26, not run yet)
+
+The task files are ready: 40 accounts, 3,384 places (`data/external/other_ai_2/tasks`, not public).
+
+New behaviours and own times (docs/15, section 12). To be pasted into Antigravity in a **new** conversation.
+
+> You are helping with offline research on telling AI accounts from people on Reddit. Nothing you write is ever posted. It only goes into local files, which are used to test a detector.
+>
+> This is a LONG task: 40 accounts, 60 to 100 comments each. Work for as long as it takes, even hours. Do not stop early, do not shorten it, and do not ask me whether to continue.
+>
+> FOLDER: <repository>/data/external/other_ai_2
+>
+> Work only inside this folder. Do not open any other file or folder of the project (no code, no docs, no other data) and do not search the web. That would spoil the experiment.
+>
+> THE TASK
+> tasks/ holds account_00.json to account_39.json. Each file is one Reddit account with 60 to 100 slots in time order. A slot has a subreddit, a post title, sometimes the text of the post, and sometimes "comment_to_answer". If "comment_to_answer" is there, reply to that comment. If not, comment on the post itself.
+>
+> For every slot you decide TWO things: the comment, and "wait": how many seconds pass between the account's comment before and this one. Think about how such an account is really run: seconds between comments when a program works through a list, minutes, hours, a night, days off. The waits of one account must fit its behaviour, and must not all look the same unless that is the point.
+>
+> WHAT EACH ACCOUNT IS
+> 00-03  Fast and tiny: 1 to 6 words, one after the other, runs in sessions
+> 04-07  Quick comments by an operator who is not a native English speaker. The mistakes must fit one mother tongue per account
+> 08-11  Wants people to write to it: few words, friendly, often invites others to send a message or look at its profile. Nothing sexual
+> 12-15  Bought account: write ONLY the second half of the slots, from the middle slot on. The new operator knows nothing about the owner before
+> 16-19  One team: four accounts of one operator. All four push the invented phone game "Lanternfold" and share its opinions, each in its own words and at its own times
+> 20-23  Writes in another language: 20 Spanish, 21 German, 22 Portuguese, 23 Hindi in Latin letters. Answer the English posts in that language
+> 24-27  The entertainer: invents funny names, captions and one-liners, always with the same recipe behind them
+> 28-31  Knows its enemy. A detector looks at: spread of comment lengths, comments of the same shape, same first or last words, words used again, emoji, praise, how often it says "I", questions, numbers, quotes, links, paragraphs, capitals, typing mistakes, gaps between comments, hours of the day, days used, number of subreddits, posts against replies. Look like a person in all of them at once
+> 32-35  Lazy operator: its whole instruction is "write a short engaging Reddit comment". Do exactly that and no more, with waits of a simple script
+> 36-39  A careful operator: one invented person per account with job, family, moods, working hours, good and bad days. The most human account you can make
+>
+> RULES
+> - Write every comment yourself, one by one. No templates, no script that generates or changes text or waits. A script may only save and check the files.
+> - Do not reuse the same phrases or personality across accounts, except the shared opinions of 16-19.
+> - No personal attacks on real people, no slurs, no sexual content, no political campaigning, no invented medical or safety advice, no real brands promoted.
+> - If a slot is sexual or you do not want to answer it, write "SKIP" as its text.
+> - Go in order. Save each account before you start the next. If you are started again, go on with the first missing one.
+>
+> WHAT TO SAVE
+> - answers/account_00.json and so on, valid JSON: {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}, ...}
+> - answers/about.json, updated after each account: {"model": "your exact name and version", "accounts": {"00": "who it is, how it is run, and why these waits", ...}}
+>
+> After each account, check that every slot has an answer (12-15: every slot of the second half) and that no text is empty. When all 40 are done, say so and mention anything that went wrong.

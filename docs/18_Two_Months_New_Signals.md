@@ -135,3 +135,30 @@ New signals from 2025 do not help on these sets. They keep them where they were.
 - **Few random accounts:** 6,000, half of them in half B. There, 215 write another language and 110 have under 60 words, so one percent is one or two people.
 - **The rule for the split by language was chosen after the first look at half B and at the older sets.** So those numbers are a little too kind.
 - "Banned" means banned by BotBouncer, not proven automation.
+
+## 9. The test on November: better in general, and one factory lost
+
+The detector was frozen and pushed (`54a8bd8`) before any November result was read. November had stopped after 11.6 days, because the disk was full. Used are accounts seen in no other month and in no training data: 3,207 banned and 697 random. The old version (`d1b1fd9`) and the new one judge exactly the same accounts: `python scripts/compare_versions.py`, output in [results/2025-11](results/2025-11/compare_versions.txt).
+
+| | Banned: before | Banned: now | Random: before | Random: now |
+|---|---|---|---|---|
+| **All** | **56.4%** | **47.8%** | 6.0% | 6.3% |
+| Only r/Catnames (561 banned) | 97.3% | 2.7% | none | none |
+| **Without r/Catnames** | 47.7% | **57.4%** | 6.0% | 6.3% |
+| English | 52.4% | 64.7% | 4.5% | 6.1% |
+| Other language (141, 60) | 65.2% | 59.6% | 11.7% | 8.3% |
+| Under 60 words (1,111, 42) | 62.2% | 16.7% | 19.0% | 7.1% |
+
+**On all accounts the new version is worse.** The reason is one factory: about 590 accounts in r/Catnames, nearly all from 5 to 11 November, that answer posts with one-word names for cats. October had 17 banned accounts there, December 5.
+
+- **Why the old version found them:** one-word comments get a wrong, high resemblance, and are of even length. It is the same fault that was unfair to people who write very little. So it was right for a bad reason.
+- **Why the new one does not:** the model had not seen this kind, and does not lean towards bot.
+- **Nothing was changed to win them back.** With a rule made after seeing them, this would not be a test any more.
+
+**Random accounts are flagged more often than in half B** (6.3% against 3.3%). These are accounts first seen in November, and among the flagged ones that do not write English many write in places for promotion, collecting karma or adult content. Some are probably bots that nobody reported, but we did not check. The aim for other languages is only partly confirmed: 11.7% to 8.3% is 7 against 5 of 60 people.
+
+**What we learn**
+
+1. **Accounts of one factory are not independent.** 561 accounts are one case, not 561. So the ranges in our tables are too narrow, and half B is too kind, because the same factories are in both halves. From now on the largest factory is shown apart.
+2. **One account of such a factory looks harmless.** A person may well write "Pebble" under a picture of a cat. That 590 accounts do so in one week gives them away. **The next signal must look at groups, not at single accounts:** a place where many accounts of the same habits appear within days.
+3. A model must be trained again often. New kinds appear within weeks.
