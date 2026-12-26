@@ -1135,6 +1135,7 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Rules with human words, other languages | Judged by English words | The agreeing rule and the plain rule skip them | 29 |
 | Swearing and numbers | Not used | Two of seven groups of human words. Only protect people | 21 |
 | Wrongly flagged people | Defensive, avoid them | A few are acceptable for many more bots | 7, then 17b |
+| Limits of the learned model | 1% of random accounts for BOT, 2% for SUSPECT | 3% for BOT, 5% for SUSPECT | 31 |
 | Who labels | Claude Opus 5.6 only | Also lists and datasets made by others. A person will check 50 | 14b, 15c |
 
 ### Benchmark after each change
@@ -1155,6 +1156,7 @@ Every version, so that nothing has to be pieced together. Dates are 2026-12-24 u
 | Messages of games left out | 84 / 79 | 0 / 0 |
 | Even length of short comments, plain style | 84 / 79 | 0 / 0 |
 | Learned model | **84 / 79** | **0 / 0** |
+| Learned model with looser limits | **84 / 79** | **0 / 0** |
 
 ---
 
@@ -1194,3 +1196,4 @@ Question numbers continue from docs/10.
 | 28 | How many bots may slip into the sure humans? | **The middle rule: about 4% of banned accounts, 16% of random ones** (owner, 2026-12-26) |
 | 29 | Study the banned accounts with very short comments first? And can bots that we make ourselves help? | **Yes, study all of them and improve the system. More data is planned anyway. New signals or better weights are wanted** (owner, 2026-12-26). Result: docs/17 |
 | 30 | May the detector count where an account writes, such as r/BossFights? | **Yes, as extra support. Never BOT by itself, that would flag many humans** (owner, 2026-12-26). Tested: 3.0 points more banned accounts for 0.13 points more random ones (docs/17, "Added later"). Goes in after the December test |
+| 31 | How many ordinary accounts may be flagged to catch more bots? | **Test each case and choose the best. Two limits, one for BOT and one for SUSPECT** (owner, 2026-12-26). Chosen by tests: 3% for BOT, 5% for SUSPECT. Banned accounts found 35.2% to 42.7%, random 2.4% to 3.3% (docs/17, "Added later: how loose") |

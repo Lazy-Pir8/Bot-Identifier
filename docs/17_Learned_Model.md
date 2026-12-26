@@ -6,7 +6,7 @@ Date: 2026-12-26. Question 29, and the first weights learned from data.
 
 - **Over half of the banned accounts write very short comments:** 54%, against 22% of random accounts.
 - **They are not easy to catch one by one.** Our rules found 9.5% of them. Now 28.3% are found.
-- **Weights learned from 36,000 real accounts doubled what the detector finds.** Banned accounts it never saw: 16.9% before, **32.1%** now. Random accounts called BOT: 1.9% before, 2.9% now.
+- **Weights learned from 36,000 real accounts doubled what the detector finds.** Banned accounts it never saw: 16.9% before, **32.1%** now. Random accounts called BOT: 1.9% before, 2.9% now. **With the looser limits of question 31, measured on another sample of October: 42.7% and 3.3%** (section "Added later: how loose").
 - **Bots that we make ourselves help.** With them in the training, the model finds 31 of 64 Claude bots of kinds it never saw, instead of 4, and loses nothing on real accounts.
 - **More data helps too,** and is not used up yet.
 
@@ -62,7 +62,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 1. **Points per habit, simply added** (`scripts/points_model.py`). Easy to explain. AUC short / others: 0.82 / 0.78.
 2. **Trees.** 0.85 / 0.80. At 1% of random accounts they found 23% / 40% of banned ones, the points 12% / 29%. This comparison used half B.
 3. **Size of the trees:** compared inside half A only. Fewer leaves were worse, more leaves or trees made little difference.
-4. **Limits:** from half A, with scores by trees that had not seen the account. 1% of random accounts for BOT, 2% for SUSPECT, separately for short writers and others.
+4. **Limits:** from half A, with scores by trees that had not seen the account. 1% of random accounts for BOT, 2% for SUSPECT, separately for short writers and others. (Since question 31: 3% and 5%, see "Added later: how loose".)
 5. **A stricter limit for busy accounts,** 12 or more comments a day (section 6).
 
 **In the detector:** over the first limit it lifts the score just over the BOT line, like the rule for even length. Between the limits it gives SUSPECT. Every verdict names the three habits that mattered most, with the usual value.
@@ -220,3 +220,62 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 **Limits.** BotBouncer works only in some subreddits, so the list partly shows where it looks, not where bots are. Factories move, so the list ages and must be made again each month. Differences this small were not tested for chance.
 
 **Not in the detector yet.** It goes in after the December test, which must use the detector as it is. It must also be checked on December with the list made from October.
+
+## Added later: how loose should the limits be?
+
+**Question 31.** The owner leaned towards "looser", then asked to test every case, to keep two limits, one for BOT and one for SUSPECT, and to let the tests decide.
+
+**The rule for deciding,** written down before this test was run. A looser step counts for BOT if it finds at least 5 more banned accounts in 100 for each further random account in 100, and for SUSPECT at least 2. The two numbers are our judgement: "a few wrong ones are fine for many more bots". The limits come from half A, with trees that had not seen the account. We had already seen some results of half B (question 30), so it is a check, not an untouched test.
+
+**Each option** (`python scripts/limits_study.py FOLDER`, output in [results/2025-10/limits_study.txt](results/2025-10/limits_study.txt)), model or text rules:
+
+| Limit | Half A: banned / random | Half B: banned / random | Extra banned per extra random, half A / B |
+|---|---|---|---|
+| 1% (before) | 35.0% / 1.94% | 34.5% / 2.47% | |
+| 2%, "a bit looser" | 42.1% / 2.60% | 40.8% / 3.13% | 10.8 / 9.5 |
+| **3%, "looser"** | 45.8% / 3.34% | 44.4% / 3.72% | **5.0 / 6.1** |
+| 4% | 49.7% / 4.04% | 48.8% / 4.60% | 5.6 / 5.0 |
+| **5%, "much looser"** | 52.2% / 4.79% | 51.0% / 5.38% | **3.3 / 2.9** |
+| 8% | 58.0% / 7.21% | 56.7% / 7.76% | 2.0 / 2.4 |
+| 10% | 60.5% / 8.90% | 59.7% / 9.47% | 1.5 / 1.7 |
+
+- **BOT: 3%.** It passes the rule, 5% does not. 4% lies on the line and was not one of the options.
+- **SUSPECT: 5%.** It passes. 8% would also pass, but more than one random account in 20 would then carry a mark.
+- **Chance:** with other draws of half A, the 3% limit finds 42.9% to 46.5% of banned accounts, and flags 3.56% to 3.99% of random ones.
+
+**Another way was tested and rejected: one score for everybody.** Today short writers and others have their own limit. One common limit finds more: 54.0% instead of 44.4% at 3%, for 4.32% instead of 3.72% of random accounts. But it flags 11.1% of random people who write short comments, against 2.1% of others. It mostly learns "short writers are often banned". It also finds fewer bots of every other dataset (BotBouncer 2026: 23.1% instead of 33.6%). So it is unfair, and worse on new kinds of bots.
+
+**The whole detector, before and after.** Run again on accounts of half B that the trees were not trained on: 1,500 banned ones and a fair sample of 1,440 random ones. With the old limits it gives exactly the old answers for all 2,940, so the difference comes only from the limits. Output: [results/2025-10/limits_detector.txt](results/2025-10/limits_detector.txt).
+
+| | Banned, before | Banned, now | Random, before | Random, now |
+|---|---|---|---|---|
+| BOT | 35.2% | **42.7%** | 2.4% | **3.3%** (48 accounts, 95% interval 2.5% to 4.4%) |
+| SUSPECT | 7.2% | 6.5% | 1.5% | 2.0% |
+| HUMAN | 1.7% | 1.7% | 11.0% | 11.0% |
+
+7.5 points more banned accounts for 0.9 points more random ones.
+
+**All other test sets, called BOT:**
+
+| Set | Before | Now |
+|---|---|---|
+| Benchmark, names visible: bots / people | 84 of 96 / 0 of 209 | 84 of 96 / 0 of 209 (2 people SUSPECT, 1 before) |
+| Benchmark, names hidden | 79 of 94 / 0 | 79 of 94 / 0 |
+| June 2014: bots / experts | 93 of 106 / 0 of 120 | 94 of 106 / 0 of 120 |
+| 2014, whole threads: bots / people | 104 of 117 / 0 of 531 | 104 of 117 / 0 of 531 |
+| Palmer 2020: bots / people | 229 of 315 / 1 of 109 | 232 of 315 / **3 of 109** |
+| BotSim-24: bots / people | 367 of 426 / 25 of 600 | 372 of 426 / **30 of 600** |
+| BotBouncer 2026: bots / people | 81 of 202 / 0 of 290 | 84 of 202 / 0 of 290 |
+| Our own labels: bots / people | 59 of 64 / 5 of 231 | 60 of 64 / **6 of 231** |
+| Bot lab, Gemini | 38 of 40 with rules only | 40 of 40 (in training) |
+| Bot lab, Claude | 11 of 64 with rules only | 59 of 64 (in training, so no proof) |
+
+**The price:** 8 more labelled people are called BOT, 2 of Palmer 2020, 5 of BotSim-24 and 1 of our own labels.
+
+**Limits**
+
+- "Random" is not "human". Some of the 3.3% are bots that nobody reported, so the share of wrongly flagged people is lower, but unknown.
+- **On all of Reddit most flagged accounts would not be known bots.** Banned accounts are a small part of all accounts, so 3.3% of everybody is far more accounts than 42.7% of the banned ones. For the dead internet question the share of flagged accounts must never be read as the share of bots.
+- People who write in other languages: 4.0% over the BOT limit, against 2.6% for English. Only 124 accounts, so not certain. To be watched in December.
+
+**The December test stays fair.** The new limits were chosen before any result of December was seen. `month_signals.py` now also saves the label with the old limits ("label before" in `habits.parquet`), so both can be compared.

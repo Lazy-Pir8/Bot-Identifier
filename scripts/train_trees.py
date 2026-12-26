@@ -82,7 +82,7 @@ def final() -> None:
     inside = honest(CHOSEN, lab_weight)
     model = fit(A & (BAN | RND), CHOSEN, lab_weight)
     s = model.decision_function(M)
-    limits = {str(q): [float(np.quantile(inside[A & RND & p], 1 - q)) for p in (SHORT, ~SHORT)] for q in (0.0025, 0.005, 0.01, 0.02)}
+    limits = {str(q): [float(np.quantile(inside[A & RND & p], 1 - q)) for p in (SHORT, ~SHORT)] for q in (0.0025, 0.005, 0.01, 0.02, 0.03, 0.05)}
     for q, v in limits.items():
         u = A & RND & BUSY
         v.append(max(0.0, float(np.quantile((inside - np.where(SHORT, v[0], v[1]))[u], 1 - float(q)))))
@@ -92,7 +92,7 @@ def final() -> None:
         for g in ["banned", "random", *sorted(set(GROUP) - {"banned", "random"})]:
             u = (GROUP == g) & (B if g in ("banned", "random") else True)
             print(f"  {g:24s} {u.sum():6d}   {flag[u].mean():6.1%}   {OLD[u].mean():6.1%}   {(flag | OLD)[u].mean():6.1%}")
-        if q == "0.01":
+        if q == "0.03":
             for name, p in (("short", SHORT), ("others", ~SHORT)):
                 print(f"  half B, {name}: banned {flag[BAN & B & p].mean():.1%}, random {flag[RND & B & p].mean():.1%}, AUC {auc(s[BAN & B & p], s[RND & B & p]):.3f}")
     trees = []

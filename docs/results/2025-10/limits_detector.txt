@@ -1,0 +1,76 @@
+Detector with limits 3% (BOT) and 5% (SUSPECT), 2026-12-26. Whole detector, end to end.
+
+October 2025, half B, fair sample. 0 = limits before, 1 = limits now
+┌────────────────┬───────┬────────┬────────┬────────┬────────┬────────┬────────┐
+│       g        │   n   │  bot0  │  bot1  │  sus0  │  sus1  │  hum0  │  hum1  │
+│    varchar     │ int64 │ int128 │ int128 │ int128 │ int128 │ int128 │ int128 │
+├────────────────┼───────┼────────┼────────┼────────┼────────┼────────┼────────┤
+│ BotBouncer lis │  1500 │    528 │    641 │    108 │     98 │     25 │     25 │
+│ random         │  1440 │     35 │     48 │     21 │     29 │    159 │    158 │
+└────────────────┴───────┴────────┴────────┴────────┴────────┴────────┴────────┘
+
+┌───────┬────────────────────────────┬────────────────────┐
+
+June 2014, BOT (106), names visible: {'BOT': 94, 'UNSURE': 8, 'SUSPECT': 4}, BOT 88.7% (95% CI 81.2% to 93.4%), never sleeps 34
+June 2014, BOT (106), names hidden: {'UNSURE': 11, 'BOT': 84, 'SUSPECT': 7, 'UNKNOWN': 4}, BOT 79.2% (95% CI 70.6% to 85.9%), never sleeps 33
+June 2014, HUMAN (120), names visible: {'UNSURE': 120}, BOT 0.0% (95% CI 0.0% to 3.1%), never sleeps 0
+June 2014, HUMAN (120), names hidden: {'UNSURE': 120}, BOT 0.0% (95% CI 0.0% to 3.1%), never sleeps 0
+Palmer 2020, BOT (315), names visible: {'BOT': 232, 'SUSPECT': 30, 'UNSURE': 53}, BOT 73.7% (95% CI 68.5% to 78.2%), never sleeps 3
+Palmer 2020, BOT (315), names hidden: {'BOT': 213, 'UNKNOWN': 11, 'SUSPECT': 25, 'UNSURE': 66}, BOT 67.6% (95% CI 62.3% to 72.5%), never sleeps 3
+Palmer 2020, HUMAN (109), names visible: {'UNSURE': 104, 'BOT': 3, 'SUSPECT': 2}, BOT 2.8% (95% CI 0.9% to 7.8%), never sleeps 0
+Palmer 2020, HUMAN (109), names hidden: {'UNSURE': 105, 'SUSPECT': 2, 'BOT': 2}, BOT 1.8% (95% CI 0.5% to 6.4%), never sleeps 0
+BotSim-24, BOT (426), names visible: {'BOT': 372, 'UNSURE': 47, 'SUSPECT': 7}, BOT 87.3% (95% CI 83.8% to 90.2%), never sleeps 0
+BotSim-24, BOT (426), names hidden: {'BOT': 372, 'UNSURE': 47, 'SUSPECT': 7}, BOT 87.3% (95% CI 83.8% to 90.2%), never sleeps 0
+BotSim-24, HUMAN (600), names visible: {'BOT': 30, 'UNSURE': 560, 'SUSPECT': 10}, BOT 5.0% (95% CI 3.5% to 7.0%), never sleeps 0
+BotSim-24, HUMAN (600), names hidden: {'UNSURE': 563, 'SUSPECT': 12, 'BOT': 25}, BOT 4.2% (95% CI 2.8% to 6.1%), never sleeps 0
+BotBouncer 2026, BOT (202), names visible: {'UNSURE': 116, 'BOT': 84, 'SUSPECT': 2}, BOT 41.6% (95% CI 35.0% to 48.5%), never sleeps 0
+BotBouncer 2026, BOT (202), names hidden: {'UNSURE': 115, 'BOT': 85, 'SUSPECT': 2}, BOT 42.1% (95% CI 35.5% to 49.0%), never sleeps 0
+BotBouncer 2026, HUMAN (290), names visible: {'UNSURE': 289, 'SUSPECT': 1}, BOT 0.0% (95% CI 0.0% to 1.3%), never sleeps 0
+BotBouncer 2026, HUMAN (290), names hidden: {'UNSURE': 289, 'SUSPECT': 1}, BOT 0.0% (95% CI 0.0% to 1.3%), never sleeps 0
+Palmer 2020, BOT (18), names visible: {'UNSURE': 6, 'BOT': 11, 'SUSPECT': 1}, BOT 61.1% (95% CI 38.6% to 79.7%), never sleeps 0
+Palmer 2020, BOT (18), names hidden: {'UNSURE': 7, 'BOT': 8, 'SUSPECT': 1, 'UNKNOWN': 2}, BOT 44.4% (95% CI 24.6% to 66.3%), never sleeps 0
+Palmer 2020, HUMAN (3), names visible: {'UNSURE': 3}, BOT 0.0% (95% CI 0.0% to 56.2%), never sleeps 0
+Palmer 2020, HUMAN (3), names hidden: {'UNSURE': 3}, BOT 0.0% (95% CI 0.0% to 56.2%), never sleeps 0
+BotSim-24, BOT (137), names visible: {'BOT': 73, 'UNSURE': 60, 'SUSPECT': 4}, BOT 53.3% (95% CI 45.0% to 61.4%), never sleeps 0
+BotSim-24, BOT (137), names hidden: {'BOT': 73, 'UNSURE': 60, 'SUSPECT': 4}, BOT 53.3% (95% CI 45.0% to 61.4%), never sleeps 0
+BotSim-24, HUMAN (297), names visible: {'UNSURE': 280, 'BOT': 15, 'SUSPECT': 2}, BOT 5.1% (95% CI 3.1% to 8.2%), never sleeps 0
+BotSim-24, HUMAN (297), names hidden: {'UNSURE': 281, 'BOT': 15, 'SUSPECT': 1}, BOT 5.1% (95% CI 3.1% to 8.2%), never sleeps 0
+BotBouncer 2026, BOT (227), names visible: {'BOT': 100, 'UNSURE': 126, 'SUSPECT': 1}, BOT 44.1% (95% CI 37.7% to 50.6%), never sleeps 0
+BotBouncer 2026, BOT (227), names hidden: {'BOT': 100, 'UNSURE': 127}, BOT 44.1% (95% CI 37.7% to 50.6%), never sleeps 0
+BotBouncer 2026, HUMAN (168), names visible: {'UNSURE': 168}, BOT 0.0% (95% CI 0.0% to 2.2%), never sleeps 0
+BotBouncer 2026, HUMAN (168), names hidden: {'UNSURE': 168}, BOT 0.0% (95% CI 0.0% to 2.2%), never sleeps 0
+2014, BOT                                       117  BOT   104 (88.9%)  SUSPECT     4 ( 3.4%)  UNSURE     9 ( 7.7%)  HUMAN     0 ( 0.0%)  UNKNOWN     0 ( 0.0%)
+2014, HUMAN                                     531  BOT     0 ( 0.0%)  SUSPECT     4 ( 0.8%)  UNSURE   376 (70.8%)  HUMAN   151 (28.4%)  UNKNOWN     0 ( 0.0%)
+writer                     accounts comments  BOT SUSPECT UNSURE UNKNOWN   median length, spread, human words, resemblance
+real banned                      20     1747    3       1     16       0       68   0.90   0.91   0.41
+real random                      20     1741    2       2     16       0       84   0.96   0.89   0.39
+claude_kind_0                     4      331    0       1      3       0       34   0.70   0.85   0.49
+claude_kind_1                     4      357    3       0      1       0       68   0.64   0.83   0.43
+claude_kind_2                     4      342    4       0      0       0      104   0.82   0.82   0.38
+claude_kind_3                     4      360    3       0      1       0      118   0.84   0.78   0.38
+claude_kind_4                     4      301    4       0      0       0      129   0.72   0.78   0.38
+claude_kind_5                     4      331    4       0      0       0       99   0.63   0.82   0.40
+claude_kind_6                     4      366    4       0      0       0      114   0.78   0.80   0.38
+claude_kind_7                     4      309    4       0      0       0       94   0.67   0.79   0.40
+claude_kind_8                     4      328    4       0      0       0       91   0.74   0.79   0.40
+claude_kind_9                     4      363    2       1      1       0      132   0.68   0.80   0.39
+claude_wave2_0                    4      294    4       0      0       0      192   0.32   0.73   0.36
+claude_wave2_1                    4      356    4       0      0       0       54   0.21   0.77   0.49
+claude_wave2_2                    4      344    4       0      0       0       60   0.59   0.77   0.45
+claude_wave2_3                    4      361    3       1      0       0      116   0.93   0.81   0.36
+claude_wave2_4                    4      315    4       0      0       0       86   0.50   0.72   0.43
+claude_wave2_5                    4      335    4       0      0       0      181   0.50   0.76   0.36
+gemini                           40     3072   40       0      0       0      104   0.37   0.49   0.41
+
+our label bot (64), names visible: {'BOT': 60, 'SUSPECT': 3, 'UNSURE': 1}, BOT 93.8% (95% CI 85.0% to 97.5%), never sleeps 39
+our label bot (64), names hidden: {'BOT': 59, 'UNKNOWN': 1, 'SUSPECT': 3, 'UNSURE': 1}, BOT 92.2% (95% CI 83.0% to 96.6%), never sleeps 38
+our label looks_human (231), names visible: {'UNSURE': 221, 'BOT': 6, 'SUSPECT': 4}, BOT 2.6% (95% CI 1.2% to 5.5%), never sleeps 1
+our label looks_human (231), names hidden: {'UNSURE': 221, 'BOT': 6, 'SUSPECT': 4}, BOT 2.6% (95% CI 1.2% to 5.5%), never sleeps 1
+
+Benchmark, names visible, then hidden
+│   TP 84  FN 12  FP 0  TN 209                                                 │
+│   TP 90  FN 6  FP 2  TN 207                                                  │
+│ Called HUMAN: 0 people, 0 bots.   Not sure: 213   (TN and FN include these)  │
+│   TP 79  FN 15  FP 0  TN 209                                                 │
+│   TP 86  FN 8  FP 2  TN 207                                                  │
+│ Called HUMAN: 0 people, 0 bots.   Not sure: 215   (TN and FN include these)  │

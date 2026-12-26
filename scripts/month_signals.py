@@ -30,10 +30,12 @@ from src.collectors.reddit_collector import RedditorProfile, clean_username
 from src.db import database as db
 from src.features.habits import habits as measure
 from src.models.bot_classifier import analyze_user
+from src.models import learned
 from src.models.learned import learned_score
 
 RANDOM_MOST = 15000     # random accounts analysed per month
 NEWEST = 1000           # comments per account
+LIMITS_BEFORE = ("0.01", "0.02")   # of the learned model, until question 31. The label with them is saved too, for the December test
 
 
 def _numbers(prefix: str, detail) -> dict:
@@ -47,10 +49,15 @@ async def _chunk(items) -> list[dict]:
         await db.init_db()
         for name, comments, habits in items:
             counts = habits.pop("counts", None)
-            r = await analyze_user(name, bypass_watchlist=True, profile=RedditorProfile(
+            judge = lambda: analyze_user(name, bypass_watchlist=True, profile=RedditorProfile(
                 username=name, recent_comments=comments, archive_source="given history", history_recovered_via_osint=True, reply_habits=counts))
-            m = learned_score(comments)
-            out.append({"author": name, "habits": {"model score": m.score, "model bot": float(m.bot), "model suspect": float(m.suspect),
+            r, m = await judge(), learned_score(comments)
+            before, now = r.label, (learned.BOT_LIMIT, learned.SUSPECT_LIMIT)
+            if m.suspect:       # only then can the limits matter
+                learned.BOT_LIMIT, learned.SUSPECT_LIMIT = LIMITS_BEFORE
+                before = (await judge()).label
+                learned.BOT_LIMIT, learned.SUSPECT_LIMIT = now
+            out.append({"author": name, "habits": {"model score": m.score, "model bot": float(m.bot), "model suspect": float(m.suspect), "label before": before,
                                                    **measure(comments)} if m.measured else {}, "label": r.label, "score": r.bot_score, **_numbers("text", r.linguistic_detail),
                         **_numbers("time", r.temporal_detail), **{f"talk: {k}": float(v) for k, v in habits.items()}})
     return out
@@ -128,7 +135,7 @@ def main(folder: Path, least: int, look: bool = False) -> None:
 
 def _save(con, table: str, rows: list[dict], file: Path) -> None:
     columns = list(dict.fromkeys(k for r in rows for k in r))
-    text = {"author", "label", "group"}
+    text = {"author", "label", "label before", "group"}
     con.execute(f"CREATE TABLE {table} (" + ", ".join(f'"{c}" {"VARCHAR" if c in text else "DOUBLE"}' for c in columns) + ")")
     con.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' * len(columns))})", [[r.get(c) for c in columns] for r in rows])
     con.execute(f"COPY {table} TO '{file}' (FORMAT parquet, COMPRESSION zstd)")

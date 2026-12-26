@@ -748,3 +748,12 @@ def test_rules_on_english_words_leave_other_languages_alone():
     german = ["Das finde ich auch wirklich sehr schön und gut gemacht, vielen Dank dafür an alle Leute hier im Forum"[: 60 + i * 7 % 40] for i in range(40)]
     assert other_language(german) and not agreeable_and_even(german) and not plain_and_even(german)
     assert not other_language(["Wow"] * 40) and not other_language(["I think that is the best one of all"] * 20)
+
+
+def test_learned_model_has_a_strict_limit_for_bot_and_a_looser_one_for_suspect():
+    """Question 31: 3% of random accounts in training for BOT, 5% for SUSPECT. Both limits must exist in the model file."""
+    from src.models.learned import BOT_LIMIT, SUSPECT_LIMIT
+    assert (BOT_LIMIT, SUSPECT_LIMIT) == ("0.03", "0.05")
+    bot, suspect = (_model()["limits"][q] for q in (BOT_LIMIT, SUSPECT_LIMIT))
+    assert all(suspect[g] < bot[g] for g in ("short", "others"))
+    assert all(suspect[g] + suspect["busy"] < bot[g] + bot["busy"] for g in ("short", "others"))

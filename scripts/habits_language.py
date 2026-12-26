@@ -9,7 +9,9 @@ COMMON = "the a an and or but if so of to in on at for with from by as is are wa
 
 
 def english(folder: str = "stream_2025-10") -> dict[str, str]:
-    files = [str(f) for f in sorted((ROOT / "data" / "external" / folder).glob("own_*.parquet"))][:-1]
+    path = ROOT / "data" / "external" / folder
+    kept = path / "own_kept.parquet"       # a finished month
+    files = [str(kept)] if kept.exists() else [str(f) for f in sorted(path.glob("own_*.parquet"))][:-1]
     rx = r"\b(" + "|".join(COMMON) + r")\b"
     return dict(duckdb.execute(f"""SELECT author, CASE WHEN w < 60 THEN '' WHEN e / w >= 0.2 THEN 'en' WHEN e / w < 0.1 THEN 'other' ELSE '' END FROM
         (SELECT author, sum(len(regexp_extract_all(lower(body), '{rx}'))) AS e, sum(len(regexp_extract_all(lower(body), '\\pL+'))) AS w

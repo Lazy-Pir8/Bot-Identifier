@@ -500,3 +500,13 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Tested:** 69 places from half A, together with a looser limit of the model: 37.5% of banned accounts instead of 34.5%, random 2.60% instead of 2.47%. Details in docs/17.
 - **No change in the detector** until the December test is done.
 - **New habit (owner):** after every result or discussion, say where it is saved in the report.
+
+### Entry 38: 2026-12-26, looser limits for the learned model
+
+- **Request (owner):** test every option, choose the best, keep one limit for BOT and one for SUSPECT (question 31).
+- **Chosen:** 3% of random accounts for BOT, 5% for SUSPECT (1% and 2% before). The trees are unchanged.
+- **Whole detector, half B of October:** banned 35.2% to 42.7%, random 2.4% to 3.3%.
+- **Price:** 8 more labelled people called BOT over three datasets. Benchmark, June 2014 and 2014 threads unchanged, with no person called BOT.
+- **Rejected:** one common score for all. It finds more, but flags 11.1% of random people who write short comments.
+- **Changed plan:** the detector was to stay untouched until the December test. The limits were changed before any December result was seen, and the old answer is saved next to the new one, so the test stays fair.
+- **Tests:** 161 pass, one is new.

@@ -14,7 +14,7 @@ from src.features.habits import habits
 MODEL = Path(__file__).resolve().parents[2] / "data" / "learned_model.json"
 SHORT = 40                              # median characters. Short writers have their own limit
 BUSY = 12                               # comments a day. People who comment a lot look more like bots, so they get a stricter limit
-BOT_LIMIT, SUSPECT_LIMIT = "0.01", "0.02"   # share of random accounts over the limit, in training
+BOT_LIMIT, SUSPECT_LIMIT = "0.03", "0.05"   # share of random accounts over the limit, in training (question 31, docs/17)
 
 
 @dataclass
