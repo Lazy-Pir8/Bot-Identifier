@@ -1193,3 +1193,4 @@ Question numbers continue from docs/10.
 | 27 | What to say when we are not sure? | **"Not sure". Start with a large unsure group and shrink it by finding more sure bots and more sure humans** (owner, 2026-12-26) |
 | 28 | How many bots may slip into the sure humans? | **The middle rule: about 4% of banned accounts, 16% of random ones** (owner, 2026-12-26) |
 | 29 | Study the banned accounts with very short comments first? And can bots that we make ourselves help? | **Yes, study all of them and improve the system. More data is planned anyway. New signals or better weights are wanted** (owner, 2026-12-26). Result: docs/17 |
+| 30 | May the detector count where an account writes, such as r/BossFights? | **Yes, as extra support. Never BOT by itself, that would flag many humans** (owner, 2026-12-26). Tested: 3.0 points more banned accounts for 0.13 points more random ones (docs/17, "Added later"). Goes in after the December test |

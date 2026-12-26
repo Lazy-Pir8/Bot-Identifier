@@ -30,6 +30,7 @@ A research study, possibly a paper, on two questions:
 | Human words (I, was, would, you, numbers, swearing ...) | In the code. Only protect people, in the agreeing rule. Never label a bot |
 | Plain style: never does what people do now and then | Medium signal, in the code. Can decide alone (docs/15, section 8) |
 | Learned model | In the code, decides alone. Trained on half A of October 2025 and the bot lab (docs/17) |
+| Where an account writes | Only support, never BOT alone (question 30). Tested, goes in after the December test (docs/17) |
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. The owner will free up storage |
 | Live collection | Paused |
@@ -47,15 +48,15 @@ A research study, possibly a paper, on two questions:
 
 ## Start here next time
 
-**State on 2026-12-26, evening:** work goes on again, and the download is running (check it). Questions 1 to 29 are answered. October 2025 is complete and analysed (docs/12, section 9, "All of October 2025"). The learned model is in the detector (docs/17).
+**State on 2026-12-26, evening:** work goes on again, and the download is running (check it). Questions 1 to 30 are answered. Question 31 is open: how many people may be flagged to catch more bots? October 2025 is complete and analysed (docs/12, section 9, "All of October 2025"). The learned model is in the detector (docs/17).
 
 **When the owner is back, in this order:**
 
 1. **Start the download again, in the background:** `sh scripts/read_months.sh`. It skips October and reads December, then November, then September. About 4 hours a month, 38 GB of traffic, 0.5 GB kept. Laptop plugged in, lid open, 2 GB or more free (3.0 GB at the pause). Progress: `tail logs/read_months.log`. A month that is cut off starts again from its beginning.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 160 tests pass, benchmark 84 of 96 bots and 0 of 209 people.
-3. **Ask question 30:** may the detector count *where* an account writes, such as the naming subreddits? The model's advice: only as support, never enough alone, because real people like those subreddits too, and BotBouncer works only in some subreddits.
+3. **Ask question 31:** how loose may the limit of the learned model be? The choices are in the table of docs/17, "where an account writes".
 4. **Done: conversation signals in the learned model.** No real gain, not adopted (docs/17, "Added later"). Next while December is read: groups of accounts that work together.
-5. **When December is complete, and before any new model or rule:** test the model **as it is now** (commit `2ef5af3`) on December. `stream_2025-12/habits.parquet` has the columns "model bot" and "model suspect", and `signals.parquet` the final labels. Leave out accounts that are in `bot_lab/habits.parquet`. Do not change `data/learned_model.json` or a rule while December is read, or the test is no longer fair: keep a new model in another file.
+5. **When December is complete, and before any new model or rule:** test the model **as it is now** (commit `2ef5af3`) on December. `stream_2025-12/habits.parquet` has the columns "model bot" and "model suspect", and `signals.parquet` the final labels. Leave out accounts that are in `bot_lab/habits.parquet`. Then test the place support on December with the October list, and add it to the detector if it holds. Do not change `data/learned_model.json` or a rule while December is read, or the test is no longer fair: keep a new model in another file.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`. Then `scripts/platform_messages.py`, which changes a file the detector reads, so only after the December test. It has not been run on the whole of October either.
 7. **Then:** train again on all months. More own bots from other models, above all with very short comments (0 of 4 found). Groups of accounts working together, starting from the naming accounts of r/BossFights. The rule "never answers anyone" for other languages. People who write only emojis are flagged too often (12.9% of 70).
 8. **Later:** the owner's label check (docs/14), and the dead internet measurement.

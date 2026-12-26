@@ -1,0 +1,36 @@
+half B: 5339 banned, 12486 random
+  now: model at 1%, or text rules                                banned  34.5%   random  2.47%
+
+69 bot places: 5+ banned accounts of half A, 5 times more than expected
+  place alone (never to be used)                                 banned  16.0%   random  1.31%
+  now, or bot place and model over the 2% limit                  banned  35.6%   random  2.48%
+  now, or bot place and model over the 5% limit                  banned  37.5%   random  2.60%
+  now, or bot place and model over the 10% limit                 banned  38.8%   random  2.78%
+  now, or bot place and model over the 20% limit                 banned  40.1%   random  2.96%
+
+40 bot places: 5+ banned accounts of half A, 10 times more than expected
+  place alone (never to be used)                                 banned  10.9%   random  0.57%
+  now, or bot place and model over the 2% limit                  banned  35.2%   random  2.47%
+  now, or bot place and model over the 5% limit                  banned  36.3%   random  2.52%
+  now, or bot place and model over the 10% limit                 banned  37.1%   random  2.59%
+  now, or bot place and model over the 20% limit                 banned  37.8%   random  2.67%
+
+6 bot places: 10+ banned accounts of half A, 20 times more than expected
+  place alone (never to be used)                                 banned   4.8%   random  0.10%
+  now, or bot place and model over the 2% limit                  banned  34.7%   random  2.47%
+  now, or bot place and model over the 5% limit                  banned  35.3%   random  2.47%
+  now, or bot place and model over the 10% limit                 banned  35.7%   random  2.48%
+  now, or bot place and model over the 20% limit                 banned  35.9%   random  2.48%
+
+Without places, a looser limit for everyone
+  model at 1.5%, or text rules                                   banned  37.7%   random  2.78%
+  model at 2.0%, or text rules                                   banned  40.8%   random  3.13%
+  model at 3.0%, or text rules                                   banned  44.4%   random  3.72%
+  model at 5.0%, or text rules                                   banned  51.0%   random  5.38%
+
+Extra banned accounts of half B from the 5 largest places: 56 of 142
+Checked people in a bot place, called BOT now / with support (10% limit):
+  BotBouncer 2026, HUMAN    356   0 / 0
+  BotSim-24, HUMAN          709   28 / 28
+  June 2014, HUMAN          120   0 / 0
+  Palmer 2020, HUMAN        111   1 / 1

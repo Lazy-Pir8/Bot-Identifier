@@ -197,3 +197,26 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 **Limits.** The 1% limit rests on only about 43 random accounts of half A, so it moves by chance, and the intervals above do not include that. Habits were measured up to 22 October, conversations on the whole month. Half B has been used before. Conversations could be measured for 66.5% of banned and 86.7% of random accounts.
 
 **What it means.** Weighing the same measurements better is close to its end with this method. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of own bots.
+
+## Added later: where an account writes, only as support
+
+**Decision (owner, 2026-12-26, question 30):** the place may support other signs, but never make an account a BOT by itself, because that would flag many people. An example: 301 banned accounts were active in r/BossFights in October, but also 10 random ones. The random group is about 1 in 100 of all accounts, so very roughly 1,000 ordinary accounts write there too.
+
+**Method** (`python scripts/place_support.py`, output in [results/2025-10/place_support.txt](results/2025-10/place_support.txt)). A "bot place" is a subreddit where, in half A, 5 or more banned accounts write mostly, and at least 5 times more banned than random accounts than usual. There are 69. An account there becomes BOT if the learned model is also over a looser limit. Tested on half B: 5,339 banned, 12,486 random. "Now" is the model or the text rules, not the whole detector.
+
+| Rule | Banned found | Random flagged |
+|---|---|---|
+| Now | 34.5% | 2.47% |
+| **Bot place and model over the 5% limit** | **37.5%** | **2.60%** |
+| Bot place and model over the 20% limit | 40.1% | 2.96% |
+| Place alone (not allowed, for comparison) | 16.0% | 1.31% |
+| No places, limit 1.5% for everyone | 37.7% | 2.78% |
+| No places, limit 2% for everyone | 40.8% | 3.13% |
+| No places, limit 3% for everyone | 44.4% | 3.72% |
+| No places, limit 5% for everyone | 51.0% | 5.38% |
+
+**Result: a small, cheap gain.** 3.0 points more banned accounts for 0.13 points more random ones. At the same cost, a looser limit for everyone would give about half of that gain (read between the rows of the table). With a stricter list of 40 places, no more checked people are called BOT than now, but nearly none of them write in such places, so that proves little.
+
+**Limits.** BotBouncer works only in some subreddits, so the list partly shows where it looks, not where bots are. Factories move, so the list ages and must be made again each month. Differences this small were not tested for chance.
+
+**Not in the detector yet.** It goes in after the December test, which must use the detector as it is. It must also be checked on December with the list made from October.

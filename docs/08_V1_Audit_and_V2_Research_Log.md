@@ -493,3 +493,10 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Expectation corrected:** entry 35 and docs/12 called this the most promising step. It was not.
 - **No change in the detector.** The December test stays fair.
 - **Next:** groups of accounts that work together.
+
+### Entry 37: 2026-12-26, the place as support
+
+- **Decision (owner):** where an account writes may support other signs, never decide alone (question 30).
+- **Tested:** 69 places from half A, together with a looser limit of the model: 37.5% of banned accounts instead of 34.5%, random 2.60% instead of 2.47%. Details in docs/17.
+- **No change in the detector** until the December test is done.
+- **New habit (owner):** after every result or discussion, say where it is saved in the report.
