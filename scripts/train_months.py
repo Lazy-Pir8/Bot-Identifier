@@ -29,6 +29,7 @@ FILES = sorted(str(f) for f in (ROOT / "data" / "external").glob("stream_2025-*/
 SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples_leaf=60, l2_regularization=10.0, early_stopping=False, max_features=0.5)
 RANDOM_WEIGHT, LAB_WEIGHT = 3.0, 3.0
 OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}
+NUMBERS = ROOT / "data" / "external" / "account_numbers.parquet"      # scripts/account_numbers.py
 LIMITS = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10)
 
 
@@ -48,6 +49,13 @@ def load():
     names = [c for c in lab if c != "author"]
     key = {OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: ")): c for c in t if not c.startswith(("word:", "talk:", "rule:"))}
     f = lambda v: np.ma.filled(v.astype(float), np.nan)
+    if "account age" not in key:
+        key["account age"] = "account age"
+        ages = dict(duckdb.execute("SELECT author || ' ' || month, age FROM read_parquet(?)", [str(NUMBERS)]).fetchall())
+        t["account age"] = np.array([ages.get(f"{a} {x.split('stream_')[1][:7]}", np.nan) for a, x in zip(t["author"], t["filename"])], float)
+        if "account age" not in names:
+            names.append("account age")
+            lab["account age"] = np.full(len(lab["author"]), np.nan)
     m = np.vstack([np.column_stack([f(t[key[c]]) for c in names]), np.column_stack([f(lab[c]) for c in names])])
     return t, names, m, len(lab["author"]), np.concatenate([np.asarray(t["author"]).astype(str), np.asarray(lab["author"]).astype(str)])
 
@@ -74,10 +82,17 @@ FOLD = np.array([int(hashlib.sha1(a.encode()).hexdigest(), 16) % 5 for a in AUTH
 
 # Not every source has these fields, and lab bots never do. "Missing" must not mean "bot": lab bots get the values of
 # random accounts, and in training the fields are hidden for 3 in 10 accounts of every kind (docs/18, "A mistake")
-OFTEN_MISSING = [NAMES.index(c) for c in ("in its own thread", "edited")]
+OFTEN_MISSING = [NAMES.index(c) for c in ("in its own thread", "edited", "account age")]
 _rng = np.random.default_rng(1)
 M[np.ix_(LAB, OFTEN_MISSING)] = M[np.ix_(_rng.choice(np.flatnonzero(A & RND), LABS), OFTEN_MISSING)]
 TRAIN = M.copy()
+# The number is known when the account was also seen in a month read with numbers, which is rarer for banned accounts.
+# So it is hidden for some accounts of the other group, until "missing" is equally common in both
+_age = NAMES.index("account age")
+_known = ~np.isnan(M[:, _age])
+_least = min(_known[A & g].mean() for g in (BAN, RND))
+for _g in (BAN, RND):
+    TRAIN[_g & (_rng.random(len(M)) > _least / _known[A & _g].mean()), _age] = np.nan
 for _j in OFTEN_MISSING:
     TRAIN[_rng.random(len(M)) < 0.3, _j] = np.nan
 
@@ -162,8 +177,8 @@ def final() -> None:
     inside, s = scores()
     model = fit(A & (BAN | RND))
     lims = {str(q): limits(inside, q) for q in LIMITS}
-    trees = [[[int(n["feature_idx"]), round(float(n["num_threshold"]), 6), int(n["missing_go_to_left"]), int(n["left"]), int(n["right"])]
-              if not n["is_leaf"] else [-1, round(float(n["value"]), 5)] for n in p.nodes] for (p,) in model._predictors]
+    trees = [[[int(n["feature_idx"]), float(n["num_threshold"]), int(n["missing_go_to_left"]), int(n["left"]), int(n["right"])]
+              if not n["is_leaf"] else [-1, float(n["value"])] for n in p.nodes] for (p,) in model._predictors]
     months = ", ".join(sorted(set(MONTH[:N])))
     MODEL.write_text(json.dumps({"trained_on": f"{months}, half A: accounts banned by BotBouncer against random accounts, and the bot lab (docs/18)", "habits": NAMES,
                                  "start": float(model._baseline_prediction.ravel()[0]), "places": sorted(places(A, 5, 5)), "typical": [float(np.nanmedian(M[RND & A, j])) for j in range(len(NAMES))],

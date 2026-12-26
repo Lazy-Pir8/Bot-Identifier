@@ -2,10 +2,13 @@
 Two versions of the detector on the same accounts of a finished month. Results: docs/18.
 Accounts seen in any other month or in the model's data are left out. All fair random accounts, and MOST banned ones.
 
-Usage: python scripts/compare_versions.py run CODE_FOLDER MONTH_FOLDER OUT.json     CODE_FOLDER: the repository, or a git worktree of an older commit
+With "half" at the end: accounts of half B of that month instead (never used for training or limits).
+
+Usage: python scripts/compare_versions.py run CODE_FOLDER MONTH_FOLDER OUT.json [half]     CODE_FOLDER: the repository, or a git worktree of an older commit
        python scripts/compare_versions.py show OLD.json NEW.json
 """
 import asyncio
+import hashlib
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -15,7 +18,7 @@ import duckdb
 import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]
-MOST = 8000
+MOST = 4000
 
 
 def _work(item):
@@ -32,7 +35,7 @@ def _work(item):
     return out
 
 
-def run(code: str, folder: Path, out: Path) -> None:
+def run(code: str, folder: Path, out: Path, half_b: bool = False) -> None:
     code = str(Path(code).resolve())
     sys.path[:0] = [code, code + "/scripts"]
     import conversations
@@ -41,7 +44,9 @@ def run(code: str, folder: Path, out: Path) -> None:
     data = HERE / "data" / "external"
     seen = [str(f) for f in data.glob("stream_2025-*/signals.parquet") if f.parent.resolve() != folder.resolve()] + [str(data / "bot_lab" / "habits.parquet")]
     con.execute("CREATE TEMP TABLE seen AS SELECT DISTINCT author FROM read_parquet(?, union_by_name = true)", [seen])
-    who = con.execute(f"""SELECT author, "group" = 'random' FROM read_parquet(?) WHERE author NOT IN (SELECT author FROM seen) AND ("group" = 'random' AND hash(author || 'y') % 5 = 0 OR "group" = 'BotBouncer list, banned')
+    con.create_function("half", lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2, ["VARCHAR"], "INTEGER")      # as in word_analysis.py
+    use = "half(author) = 1" if half_b else "author NOT IN (SELECT author FROM seen)"
+    who = con.execute(f"""SELECT author, "group" = 'random' FROM read_parquet(?) WHERE {use} AND ("group" = 'random' AND hash(author || 'y') % 5 = 0 OR "group" = 'BotBouncer list, banned')
                           QUALIFY row_number() OVER (PARTITION BY "group" ORDER BY hash(author || 'c')) <= {MOST}""", [str(folder / "signals.parquet")]).fetchall()
     names, random = [a for a, _ in who], {a for a, r in who if r}
     con.execute("""CREATE TEMP TABLE own AS SELECT * FROM read_parquet(?) WHERE author IN (SELECT unnest(?))
@@ -86,8 +91,8 @@ def show(old: Path, new: Path) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["run"] and len(sys.argv) == 5:
-        run(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]))
+    if sys.argv[1:2] == ["run"] and len(sys.argv) in (5, 6):
+        run(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]), sys.argv[5:] == ["half"])
     elif sys.argv[1:2] == ["show"] and len(sys.argv) == 4:
         show(sys.argv[2], sys.argv[3])
     else:

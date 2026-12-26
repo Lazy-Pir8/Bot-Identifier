@@ -47,7 +47,8 @@ KEY = r"""trim(left(array_to_string(regexp_extract_all(lower(regexp_replace(rege
     '\[([^\]]*)\]\([^)]*\)|https?://\S+', 'LINK', 'g'), '/?\bu/[\w-]+', 'USER', 'g'), '[0-9][0-9.,:/]*', '0', 'g')), '[\p{L}\p{N}_]+'), ' '), 60))"""
 DECLARED = r"(\bi''?m a bot\b|\bi am a bot\b|this action was performed automatically|\bbeep boop\b|\bbleep bloop\b)"
 COLUMNS = ("{id: 'VARCHAR', author: 'VARCHAR', body: 'VARCHAR', subreddit: 'VARCHAR', created_utc: 'BIGINT', parent_id: 'VARCHAR', "
-           "link_id: 'VARCHAR', score: 'BIGINT', is_submitter: 'BOOLEAN', edited: 'VARCHAR', distinguished: 'VARCHAR'}")
+           "link_id: 'VARCHAR', score: 'BIGINT', is_submitter: 'BOOLEAN', edited: 'VARCHAR', distinguished: 'VARCHAR', "
+           "author_fullname: 'VARCHAR', author_flair_text: 'VARCHAR', author_premium: 'BOOLEAN', controversiality: 'BIGINT'}")   # the account number shows the age
 
 
 def download(url: str, sink, state: dict) -> None:
@@ -118,7 +119,8 @@ def run(month: str, out: Path, days: float) -> None:
         part = slim / f"slim_{n:05d}.parquet"
         con.execute(f"""CREATE OR REPLACE TABLE piece AS
             SELECT id, author, left(body, 3000) AS body, subreddit, created_utc, parent_id, link_id, score, is_submitter,
-                   edited NOT IN ('false', '') AS edited, distinguished
+                   edited NOT IN ('false', '') AS edited, distinguished,
+                   author_fullname, coalesce(author_flair_text, '') <> '' AS flair, author_premium AS premium, controversiality
             FROM read_ndjson('{raw}', columns = {COLUMNS}, ignore_errors = true, maximum_object_size = 50000000)
             WHERE author <> '[deleted]'""")
         raw.unlink()
@@ -136,6 +138,10 @@ def run(month: str, out: Path, days: float) -> None:
             GROUP BY 1 HAVING count(DISTINCT author) >= 3) TO '{out}/shared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
         con.execute(f"""COPY (SELECT author, count(*) AS comments, any_value(subreddit) AS subreddit, any_value(left(body, 300)) AS body FROM piece
             WHERE regexp_matches(body, '{DECLARED}', 'i') GROUP BY 1) TO '{out}/declared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+        # Everybody, without names: only so can we see that many young accounts of the same kind meet in one place (docs/18)
+        con.execute(f"""COPY (SELECT subreddit, hash(author) AS who, any_value(author_fullname) AS number, min(created_utc) AS first, count(*)::INTEGER AS comments,
+            sum(length(body))::INTEGER AS characters, count(*) FILTER (length(body) < 40)::INTEGER AS short, count(*) FILTER (parent_id LIKE 't3_%')::INTEGER AS answers_posts
+            FROM piece GROUP BY 1, 2 ORDER BY 1, number) TO '{out}/crowd_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
         last, rows = con.execute("SELECT max(created_utc), count(*) FROM piece").fetchone()
         first = first or last
         (slim / f"slim_{n - WINDOW:05d}.parquet").unlink(missing_ok=True)

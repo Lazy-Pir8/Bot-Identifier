@@ -2,6 +2,7 @@
 Regression tests for the V1 audit findings (docs/08). The id in each test name
 or docstring refers to that report.
 """
+from datetime import datetime, timezone
 import asyncio
 import json
 import random
@@ -784,3 +785,13 @@ def test_learned_model_has_a_strict_limit_for_bot_and_a_looser_one_for_suspect()
     bot, suspect = (_model()["limits"][q] for q in (BOT_LIMIT, SUSPECT_LIMIT))
     assert all(suspect[g] < bot[g] for g in ("short", "others"))
     assert all(suspect[g] + suspect["busy"] < bot[g] + bot["busy"] for g in ("short", "others"))
+
+
+def test_account_number_gives_the_creation_date():
+    from src.features.account_number import created
+    day = lambda y, m, d=1: datetime(y, m, d, tzinfo=timezone.utc).timestamp()
+    assert created(None) is None and created("None") is None and created("t2_") is None and created("t1_abc") is None
+    assert created("t2_1ywod204km") == day(2025, 10)
+    assert created("t2_abc") == day(2018, 7)                                # older than the table
+    assert day(2025, 10) < created("t2_20abcdefgh") < day(2025, 11)
+    assert created("t2_2434ej8le2") > day(2025, 12)                         # newer than the table

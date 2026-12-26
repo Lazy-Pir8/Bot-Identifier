@@ -162,3 +162,51 @@ The detector was frozen and pushed (`54a8bd8`) before any November result was re
 1. **Accounts of one factory are not independent.** 561 accounts are one case, not 561. So the ranges in our tables are too narrow, and half B is too kind, because the same factories are in both halves. From now on the largest factory is shown apart.
 2. **One account of such a factory looks harmless.** A person may well write "Pebble" under a picture of a cat. That 590 accounts do so in one week gives them away. **The next signal must look at groups, not at single accounts:** a place where many accounts of the same habits appear within days.
 3. A model must be trained again often. New kinds appear within weeks.
+
+## 10. Checking our own numbers (2026-12-26)
+
+**Real detector against the study.** The numbers for half B in section 5 came from a study that imitated the detector. We ran both real versions on half B: up to 4,000 banned accounts per month, and all 2,937 random ones (`compare_versions.py run ... half`, output in [compare_half_b.txt](results/2025-12/compare_half_b.txt)).
+
+| BOT | Banned: before | Banned: now | Random: before | Random: now |
+|---|---|---|---|---|
+| October, half B | 42.0% | 46.3% | 3.3% | 3.8% |
+| December, half B | 47.4% | 56.6% | 3.1% | 3.3% |
+
+- **The gain is real**, and study and detector agree on 98% of the accounts. The detector flags a few more (10 random accounts), because it has more rules than the study.
+- **"Other language" improved less than we wrote.** October 2.9% before and now, December 7.8% to 4.3%. The study said 4.7% to 1.4%. These are 104 and 116 people, so one or two accounts decide.
+- **A fault in the export:** the limits inside the trees were rounded to six digits. Many of them sit exactly on a value (such as 1/3), so 26% of accounts got a slightly different score, 8% by more than 0.05. The rounding is removed; it takes effect with the next model.
+
+**Better settings do not help.** 16 variants (more trees, larger trees, several models together, other weights, factories counted less, a second kind of model) were compared in subreddits left out of training, so that no factory is on both sides: `python scripts/best_model.py`, [output](results/2025-12/best_model.txt). At 3% false flags all find 53% to 56%. The model has taken what these habits can give. **Only new information can help.**
+
+## 11. The age of an account: a new strong signal
+
+Reddit numbers accounts in the order they are made (`author_fullname`, such as `t2_abc123`). Our reader had thrown this field away in every month.
+
+**The number is a date.** We read the first minutes of 31 months from July 2018 to December 2025 and took the newest number in each (`scripts/account_dates.py`). The numbers rise in every single month, so a number gives the date by reading between two months (`src/features/account_number.py`). Accounts older than July 2018 only get "older".
+
+**First test**, accounts of October and December whose number we know from the first hours of November: 12% of the banned, 16% of the random ones.
+
+| Age | Banned | Random |
+|---|---|---|
+| under 30 days | 6.8% | 1.0% |
+| 30 to 90 days | 19.1% | 2.3% |
+| 90 to 180 days | 17.9% | 3.2% |
+| 180 days to 1 year | 9.5% | 8.1% |
+| 1 to 2 years | 10.4% | 12.0% |
+| 2 to 4 years | 10.9% | 18.1% |
+| older | 25.4% | 55.4% |
+
+- Alone: AUC 0.73 in half A and 0.74 in half B. In a raw sample of December (2,913 banned, 26,276 others): 0.76.
+- **With age the model finds 45.1% instead of 41.3%** of the banned at 3% false flags, and 38.0% instead of 30.1% at 1%. Same accounts, subreddits never seen in training, age known for one account in eight.
+- Also in the raw data: 6% of the banned and 14% of the others wear a flair. Premium, saved replies and pictures say nothing.
+
+**What to be careful about**
+
+- BotBouncer may itself look at the age. Then part of this signal is their habit and not a fact about bots.
+- Every person is new once. So the age only counts inside the model, together with the other habits, and we must show the false flags among young accounts apart.
+- Bought accounts are old.
+- The number is known only if the account also wrote in a month read with numbers. "Unknown" is a little more common for banned accounts, so in training it is made equally common in both groups.
+
+**A mistake on the way.** The first test said that age is worthless (AUC 0.47). The word "None" is itself a number in base 36, so every missing number became a very old account. "100% have a number" could not be true, and that gave it away. There is a test for it now.
+
+**For groups:** from now on the reader also keeps, without names, one row per account and subreddit for everybody (a hash, number, comments, length). Only with everybody can we see that many young accounts of one kind meet in one place.

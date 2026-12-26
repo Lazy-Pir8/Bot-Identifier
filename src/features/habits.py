@@ -10,6 +10,7 @@ import re
 import statistics as st
 from collections import Counter
 
+from src.features.account_number import created
 from src.features.platform_messages import written_by_the_account
 from src.features.text_forensics import _ENGLISH, NOW_AND_THEN, human_words, is_erased, resemblance
 
@@ -72,6 +73,8 @@ def habits(comments: list[dict]) -> dict[str, float]:
             "comments per session": n / (1 + sum(g >= SESSION for g in gaps)),
             "comments a day": n / max((times[-1] - times[0]) / 86400, 1),
         }
+    born = next((t for c in kept if (t := c.get("author_created") or created(c.get("author_fullname")))), None)
+    out["account age"] = max(times[-1] - born, 0) / 86400 if born and times else NAN       # days, at the newest comment
     places = [c.get("subreddit") or "" for c in kept]
     if all(places):
         out["subreddits per comment"] = len(set(places)) / n
