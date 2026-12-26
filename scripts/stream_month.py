@@ -18,6 +18,7 @@ Usage: python scripts/stream_month.py 2025-10 FOLDER [DAYS]
 Needs: zstd, and pip install -e ".[research]"
 """
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,10 @@ import duckdb
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 import bouncer_list
 from labelled_sets import load
+
+# IPv4 first: with a broken IPv6 network, Python waits a minute for every IPv6 address of the server
+_addresses = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_addresses(*a, **k), key=lambda x: x[0] != socket.AF_INET)
 
 URL = "https://huggingface.co/datasets/Binxk/pushshift-reddit/resolve/main/original_dump/comments/RC_{}.zst"
 PIECE = 400 * 2**20      # bytes of text per piece, about half an hour of Reddit
