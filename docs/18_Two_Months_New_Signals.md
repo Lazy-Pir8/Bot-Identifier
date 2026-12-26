@@ -331,3 +331,27 @@ Accounts that share the hour of creation, the places, the number of comments and
 **What a batch rule should therefore use:** size (8 or more, where chance gives none), and likeness inside the batch (number of comments, length, places), not the size alone. To be built and tested with the whole month.
 
 **For the second goal:** BotBouncer's list misses whole factories. So "random" accounts in our tests hold some bots, and the false flags we report are an upper limit.
+
+## 17. Are the accounts of a batch alike? (2026-12-27)
+
+**Method.** For each batch we take three habits: comments per account, characters per comment, share of answers to posts. We compare how much they spread inside the batch with 1,000 sets of the same size, drawn from up to 300 other young accounts of the same subreddit (made up to 30 days before or after, in no batch). For length and answers the drawn accounts have about the same number of comments. The three chances become one score: strangers reach 12.6 in 5% of cases, 16.8 in 1%, 22.5 in 0.1%. This takes the three habits as independent, which is only roughly true. No name, text or label is used. Script: `scripts/batch_alike.py`. [Output](results/2025-11/batch_alike_28_days.txt), 1 to 28 November.
+
+| Size of the batch | Not alike (under 12.6): on the list | Very alike (22.5 or more): batches | strangers would give | on the list |
+|---|---|---|---|---|
+| 3 | 2.6% | 243 | 20 | 27.5% |
+| 4 | 5.2% | 263 | 3 | 29.2% |
+| 5 to 7 | 8.8% | 508 | 1 | 28.1% |
+| 8 to 11 | 16.1% | 380 | 0 | 27.4% |
+| 12 or more | 3.8% | 269 | 0 | 21.8% |
+
+"Strangers would give" is counted for all batches of that size.
+
+**What it means**
+
+- **Likeness does what size alone could not.** Alike accounts are on the list 20% to 30% of the time at every size, and not only in large batches.
+- **Small batches become usable.** Chance explains most batches of 3 or 4, but not the very alike ones.
+- **Harmless waves drop out by themselves:** the least alike large batches are college forums (r/vitbhopal, r/mumbaicolleges) and a game forum (r/BingoBlitz_Official), all with nobody on the list. A few mixed ones also drop out though 27% to 63% are listed (r/CollegeHomeworkTips, r/crafts, r/AnimalCrossing).
+- 616 very alike batches have nobody on the list (about 24 of all 1,663 would be chance). We think most are unreported factories, but nobody has read their comments.
+
+**The rule.** Its limits come from chance, not from the list, but we had seen the table above when we set them. So September is its fair test: a batch counts if it has 3 or more accounts and a score of 22.5, or 4 and 16.8, or 8 and 12.6. Next: the whole month, and how many it adds to what the detector already finds.
+
