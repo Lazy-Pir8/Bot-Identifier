@@ -355,3 +355,23 @@ Accounts that share the hour of creation, the places, the number of comments and
 
 **The rule.** Its limits come from chance, not from the list, but we had seen the table above when we set them. So September is its fair test: a batch counts if it has 3 or more accounts and a score of 22.5, or 4 and 16.8, or 8 and 12.6. Next: the whole month, and how many it adds to what the detector already finds.
 
+## 18. Batches on the whole of November, and what they add to the detector (2026-12-27)
+
+Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](results/2025-11/batch_adds.txt), [batches by size](results/2025-11/batches_month.txt), [chance](results/2025-11/batches_chance_month.txt). Scripts: `batch_alike.py`, `batch_adds.py`. The rule of section 17 was not changed.
+
+- The rule marks **6,754 accounts** made since October 2024. 24.3% are on the list. They are 4.7% of all listed accounts of that age. Of the random 1 in 100 that are not listed it marks 0.14%.
+
+| Accounts with enough comments to be judged | Banned (23,131) | Random (15,000) |
+|---|---|---|
+| BOT by the detector | 50.6% | 3.36% |
+| In an alike batch | 5.0% | 0.05% |
+| BOT with both together | **51.3%** | 3.38% |
+
+**What it means**
+
+- **Very precise:** banned accounts are in alike batches about 100 times as often as random ones (7 random accounts, so this is a rough number).
+- **It adds little to the detector: 0.7 points.** Of the 1,149 banned accounts in alike batches it already called 989 BOT. Two independent methods agree on the same accounts, which is good evidence that both are right, but it is not many new bots.
+- **Its real use is elsewhere:** accounts with too few comments for the detector, and factories that are on no list.
+- The detector's numbers here are not a fair test: they cover all accounts of November, also those the model learned from in other months.
+- Our hope that groups would bring the big gain (section 15) is not confirmed so far. The banned accounts we miss are mostly not made in batches we can see.
+

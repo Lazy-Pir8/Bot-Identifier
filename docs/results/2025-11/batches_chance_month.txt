@@ -1,0 +1,7 @@
+accounts in batches: real creation times / times moved by up to 36 hours / share that chance explains
+    3 accounts, 10x expected    77,427 /  53,349 / 69%
+    4 accounts, 10x expected    20,084 /   7,117 / 35%
+    5 accounts, 10x expected     9,160 /   1,091 / 12%
+    5 accounts, 30x expected     3,053 /      10 / 0%
+    8 accounts, 10x expected     3,860 /       8 / 0%
+   12 accounts, 10x expected     2,043 /       0 / 0%

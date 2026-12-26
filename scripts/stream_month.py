@@ -14,11 +14,18 @@ Kept from all comments:
 
 Source: docs/13 (monthly comment files of the Arctic Shift project, copy on Hugging Face).
 
+The computer may be switched off at any time: started again with the same folder, it goes on from the last saved state, which is
+at most SAVE_EVERY pieces old (scripts/resumable_zstd.c).
+
 Usage: python scripts/stream_month.py 2025-10 FOLDER [DAYS]
-Needs: zstd, and pip install -e ".[research]"
+Needs: pip install -e ".[research]", and the decoder, built once in data/external/tools (do not build it again while a month is unfinished,
+       its saved state fits only the same program):
+       zstddeclib.c from the source of zstd 1.5.7 (build/single_file_libs/create_single_file_decoder.sh), then
+       gcc -O3 -fno-pie -no-pie -I data/external/tools -o data/external/tools/resumable_zstd scripts/resumable_zstd.c
 """
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -39,6 +46,8 @@ socket.getaddrinfo = lambda *a, **k: sorted(_addresses(*a, **k), key=lambda x: x
 
 URL = "https://huggingface.co/datasets/Binxk/pushshift-reddit/resolve/main/original_dump/comments/RC_{}.zst"
 PIECE = 400 * 2**20      # bytes of text per piece, about half an hour of Reddit
+DECODER = Path(__file__).resolve().parents[1] / "data" / "external" / "tools" / "resumable_zstd"
+SAVE_EVERY = 25          # pieces between two saved states, about 4 minutes
 WINDOW = 40              # pieces of slim text kept to look up what somebody answered, most of a day
 SAMPLE = 100
 KEEP_FREE = 0.8 * 1e9     # stop before the disk is fuller than this
@@ -51,9 +60,9 @@ COLUMNS = ("{id: 'VARCHAR', author: 'VARCHAR', body: 'VARCHAR', subreddit: 'VARC
            "author_fullname: 'VARCHAR', author_flair_text: 'VARCHAR', author_premium: 'BOOLEAN', controversiality: 'BIGINT'}")   # the account number shows the age
 
 
-def download(url: str, sink, state: dict) -> None:
+def download(url: str, sink, state: dict, done: int = 0) -> None:
     """Feed the file to `sink`; go on where we were when the connection breaks."""
-    done, failures = 0, 0
+    failures = 0
     try:
         while True:
             try:
@@ -84,9 +93,30 @@ def download(url: str, sink, state: dict) -> None:
             pass
 
 
+def saved(out: Path) -> tuple[int, Path | None]:
+    """(first piece still to do, the decoder's state for it) of an unfinished month. Pieces after that state are thrown away and done again"""
+    done = {int(f.stem[-5:]) for f in out.glob("crowd_[0-9]*.parquet")}      # the last file of every piece
+    for f in sorted((out / "temporary").glob("state_*"), reverse=True):
+        n = int(f.name[-5:])
+        try:
+            if not set(range(n)) <= done:
+                continue
+            duckdb.execute(f"SELECT count(id), count(body) FROM read_parquet({[str(out / f'own_{i:05d}.parquet') for i in range(n)]})").fetchone()
+            duckdb.execute(f"SELECT count(who) FROM read_parquet({[str(out / f'crowd_{i:05d}.parquet') for i in range(n)]})").fetchone()
+        except duckdb.Error as e:       # a file that was not completely written when the power went
+            print(f"state {n} is not usable: {e}", flush=True)
+            continue
+        for old in [*out.glob("*_[0-9]*.parquet"), *(out / "temporary").glob("slim_*.parquet")]:
+            if int(old.stem[-5:]) >= n:
+                old.unlink()
+        return n, f
+    return 0, None
+
+
 def run(month: str, out: Path, days: float) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    if any(out.glob("own_*.parquet")):
+    n, at = saved(out)
+    if not at and any(out.glob("own_*.parquet")):
         sys.exit(f"{out} already holds results; choose another folder")
     slim = out / "temporary"
     slim.mkdir(exist_ok=True)
@@ -99,21 +129,21 @@ def run(month: str, out: Path, days: float) -> None:
     print(len(names), "known accounts", flush=True)
     con.execute("CREATE TABLE mine (id VARCHAR)")    # ids of all comments of our accounts so far
 
-    zstd = subprocess.Popen(["zstd", "-dc", "--long=31"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-    state = {"done": 0, "complete": False}
-    threading.Thread(target=download, args=(URL.format(month), zstd.stdin, state), daemon=True).start()
-
-    start, first, n, rest, raw = time.time(), None, 0, b"", Path(tempfile.mkdtemp()) / "piece.jsonl"
+    start, first, raw = time.time(), None, Path(tempfile.mkdtemp()) / "piece.jsonl"
+    if at:
+        con.execute(f"INSERT INTO mine SELECT id FROM read_parquet('{out}/own_*.parquet')")
+        first = con.execute(f"SELECT max(created_utc) FROM read_parquet('{out}/own_00000.parquet')").fetchone()[0]
+        print(f"going on with piece {n + 1}", flush=True)
+    zstd = subprocess.Popen([DECODER, slim, str(PIECE), str(SAVE_EVERY), *([at] if at else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    offset = int(zstd.stdout.readline().split()[1])
+    state = {"done": offset, "complete": False}
+    threading.Thread(target=download, args=(URL.format(month), zstd.stdin, state, offset), daemon=True).start()
     while True:
         size = 0
         with open(raw, "wb") as f:
-            f.write(rest)
-            while size < PIECE and (block := zstd.stdout.read(2**22)):
-                size += len(block)
-                f.write(block)
-            rest = zstd.stdout.readline() if size >= PIECE else b""
-            f.write(rest)        # finish the last line
-            rest = b""
+            while (k := struct.unpack("Q", zstd.stdout.read(8).ljust(8, b"\xff"))[0]) not in (0, 2**64 - 1):
+                f.write(zstd.stdout.read(k))
+                size += k
         if not size:
             break
         part = slim / f"slim_{n:05d}.parquet"
@@ -141,11 +171,14 @@ def run(month: str, out: Path, days: float) -> None:
         # Everybody, without names: only so can we see that many young accounts of the same kind meet in one place (docs/18)
         con.execute(f"""COPY (SELECT subreddit, hash(author) AS who, any_value(author_fullname) AS number, min(created_utc) AS first, count(*)::INTEGER AS comments,
             sum(length(body))::INTEGER AS characters, count(*) FILTER (length(body) < 40)::INTEGER AS short, count(*) FILTER (parent_id LIKE 't3_%')::INTEGER AS answers_posts
-            FROM piece GROUP BY 1, 2 ORDER BY 1, number) TO '{out}/crowd_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
+            FROM piece GROUP BY 1, 2 ORDER BY 1, number) TO '{slim}/crowd.unfinished' (FORMAT parquet, COMPRESSION zstd)""")
+        (slim / "crowd.unfinished").rename(out / f"crowd_{n:05d}.parquet")      # its name says that the piece is complete
         last, rows = con.execute("SELECT max(created_utc), count(*) FROM piece").fetchone()
         first = first or last
         (slim / f"slim_{n - WINDOW:05d}.parquet").unlink(missing_ok=True)
         n += 1
+        for old in sorted(f for f in slim.glob("state_*") if int(f.name[-5:]) <= n)[:-2]:      # two states stay
+            old.unlink()
         own, labelled = con.execute("SELECT count(*), count(*) FILTER (labelled) FROM own").fetchone()
         print(f"piece {n}: {rows:,} comments, up to {time.strftime('%Y-%m-%d %H:%M', time.gmtime(last))}, kept {own} ({labelled} labelled), "
               f"{state['done'] / 1e9:.1f} GB, {(time.time() - start) / 60:.0f} min", flush=True)
@@ -154,15 +187,18 @@ def run(month: str, out: Path, days: float) -> None:
             break
         if last - first > days * 86400:
             break
-    if not state["complete"]:
+    finished = state["complete"] and zstd.wait() == 0
+    if not finished:
         zstd.kill()
+        if any(slim.glob("state_*")) and last - first <= days * 86400:
+            sys.exit("not finished: start it again to go on")
     shutil.rmtree(raw.parent)
     for f in slim.glob("*"):
         f.unlink()
     slim.rmdir()
-    if state["complete"] and zstd.wait() == 0:
+    if finished:
         (out / "complete").touch()
-    print("finished", "the whole month" if state["complete"] else f"after {(last - first) / 86400:.1f} days", flush=True)
+    print("finished", "the whole month" if finished else f"after {(last - first) / 86400:.1f} days", flush=True)
 
 
 if __name__ == "__main__":

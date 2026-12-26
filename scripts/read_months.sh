@@ -2,7 +2,7 @@
 # Read months of Reddit in pieces, keep what we need, compute every signal.
 # Keeps the laptop awake while it runs (keep it plugged in, with the lid open).
 # Months already finished are skipped, so it can simply be started again.
-# A month cut off by a restart starts again from its beginning.
+# A month cut off by a restart goes on from its last saved state, at most a few minutes old.
 #
 # Usage: sh scripts/read_months.sh [MONTH ...]     log: logs/read_months.log
 # BIG_DISK=/another/disk/folder sh scripts/read_months.sh ...     the months go there, with a link in data/external,
@@ -16,8 +16,10 @@ for month in "$@"; do
     folder="data/external/stream_$month"
     [ -f "$folder/signals.parquet" ] && echo "$month is already done" && continue
     if [ ! -f "$folder/complete" ]; then
-        if [ -n "$BIG_DISK" ]; then
-            [ -d "$BIG_DISK" ] || { echo "$BIG_DISK is not there"; exit 1; }
+        [ -z "$BIG_DISK" ] || [ -d "$BIG_DISK" ] || { echo "$BIG_DISK is not there"; exit 1; }
+        if ls "$folder"/temporary/state_* > /dev/null 2>&1; then
+            echo "$month goes on"
+        elif [ -n "$BIG_DISK" ]; then
             rm -rf "$BIG_DISK/stream_$month" "$folder"      # an unfinished run of this script
             mkdir "$BIG_DISK/stream_$month" && ln -s "$BIG_DISK/stream_$month" "$folder" || exit 1
         else

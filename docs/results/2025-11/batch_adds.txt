@@ -1,0 +1,16 @@
+group | accounts judged | BOT by the detector | in an alike batch | BOT with batches | in a batch, by the detector's answer
+  BotBouncer list, banned | 23,131 | 50.59% | 4.97% | 51.28% | BOT 989, UNSURE 127, SUSPECT 33
+  random | 15,000 | 3.36% | 0.05% | 3.38% | BOT 4, UNSURE 3
+  BotBouncer list, pending | 5,177 | 41.49% | 3.90% | 42.07% | BOT 172, UNSURE 24, SUSPECT 6
+  BotSim-24, HUMAN | 1,037 | 3.76% | 0.00% | 3.76% | None
+  BotBouncer list, pending/h | 300 | 28.33% | 0.00% | 28.33% | None
+  BotBouncer 2026, HUMAN | 279 | 1.79% | 0.00% | 1.79% | None
+  BotBouncer 2026, BOT | 128 | 28.12% | 2.34% | 28.12% | BOT 3
+  BotBouncer list, organic | 78 | 2.56% | 0.00% | 2.56% | None
+  BotBouncer list, declined | 27 | 14.81% | 0.00% | 14.81% | None
+  Palmer 2020, HUMAN | 26 | 3.85% | 0.00% | 3.85% | None
+  BotBouncer list, purged | 21 | 47.62% | 4.76% | 47.62% | BOT 1
+  Palmer 2020, BOT | 9 | 100.00% | 0.00% | 100.00% | None
+  BotSim-24, BOT | 6 | 0.00% | 0.00% | 0.00% | None
+  BotBouncer list, no outcome | 3 | 33.33% | 0.00% | 33.33% | None
+  BotBouncer list, service | 3 | 100.00% | 0.00% | 100.00% | None

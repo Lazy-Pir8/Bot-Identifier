@@ -559,3 +559,10 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
   - The gain from account age was first called +7.8 points. With equal limits for young and old accounts it is +1.6 (3% limit) or +5.6 (5% limit).
   - Rounding when the model is saved changed the score of 26% of accounts. Repaired in the script, active from the next training.
 - **Tests:** 168 pass.
+
+### Entry 45: 2026-12-27, alike batches, and a reader that survives a switch-off
+
+- **Plan:** for some days the same loop, without waiting for each other: data, signals, bots, training, tests. Goal 2 later.
+- **Alike batches** separate factories from waves of new people (docs/18, section 17). On all of November they add 0.7 points of banned accounts to the detector, and 0.02 of random ones (section 18). Less than we hoped.
+- **Reading a month can now be interrupted.** The file is one long compressed stream, so nobody can start in its middle. `scripts/resumable_zstd.c` saves everything the decoder remembers (about 136 MB) every 25 pieces. Tests: continued from three states, the text was the same to the byte. A small read of September, killed and continued, gave the same comments, replies, parents and crowd rows as one without a break.
+

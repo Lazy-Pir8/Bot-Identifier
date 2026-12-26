@@ -76,14 +76,14 @@ Only the same accounts are compared in the first three rows.
 
 ## Start here next time
 
-**State on 2026-12-26, midnight:** questions 1 to 31 are answered. October and December are complete and analysed, November is being read (20 November reached). The detector is unchanged since the November test. New signals are tested but not built in yet: account age, the crowd in a place, batches (docs/18, sections 11 to 16).
+**State on 2026-12-27:** for some days we run the same loop by ourselves: read months, look for signals, make bots, train, test. November is complete, September is being read. Alike batches are measured (docs/18, sections 17 and 18), and go into the next detector together with account age.
 
 **When we start again, in this order:**
 
-1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off starts again from its beginning.
+1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 168 tests pass.
 3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/19.
-4. **When November is complete:** `place_crowd.py`, `build_months.py`, `account_extra.py`, then batches on the whole month. Build the batch signal into the detector. Train again with account age, with an own limit for young accounts, and compare on all outside sets.
+4. **November is complete. Now:** `place_crowd.py`, `build_months.py`, `account_extra.py`, (batches are done). Build the batch signal into the detector. Train again with account age, with an own limit for young accounts, and compare on all outside sets.
 5. **Freeze the model, then test on September,** which nobody has looked at. Then August.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
 7. **Open for discussion:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
