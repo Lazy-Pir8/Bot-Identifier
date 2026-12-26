@@ -301,3 +301,33 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 - **Second goal:** we agree that it waits for the better model. But it needs known error rates more than a perfect model: with them the share of bots can be corrected for what we miss and for what we flag wrongly.
 - **Labels:** we take them as they are. Two things do not depend on them: our own bots, where the truth is certain, and batches, where chance is the comparison.
 - **When to stop:** if groups and new months add less than about 3 points on an unseen month, we stop improving the detector and answer the second goal with it.
+
+## 16. Batches after ten days: whole factories become visible
+
+1 to 10 November 2025, accounts made since October 2024 (1.8 million). Scripts: `batches.py`, `batch_look.py`, `factories.py`. Output: [against the list](results/2025-11/batches_ten_days.txt), [chance](results/2025-11/batches_chance_ten_days.txt), [a closer look](results/2025-11/batch_look_ten_days.txt), [factories](results/2025-11/factories_ten_days.txt).
+
+| Batch | Accounts | On the list | Explained by chance |
+|---|---|---|---|
+| 5 or more | 2,825 | 19.9% | 11% |
+| 5 or more, 30 times the expected | 1,050 | 20.2% | 0% |
+| 8 or more | 1,036 | 18.8% | 0% |
+| 12 or more | 574 | 16.9% | 0% |
+
+- With more days, chance explains even less, but large batches are listed **less** often than after three days (17% against 58% for 12 or more). The reason is the second factory below, which is not on the list.
+- **Reach stays small:** batches of 5 hold 3.0% of the listed accounts made since October 2024, batches of 3 hold 9.0%, but there chance explains 65%.
+
+**Factory 1, known to BotBouncer in part.** 70 accounts made on 21 August 2025 between 09:00 and 10:00 UTC, in batches in 76 subreddits. 60% are listed. About 30 comments each in 25 places. The average comment length per account is 72 to 77 characters for the middle half of the accounts. Neighbouring hours look the same (28 accounts at 08:00, more on 20 August).
+
+**Factory 2, almost unknown.** r/cats, r/OneOrangeBraincell, r/meme, r/anime_random: 249 accounts in r/cats in batches of single hours between 20 and 30 October. They waited a week or two, then wrote about 5 comments of about 62 characters in 3 or 4 places, nearly all under posts. **8 of 249 (3%) are listed.**
+
+**Factory 3, mostly unknown.** Hours on 26 September, 4, 6 and 19 October: 15 to 20 accounts each, 24 to 59 comments per account in 15 to 26 places, average length 53 to 56 characters in the middle half. 7% to 27% listed.
+
+Accounts that share the hour of creation, the places, the number of comments and the length to within two or three characters are not strangers to each other. We take them as run by one hand each (BOT by docs/10). This is our conclusion from the numbers; we have not read their comments, and the crowd data holds no names.
+
+**Not every batch is a factory.** In r/CATpreparation (an exam in India) 19 accounts wrote within the hour of their creation, 68% of them once, 249 characters. These look like people with one urgent question.
+
+**Does waiting tell them apart? Only a little.** Of accounts in batches that wrote within 6 hours 14.7% are listed, after 6 to 48 hours 7.1%, after 2 to 14 days 20.9%, later 21.7%. For accounts made before November the wait is only known to be "at most", since we see comments from 1 November on.
+
+**What a batch rule should therefore use:** size (8 or more, where chance gives none), and likeness inside the batch (number of comments, length, places), not the size alone. To be built and tested with the whole month.
+
+**For the second goal:** BotBouncer's list misses whole factories. So "random" accounts in our tests hold some bots, and the false flags we report are an upper limit.

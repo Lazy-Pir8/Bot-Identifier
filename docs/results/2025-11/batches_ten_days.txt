@@ -1,0 +1,37 @@
+1,825,536 accounts made since October 2024, 1.02% of them on the list; under 180 days old: 1.53%
+batch: at least N accounts and TIMES the expected number.   accounts, on the list; without adult places: accounts, on the list, places; of all listed accounts
+    3  10x    25,637   6.5%       22,078   6.5%   2868    9.0%
+    3  30x     6,447   8.8%        5,634   8.2%   1551    3.0%
+    4  10x     6,178  14.4%        5,385  14.5%    780    4.8%
+    4  30x     1,917  17.3%        1,690  15.9%    364    1.8%
+    5  10x     2,825  19.9%        2,585  19.2%    337    3.0%
+    5  30x     1,050  20.2%          960  18.9%    184    1.1%
+    8  10x     1,036  18.8%          993  17.9%    128    1.1%
+    8  30x       463  19.4%          437  18.1%     86    0.5%
+   12  10x       574  16.9%          574  16.9%     75    0.5%
+largest batches, without adult places: place, accounts, expected, on the list
+   cats 59 3.9 0.0
+   cats 57 3.31 0.12
+   cats 43 3.89 0.0
+   cats 34 2.35 0.0
+   cats 28 2.47 0.0
+   cats 28 2.28 0.04
+   OneOrangeBraincell 27 1.2 0.22
+   labrador 24 0.26 0.83
+   WalllStreetBets 23 0.18 0.0
+   cute 22 0.55 0.77
+   Wellthatsucks 22 1.49 0.55
+   dadjokes 22 0.34 0.68
+   meirl 22 1.22 0.68
+   SipsTea 21 1.52 0.62
+   CatAdvice 20 0.57 0.8
+   movies 20 1.56 0.75
+   Marriage 20 0.56 0.75
+   TrueOffMyChest 20 0.48 0.6
+   Dachshund 20 0.26 0.7
+   Awww 20 0.42 0.5
+   Jokes 19 0.2 0.68
+   marvelstudios 19 0.33 0.79
+   TooAfraidToAsk 19 0.34 0.53
+   offmychest 19 0.67 0.74
+   OneOrangeBraincell 19 0.67 0.89

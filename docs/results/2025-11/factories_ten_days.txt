@@ -1,0 +1,37 @@
+batches of 5 or more, by the median time from creation to the first comment we see. batches | accounts | on the list | batches with nobody on the list
+  under 6 hours  | 78 | 450 | 0.147 | 58
+  6 to 48 hours  | 19 | 112 | 0.071 | 15
+  2 to 14 days   | 89 | 631 | 0.209 | 38
+  longer         | 633 | 1647 | 0.217 | 228
+largest creation hours, waves of under 6 hours left out: made (UTC) | accounts | on the list | places with a batch | comments each | characters: median, middle half | places each | largest batches
+   2025-10-28 11 | 74 | 0.11 | 7 | 6.0 | 60.0 | 46.0-66.0 | 4.0 | cats, OneOrangeBraincell, meme, anime_random
+   2025-10-30 11 | 74 | 0.0 | 6 | 6.0 | 64.0 | 55.0-72.0 | 3.0 | cats, OneOrangeBraincell, anime_random, meme
+   2025-08-21 09 | 70 | 0.6 | 76 | 30.0 | 75.0 | 72.0-77.0 | 25.0 | AmItheAsshole, labrador, cute, Wellthatsucks
+   2025-10-29 09 | 47 | 0.0 | 2 | 5.0 | 62.0 | 53.0-68.0 | 3.0 | cats, anime_random
+   2025-10-20 23 | 45 | 0.04 | 6 | 6.0 | 60.0 | 53.0-66.0 | 4.0 | cats, meme, outofcontextcomics, anime_random
+   2025-10-24 12 | 38 | 0.03 | 5 | 6.0 | 60.0 | 57.0-69.0 | 4.0 | cats, OneOrangeBraincell, meme, anime_random
+   2025-10-23 12 | 37 | 0.0 | 2 | 5.0 | 61.0 | 56.0-74.0 | 3.0 | cats, OneOrangeBraincell
+   2025-09-15 12 | 35 | 0.06 | 3 | 1.0 | 47.0 | 28.0-92.0 | 1.0 | WalllStreetBets, wallstreetbetsGER, PokemonTCG
+   2025-08-21 08 | 28 | 0.43 | 30 | 26.0 | 75.0 | 74.0-76.0 | 23.0 | CasualConversation, AmITheJerk, dogpictures, tifu
+   2025-08-30 17 | 21 | 0.14 | 4 | 4.0 | 66.0 | 54.0-75.0 | 3.0 | classicminis, UKmonarchs, oldschoolcool80s, LondonPics
+   2025-08-20 22 | 21 | 0.29 | 26 | 45.0 | 73.0 | 72.0-74.0 | 36.0 | CasualConversation, OneOrangeBraincell, IllegallySmolCats, Awww
+   2025-09-26 17 | 20 | 0.1 | 26 | 59.0 | 55.0 | 54.0-56.0 | 25.0 | LivingAlone, CuratedTumblr, Funnymemes, LinkedInLunatics
+   2025-09-06 15 | 20 | 0.05 | 3 | 5.0 | 63.0 | 56.0-66.0 | 5.0 | MealDealRates, royalmail, ElectricVehiclesUK
+   2025-10-06 14 | 20 | 0.1 | 29 | 59.0 | 54.0 | 53.0-56.0 | 26.0 | CuratedTumblr, LinkedInLunatics, MarkMyWords, OneOrangeBraincell
+   2025-09-27 15 | 19 | 0.05 | 3 | 9.0 | 65.0 | 56.0-69.0 | 7.0 | spiderID, Sandwich, MealDealRates
+   2025-10-30 18 | 18 | 0.44 | 3 | 3.0 | 219.0 | 174.0-271.0 | 2.0 | povertyfinance, AnimalCrossing, moviescirclejerk
+   2025-10-15 12 | 18 | 0.44 | 2 | 6.0 | 172.0 | 88.0-303.0 | 4.0 | TwoHotTakes, OldSchoolCool
+   2025-10-01 12 | 18 | 0.67 | 5 | 5.0 | 243.0 | 206.0-274.0 | 4.5 | dating, crafts, PokemonTCG, Embroidery
+   2025-10-28 12 | 17 | 0.24 | 2 | 15.0 | 52.0 | 47.0-79.0 | 6.0 | OneOrangeBraincell, OldSchoolCool
+   2025-08-20 23 | 17 | 0.35 | 20 | 42.0 | 74.0 | 72.0-75.0 | 34.0 | confession, lostgeneration, Weird, tragedeigh
+   2025-10-18 13 | 16 | 0.0 | 3 | 5.0 | 58.0 | 51.0-64.0 | 4.0 | meme, outofcontextcomics, anime_random
+   2025-09-25 11 | 16 | 0.63 | 3 | 3.0 | 168.0 | 155.0-216.0 | 3.0 | clevercomebacks, AnimalCrossing, crafts
+   2025-08-20 12 | 16 | 0.0 | 2 | 7.0 | 69.0 | 58.0-76.0 | 5.0 | DigitalitemsTRADE, MealDealRates
+   2025-10-19 14 | 15 | 0.07 | 17 | 24.0 | 54.0 | 52.0-55.0 | 15.0 | TheGirlSurvivalGuide, ExNoContact, LowStakesConspiracies, Presidents
+   2025-10-21 06 | 15 | 0.13 | 2 | 6.5 | 138.0 | 124.0-176.0 | 6.0 | bindingofisaac, anime_irl
+   2025-10-04 16 | 15 | 0.27 | 28 | 54.0 | 54.0 | 53.0-56.0 | 25.0 | astrologymemes, ExNoContact, narcissisticparents, CuratedTumblr
+   2025-10-21 08 | 15 | 0.07 | 3 | 6.0 | 126.0 | 107.0-175.0 | 4.0 | Undertale, bindingofisaac, tf2
+   2025-10-27 19 | 14 | 0.21 | 2 | 3.0 | 128.0 | 75.0-136.0 | 1.0 | FavoriteCharacter, USstockinsidertrad
+   2025-10-27 03 | 14 | 0.71 | 2 | 15.0 | 50.0 | 43.0-58.0 | 5.0 | OneOrangeBraincell, cute
+   2025-09-05 12 | 14 | 0.14 | 2 | 1.0 | 228.0 | 176.0-270.0 | 1.0 | Life, dating_advice
+r/cats, batches made in the last 30 days that waited 2 days or more: accounts, on the list: (249, 8)
