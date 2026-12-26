@@ -1,0 +1,14 @@
+82 pieces, 6447 accounts with 10 comments
+2481 banned, 3960 random; age known: 100.0% / 100.0%; crowd known: 93.3% / 97.7%
+age alone: AUC 0.708; under 180 days: banned 48.1%, random 14.0%
+banned found when 1 / 2 / 3 / 5% of random accounts are flagged; then at 3%: random young / random old flagged, banned young / banned old found
+  without both   AUC 0.8377   23.4%   31.5%   35.8%   43.9%   at most 20 per place, 3%: 36.0%   |   5.0% of 555 / 2.7%   44.4% / 27.8%
+  with crowd     AUC 0.8457   25.1%   31.2%   36.0%   47.3%   at most 20 per place, 3%: 36.3%   |   5.6% of 555 / 2.6%   44.5% / 28.2%
+  with age       AUC 0.8509   27.5%   36.4%   42.3%   48.9%   at most 20 per place, 3%: 42.3%   |   10.5% of 555 / 1.8%   62.3% / 23.8%
+  with both      AUC 0.8592   27.6%   36.9%   43.6%   51.3%   at most 20 per place, 3%: 43.7%   |   11.0% of 555 / 1.7%   61.5% / 26.9%
+the same with an own limit for young accounts too, so that at most 3% (then 5%) of random young, and of random old accounts are flagged
+  without both   3%: banned 32.3% (young 34.5%, old 30.2%), random 3.0%    5%: banned 38.3% (young 41.5%, old 35.4%), random 5.1%
+  with crowd     3%: banned 31.6% (young 31.6%, old 31.7%), random 3.0%    5%: banned 41.6% (young 42.2%, old 41.1%), random 5.1%
+  with age       3%: banned 31.9% (young 33.6%, old 30.3%), random 3.0%    5%: banned 42.4% (young 48.5%, old 36.7%), random 5.1%
+  with both      3%: banned 33.9% (young 34.5%, old 33.3%), random 3.0%    5%: banned 43.9% (young 46.1%, old 41.8%), random 5.1%
+gain in banned accounts at 3%, whole places drawn again: +7.8% (+6.2% to +9.3%)

@@ -231,3 +231,28 @@ On October and December, with the places counted in November: 0.74 in both halve
 **To be fair about it:** places of young people, of countries where Reddit is new, and adult places also have many young accounts (r/TeenIndia 42%). The crowd says something about the place, not about the person. It must never decide alone.
 
 **The same mistake twice:** in DuckDB `greatest(NULL, 0)` is 0, so every unknown age became "0 days old". "100% known" gave it away again. Lesson: after every new signal, look first at how many accounts have it.
+
+## 13. What age is really worth, with every age known
+
+The first two days of November, read with account numbers: 2,481 banned and 3,960 random accounts with 10 comments or more. The age is known for all of them, the crowd for 93% and 98%. Trees never saw the subreddits they are tested on (`python scripts/age_full_test.py FOLDER`, [output](results/2025-11/age_full_first_days.txt)). At 3% false flags:
+
+| | AUC | Banned found | Random young flagged (555) | Random old flagged |
+|---|---|---|---|---|
+| Without both | 0.838 | 35.8% | 5.0% | 2.7% |
+| With the crowd | 0.846 | 36.0% | 5.6% | 2.6% |
+| With age | 0.851 | 42.3% | 10.5% | 1.8% |
+| **With both** | **0.859** | **43.6%** | **11.0%** | **1.7%** |
+
+The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
+
+**But most of it is paid for by newcomers.** "Young" is under 180 days: 48% of the banned and 14% of the random accounts. When young and old random accounts must be flagged equally often:
+
+| Equal limits | Without both | With both | Gain |
+|---|---|---|---|
+| 3% of each | 32.3% | 33.9% | +1.6 |
+| 5% of each | 38.3% | 43.9% | +5.6 |
+
+- So age mainly says "there are more bots among young accounts". That is true, but it is a fact about the group, not about the person.
+- A new account of a real person must not become BOT for being new. **The next model gets an own limit for young accounts**, as for other languages. How strict is chosen on half A, and the false flags among young accounts are always shown apart.
+- Some of the flagged young "random" accounts may be bots nobody reported. We have not checked this.
+- Two days give short histories, so all rates are lower than for whole months. The settings were not tuned. The place table was counted in the same days, which may help the crowd rows a little.
