@@ -175,3 +175,25 @@ Random accounts flagged, half B:
 2. Train again on all months.
 3. More own bots by other models, above all short comments.
 4. Look for groups that work together, starting from the factory in section 1.
+
+## Added later: do conversations make the model better?
+
+**Why we tried.** On the whole of October, conversations were the best group of signals in a simple regression (AUC 0.81, docs/12, section 9). The learned model does not use them. We expected a clear gain.
+
+**Method** (`python scripts/talk_model.py FOLDER`, output in [results/2025-10/talk_model.txt](results/2025-10/talk_model.txt)). Only accounts with both the 46 habits and the conversation signals: 5,332 banned and 4,256 random ones in half A, 5,339 and 4,102 in half B. Same trees and settings as the model in force. Limits set inside half A, on accounts the trees had not seen. Lab bots are left out: they have no real conversations, so "not measured" would come to mean "bot". The number of comments is left out too, because it is not a habit.
+
+| Trees see | AUC, half B | Limit 1%: banned / random | Limit 2%: banned / random |
+|---|---|---|---|
+| 46 habits | 0.857 | 30.3% / 1.1% | 38.8% / 2.6% |
+| Conversations only | 0.824 | 21.3% / 1.1% | 27.7% / 1.9% |
+| Habits and conversations | 0.862 | 28.4% / 1.2% | 39.8% / 2.5% |
+| Habits and only what the account itself does | 0.861 | 31.3% / 0.9% | 39.5% / 2.4% |
+| Everything the detector measures | 0.862 | 27.9% / 1.1% | 43.4% / 2.8% |
+
+Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% interval -2.6 to -1.2), +1.0 point at the 2% limit (+0.3 to +1.8).
+
+**Result: no real gain, not adopted.** The habits already hold most of what conversations tell. "Everything" finds more at the 2% limit, but not at the 1% limit, so this is not firm either. The expectation was wrong.
+
+**Limits.** The 1% limit rests on only about 43 random accounts of half A, so it moves by chance, and the intervals above do not include that. Habits were measured up to 22 October, conversations on the whole month. Half B has been used before. Conversations could be measured for 66.5% of banned and 86.7% of random accounts.
+
+**What it means.** Weighing the same measurements better is close to its end with this method. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of own bots.

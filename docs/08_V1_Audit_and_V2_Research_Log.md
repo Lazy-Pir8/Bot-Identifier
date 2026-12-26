@@ -485,3 +485,11 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **No change in the detector.** 160 tests pass, benchmark 84 of 96 and 0 of 209.
 - **Download stopped on the owner's request** after 5 pieces of December. That month starts again from its beginning.
 - **Question 30 is postponed** by the owner. Ask it again at the next start.
+
+### Entry 36: 2026-12-26, conversations in the learned model: no real gain
+
+- **Restarted:** download of December from its beginning. 160 tests pass, benchmark 84 of 96 and 0 of 209.
+- **Tested:** the learned model with conversation signals added. AUC 0.862 instead of 0.857, and at the 1% limit fewer banned accounts (28.4% instead of 30.3%). Not adopted. Details in docs/17, "Added later".
+- **Expectation corrected:** entry 35 and docs/12 called this the most promising step. It was not.
+- **No change in the detector.** The December test stays fair.
+- **Next:** groups of accounts that work together.

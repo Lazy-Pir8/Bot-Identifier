@@ -1,0 +1,23 @@
+half A: 5332 banned, 4256 random. Half B: 5339 banned, 4102 random
+conversations measured: banned 66.5%, random 86.7%
+detector in force, half B: banned 39.1%, random 2.4%
+
+habits                               AUC on half B 0.857
+   limit 1% of A: banned 30.3% (short 19.7%, others 44.1%), random 1.1%;  with the detector: 42.1%, 2.8%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 4/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 0/28
+   limit 2% of A: banned 38.8% (short 31.7%, others 48.0%), random 2.6%;  with the detector: 45.7%, 3.9%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 6/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 1/28
+conversations                        AUC on half B 0.824
+   limit 1% of A: banned 21.3% (short 17.0%, others 26.9%), random 1.1%;  with the detector: 42.1%, 3.0%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 13/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 2/28
+   limit 2% of A: banned 27.7% (short 23.6%, others 33.0%), random 1.9%;  with the detector: 43.9%, 3.5%;  BotBouncer 2026, HUMAN 1/150, BotSim-24, HUMAN 20/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 3/28
+habits + conversations               AUC on half B 0.862
+   limit 1% of A: banned 28.4% (short 16.3%, others 44.1%), random 1.2%;  with the detector: 41.6%, 3.0%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 7/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 0/28
+   limit 2% of A: banned 39.8% (short 33.1%, others 48.6%), random 2.5%;  with the detector: 46.0%, 3.9%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 12/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 1/28
+habits + own side of conversations   AUC on half B 0.861
+   limit 1% of A: banned 31.3% (short 21.7%, others 43.7%), random 0.9%;  with the detector: 42.5%, 2.7%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 4/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 0/28
+   limit 2% of A: banned 39.5% (short 32.6%, others 48.5%), random 2.4%;  with the detector: 46.1%, 3.8%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 7/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 1/28
+everything                           AUC on half B 0.862
+   limit 1% of A: banned 27.9% (short 14.6%, others 45.2%), random 1.1%;  with the detector: 41.8%, 2.9%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 5/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 2/28
+   limit 2% of A: banned 43.4% (short 38.0%, others 50.5%), random 2.8%;  with the detector: 48.5%, 4.1%;  BotBouncer 2026, HUMAN 0/150, BotSim-24, HUMAN 11/441, June 2014, HUMAN 0/1, Palmer 2020, HUMAN 3/28
+gain from conversations, limit 1%, banned: -1.9 points (95% interval -2.6 to -1.2)
+gain from conversations, limit 1%, random: +0.1 points (95% interval -0.1 to +0.4)
+gain from conversations, limit 2%, banned: +1.0 points (95% interval +0.3 to +1.8)
+gain from conversations, limit 2%, random: -0.1 points (95% interval -0.5 to +0.3)

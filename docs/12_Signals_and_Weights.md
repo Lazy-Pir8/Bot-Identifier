@@ -990,7 +990,7 @@ Both halves agree to within 0.01, so a month is enough data for single signals. 
 | Text only | 0.78 | 13% | 20% | 34% |
 | Times only | 0.65 | 9% | 15% | 27% |
 
-This is a simple regression without the 46 habits. **The learned model does not use conversations yet,** and they are the best group here. Joining the two is the most promising next step.
+This is a simple regression without the 46 habits. **The learned model does not use conversations yet,** and they are the best group here. Joining the two was tried next and gave no real gain (docs/17, "Added later").
 
 **Who is surely human?** Keeping the quarter of random accounts that looks most human lets in 4.8% of banned accounts (all signals), 5.0% (conversations only) or 7.6% (text only). Simple rules, chosen on half A and shown on half B:
 
