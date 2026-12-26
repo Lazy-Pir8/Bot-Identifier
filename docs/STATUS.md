@@ -50,6 +50,7 @@ Only the same accounts are compared in the first three rows.
 | Topic | Decision |
 |---|---|
 | Storage | Months are kept whole in a separate folder on a second disk. Plan: a private Kaggle dataset as backup, public only without names and text (docs/13, last section) |
+| Batches (same creation hour, same place) | **Goes into the detector.** Not by size alone: the accounts must also behave alike (docs/18, sections 14 and 16) |
 | Bot | Automated accounts always. People typing by hand only when several accounts act as one will |
 | Mistakes | A few people wrongly flagged are acceptable if many more bots are caught. Always report both |
 | Very even comment length | Medium signal, in the code. Can decide alone |
@@ -75,24 +76,18 @@ Only the same accounts are compared in the first three rows.
 
 ## Start here next time
 
-**State on 2026-12-26, evening:** work goes on again, and the download is running (check it). Questions 1 to 31 are answered. October 2025 is complete and analysed (docs/12, section 9, "All of October 2025"). The learned model is in the detector (docs/17).
+**State on 2026-12-26, midnight:** questions 1 to 31 are answered. October and December are complete and analysed, November is being read (20 November reached). The detector is unchanged since the November test. New signals are tested but not built in yet: account age, the crowd in a place, batches (docs/18, sections 11 to 16).
 
 **When we start again, in this order:**
 
-1. **Start the download again, in the background:** `sh scripts/read_months.sh`. It skips October and reads December, then November, then September. About 4 hours a month, 38 GB of traffic, 0.5 GB kept. Laptop plugged in, lid open, 2 GB or more free (3.0 GB at the pause). Progress: `tail logs/read_months.log`. A month that is cut off starts again from its beginning.
-2. **Check that all is well:** the commands under "Setup" below. Expected: 161 tests pass, benchmark 84 of 96 bots and 0 of 209 people.
-3. **Done: questions 30 and 31.** Place only as support, limits 3% and 5%.
-4. **Done: conversation signals in the learned model.** No real gain, not adopted (docs/17, "Added later"). Next while December is read: groups of accounts that work together. Careful: we keep every reported account but only 1 in 100 of the others, so "banned accounts meet each other more often" is partly made by our own sample. A fair test needs every commenter of the same threads.
-5. **Done: the December test, 18 new signals, a model trained on two months, fairer text rules, and a first November test** (docs/17, last section, and docs/18).
-   **Next, in this order:**
-   - Download: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted.
-   - **Signals for groups:** a place where many accounts with the same habits appear within days (r/Catnames, r/BossFights).
-   - Then `scripts/build_months.py` for November, train again, and test on September and August, which nobody has looked at. In the part of November from 12 November on, only the accounts are unseen.
-   - Round 2 of the bot lab: the prompt for Gemini is in docs/16, section 7.
-   - Read October and December again onto the second disk, so that all random accounts are kept.
-6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`. Then `scripts/platform_messages.py`, which changes a file the detector reads, so only after the December test. It has not been run on the whole of October either.
-7. **Then:** train again on all months. More own bots from other models, above all with very short comments (0 of 4 found). Groups of accounts working together, starting from the naming accounts of r/BossFights. The rule "never answers anyone" for other languages. People who write only emojis are flagged too often (12.9% of 70).
-8. **Later:** the label check by hand (docs/14), and the dead internet measurement.
+1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off starts again from its beginning.
+2. **Check that all is well:** the commands under "Setup" below. Expected: 168 tests pass.
+3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/19.
+4. **When November is complete:** `place_crowd.py`, `build_months.py`, `account_extra.py`, then batches on the whole month. Build the batch signal into the detector. Train again with account age, with an own limit for young accounts, and compare on all outside sets.
+5. **Freeze the model, then test on September,** which nobody has looked at. Then August.
+6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
+7. **Open for discussion:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
+8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
 
 **Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts in the changes. "users" and "00468" are harmless. Working files of 2026-12-26 are in `data/external/work_2026-12-26`.
 

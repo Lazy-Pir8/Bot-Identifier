@@ -544,3 +544,18 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Data:** months are now kept whole on a second disk, with a plan for a private Kaggle copy (docs/13, last section). November is read again from the start, then September and August.
 - **Round 2 of the bot lab** is designed, with a prompt for Gemini (docs/15, section 12, and docs/16, section 7).
 - **Small repairs:** `month_signals.py` saves its tables in seconds instead of minutes. pytest now looks only in `tests`.
+
+### Entry 44: 2026-12-26, account age, batches, round 2 of the bot lab, and our mistakes
+
+- **Account age:** the account number gives the creation date. Alone it separates well (AUC about 0.74), but a good part of the gain comes from flagging newcomers: random young accounts called BOT rise from 5% to 11%. The next model needs an own limit for them (docs/18, sections 11 and 13).
+- **The crowd in a place** adds almost nothing on top of the other signals (docs/18, section 12).
+- **Batches:** accounts created in the same hour that write in the same place. Decided: this goes into the detector. Ten days of November show whole factories, some with most accounts on no ban list (docs/18, sections 14 and 16).
+- **Model variants:** 16 were tried and all find 53% to 56% at the same limit. More tuning is not worth it.
+- **Round 2 of the bot lab:** 97 of 120 bots called BOT. Weak: bought accounts, 3 of 12 (docs/15, section 13).
+- **Mistakes found and repaired:**
+  - The text "None" was read as a valid account number, so accounts with a missing age looked very old.
+  - A missing age became 0 in DuckDB, so unknown looked like brand new.
+  - The share of batch accounts on the ban list counted an account once per batch: 33% and 61% became 23% and 58%.
+  - The gain from account age was first called +7.8 points. With equal limits for young and old accounts it is +1.6 (3% limit) or +5.6 (5% limit).
+  - Rounding when the model is saved changed the score of 26% of accounts. Repaired in the script, active from the next training.
+- **Tests:** 168 pass.
