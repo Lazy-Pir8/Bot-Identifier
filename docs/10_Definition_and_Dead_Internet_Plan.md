@@ -34,7 +34,7 @@ Two limits on rule 3:
 
 "Free will" here is about the account: each account should speak for one independent person. One will should not speak through many accounts.
 
-### Stated by the project owner
+### Our starting point
 
 | Case | Label |
 |---|---|
@@ -60,7 +60,7 @@ Two limits on rule 3:
 - **Automated:** software writes or posts.
 - **Directed:** people post on someone else's behalf, under false identities.
 
-The label stays BOT in both cases. The owner approved this split for reporting (2026-12-23). For the final human or bot decision, the rule above applies.
+The label stays BOT in both cases. We agreed on this split for reporting (2026-12-23). For the final human or bot decision, the rule above applies.
 
 The 96 benchmark bots are all *automated*. The 2018 influence accounts are treated as *directed*, but some may have been automated. The data does not say.
 
@@ -73,7 +73,7 @@ The 96 benchmark bots are all *automated*. The 2018 influence accounts are treat
 ## 3. Data decisions
 
 - **Live collection is paused.** This is a research project and does not need it now.
-- **The official Reddit API is not planned.** The owner expects access to be refused.
+- **The official Reddit API is not planned.** We expect access to be refused.
 
 | Route | Finding | Use |
 |---|---|---|
@@ -134,7 +134,7 @@ Of 225 accounts with enough data, 6 were flagged. The detector looks for automat
 
 ### Variety separates automated bots, but not influence accounts
 
-The owner expects real people to be active in varied places. We tested this on each account's newest 20 comments or posts (`python scripts/variety.py`).
+We expect real people to be active in varied places. We tested this on each account's newest 20 comments or posts (`python scripts/variety.py`).
 
 | Group | Accounts | Median subreddits | Only 1 subreddit | Median share in top subreddit | Median days covered |
 |---|---|---|---|---|---|
@@ -185,9 +185,9 @@ One question at a time. Each answer is recorded here with its reason.
 
 | No. | Question | Answer |
 |---|---|---|
-| 1 | Are people paid to type by hand under fake identities, to shift opinion, bots? | **Yes, BOT.** They are not independent. They do not express their own will or opinion as individuals (owner, 2026-12-23) |
-| 2 | One person, one account, paid to promote a product by hand. Bot or human? | **HUMAN.** One account pushing one thing is still one person. It becomes BOT when many accounts express the same will to change a narrative. Automated accounts are always BOT, alone or in a swarm (owner, 2026-12-23) |
-| 3 | Real fans organise on Discord and all post the same message in a thread. Each one believes it. Bots or human? | **HUMAN.** Real fans also behave differently elsewhere: other subreddits, other topics, varied wording. Judge long history, not one comment. Both limits accepted (owner, 2026-12-23) |
-| 4 | Someone with weak English writes their own opinion, and a language model rewrites it. They post it by hand. Bot or human? | **HUMAN.** From the text alone it would look like a bot, and bot-like writing should add to the score. Other factors, such as history, name, time and subreddit, should outweigh it (owner, 2026-12-23) |
-| 5 | A real person uses an account for five years, then sells it, and software now posts from it. How do we label it? | **BOT now, because its current behaviour is a bot's.** The five earlier years stay human and are counted as human for the dead internet question. How to detect the change is left for the design stage (owner, 2026-12-23) |
-| 6 | One person runs several accounts by hand. When are they BOT? | **When the accounts interact and support each other with one motive.** Separate accounts that never interact are HUMAN, and linking them would be nearly impossible anyway. Accounts are checked one by one and also together. Either can show a bot (owner, 2026-12-23) |
+| 1 | Are people paid to type by hand under fake identities, to shift opinion, bots? | **Yes, BOT.** They are not independent. They do not express their own will or opinion as individuals (2026-12-23) |
+| 2 | One person, one account, paid to promote a product by hand. Bot or human? | **HUMAN.** One account pushing one thing is still one person. It becomes BOT when many accounts express the same will to change a narrative. Automated accounts are always BOT, alone or in a swarm (2026-12-23) |
+| 3 | Real fans organise on Discord and all post the same message in a thread. Each one believes it. Bots or human? | **HUMAN.** Real fans also behave differently elsewhere: other subreddits, other topics, varied wording. Judge long history, not one comment. Both limits accepted (2026-12-23) |
+| 4 | Someone with weak English writes their own opinion, and a language model rewrites it. They post it by hand. Bot or human? | **HUMAN.** From the text alone it would look like a bot, and bot-like writing should add to the score. Other factors, such as history, name, time and subreddit, should outweigh it (2026-12-23) |
+| 5 | A real person uses an account for five years, then sells it, and software now posts from it. How do we label it? | **BOT now, because its current behaviour is a bot's.** The five earlier years stay human and are counted as human for the dead internet question. How to detect the change is left for the design stage (2026-12-23) |
+| 6 | One person runs several accounts by hand. When are they BOT? | **When the accounts interact and support each other with one motive.** Separate accounts that never interact are HUMAN, and linking them would be nearly impossible anyway. Accounts are checked one by one and also together. Either can show a bot (2026-12-23) |

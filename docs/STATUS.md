@@ -36,7 +36,7 @@ Only the same accounts are compared in the first three rows.
 | 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: under half. The test on an unseen month is missing |
 | 2. How much of Reddit is human with human | Definition and plan exist (docs/10), no measurement yet. It needs a known error rate, and a way to correct for it |
 
-## Standing wishes of the owner
+## Standing wishes
 
 - New signals and new weights from data and analysis, continuously.
 - New behaviours for our own bots, then analyse their data. Plan: docs/15, section 12.
@@ -55,7 +55,7 @@ Only the same accounts are compared in the first three rows.
 | Learned model | In the code, decides alone. Trained on half A of October 2025 and the bot lab. Limits: 3% of random accounts for BOT, 5% for SUSPECT (question 31, docs/17) |
 | Where an account writes | Only support, never BOT alone (question 30). Tested, goes in after the December test (docs/17) |
 | Build order | Automated single accounts first, groups working together later |
-| Data | Use every useful source and year. The owner will free up storage |
+| Data | Use every useful source and year. We will free up storage |
 | Live collection | Paused |
 | Same comment every time, for 7 or more days | BOT, hard rule, in the code. Erased comments do not count |
 | 48 hours without a 3-hour break, or 96 hours without a 5-hour break | BOT, hard rule, in the code |
@@ -73,7 +73,7 @@ Only the same accounts are compared in the first three rows.
 
 **State on 2026-12-26, evening:** work goes on again, and the download is running (check it). Questions 1 to 31 are answered. October 2025 is complete and analysed (docs/12, section 9, "All of October 2025"). The learned model is in the detector (docs/17).
 
-**When the owner is back, in this order:**
+**When we start again, in this order:**
 
 1. **Start the download again, in the background:** `sh scripts/read_months.sh`. It skips October and reads December, then November, then September. About 4 hours a month, 38 GB of traffic, 0.5 GB kept. Laptop plugged in, lid open, 2 GB or more free (3.0 GB at the pause). Progress: `tail logs/read_months.log`. A month that is cut off starts again from its beginning.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 161 tests pass, benchmark 84 of 96 bots and 0 of 209 people.
@@ -82,13 +82,13 @@ Only the same accounts are compared in the first three rows.
 5. **When December is complete, and before any new model or rule:** test the detector **as it is now** on December. `stream_2025-12/habits.parquet` has the columns "model bot" and "model suspect", "label before" is the answer with the old limits, and `signals.parquet` has the final labels. Leave out accounts that are in `bot_lab/habits.parquet`. Then test the place support on December with the October list, and add it to the detector if it holds. Do not change `data/learned_model.json` or a rule while December is read, or the test is no longer fair: keep a new model in another file.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`. Then `scripts/platform_messages.py`, which changes a file the detector reads, so only after the December test. It has not been run on the whole of October either.
 7. **Then:** train again on all months. More own bots from other models, above all with very short comments (0 of 4 found). Groups of accounts working together, starting from the naming accounts of r/BossFights. The rule "never answers anyone" for other languages. People who write only emojis are flagged too often (12.9% of 70).
-8. **Later:** the owner's label check (docs/14), and the dead internet measurement.
+8. **Later:** the label check by hand (docs/14), and the dead internet measurement.
 
 **Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts in the changes. "users" and "00468" are harmless. Working files of 2026-12-26 are in `data/external/work_2026-12-26`.
 
-**Reminder, for later (owner):** a long run over much more data, either on bigger storage or with download, analyse, delete. Then fix the signals and the weights with it.
+**Reminder, for later:** a long run over much more data, either on bigger storage or with download, analyse, delete. Then fix the signals and the weights with it.
 
-**Setup, already on the owner's computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`, and all comments of 1 to 11 June in `data/external/june_11days`. Check that all is well with:
+**Setup, already on our computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`, and all comments of 1 to 11 June in `data/external/june_11days`. Check that all is well with:
 
 ```
 .venv/bin/python -m pytest -q
@@ -100,11 +100,11 @@ Only the same accounts are compared in the first three rows.
 
 1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are a signal only (section 7). Bursts and sleep are gradients in the code (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in the code (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
    - The same-comment rule is in the code and skips erased comments (question 19).
-   - **Label check (question 20):** the owner will do it later, before the weights are final (docs/14).
+   - **Label check (question 20):** done by hand later, before the weights are final (docs/14).
    - **Being tested:** behaviour in conversations (docs/12, section 9). "Never answers anyone" is in the code. Replies only add to other signals. As a group, conversations are the best signals on modern bots.
    - Every version of every rule is in docs/12, section 10.
 2. **Agree on weights**, later, using the `dev` half only.
-3. **Get newer data** in a few weeks, when the owner has more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
+3. **Get newer data** in a few weeks, when we have more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
 4. Rebuild the automated score, then test it on new accounts.
 
 ## Known open problems
@@ -122,7 +122,7 @@ Only the same accounts are compared in the first three rows.
 
 ## What is not in the repository
 
-These stay on the owner's computer, because they contain real people's names and comments:
+These stay on our computer, because they contain real people's names and comments:
 
 | File | How to get it back |
 |---|---|

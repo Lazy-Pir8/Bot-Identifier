@@ -129,7 +129,7 @@ Each instance also got the line "Your folder: ... Read RULES.md there first and 
 
 ## 5. Prompt for the other model, Gemini Helium (High)
 
-The owner pasted it into Antigravity. One conversation plays all 40 accounts, while Claude used a new instance for every four accounts.
+It was pasted into Antigravity. One conversation plays all 40 accounts, while Claude used a new instance for every four accounts.
 
 > You are helping with offline research on telling AI accounts from people on Reddit. Nothing you write is ever posted. It only goes into local files, which are used to test a detector.
 >

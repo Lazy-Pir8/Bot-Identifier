@@ -105,7 +105,7 @@ These accounts wrote 15 or more comments in two days, so they are not typical.
 
 **It is not only "old against new".** The model finds nearly no simulated bots of BotSim-24 and few old bots. It knows the kinds it has seen. The old rules are still needed.
 
-## 5. The owner's questions, tested
+## 5. Our questions, tested
 
 ### Does more data help?
 
@@ -200,7 +200,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 
 ## Added later: where an account writes, only as support
 
-**Decision (owner, 2026-12-26, question 30):** the place may support other signs, but never make an account a BOT by itself, because that would flag many people. An example: 301 banned accounts were active in r/BossFights in October, but also 10 random ones. The random group is about 1 in 100 of all accounts, so very roughly 1,000 ordinary accounts write there too.
+**Decision (2026-12-26, question 30):** the place may support other signs, but never make an account a BOT by itself, because that would flag many people. An example: 301 banned accounts were active in r/BossFights in October, but also 10 random ones. The random group is about 1 in 100 of all accounts, so very roughly 1,000 ordinary accounts write there too.
 
 **Method** (`python scripts/place_support.py`, output in [results/2025-10/place_support.txt](results/2025-10/place_support.txt)). A "bot place" is a subreddit where, in half A, 5 or more banned accounts write mostly, and at least 5 times more banned than random accounts than usual. There are 69. An account there becomes BOT if the learned model is also over a looser limit. Tested on half B: 5,339 banned, 12,486 random. "Now" is the model or the text rules, not the whole detector.
 
@@ -223,7 +223,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 
 ## Added later: how loose should the limits be?
 
-**Question 31.** The owner leaned towards "looser", then asked to test every case, to keep two limits, one for BOT and one for SUSPECT, and to let the tests decide.
+**Question 31.** We leaned towards "looser", then decided to test every case, to keep two limits, one for BOT and one for SUSPECT, and to let the tests decide.
 
 **The rule for deciding,** written down before this test was run. A looser step counts for BOT if it finds at least 5 more banned accounts in 100 for each further random account in 100, and for SUSPECT at least 2. The two numbers are our judgement: "a few wrong ones are fine for many more bots". The limits come from half A, with trees that had not seen the account. We had already seen some results of half B (question 30), so it is a check, not an untouched test.
 

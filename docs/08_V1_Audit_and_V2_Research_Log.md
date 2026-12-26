@@ -196,7 +196,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 3: 2026-12-23, definition, dead internet aim and first measurements
 
-- **Aim:** record the owner's definition of a bot, add the dead internet question, and check the suggested data routes.
+- **Aim:** record our definition of a bot, add the dead internet question, and check the suggested data routes.
 - **Done:** checked Rosint and Google search. Added Reddit's 2018 influence accounts. Measured known bots in the 2014 window. Reviewed 60 random accounts flagged by the simple rule.
 - **Result:** see [docs/10](10_Definition_and_Dead_Internet_Plan.md). Known bots wrote at least 0.85% of comments in June 2014. The simple rule is right only about 7% of the time on the whole population. The detector flags 6 of 225 influence accounts.
 - **Limits:** the 0.85% is a minimum. The 60 accounts were judged by one reviewer from 3 comments each. The 2014 population figures came from one-off queries, scripted in Entry 4.
@@ -205,7 +205,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 ### Entry 4: 2026-12-23, first definition answer and paper-ready records
 
 - **Aim:** settle question 1 and keep records good enough for a research paper.
-- **Decision (owner):** people directed to type by hand under fake identities are BOT, because they do not express their own will as individuals.
+- **Decision:** people directed to type by hand under fake identities are BOT, because they do not express their own will as individuals.
 - **Done:** created [docs/11](11_Research_Evidence.md) with datasets, experiments, earlier studies and news. Added `scripts/population_2014.py` and the 60 review labels.
 - **Result:** the script reproduces the Entry 3 figures. Under the new definition, the detector finds only 6 of 225 influence accounts.
 - **Fault found and corrected:** the 12.2 million comments leave out 1,772,302 with a deleted author. Entry 3 did not say so.
@@ -213,14 +213,14 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 5: 2026-12-23, answer to question 2
 
-- **Decision (owner):** automation is always BOT. A person typing by hand is HUMAN, unless many accounts express one shared will to change a narrative.
-- **Decision (owner):** each BOT also gets a reason, *automated* or *directed*, for comparison with other studies.
+- **Decision:** automation is always BOT. A person typing by hand is HUMAN, unless many accounts express one shared will to change a narrative.
+- **Decision:** each BOT also gets a reason, *automated* or *directed*, for comparison with other studies.
 - **Done:** updated [docs/10](10_Definition_and_Dead_Internet_Plan.md) and added `bot_type` to the benchmark's 96 bots. No label or score changed.
 - **Effect on the design:** *automated* can be judged from one account. *Directed* cannot, so it needs a method that compares accounts with each other. The current detector has only a weak version of this (finding B9).
 
 ### Entry 6: 2026-12-23, answer to question 3 and a test of variety
 
-- **Decision (owner):** organised real fans are HUMAN. Shared opinion is never enough, and signs of coordination must repeat over time. The label is for the account, based on long history.
+- **Decision:** organised real fans are HUMAN. Shared opinion is never enough, and signs of coordination must repeat over time. The label is for the account, based on long history.
 - **Done:** compared subreddit variety of bots, humans and influence accounts (`scripts/variety.py`).
 - **Result:** automated bots are far less varied than humans (median 1 subreddit against 6). Influence accounts are as varied as humans (median 6). See [docs/10](10_Definition_and_Dead_Internet_Plan.md), section 4.
 - **Effect on the design:** variety can lower the automated score, but must never lower the directed score.
@@ -228,7 +228,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 7: 2026-12-23, answer to question 4 and a writing test
 
-- **Decision (owner):** a person whose own opinion is only rewritten by a language model is HUMAN. Bot-like writing adds to the score, but other factors should outweigh it.
+- **Decision:** a person whose own opinion is only rewritten by a language model is HUMAN. Bot-like writing adds to the score, but other factors should outweigh it.
 - **Done:** forced AI-like writing signals on 209 real people (`scripts/ai_writing_stress.py`).
 - **Result:** people called BOT rose from 2 to 9. 190 stayed HUMAN in the worst case. See [docs/10](10_Definition_and_Dead_Internet_Plan.md), section 4.
 - **Effect on the design:** writing needs at least one independent sign before an account can be BOT.
@@ -236,13 +236,13 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 8: 2026-12-23, answer to question 5
 
-- **Decision (owner):** the label describes the account's current state. An account that turned automated is BOT now, and its earlier human activity stays human.
+- **Decision:** the label describes the account's current state. An account that turned automated is BOT now, and its earlier human activity stays human.
 - **Effect on the design:** the detector must score recent behaviour separately from old history and find when it changed. The dead internet measure needs a label per period, not one per account.
-- **Left for later:** how to detect the change. The owner wants to finish the definition first.
+- **Left for later:** how to detect the change. We want to finish the definition first.
 
 ### Entry 9: 2026-12-23, definition completed and signal strength measured
 
-- **Decision (owner):** several accounts run by one person are BOT when they interact to support each other, and HUMAN when they never interact.
+- **Decision:** several accounts run by one person are BOT when they interact to support each other, and HUMAN when they never interact.
 - **Milestone:** the definition of a bot is complete for now ([docs/10](10_Definition_and_Dead_Internet_Plan.md), section 2).
 - **Done:** measured each signal alone on the `dev` half (`scripts/signal_strength.py`).
 - **Result:** repeated templates and missing rest gaps separate bots well. Short generic comments point the wrong way, and several signals never fire. See [docs/12](12_Signals_and_Weights.md).
@@ -250,18 +250,18 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 10: 2026-12-23, answer to question 7
 
-- **Decision (owner):** defensive approach for now. Avoiding false accusations of people comes before finding every bot. To be reviewed after signals and weights are decided.
-- **Status:** the owner asked to pause before starting on signals and weights.
+- **Decision:** defensive approach for now. Avoiding false accusations of people comes before finding every bot. To be reviewed after signals and weights are decided.
+- **Status:** we paused before starting on signals and weights.
 
 ### Entry 11: 2026-12-23, end of day
 
-- **Decision (owner):** build for automated single accounts first. Use every useful data source and year.
+- **Decision:** build for automated single accounts first. Use every useful data source and year.
 - **Correction:** comments after August 2022 do exist. Arctic Shift publishes monthly downloads up to November 2026. Only the Hugging Face copy stops in 2022.
 - **Status:** the planning questions are answered. Signals and weights start next time. [STATUS.md](STATUS.md) says where to begin.
 
 ### Entry 12: 2026-12-24, answer to question 10 and a test of identical comments
 
-- **Decision (owner):** an account posting the identical comment everywhere for a long time is BOT, as a hard rule.
+- **Decision:** an account posting the identical comment everywhere for a long time is BOT, as a hard rule.
 - **Done:** tested the rule on every account in the June 2014 window (`scripts/identical_comments.py`).
 - **Result:** with 20+ comments, 90% identical, on 7+ days, it catches 23 accounts: 17 bots, 5 people who had erased their comments, 1 unclear. See [docs/12](12_Signals_and_Weights.md), section 3.
 - **Effect on the design:** the time limit is needed, and erased comments must not count as repetition.
@@ -269,22 +269,22 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 13: 2026-12-24, answer to question 11, erased comments, sleep and hidden bots
 
-- **Decision (owner):** erased comments are ignored. If many are erased, the conversation around them is used to judge the account. Why and when people erase becomes a topic to study.
-- **Decision (owner):** larger data comes in a few weeks, when more storage is available. The tests are then repeated. Until then work continues on June 2014.
+- **Decision:** erased comments are ignored. If many are erased, the conversation around them is used to judge the account. Why and when people erase becomes a topic to study.
+- **Decision:** larger data comes in a few weeks, when more storage is available. The tests are then repeated. Until then work continues on June 2014.
 - **Done:** tested judging accounts from replies alone, read what is known about erasing, measured the longest time without sleep, and checked four suspicious accounts.
 - **Result:** replies separate open bots from people, but not hidden ones. No benchmark human in the dev half went 24 hours without a 5-hour pause, while 33 of 49 bots did. Four hidden bots found, all only SUSPECT at 0.41. See [docs/12](12_Signals_and_Weights.md), sections 4 to 6.
 - **Limits:** one reviewer, limits chosen on the same data. No scoring code changed.
 
 ### Entry 14: 2026-12-24, answer to question 12 and a test of 48 hours
 
-- **Decision (owner):** 72 hours without a 5-hour pause is BOT, as a hard rule. 24 hours is not.
+- **Decision:** 72 hours without a 5-hour pause is BOT, as a hard rule. 24 hours is not.
 - **Done:** reviewed all 102 accounts that reach 48 hours, compared shorter pauses, and measured the hard rules together (`scripts/hard_rules.py`).
 - **Result:** 48 hours with a 5-hour pause flags 15 accounts that look like people. 48 hours with a 3-hour pause flags none. Together the hard rules find 45 of 96 benchmark bots and flag 0 of 209 humans, so they are not enough alone.
 - **Limits:** one reviewer, limits chosen on the same data. No scoring code changed.
 
 ### Entry 15: 2026-12-24, answer to question 13, best fit for the sleep rule
 
-- **Decision (owner):** 48 hours without a 3-hour break is BOT if it flags no people, and the best combination should be searched for and used.
+- **Decision:** 48 hours without a 3-hour break is BOT if it flags no people, and the best combination should be searched for and used.
 - **Done:** tried 11 break lengths on 138,553 accounts, labelled 154 more accounts with names and hours hidden, and tested the limits on unused halves (`scripts/fit_sleep_rule.py`).
 - **Result:** 48 hours / 3-hour break, or 96 hours / 5-hour break. Finds 68 of 141 known bots and no likely person. The 72-hour rule from Entry 14 is replaced, because it flagged two likely people.
 - **Code:** first scoring change of V2. The rule was added to the detector, with 6 new tests (83 pass).
@@ -293,7 +293,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 16: 2026-12-24, answer to question 14, no comment limit, and how labels are made
 
-- **Decision (owner):** templates are a signal, not a hard rule. Moderators are HUMAN, recognised by their comments elsewhere. Read every comment available.
+- **Decision:** templates are a signal, not a hard rule. Moderators are HUMAN, recognised by their comments elsewhere. Read every comment available.
 - **Done:** removed the 100-comment limit with page-by-page reading, rebuilt the local archive with full histories (116,443 comments, was 18,009), tested the moderator idea, and wrote down how accounts are labelled ([docs/12](12_Signals_and_Weights.md), sections 5, 7 and 8).
 - **Result:** benchmark 87 of 96 bots, or 70 of 94 with names hidden (58 before). People wrongly called BOT unchanged: 2 and 0 of 209. Of 80 removal-pasting accounts not known to be bots, 77 also write ordinary comments.
 - **Problem avoided:** the old round-the-clock signal fires on most busy people when given a full history, so older signals still see the newest 100.
@@ -302,7 +302,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 17: 2026-12-24, burst gradient and a new sleep signal
 
-- **Decision (owner):** measure bursts as comments per time over the whole history, with a gradient. Old signals may be changed along the way. The model's labels are accepted for now.
+- **Decision:** measure bursts as comments per time over the whole history, with a gradient. Old signals may be changed along the way. The model's labels are accepted for now.
 - **Done:** measured posting speed for 138,553 accounts in eight windows, labelled 78 fast accounts with names hidden, added the burst gradient, and replaced the old round-the-clock signal with a sleep gradient.
 - **Result:** most of the fastest accounts are people (70 of 78), so a burst no longer decides alone. With names hidden, the same bots are found and no benchmark person is even SUSPECT (6 before).
 - **Cost:** with names visible, bots found fell from 87 to 75 of 96, and people wrongly called BOT from 2 to 0. The name alone had been deciding. See [docs/12](12_Signals_and_Weights.md), section 5.
@@ -311,7 +311,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 18: 2026-12-24, names, a softer burst, and labels made by others
 
-- **Decisions (owner):** a name is never enough and counts little. 1,000 comments in a week is not a big deal. Use known lists of bots and people instead of only our own labels.
+- **Decisions:** a name is never enough and counts little. 1,000 comments in a week is not a big deal. Use known lists of bots and people instead of only our own labels.
 - **Done:** all of June 2014 was read (84 files, 3.8 GB) for listed bots and approved experts. A public dataset from 2020 with comments of 366 bots and 114 people was added.
 - **Result:** 0 of 120 experts and 0 of 109 Palmer people were called BOT or SUSPECT. Of bots not in our benchmark, 57% (June) and 60% (Palmer) are found with names visible, 39% and 49% with names hidden.
 - **Lesson:** our benchmark (77%) was too kind. The public lists also hold a few ordinary people.
@@ -321,7 +321,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 19: 2026-12-24, resemblance in the code, modern datasets, references
 
-- **Decisions (owner):** resemblance is a strong signal but needs a second sign. Use every dataset we can find. Reference all sources, and prepare the label check.
+- **Decisions:** resemblance is a strong signal but needs a second sign. Use every dataset we can find. Reference all sources, and prepare the label check.
 - **New data:** BotBouncer 2026 (September 2025 to August 2026) and BotSim-24, the first accounts from after ChatGPT. See [docs/13](13_Datasets_and_References.md).
 - **Code:** resemblance replaces the old template check. The sleep rule went from 48 and 96 hours to 66 and 192, because the full month showed one likely person above the old limits.
 - **Result:** more simple bots found (80 of 96 in the benchmark, from 74), and 0 of 209 people wrong.
@@ -333,7 +333,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 20: 2026-12-24, first modern bots found
 
-- **Decision (owner):** a few people wrongly flagged are acceptable if many more bots are caught.
+- **Decision:** a few people wrongly flagged are acceptable if many more bots are caught.
 - **Sleep rule back to 48 and 96 hours.** Raising it in entry 19 skipped 19 bots to spare one person.
 - **Even comment length added** as a medium signal that can decide alone.
 - **Result:** 123 of 429 accounts banned in 2025 and 2026 are found (0 of 202 before, for those with 20+ comments), with 0 of 458 verified people wrong. Benchmark: 84 of 96 bots and 0 of 209 people wrong.
@@ -343,7 +343,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 21: 2026-12-24, writing habits, and a history of every rule
 
-- **Decisions (owner):** test writing style now, as a weak signal, starting from the idea that bots nearly always agree. Keep behaviour in conversations for later. Record every change of a rule, also when an old version comes back.
+- **Decisions:** test writing style now, as a weak signal, starting from the idea that bots nearly always agree. Keep behaviour in conversations for later. Record every change of a rule, also when an old version comes back.
 - **Result:** bots do agree more and disagree less. Rarely saying "I" is even stronger. Together they support comments of fairly even length.
 - **Modern bots found: 413 of 992, from 123.** People wrong: 29 of 1,355, from 18.
 - **Cost:** 0.8 in 1,000 random accounts. The 11 newly flagged people in the modern sets were read and are real mistakes.
@@ -354,7 +354,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 22: 2026-12-24 to 25, the same comment everywhere
 
-- **Decision (owner):** BOT only when the repeated text is an actual comment, not what is left after erasing.
+- **Decision:** BOT only when the repeated text is an actual comment, not what is left after erasing.
 - **Done:** the rule is in the code. Erase texts are left out of every text signal. The collectors keep Reddit's "edited" mark.
 - **Result:** all 17 known bots are still caught, and people who erased fell from 5 to 1. The last one wrote "I like turtles." everywhere.
 - **Other sets:** the benchmark is unchanged. One more Palmer bot is found with names hidden, and one more BotSim person is called BOT, which makes 30 of 1,355 people in the modern sets.
@@ -362,12 +362,12 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 23: 2026-12-25, end of the day
 
-- **Decision (owner):** the label check is done later, by the owner, and the weights after that.
+- **Decision:** the label check is done later, by hand, and the weights after that.
 - **Setup made permanent:** the Python environment and the June 2014 data were in a temporary folder that a restart deletes. They are now in the project folder, outside git. The tests and the results on our own labels are the same there.
 
 ### Entry 24: 2026-12-26, human words
 
-- **Decision (owner):** swearing and numbers only protect people. Look at all words and symbols.
+- **Decision:** swearing and numbers only protect people. Look at all words and symbols.
 - **Result:** 230 signs point to people and 5 to bots. A score of seven word groups separates people from bots well, also in Palmer's set, which was not used to choose the words (0.92 and 0.90).
 - **In the detector:** it protects people in the agreeing rule only. The limits of that rule could then be made looser.
 - **Modern bots found: 521 of 992, from 413.** People wrong: 29 of 1,355, from 30. Random accounts wrongly called BOT by the rule: 0.30 in 1,000, from 0.84.
@@ -380,19 +380,19 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 25: 2026-12-26, conversations, and a way to read whole months
 
-- **Decision (owner):** measure behaviour in conversations now. Download, analyse, delete, and take the next piece.
+- **Decision:** measure behaviour in conversations now. Download, analyse, delete, and take the next piece.
 - **New source:** a copy of the monthly Arctic Shift files up to December 2025, on Hugging Face (docs/13). 37 to 38 GB a month, sorted by time.
 - **New program:** `scripts/stream_month.py` reads a month without storing it. It keeps the comments of labelled accounts and of a random 1 in 300, what they answered, and who answered them.
 - **First result, 2014:** people answer about a third of the replies they get, simple bots none (docs/12, section 9).
 - **Problem met:** the first run would have needed about 1.7 GB for temporary files, with 2.2 GB free. It was stopped, the files made smaller, and a guard added that stops the program when 0.8 GB is left.
 - **The live Arctic Shift search is still down.**
-- **Night runs (owner):** downloads run at night, and signals are discussed during the day. The first run was stopped after 8 hours of Reddit, with too few labelled accounts to say anything.
+- **Night runs:** downloads run at night, and signals are discussed during the day. The first run was stopped after 8 hours of Reddit, with too few labelled accounts to say anything.
 - **`scripts/night.sh`** reads one month after another. `scripts/month_signals.py` then computes the verdict, all measurements and the conversation habits of each account, and deletes the comments of most random accounts. Both were tested on January 2006. The random sample is now 1 in 100.
 - **A first look at random accounts of 1 October 2025:** 8 of 148 with 10 or more comments were called BOT or SUSPECT. Read by Claude Opus 5.6: one is an open scoreboard bot, one announces games, two repeat the same advertisement, and four look like people who write short similar comments. The sample is too small for a rate.
 
 ### Entry 26: 2026-12-26, never answers anyone
 
-- **Decision (owner):** no separate night runs. The download goes on while we work. A long run on much more data comes later. `night.sh` was renamed `read_months.sh`.
+- **Decision:** no separate night runs. The download goes on while we work. A long run on much more data comes later. `night.sh` was renamed `read_months.sh`.
 - **New signal:** accounts that only start threads and never answer a person. With fairly even length and few human words it gives BOT.
 - **Modern bots found: 605 of 992, from 521.** Real banned accounts: 168 of 429, from 149, with no person of that set called BOT. People wrong in both sets: 38 of 1,355, from 29, all in BotSim-24.
 - **First look at October 2025:** modern banned bots answer people nearly as often as people do. The strong signs of 2014 may not carry over, so they were not added.
@@ -402,7 +402,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 27: 2026-12-26, replies, game messages, and 163,992 banned accounts
 
-- **Decisions (owner):** replies never decide alone. Game and app messages are treated like erased comments, with a dataset and a dynamic check.
+- **Decisions:** replies never decide alone. Game and app messages are treated like erased comments, with a dataset and a dynamic check.
 - **Replies:** 103 of 117 old bots found, from 97, with no more people flagged.
 - **Game messages:** 11 texts in use, from about five games. Too few yet. The rest of October and December will add more.
 - **New labels:** 180,842 accounts reported to BotBouncer from October to December 2025, 163,992 banned.
@@ -416,26 +416,26 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 28: 2026-12-26, all banned accounts are bots
 
-- **Decision (owner):** every account banned by BotBouncer is a BOT in our data (question 25). Reasons and limits are in docs/12, section 9.
+- **Decision:** every account banned by BotBouncer is a BOT in our data (question 25). Reasons and limits are in docs/12, section 9.
 - **No code changed.** The scripts already use exactly the outcome "banned" as the bot group. The results of entry 27 stay valid.
 
 ### Entry 29: 2026-12-26, can we recognise a human for sure?
 
-- **Decision (owner):** humans for the comparison are picked by our own signals, not by "nobody reported them" (question 26).
+- **Decision:** humans for the comparison are picked by our own signals, not by "nobody reported them" (question 26).
 - **Test:** the detector calls 85.4% of banned accounts HUMAN, so that label is no proof today. Of the 25% of random accounts that look most human, the same limit lets in 5.9% of banned accounts.
 - **Next:** pick humans with some groups of signals and test the others, to avoid a circle. Then repeat on the whole of October.
-- **Mistake corrected:** the model told the owner that the 458 people of BotBouncer 2026 were checked by BotBouncer, and that BotBouncer may ban for reasons outside our definition. The first is wrong: they are verified authors. The second was too strong: its stated scope is close to ours.
+- **Mistake corrected:** Claude first said that the 458 people of BotBouncer 2026 were checked by BotBouncer, and that BotBouncer may ban for reasons outside our definition. The first is wrong: they are verified authors. The second was too strong: its stated scope is close to ours.
 
 ### Entry 30: 2026-12-26, "not sure" as an answer, and variety as a human sign
 
-- **Decision (owner):** three answers, BOT, HUMAN and not sure (question 27).
+- **Decision:** three answers, BOT, HUMAN and not sure (question 27).
 - **Tested:** different messages in different subreddits. 53.4% of banned accounts pass, so it is no proof of a human.
 - **Better:** comments that do not resemble each other, together with answering people: 4.3% of banned, 15.9% of random accounts.
 - **The first look was repeated** with the days until 7 October: BOT for 10.4% of 2,626 banned accounts and 1.6% of 3,981 random ones (8.9% and 1.8% before).
 
 ### Entry 31: 2026-12-26, the detector gives three answers
 
-- **Decision (owner):** the middle rule (question 28), built in and checked for loopholes.
+- **Decision:** the middle rule (question 28), built in and checked for loopholes.
 - **Before:** HUMAN meant "no sign of a bot", and 85% of banned accounts got it. **Now:** 3.7% do. 13.7% of random accounts and 151 of 531 people of 2014 are called HUMAN, and none of 117 old bots.
 - **Four loopholes closed,** listed in docs/12, section 9.
 - **BOT side:** 11.4% of 2,727 banned accounts, 1.5% of 4,000 random ones.
@@ -445,7 +445,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 32: 2026-12-26, our own bots, and what banned accounts look like
 
-- **Idea (owner):** let a language model play Reddit bots locally and study them. It runs next to the normal work. The model declined to post on Reddit.
+- **Idea:** let a language model play Reddit bots locally and study them. It runs next to the normal work. The model declined to post on Reddit.
 - **First try:** three levels, 360 comments. The detector calls 8, 4 and 0 of 8 accounts BOT. Too even comment length betrays all levels, resemblance none.
 - **Surprise:** real banned accounts are different. Half of their comments have 36 characters or less, against 78 for random accounts.
 - **Mistake corrected:** the model first said that the bots knew nothing of the project. They had short project notes in their context.
@@ -453,7 +453,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 33: 2026-12-26, bot lab: two language models play 104 Reddit accounts
 
-- **Idea (owner):** all kinds of bots, motives and levels, long histories, two different models, starting with short comments. Nothing was posted. Full report: docs/15, prompts: docs/16.
+- **Idea:** all kinds of bots, motives and levels, long histories, two different models, starting with short comments. Nothing was posted. Full report: docs/15, prompts: docs/16.
 - **Data:** 64 accounts by Claude Opus 5.6 (5,393 comments), 40 by Gemini Helium (High) (3,072 comments), on the places of 40 real accounts.
 - **Detector:** 38 of 40 Gemini bots BOT, 8 of 8 plain Claude bots, 3 of 56 other Claude bots.
 - **All habits together** find 64 of 64 Claude bots never seen in training, at about 1% of random accounts. From one model to the other only 15 of 40 and 13 of 64. On banned accounts 3%. Not adopted.
@@ -465,7 +465,7 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 34: 2026-12-26, short comments, and the first learned weights
 
-- **Owner's request:** study banned accounts with short comments, say how own bots can help, and improve the system. Full report: docs/17.
+- **Aim:** study banned accounts with short comments, say how own bots can help, and improve the system. Full report: docs/17.
 - **Size:** 54% of 10,699 banned accounts write mostly under 40 characters, against 22% of 25,349 random ones.
 - **A bot factory:** 301 banned accounts invent names in r/BossFights, 89 of them with the same fault of missing first letters.
 - **New in the detector:** a model of 300 small trees over 46 habits, trained on half of the accounts and the bot lab.
@@ -483,8 +483,8 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Fault found and repaired:** a finished month kept too little to train the model again. `month_signals.py` now saves the habits first. Checked on 567 accounts: every score is the same as before the change.
 - **Fault found and repaired:** `human_rules.py` could not read a finished month.
 - **No change in the detector.** 160 tests pass, benchmark 84 of 96 and 0 of 209.
-- **Download stopped on the owner's request** after 5 pieces of December. That month starts again from its beginning.
-- **Question 30 is postponed** by the owner. Ask it again at the next start.
+- **Download paused** after 5 pieces of December. That month starts again from its beginning.
+- **Question 30 is postponed.** Ask it again at the next start.
 
 ### Entry 36: 2026-12-26, conversations in the learned model: no real gain
 
@@ -496,14 +496,14 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 
 ### Entry 37: 2026-12-26, the place as support
 
-- **Decision (owner):** where an account writes may support other signs, never decide alone (question 30).
+- **Decision:** where an account writes may support other signs, never decide alone (question 30).
 - **Tested:** 69 places from half A, together with a looser limit of the model: 37.5% of banned accounts instead of 34.5%, random 2.60% instead of 2.47%. Details in docs/17.
 - **No change in the detector** until the December test is done.
-- **New habit (owner):** after every result or discussion, say where it is saved in the report.
+- **New habit:** after every result or discussion, say where it is saved in the report.
 
 ### Entry 38: 2026-12-26, looser limits for the learned model
 
-- **Request (owner):** test every option, choose the best, keep one limit for BOT and one for SUSPECT (question 31).
+- **Request:** test every option, choose the best, keep one limit for BOT and one for SUSPECT (question 31).
 - **Chosen:** 3% of random accounts for BOT, 5% for SUSPECT (1% and 2% before). The trees are unchanged.
 - **Whole detector, half B of October:** banned 35.2% to 42.7%, random 2.4% to 3.3%.
 - **Price:** 8 more labelled people called BOT over three datasets. Benchmark, June 2014 and 2014 threads unchanged, with no person called BOT.
@@ -514,4 +514,8 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 ### Entry 39: 2026-12-26, where we stand, and round 2 of the bot lab
 
 - **Overview** of the progress on both goals added to docs/STATUS.md.
-- **Wish (owner):** keep looking for new signals and weights, and give our own bots new behaviours. Plan in docs/15, section 12. No bots made yet.
+- **Wish:** keep looking for new signals and weights, and give our own bots new behaviours. Plan in docs/15, section 12. No bots made yet.
+
+### Entry 40: 2026-12-26, "we"
+
+- **Wording:** this is a pair programming project, so our notes now say "we". Only wording was changed, no result or decision.

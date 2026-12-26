@@ -13,7 +13,7 @@ Started and first completed 2026-12-26. A side project next to the study of real
 
 ## 1. The idea
 
-**Owner, 2026-12-26:** a good language model is one of the hardest bots to catch. So let language models act as Reddit bots, with different behaviour, motives and levels, and long histories. Analyse what they write, test all signals on it, and look for new ones. Start with bots that write short comments. A second model, not from Anthropic, does the same task, so that we do not only learn the habits of one model.
+**Our idea, 2026-12-26:** a good language model is one of the hardest bots to catch. So let language models act as Reddit bots, with different behaviour, motives and levels, and long histories. Analyse what they write, test all signals on it, and look for new ones. Start with bots that write short comments. A second model, not from Anthropic, does the same task, so that we do not only learn the habits of one model.
 
 **Nothing is posted.** The bots read real posts and write their answers to local files. Posting would deceive people who did not agree to it, as in the Zurich study (docs/11, section 5).
 
@@ -46,7 +46,7 @@ A first small try is in docs/12, section 9 ("Our own bots"). It had two faults t
 **Models**
 
 - **Claude Opus 5.6:** a separate instance for each kind.
-- **"Gemini Helium (High)",** run by the owner in Antigravity. This is the name the model wrote in its own file. We cannot check it further.
+- **"Gemini Helium (High)",** run by us in Antigravity. This is the name the model wrote in its own file. We cannot check it further.
 
 **What was decided before seeing results**
 
@@ -98,7 +98,7 @@ The rule for even length ignored accounts with a mean under 60 characters. Bots 
 | Answered / skipped | 5,393 / 175 | 3,072 / 416 (12%) |
 | How it worked | A new instance for every four accounts | One long conversation in Antigravity for all 40 |
 
-**Gemini's own report,** passed on by the owner, checked by us against its files. All counts that we checked are right:
+**Gemini's own report,** checked against its files. All counts that we checked are right:
 
 | Accounts | Gemini's figures |
 |---|---|
@@ -324,7 +324,7 @@ Benchmark: 84 of 96 bots with names, 79 of 94 without, 0 of 209 people. The same
 
 ## 12. Plan for round 2: new behaviours
 
-**Owner, 2026-12-26:** our bots need new behaviours, and their data must be analysed. Nothing of this has been made yet.
+**Our aim, 2026-12-26:** our bots need new behaviours, and their data must be analysed. Nothing of this has been made yet.
 
 Round 1 was built before we knew how banned accounts behave. Round 2 copies what we saw in October (docs/17), and what the detector misses:
 
