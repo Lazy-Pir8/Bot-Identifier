@@ -89,6 +89,7 @@ Only the same accounts are compared in the first three rows.
 4. **The new detector is built** (docs/18, section 21): three months, limits of question 32, batches. Repeat the comparison of old and new on half B of the three months with all changes in it (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), and the outside sets.
 5. **Freeze the model, then test on September,** which nobody has looked at. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
+   **Months of 2026:** our Hugging Face copy ends with December 2025. Find a source we can read in pieces (the download links of Arctic Shift), soon, because access is closing (docs/19).
 7. **Open for discussion:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
 

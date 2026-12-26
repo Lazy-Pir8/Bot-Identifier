@@ -586,3 +586,4 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **News that concerns us:** Arctic Shift has received no new data since 2026-12-17. The files up to November 2026 are published.
 - **Checked before use:** "24% AI text on Reddit" from a search summary was wrong. That study measures accusations.
 - **The long story added** (docs/19, section 2): how bots came, how they became hard to recognise, how the public record was closed, with sources and how far each was checked. Many are search summaries and must be opened before the paper cites them.
+- **Thanks to the archives added** (docs/19, section 5), with the history of those who saved the web, from 1996 to 2025.

@@ -1,6 +1,6 @@
 # Open Archives, and Why This Project Needs Them
 
-Written 2026-12-27, from our discussion. The paper can use sections 1 to 5 for its introduction and its discussion. Each source says how far we checked it.
+Written 2026-12-27, from our discussion. The paper can use sections 1 to 6 for its introduction and its discussion. Each source says how far we checked it.
 
 ## 1. The point
 
@@ -112,9 +112,41 @@ What makes it hard:
 
 This is our second research question (docs/10, section 5).
 
-## 5. What we want this project to leave behind
+## 5. Thank you: the people who keep the record
 
-**Our view, as stated in our discussion:** the internet is freer and better when people talk with people. Its public record should not belong to a few companies. We have great respect for the projects that keep it: the Internet Archive, Arctic Shift, Pushshift, PullPush, the people who share datasets on Hugging Face, and BotBouncer's volunteers. Without them this study would not exist, and the paper should thank them by name.
+**This study stands on work that others did, mostly unpaid, for everybody.** We have huge respect for them. While much of section 2 is about loss, this is the other half of the story: each time something was about to disappear, somebody saved it.
+
+### Those we use directly
+
+| Project | What it gave us | Link |
+|---|---|---|
+| **Arctic Shift**, by Arthur Heitmann | Since 2023 it has carried on where Pushshift was cut off: monthly files of nearly all public Reddit comments. Every modern month in this study comes from it. When Reddit changed its comment numbers in 2026, the maintainer found another way within weeks | [GitHub](https://github.com/ArthurHeitmann/arctic_shift) |
+| **Pushshift**, by Jason Baumgartner and others | The first large open Reddit archive, collected since 2015 and going back to Reddit's beginning. Our data of 2014 goes back to this work | [Paper](https://arxiv.org/abs/2001.08435), [2015 collection at the Internet Archive](https://archive.org/details/2015_reddit_comments_corpus) |
+| **Hugging Face**, and the people who upload there | Free hosting of files we could never store ourselves. We read a month of 38 GB from there in pieces | [open-index/arctic](https://huggingface.co/datasets/open-index/arctic), [Binxk/pushshift-reddit](https://huggingface.co/datasets/Binxk/pushshift-reddit) |
+| **PullPush** | Open search in old Reddit data | [pullpush.io](https://pullpush.io/) |
+| **BotBouncer**, by fsvreddit, and the moderators who report to it | The largest open list of banned bots we know. Our detector learned from it | [GitHub](https://github.com/fsvreddit/bot-bouncer) |
+| The makers of the labelled sets | BotSim-24, Palmer 2020, BotBouncer 2026 and others | [docs/13](13_Datasets_and_References.md) |
+
+### Those who keep the whole web
+
+| When | What they did | Source | Checked |
+|---|---|---|---|
+| 1996 | Brewster Kahle founds the **Internet Archive**. In 2001 its Wayback Machine opens to everybody | [Wikipedia](https://en.wikipedia.org/wiki/Wayback_Machine) | Search summary |
+| 2004 onwards | Libraries and the Internet Archive save US government websites at each change of president (**End of Term Archive**) | [Internet Archive blog](https://blog.archive.org/2026/08/24/archiving-democracy-how-the-u-s-end-of-term-web-archive-preserves-government-history/), [eotarchive.org](https://eotarchive.org/) | Search summary |
+| 2007 | Gil Elbaz founds **Common Crawl**, a free copy of large parts of the web for anybody. It says over 10,000 papers cite it. Pew's count of lost pages in section 2 used it. AI companies use it too, which shows both sides of open data | [commoncrawl.org](https://commoncrawl.org/), [Wikipedia](https://en.wikipedia.org/wiki/Common_Crawl) | Search summary |
+| 2009 to 2010 | Yahoo closes GeoCities, home of millions of early personal pages. Volunteers of **Archive Team** around Jason Scott copy what they can and give it away a year later, about 1 TB | [Archive Team](https://wiki.archiveteam.org/index.php/GeoCities), [Techdirt](https://www.techdirt.com/articles/20101029/03055711647/archive-of-geocities-released-as-a-1tb-torrent.shtml) | Search summary |
+| 2015-07 | Jason Baumgartner finishes 14 months of collecting all public text of Reddit | [Archive Team wiki](https://wiki.archiveteam.org/index.php/Reddit) | Search summary |
+| 2023 | After Pushshift is cut off, **Arctic Shift** begins in August | [GitHub](https://github.com/ArthurHeitmann/arctic_shift) | Read |
+| 2025-02 | US government data disappears from websites. Volunteers form the **Data Rescue Project**. After a year it reports over 2,500 datasets saved by over 900 volunteers | [A Year in Data Rescue](https://www.datarescueproject.org/a-year-in-data-rescue/) | Search summary, its own count |
+| 2025-10 | The Wayback Machine reaches **one trillion saved pages**, a year after the attack on it, and two months after Reddit shut it out | [Internet Archive blog](https://blog.archive.org/2025/10/31/one-trillion-web-pages-archived-internet-archive-celebrates-a-civilization-scale-milestone/) | Search summary |
+
+**What this history teaches.** The record was rarely saved by the company that owned it. It was saved by a few people who began in time. Several of the archives above hang on one person or a handful, and in December 2026 the one we depend on stood still: Reddit had blocked something, the site broke, and its only maintainer was travelling. **So the best thanks is to help carry the load:** keep copies, share what may be shared, cite them, and donate where one can.
+
+**How we thank them:** by name in the paper, with a full reference for each source (docs/13), and by keeping our own results as open as theirs.
+
+## 6. What we want this project to leave behind
+
+**Our view, as stated in our discussion:** the internet is freer and better when people talk with people. Its public record should not belong to a few companies. We owe that record to the projects in section 5.
 
 **What we can give back**
 
@@ -129,7 +161,7 @@ This is our second research question (docs/10, section 5).
 
 **What follows for our own work**
 
-1. **The past is safe for now, the future is not.** Months up to November 2026 are published. After that nobody can promise anything. So we read the published months while they are there, and prefer those of 2026.
+1. **The past is safe for now, the future is not.** Months up to November 2026 are published. After that nobody can promise anything. So we read the published months while they are there, and prefer those of 2026. The copy on Hugging Face that we use ends with December 2025, so for 2026 we need the download links of Arctic Shift itself.
 2. **From October 2026 on the files miss about 5 to 10% of comments.** Comparisons with earlier months must allow for it.
 3. The table of account creation dates (`src/features/account_number.py`) should be extended while new accounts can still be seen in the data.
 4. A detector that needs live access may stop working in 2027. The study must not depend on it. The browser extension should be able to work with what is visible on the page.
