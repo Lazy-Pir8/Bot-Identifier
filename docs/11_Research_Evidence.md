@@ -195,6 +195,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | 2026-03-25 | Reddit announced human checks for suspected bots and an [App] label for approved ones. It said it removes about 100,000 accounts a day | [TechCrunch](https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements), [Engadget](https://www.engadget.com/social-media/reddit-will-prompt-some-accounts-to-verify-humanness-in-latest-bot-crackdown-161000181.html) | News summary |
 | 2026-12-22 to 23 | Arctic Shift live search outage. Its monthly downloads are separate. All our keyless sources failed | docs/09 | Tested by us |
 | 2027-01 to 03 | Public Reddit API access reported to end | [Arctic Shift issue](https://github.com/ArthurHeitmann/arctic_shift/issues/76) | Not confirmed with Reddit |
+| 2025-06 to 2026-12 | Hidden profiles, the Internet Archive limited, comment numbers out of order, Arctic Shift stopped on 2026-12-17 | [docs/19](19_Open_Archives_and_Why_They_Matter.md), section 2 | See there |
 
 The Zurich accounts would be real language-model bots on real Reddit, which is rare. We have not found a full list of them.
 
