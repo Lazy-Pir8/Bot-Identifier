@@ -1,6 +1,6 @@
 # Open Archives, and Why This Project Needs Them
 
-Written 2026-12-27, from our discussion. The paper can use sections 1 to 4 for its introduction and its discussion. Each source says how far we checked it.
+Written 2026-12-27, from our discussion. The paper can use sections 1 to 5 for its introduction and its discussion. Each source says how far we checked it.
 
 ## 1. The point
 
@@ -9,7 +9,66 @@ Written 2026-12-27, from our discussion. The paper can use sections 1 to 4 for i
 - One comment by a language model says little. What gives bots away is many comments together: times, lengths, places, the age of the account, other accounts made in the same hour. Our detector finds about 60 to 69% of banned accounts this way ([docs/18](18_Two_Months_New_Signals.md), section 21), and needs at least 10 comments to use its learned model. Batches need *everybody's* comments, not only those of one account.
 - So checking history is **not dead as a method. It is what works.** What is dying is the outsider's access to it. Without open archives only the platform itself could check how many of its users are people, and nobody could check the platform.
 
-## 2. What has happened to access
+## 2. The long story: three lines that meet
+
+Our motive in one paragraph: **bots became good at sounding like people. At the same time readers and detectors lost the ability to tell from the text. What is left is long public history, and exactly that is being closed or lost.** Each step below has its own good reason. Together they leave the public unable to check who it is talking to.
+
+"Abstract" means we read the authors' abstract. "Search summary" means we know the article only from a search result, and it should be opened before it is cited in the paper.
+
+### Line 1: the bots come
+
+| Date | What happened | Source | Checked |
+|---|---|---|---|
+| 2014 | Reddit bots are mostly open helpers. In our own data of June 2014 the known ones are easy to find by repeated text | docs/09, docs/10 | Ours |
+| 2018-04 | Reddit publishes 944 accounts tied to a Russian influence operation: people and programs posing as ordinary users | docs/11, section 5 | Dataset used |
+| 2020-10 | An account run with GPT-3 answers questions in r/AskReddit for about a week before it is noticed, some answers with hundreds of upvotes. **It was given away by its speed and length, not by its words** | [The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/), [The Next Web](https://thenextweb.com/news/someone-let-a-gpt-3-bot-loose-on-reddit-it-didnt-end-well) | Search summary |
+| 2021 | The "dead internet theory" gets its name in a forum post. The Atlantic makes it widely known, and calls it far-fetched with some truth in it | [Wikipedia](https://en.wikipedia.org/wiki/Dead_Internet_theory), survey: [Muzumdar et al. 2025](https://arxiv.org/abs/2502.00007) | Search summary |
+| 2022-11 | ChatGPT is released. Fluent text now costs almost nothing | General knowledge | |
+| 2024 | A security company counts 51% of web **traffic** as automated, the first time in ten years that it passes people. 53% in 2025. **Traffic is not posts:** search engines and scrapers are in it | [Thales/Imperva 2025](https://cpl.thalesgroup.com/about-us/newsroom/2025-imperva-bad-bot-report-ai-internet-traffic), [2026](https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/) | Search summary. The company sells bot protection |
+| 2024-11 to 2025-03 | Researchers secretly run AI accounts in r/changemyview, over 1,700 comments | docs/11, section 5 | News summary |
+| 2026-03 | Reddit announces human checks for suspicious accounts and says it removes about 100,000 a day | docs/11, section 5 | News summary |
+
+### Line 2: they become hard to recognise
+
+| Date | What was found | Source | Checked |
+|---|---|---|---|
+| 2023-03 | 4,600 people in six experiments could not tell AI-written self-descriptions from human ones. They trusted signs such as "I" and family topics, and a model can use those signs to seem "more human than human" | [Jakesch et al., PNAS](https://arxiv.org/abs/2206.07271) | Abstract |
+| 2023-07 | OpenAI withdraws its own detector of AI text for low accuracy. At its start it had found 26% of AI text and wrongly flagged 9% of human text | [TechCrunch](https://techcrunch.com/2023/07/25/openai-scuttles-ai-written-text-detector-over-low-rate-of-accuracy/) | Search summary |
+| 2023 to 2025 | Rewriting AI text a few times greatly lowers the hit rate of many kinds of detectors, and hardly harms the text | [Can AI-Generated Text be Reliably Detected?](https://arxiv.org/abs/2303.11156) | Abstract |
+| 2023 to 2025 | 15 Reddit moderators: no robust tools, their own signs are slow and inaccurate, "there has to be a lot that we're missing" | [Moderating AI-Generated Content on Reddit](https://arxiv.org/abs/2311.12702) | Abstract |
+| 2025-03 | In five-minute talks with a person and a machine at once, GPT-4.5 with a persona was taken for the human 73% of the time, more often than the real people | [Large Language Models Pass the Turing Test](https://arxiv.org/abs/2503.23674) | Abstract |
+| 2026-06 | In 25 million comments, accusing others of being AI grows fast, but the signs that really separate AI text do not predict who is accused. **So people are also hurt by wrong suspicion** | ["That's AI Slop, You Bot!"](https://arxiv.org/abs/2606.12073) | Abstract |
+| 2026-12 | Our own data: a strong language model that reads the same accounts blind is about as good as our detector, not better. The best single signs are habits over many comments | docs/18, docs/12 | Ours, the comparison is not complete yet |
+
+**What this means for method:** look at behaviour over time and across accounts, not at single texts. The bot of 2020 was already caught that way.
+
+### Line 3: the public record is closed or lost
+
+| Date | What happened | Source | Checked |
+|---|---|---|---|
+| 2013 to 2023 | 38% of a sample of web pages from 2013 were gone ten years later. Of all sampled pages of these years, a quarter | [Pew Research Center 2024](https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/) | Search summary |
+| 2023-02 | Twitter ends free API access. In a survey of 167 researchers: 30 projects cancelled, 47 stalled, 27 moved to another platform, **most often to Reddit** | [Columbia Journalism Review](https://cjr.org/tow_center/qa-what-happened-to-academic-research-on-twitter.php) | Search summary |
+| 2023-05 | Reddit cuts off Pushshift | docs/11, section 5 | Secondary source |
+| 2024 onwards | Reddit licenses its users' posts to Google and OpenAI for AI. The same content becomes a paid good | [Built In](https://builtin.com/articles/reddit-perplexity-data-scraping-lawsuit) | Search summary |
+| 2024-08 | Meta closes CrowdTangle, against the wish of researchers. Its replacement is open only to approved institutions | [NPR](https://www.npr.org/2024/08/14/nx-s1-5074143/meta-shutters-tool-used-to-fight-disinformation-despite-outcry) | Search summary |
+| 2024-10 | The Internet Archive is attacked, data of 31 million user accounts is stolen | [NPR](https://www.npr.org/2024/10/20/nx-s1-5159000/internet-archive-hack-leak-wayback-machine) | Search summary |
+| 2025 | Reddit sues Anthropic (June), then Perplexity and three data companies (October), over taking its data | [PBS](https://www.pbs.org/newshour/nation/reddit-sues-ai-company-over-alleged-industrial-scale-scraping-of-its-users-comments) | Search summary |
+| 2025-08 | Reddit limits the Wayback Machine to its homepage | Section 3 | |
+| 2026 | News publishers do the same, more than 340 local outlets by May. The director of the Wayback Machine calls it collateral damage of the fight between AI companies and publishers. No publisher has confirmed that its text was taken from there | [Nieman Lab, January](https://www.niemanlab.org/2026/01/news-publishers-limit-internet-archive-access-due-to-ai-scraping-concerns/), [May](https://www.niemanlab.org/2026/05/more-than-340-local-news-outlets-are-limiting-the-internet-archives-access-to-their-journalism/) | Search summary |
+| 2026-09 to 12 | Reddit announces the end of its public API. Arctic Shift stops receiving data | Section 3 | Read |
+
+### Where the lines meet
+
+1. Language models were trained on open conversation between people.
+2. They now write into the same places, and nobody can tell from one comment.
+3. To protect the data from AI companies, platforms close it to everybody, also to archives and researchers.
+4. So the public loses the means to measure how much of the conversation is still human, at the moment when it matters most.
+
+That is our reason for this study. **It is an argument, not a finding:** we have not shown that bots drive people away, nor that closing the data was done to hide bots.
+
+**To disclose in the paper:** Claude, made by Anthropic, is a partner in this project and wrote this text. Anthropic is one of the companies in this story, as a maker of language models and as a defendant in Reddit's lawsuit.
+
+## 3. What has happened to access on Reddit
 
 | Date | Event | Source | Checked |
 |---|---|---|---|
@@ -27,7 +86,7 @@ Written 2026-12-27, from our discussion. The paper can use sections 1 to 4 for i
 - Hidden profiles protect real people from being followed around. The same switch protects bot farms.
 - There is still a door for some: Reddit for Researchers, by application. We have not tried it, and do not know whether it stays open after March 2027.
 
-## 3. How many bots are on Reddit? Nobody outside knows
+## 4. How many bots are on Reddit? Nobody outside knows
 
 | Number | What it really says | Source |
 |---|---|---|
@@ -53,7 +112,7 @@ What makes it hard:
 
 This is our second research question (docs/10, section 5).
 
-## 4. What we want this project to leave behind
+## 5. What we want this project to leave behind
 
 **Our view, as stated in our discussion:** the internet is freer and better when people talk with people. Its public record should not belong to a few companies. We have great respect for the projects that keep it: the Internet Archive, Arctic Shift, Pushshift, PullPush, the people who share datasets on Hugging Face, and BotBouncer's volunteers. Without them this study would not exist, and the paper should thank them by name.
 

@@ -585,4 +585,4 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **New report:** docs/19, why finding bots needs open history, how access is closing, how the number of bots can be measured, and what we want to leave behind.
 - **News that concerns us:** Arctic Shift has received no new data since 2026-12-17. The files up to November 2026 are published.
 - **Checked before use:** "24% AI text on Reddit" from a search summary was wrong. That study measures accusations.
-
+- **The long story added** (docs/19, section 2): how bots came, how they became hard to recognise, how the public record was closed, with sources and how far each was checked. Many are search summaries and must be opened before the paper cites them.
