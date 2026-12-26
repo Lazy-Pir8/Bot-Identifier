@@ -290,3 +290,5 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 **Tried and dropped: companions** (`scripts/companions.py`, [output](results/2025-11/companions_first_days.txt)). Accounts of the same hour that share two or more places. Chance explains 51% to 75% of them, and only 3% to 11% are on the list: people of one country or hobby share places too.
 
 **A mistake on the way.** Our first table said 33% for batches of 5 and 61% for 12. It counted an account once for each of its batches. Counted once per account it is 23% and 58%.
+
+**Our decision, 2026-12-26:** the batch signal stays and goes into the detector. Still to do: build the table of batches from a whole month, and choose how much a batch counts for one account.
