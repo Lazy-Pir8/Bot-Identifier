@@ -27,9 +27,10 @@ MODEL = ROOT / "data" / "learned_model.json"
 LAB_FILE = ROOT / "data" / "external" / "bot_lab" / "lab_table.parquet"
 FILES = sorted(str(f) for f in (ROOT / "data" / "external").glob("stream_2025-*/table.parquet"))
 SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples_leaf=60, l2_regularization=10.0, early_stopping=False, max_features=0.5)
-RANDOM_WEIGHT, LAB_WEIGHT = 3.0, 3.0
+BANNED_PER_RANDOM, LAB_WEIGHT = 2.7, 3.0      # weight of banned to random accounts, the same in every month
 OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}
 EXTRA = ROOT / "data" / "external" / "account_extra.parquet"      # scripts/account_extra.py
+SCORES = ROOT / "data" / "external" / "train_scores.npz"
 LIMITS = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.08, 0.10)
 
 
@@ -47,8 +48,15 @@ def load():
     t = duckdb.execute("SELECT * FROM read_parquet(?, union_by_name = true, filename = true)", [FILES]).fetchnumpy()
     lab = duckdb.execute("SELECT * FROM read_parquet(?)", [str(LAB_FILE)]).fetchnumpy()
     names = [c for c in lab if c not in ("author", "young accounts in its places", "short writers in its places")]      # the crowd added nothing (docs/18, section 12)
-    key = {OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: ")): c for c in t if not c.startswith(("word:", "talk:", "rule:"))}
     f = lambda v: np.ma.filled(v.astype(float), np.nan)
+    # A habit that was new when October was read is called "new: ..." there and not in later months. Both are the same column (docs/18, section 19)
+    key = {}
+    for c in [c for c in t if not c.startswith(("word:", "talk:", "rule:")) and c not in ("author", "sub", "label", "filename")]:
+        name = OLD_NAMES.get(c.removeprefix("new: "), c.removeprefix("new: "))
+        if name in key:
+            t[key[name]] = np.where(np.isnan(f(t[key[name]])), f(t[c]), f(t[key[name]]))
+        else:
+            key[name] = c
     extra = {f"{a} {m}": v for a, m, *v in duckdb.execute("SELECT * FROM read_parquet(?)", [str(EXTRA)]).fetchall()}
     for j, c in enumerate(("account age", "young accounts in its places", "short writers in its places")):
         key[c] = c
@@ -88,9 +96,14 @@ TRAIN = M.copy()
 # So it is hidden for some accounts of the other group, until "missing" is equally common in both
 _age = NAMES.index("account age")
 _known = ~np.isnan(M[:, _age])
-_least = min(_known[A & g].mean() for g in (BAN, RND))
-for _g in (BAN, RND):
-    TRAIN[_g & (_rng.random(len(M)) > _least / _known[A & _g].mean()), _age] = np.nan
+for _m in sorted(set(MONTH[:N])):       # in every month, or "missing" tells the month
+    _least = min(_known[A & g & (MONTH == _m)].mean() for g in (BAN, RND))
+    for _g in (BAN, RND):
+        TRAIN[_g & (MONTH == _m) & (_rng.random(len(M)) > _least / _known[A & _g & (MONTH == _m)].mean()), _age] = np.nan
+# Months differ in how many random accounts we kept. With equal weights for all of them, whatever tells the month would tell bot or not
+WEIGHT = np.where(LAB, LAB_WEIGHT, 1.0)
+for _m in sorted(set(MONTH[:N])):
+    WEIGHT[RND & (MONTH == _m)] = (BAN & A & (MONTH == _m)).sum() / (RND & A & (MONTH == _m)).sum() / BANNED_PER_RANDOM
 for _j in OFTEN_MISSING:
     TRAIN[_rng.random(len(M)) < 0.3, _j] = np.nan
 
@@ -98,8 +111,7 @@ for _j in OFTEN_MISSING:
 def fit(use, cols=None, seed: int = 1):
     use = use | LAB
     x = TRAIN if cols is None else TRAIN[:, cols]
-    w = np.where(RND, RANDOM_WEIGHT, np.where(LAB, LAB_WEIGHT, 1.0))
-    return HistGradientBoostingClassifier(random_state=seed, **SETTINGS).fit(x[use], ~RND[use], sample_weight=w[use])
+    return HistGradientBoostingClassifier(random_state=seed, **SETTINGS).fit(x[use], ~RND[use], sample_weight=WEIGHT[use])
 
 
 def _fold(k: int):
@@ -108,27 +120,33 @@ def _fold(k: int):
 
 
 def scores():
-    """(half A by trees that did not see the account, everybody by the final trees)"""
+    """(half A by trees that did not see the account, everybody by the final trees). Kept in a file, so that limits can be studied without training again"""
+    mark = hashlib.sha1(np.nan_to_num(TRAIN, nan=-9e9).tobytes() + WEIGHT.tobytes() + repr(sorted(SETTINGS.items())).encode()).hexdigest()
+    if SCORES.exists() and str((kept := np.load(SCORES))["mark"]) == mark:
+        return kept["inside"], kept["final"]
     inside, use = np.full(len(M), np.nan), A & (BAN | RND)
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(6) as pool:
         for k, s in pool.map(_fold, range(6)):
             if k < 5:
                 inside[use & (FOLD == k)] = s
             else:
                 final = s
+    np.savez(SCORES, inside=inside, final=final, mark=mark)
     return inside, final
 
 
 def limits(inside, q: float) -> dict[str, float]:
     """Own limits for short writers and others. Busy people, new accounts and people of other languages get a stricter one if they need it"""
     r = A & RND
-    lo, hi = (float(np.quantile(inside[r & p], 1 - q)) for p in (SHORT, ~SHORT))
-    base = np.where(SHORT, lo, hi)
-    busy = max(0.0, float(np.quantile((inside - base)[r & BUSY], 1 - q)))
-    base = base + busy * BUSY
-    young = max(0.0, float(np.quantile((inside - base)[r & YOUNG], 1 - q))) if (r & YOUNG).sum() >= 200 else 0.0
-    base = base + young * YOUNG
-    other = max(0.0, float(np.quantile((inside - base)[r & OTHER], 1 - q)))
+    extra = {"busy": (BUSY, 0.0), "young": (YOUNG, 0.0), "other language": (OTHER, 0.0)}
+    # An account can be in several groups, so the limits are fitted in turns until every group is flagged as often as it should be
+    for _ in range(30):
+        add = sum(v * g for g, v in extra.values())
+        lo, hi = (float(np.quantile((inside - add)[r & p], 1 - q)) for p in (SHORT, ~SHORT))
+        for name, (g, v) in extra.items():
+            rest = np.where(SHORT, lo, hi) + sum(w * h for k, (h, w) in extra.items() if k != name)
+            extra[name] = (g, max(0.0, float(np.quantile((inside - rest)[r & g], 1 - q))) if (r & g).sum() >= 50 else 0.0)
+    busy, young, other = (extra[k][1] for k in ("busy", "young", "other language"))
     return {"short": lo, "others": hi, "busy": busy, "other language": other, "young": young}
 
 

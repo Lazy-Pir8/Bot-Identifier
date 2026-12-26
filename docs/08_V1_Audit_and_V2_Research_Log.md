@@ -566,3 +566,9 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 - **Alike batches** separate factories from waves of new people (docs/18, section 17). On all of November they add 0.7 points of banned accounts to the detector, and 0.02 of random ones (section 18). Less than we hoped.
 - **Reading a month can now be interrupted.** The file is one long compressed stream, so nobody can start in its middle. `scripts/resumable_zstd.c` saves everything the decoder remembers (about 136 MB) every 25 pieces. Tests: continued from three states, the text was the same to the byte. A small read of September, killed and continued, gave the same comments, replies, parents and crowd rows as one without a break.
 
+### Entry 46: 2026-12-27, the model learned the month, and what our limits cost
+
+- **Mistake found before it reached the detector:** the first model of three months told the months apart (docs/18, section 19). Repaired.
+- **Find:** treating every group equally costs 21 points of banned accounts at the same share of random accounts flagged. Allowing a group twice the usual rate gets back 16 of them (section 20). Question 32 asks how far we want to go.
+- Account age helps for new accounts, more months help little.
+

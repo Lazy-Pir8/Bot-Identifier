@@ -375,3 +375,50 @@ Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](resu
 - The detector's numbers here are not a fair test: they cover all accounts of November, also those the model learned from in other months.
 - Our hope that groups would bring the big gain (section 15) is not confirmed so far. The banned accounts we miss are mostly not made in batches we can see.
 
+## 19. Training on three months: the model learned the month (2026-12-27)
+
+The first training on October, November and December looked better than before (AUC 0.926 on half B). **It was wrong.** Split by month, at the 3% limit, it flagged 5.6% of the random accounts of October, 0.45% of November and 4.8% of December. The model had learned to tell the months apart, and used that as a sign of a bot. Two causes:
+
+1. **Column names.** Habits that were new when October was read are called "new: ..." in the tables of October and December, and have no such prefix in November. Our script took only one of the two columns, so 19 habits were missing for two months, and "missing" told the month.
+2. **Unequal months.** We kept 15,000 random accounts of November, but about 3,000 of each other month. So anything typical for November looked human. Account age helped it: it is known for 99% of the accounts of November, but for about 57 to 60% of the others.
+
+**Repairs:** both names are joined into one column. Banned and random accounts have the same weight against each other in every month. Account age is hidden so that it is missing equally often for both groups within every month.
+
+**Lesson:** always look at each month alone. The overall number improved because of the mistake.
+
+**Limits.** The stricter limits for busy people, new accounts and other languages were added one after the other, so a limit named 3% really flagged 1.1% of random accounts. They are now fitted together, in turns.
+
+**The crowd in a place is left out of the model.** It added nothing (section 12), and counting it for a whole month needs more memory than we have.
+
+## 20. What helps, and what our own limits cost (2026-12-27)
+
+**What helps the model** (`scripts/what_helps.py`, [output](results/2025-11/what_helps.txt)). Every version is asked about the same accounts of half B, each month alone, with one limit that flags 3% of the random accounts of that month.
+
+| Trained on | October | November | December |
+|---|---|---|---|
+| all months, with account age | 56.0% | 65.5% | 67.2% |
+| all months, no age | 51.5% | 60.8% | 68.8% |
+| without November, with age | 55.4% | 61.6% | 66.8% |
+
+- **Account age** adds about 4 to 5 points in October and November, none in December. Among accounts not known to be new it adds next to nothing: the gain is in new accounts.
+- **More months** add little for the older months: a month learned from the two others is judged almost as well as with itself in training. That is good for the future: the model carries over from month to month.
+- The ranges are wide (about 4 points up or down for October and December, which have only 1,500 random accounts in half B).
+
+**What our limits cost** (`scripts/limit_costs.py`, [3%](results/2025-11/limit_costs.txt), [2%](results/2025-11/limit_costs_2.txt)). Until now we wanted every group (short comments, 12 or more comments a day, accounts under 180 days, other languages) to be flagged no more often than everybody else. Limits set on half A for 3% of all random accounts, counted on half B, every month with the same weight:
+
+| Limits | Banned found | Random flagged | random: short | busy | new | other language |
+|---|---|---|---|---|---|---|
+| every group equal | 41.1% | 3.1% | 2.9% | 4.0% | 1.0% | 1.4% |
+| a group up to 1.5 times | 49.9% | 3.0% | 4.7% | 4.9% | 2.3% | 1.9% |
+| **a group up to 2 times** | **56.9%** | **2.8%** | 6.8% | 6.9% | 3.9% | 2.1% |
+| a group up to 3 times | 61.0% | 3.0% | 9.7% | 10.2% | 6.8% | 1.5% |
+| one limit for all | 62.5% | 3.0% | 9.3% | 10.3% | 13.8% | 1.4% |
+
+- **Equal treatment costs 21 points.** Bots are mostly new accounts (44% of banned, 9% of random) and write short comments (56% against 26%). The limit for new accounts and the one for short comments cost the most.
+- **Twice the usual rate gets back most of it:** 16 of the 21 points, with the same number of random accounts flagged.
+- Part of the random accounts flagged among new ones are bots that nobody has reported (sections 16 and 18), so the true rate of mistakes there is lower.
+- The other language group needs no own limit in this model.
+- These numbers are for the model alone. The text rules come on top. The choice between the rows was made after seeing half B, so September is the fair test.
+
+**Question 32, open:** how much more often may new accounts, short writers and busy people be flagged by mistake than others? Until it is answered we build the next detector with "up to 2 times".
+
