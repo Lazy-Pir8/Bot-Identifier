@@ -1,0 +1,37 @@
+stream_2025-12: 47159 accounts, 11820 of them in the model's data and left out below
+  BOT, limits before question 31   banned 40.52% (39.9% to 41.2%) of 19601   random  3.21% (2.8% to 3.6%) of 9066
+  BOT, limits now                  banned 49.35% (48.7% to 50.0%) of 19601   random  4.24% (3.8% to 4.7%) of 9066
+  BOT or SUSPECT, now              banned 57.56% (56.9% to 58.2%) of 19601   random  6.79% (6.3% to 7.3%) of 9066
+  HUMAN                            banned  1.11% (1.0% to 1.3%) of 19601   random 12.45% (11.8% to 13.1%) of 9066
+  the learned model alone          banned 37.76% (37.1% to 38.4%) of 19601   random  2.20% (1.9% to 2.5%) of 9066
+  distance from the account's own limit, AUC: 0.873, on the 71% with a score
+
+Called BOT now, by kind of account
+  comments under 40 characters               banned 50.70% (49.7% to 51.7%) of 8549   random  6.82% (5.6% to 8.0%) of 1818
+  40 and over                                banned 70.62% (69.5% to 71.8%) of 5753   random  4.47% (3.9% to 5.1%) of 4137
+  no score (too few comments for the model)  banned 24.10% (23.0% to 25.2%) of 5299   random  2.41% (1.9% to 2.9%) of 3111
+  12+ comments a day                         banned 55.11% (52.8% to 57.5%) of 1851   random 11.11% (8.5% to 14.4%) of 423
+  only emoji or marks, half or more          banned 71.20% (64.1% to 77.7%) of 184   random 16.13% (3.2% to 29.0%) of 31
+  mostly English                             banned 51.83% (51.0% to 52.6%) of 15831   random (fair fifth)  3.31% (2.5% to 4.1%) of 1572
+  other language                             banned 57.87% (53.5% to 61.9%) of 527   random (fair fifth)  9.43% (4.7% to 15.1%) of 106
+
+Other lists, called BOT / SUSPECT / HUMAN (not in the model's data)
+  BotBouncer 2026, BOT             60    26.7% /   1.7% /   6.7%
+  BotBouncer 2026, HUMAN          128     1.6% /   0.8% /  15.6%
+  BotBouncer list, banned       19601    49.4% /   8.2% /   1.1%
+  BotBouncer list, declined        18    22.2% /  11.1% /   0.0%
+  BotBouncer list, organic         65    12.3% /   0.0% /   4.6%
+  BotBouncer list, pending       5279    37.8% /   6.0% /   1.9%
+  BotBouncer list, pending/h      510    36.3% /   4.1% /   2.9%
+  BotBouncer list, purged          17    29.4% /   5.9% /   0.0%
+  BotSim-24, HUMAN                584     3.6% /   1.0% /   8.4%
+  random                         9066     4.2% /   2.6% /  12.5%
+
+Place as support, places from October half A. Random: the fair fifth only, places of the others are not kept
+  now                                              banned 49.35% (48.6% to 50.1%) of 19601   random  4.18% (3.2% to 5.1%) of 1868
+  5x, 5+: place alone (never used)                 banned 11.14% (10.7% to 11.6%) of 19601   random  1.12% (0.7% to 1.6%) of 1868   more: 880 / 18
+  5x, 5+: now, or place and over a SUSPECT limit   banned 50.51% (49.9% to 51.2%) of 19601   random  4.34% (3.4% to 5.2%) of 1868   more: 227 / 3
+  10x, 5+: place alone (never used)                banned  7.14% (6.8% to 7.5%) of 19601   random  0.54% (0.2% to 0.9%) of 1868   more: 486 / 9
+  10x, 5+: now, or place and over a SUSPECT limit  banned 49.90% (49.2% to 50.6%) of 19601   random  4.18% (3.3% to 5.0%) of 1868   more: 107 / 0
+  20x, 10+: place alone (never used)               banned  0.34% (0.3% to 0.4%) of 19601   random  0.00% (0.0% to 0.0%) of 1868   more: 36 / 0
+  20x, 10+: now, or place and over a SUSPECT limit banned 49.39% (48.7% to 50.1%) of 19601   random  4.18% (3.2% to 5.1%) of 1868   more: 6 / 0

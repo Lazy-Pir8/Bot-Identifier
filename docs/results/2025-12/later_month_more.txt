@@ -1,0 +1,13 @@
+Place as support (banned / random, more accounts called BOT)
+  now: 49.35% of 19601 / 4.18% of 1868
+   5x, 5+, model over the 5% limit: 49.95% / 4.28%   more: 116 / 2
+  10x, 5+, model over the 5% limit: 49.64% / 4.18%   more: 55 / 0
+  no place, model over the 5% limit: 53.96% / 5.14%   more: 903 / 18
+   5x, 5+, model over the 10% limit: 50.76% / 4.34%   more: 276 / 3
+  10x, 5+, model over the 10% limit: 50.16% / 4.18%   more: 157 / 0
+  no place, model over the 10% limit: 60.45% / 7.49%   more: 2174 / 62
+
+Random accounts called BOT, by language
+  mostly English              1572   BOT  52 (3.3%)   by the model  34   only by the rules  18
+  other language               106   BOT  10 (9.4%)   by the model   2   only by the rules   8
+  mixed, or under 60 words     190   BOT  16 (8.4%)   by the model   2   only by the rules  14

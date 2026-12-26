@@ -519,3 +519,11 @@ Add new entries at the bottom. Each entry gives the aim, what was done, the resu
 ### Entry 40: 2026-12-26, "we"
 
 - **Wording:** this is a pair programming project, so our notes now say "we". Only wording was changed, no result or decision.
+
+### Entry 41: 2026-12-26, December complete: the fair test
+
+- **December read and analysed:** 38.2 GB, 216 minutes, then 15 minutes for 47,159 accounts.
+- **Result, frozen detector, unseen accounts:** 49.4% of 19,601 banned accounts called BOT, 4.2% of 9,066 random ones (docs/17, "the test on December 2025").
+- **Problem found:** random accounts in other languages are called BOT in 9.4% of cases (10 of 106), against 3.3% for English. Mostly the text rules. To be repaired next, and tested on November.
+- **Place as support** holds, with a smaller gain (+1.4 points banned, +0.16 random). Not in the detector yet.
+- **Repair of a script:** the first run of `later_month_test.py` stopped at the place part, because it read the limits in the wrong form. The main numbers were not affected.

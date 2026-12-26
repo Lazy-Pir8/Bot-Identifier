@@ -1005,6 +1005,26 @@ All four also need 95% different messages. The last one would call many more peo
 
 **A trap found on the way.** After a month is analysed, the comments of most random accounts are deleted. Those with a verdict stay, but only one in five of the "not sure" ones, so the comments left are not a fair sample. `human_rules.py` now uses only the fair one in five (2,953 random accounts). `month_signals.py` now writes the 46 habits and the verdict of the learned model to `habits.parquet` before anything is deleted. Without that, the model could not have been trained again on later months. Older lab scripts still expect a month that is being read, and do not run on a finished one.
 
+### All of December 2025
+
+47,159 accounts, never used for any choice. The test of the detector is in docs/17, "the test on December 2025". Output of every script: [results/2025-12](results/2025-12).
+
+| Group | Accounts | BOT | SUSPECT | UNSURE | HUMAN | UNKNOWN |
+|---|---|---|---|---|---|---|
+| Banned, all | 24,813 | 48.1% | 7.9% | 42.5% | 1.3% | 0.1% |
+| Random, all | 15,000 | 3.6% | 2.2% | 83.6% | 10.6% | 0.0% |
+
+**The single signals keep their order.** AUC, October then December: answers that continue a conversation 0.30, 0.25. Answers those who reply 0.31, 0.27. Resemblance 0.70, 0.70. Human words 0.33, 0.33. Next comment within 60 seconds 0.66, 0.68. Length spread 0.35, 0.31.
+
+| Signals used (simple regression) | AUC October | AUC December | Found at 1% / 2% / 5% of random, December |
+|---|---|---|---|
+| All | 0.84 | **0.87** | 27% / 36% / 55% |
+| Conversations only | 0.81 | 0.84 | 20% / 28% / 43% |
+| Text only | 0.78 | 0.82 | 13% / 23% / 40% |
+| Times only | 0.65 | 0.68 | 12% / 19% / 33% |
+
+**Who is surely human?** Keeping the quarter of random accounts that looks most human lets in 3.1% of banned accounts (October 4.8%). Nothing was changed in the detector.
+
 ### Old and modern bots, where we stand
 
 | Group | Bots found | People called BOT |

@@ -30,10 +30,12 @@ Only the same accounts are compared in the first three rows.
 | People in the 2014 benchmark called BOT | 2 of 209 | 0 of 209 |
 | Banned accounts of October 2025 | 8.9% (first four days of the month) | 42.7% (whole month, half B) |
 | Random accounts of October 2025 | 1.8% (first four days) | 3.3% (whole month, half B) |
+| **Banned accounts of December 2025, unseen month and accounts** | | **49.4%** of 19,601 |
+| **Random accounts of December 2025, unseen** | | **4.2%** of 9,066 |
 
 | Goal | State |
 |---|---|
-| 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: under half. The test on an unseen month is missing |
+| 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: about half, on an unseen month (docs/17) |
 | 2. How much of Reddit is human with human | Definition and plan exist (docs/10), no measurement yet. It needs a known error rate, and a way to correct for it |
 
 ## Standing wishes
@@ -79,7 +81,7 @@ Only the same accounts are compared in the first three rows.
 2. **Check that all is well:** the commands under "Setup" below. Expected: 161 tests pass, benchmark 84 of 96 bots and 0 of 209 people.
 3. **Done: questions 30 and 31.** Place only as support, limits 3% and 5%.
 4. **Done: conversation signals in the learned model.** No real gain, not adopted (docs/17, "Added later"). Next while December is read: groups of accounts that work together. Careful: we keep every reported account but only 1 in 100 of the others, so "banned accounts meet each other more often" is partly made by our own sample. A fair test needs every commenter of the same threads.
-5. **When December is complete, and before any new model or rule:** test the detector **as it is now** on December. `stream_2025-12/habits.parquet` has the columns "model bot" and "model suspect", "label before" is the answer with the old limits, and `signals.parquet` has the final labels. Leave out accounts that are in `bot_lab/habits.parquet`. Then test the place support on December with the October list, and add it to the detector if it holds. Do not change `data/learned_model.json` or a rule while December is read, or the test is no longer fair: keep a new model in another file.
+5. **Done: the December test** (docs/17, last section). 49.4% banned, 4.2% random. **Next:** repair the text rules for other languages (9.4% flagged), add place as support, then test both on November, which has not been looked at. Fix all changes before looking at any November result.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`. Then `scripts/platform_messages.py`, which changes a file the detector reads, so only after the December test. It has not been run on the whole of October either.
 7. **Then:** train again on all months. More own bots from other models, above all with very short comments (0 of 4 found). Groups of accounts working together, starting from the naming accounts of r/BossFights. The rule "never answers anyone" for other languages. People who write only emojis are flagged too often (12.9% of 70).
 8. **Later:** the label check by hand (docs/14), and the dead internet measurement.
@@ -109,8 +111,9 @@ Only the same accounts are compared in the first three rows.
 
 ## Known open problems
 
-- **The detector misses most modern bots.** On banned accounts it never saw it finds 42.7%, while it flags 3.3% of random accounts (first look: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **The detector misses most modern bots.** In December 2025, on accounts it never saw, it finds 49.4% of banned ones and flags 4.2% of random ones (first look in October: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
 - **Language models that play a person well are not caught:** the rules find 3 of 56 such Claude bots. The learned model finds about half of the kinds it never saw (docs/17, section 5), but none of 4 with very short comments.
+- **People writing in other languages are flagged about three times as often** as English writers (10 of 106 against 3.3%, December).
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
 - Accounts that erased most comments cannot be judged by the replies they received yet. That needs whole threads.

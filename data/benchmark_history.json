@@ -2147,5 +2147,49 @@
       "bots_called_human": 0,
       "unsure": 215
     }
+  },
+  {
+    "timestamp": 1798293261.6155674,
+    "dataset": "benchmark_v2.json",
+    "split": "all",
+    "blind": false,
+    "watchlist_bypassed": true,
+    "errors": 0,
+    "bot_only": {
+      "total": 305,
+      "judged": 305,
+      "coverage": 1.0,
+      "tp": 84,
+      "tn": 209,
+      "fp": 0,
+      "fn": 12,
+      "accuracy": 0.9607,
+      "balanced_accuracy": 0.9375,
+      "precision": 1.0,
+      "recall": 0.875,
+      "fpr": 0.0,
+      "f1": 0.9333,
+      "people_called_human": 0,
+      "bots_called_human": 0,
+      "unsure": 213
+    },
+    "bot_or_suspect": {
+      "total": 305,
+      "judged": 305,
+      "coverage": 1.0,
+      "tp": 90,
+      "tn": 207,
+      "fp": 2,
+      "fn": 6,
+      "accuracy": 0.9738,
+      "balanced_accuracy": 0.9639,
+      "precision": 0.9783,
+      "recall": 0.9375,
+      "fpr": 0.0096,
+      "f1": 0.9574,
+      "people_called_human": 0,
+      "bots_called_human": 0,
+      "unsure": 213
+    }
   }
 ]

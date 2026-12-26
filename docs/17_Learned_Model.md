@@ -279,3 +279,46 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 - People who write in other languages: 4.0% over the BOT limit, against 2.6% for English. Only 124 accounts, so not certain. To be watched in December.
 
 **The December test stays fair.** The new limits were chosen before any result of December was seen. `month_signals.py` now also saves the label with the old limits ("label before" in `habits.parquet`), so both can be compared.
+
+## Added later: the test on December 2025
+
+The first test on a month nobody had looked at. The detector was frozen: trees from October half A, limits 3% and 5% chosen before any December result. December has 47,159 accounts with 10 or more comments (38.2 GB, 1,393 pieces). The 11,820 accounts in the model's data are left out. `python scripts/later_month_test.py FOLDER` and `later_month_more.py FOLDER`, output in [results/2025-12](results/2025-12). Ranges are 95%, by chance alone.
+
+| Accounts the model never saw | Banned (19,601) | Random (9,066) |
+|---|---|---|
+| BOT, old limits (1%) | 40.5% | 3.2% |
+| **BOT, limits now (3%)** | **49.4%** (48.7 to 50.0) | **4.2%** (3.8 to 4.7) |
+| BOT or SUSPECT | 57.6% | 6.8% |
+| HUMAN | 1.1% | 12.5% |
+| Learned model alone | 37.8% | 2.2% |
+
+**The detector holds on an unseen month.** With the old limits, the same kind of accounts gave 30.6% banned and 2.4% random in October. So December finds more, but also flags more random accounts. The 42.7% and 3.3% of October are half B, another kind of selection, and should not be compared directly. Why both rose is not known.
+
+| Kind of account | Banned called BOT | Random called BOT |
+|---|---|---|
+| Median comment under 40 characters | 50.7% | 6.8% |
+| 40 characters and over | 70.6% | 4.5% |
+| Too few comments for the model (under 15 usable) | 24.1% of 5,299 | 2.4% |
+| 12 or more comments a day | 55.1% | 11.1% of 423 |
+| At least half of the comments only emoji or marks | 71.2% | 5 of 31 |
+| Mostly English | 51.8% | 3.3% of 1,572 |
+| **Other language** | 57.9% | **9.4%** (10 of 106) |
+
+**What is not good:**
+
+- **Other languages are flagged about three times as often** (Fisher's exact test, one-sided, p = 0.004). 8 of the 10 come only from the text rules, 2 from the learned model. Few accounts, but October pointed the same way. The rules are the first thing to repair.
+- **Very active people:** 11.1% are flagged, in spite of their stricter limit.
+- **Accounts reported and found organic:** 8 of 65 called BOT (October: 3 of 70). People of BotBouncer 2026: 2 of 128.
+- A random account called BOT is not always a mistake, because some are bots nobody reported.
+
+**Place as support, with the list made on October half A.** Random: the fair fifth, 1,868 accounts.
+
+| Rule | More banned found | More random flagged |
+|---|---|---|
+| 5 times more banned than expected, model over the 10% limit | 276 (+1.4 points) | 3 (+0.16 points) |
+| 10 times, 10% limit | 157 (+0.8 points) | 0 |
+| No place, 10% limit | 2,174 (+11.1 points) | 62 (+3.3 points) |
+
+It holds, but the gain is smaller than in October (3.0 points), because the looser limits already find part of these accounts. Per extra random account it is still better than a looser limit. It is not in the detector yet.
+
+**What this test does not show.** "Banned" means banned by BotBouncer, in the places where it works. December is two months after the training month, so ageing over a longer time is unknown.
