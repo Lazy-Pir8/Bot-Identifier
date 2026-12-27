@@ -662,3 +662,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **It didn't know a single Claude bot** until it learned from round 1. Lab bots belong in its training, and that costs nothing on real accounts.
 - **Blind in other languages,** so there the trees decide alone.
 - **It sees bought accounts and very short writers better than the trees,** but a simple sum loses that again.
+
+### Entry 58: 2026-12-27, the phrase book moves into the trees
+
+- **The book's score as one more habit** instead of a sum: 66.9% of banned accounts found at 3%, the trees alone 62.8% (+4.1%, 95% interval +1.7% to +5.6%; docs/22, section 8).
+- **Hard lab bots:** 89 of 120, before 71. Bought accounts 22 of 36, before 9.
+- **Outside of English** the plain trees still decide alone.
+- **Still open:** Claude's bots (18 of 40) and very short comments (4 of 12).
+- **Not in the detector yet,** frozen until September is tested.

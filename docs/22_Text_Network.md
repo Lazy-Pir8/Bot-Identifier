@@ -2,7 +2,7 @@
 
 2026-12-27. Scripts: `scripts/text_net.py` and `scripts/phrase_book.py`. Raw output: [results/text_net](results/text_net).
 
-**In short:** the network helps a little, and a much simpler phrase book helps twice as much.
+**In short:** the network helps a little, a much simpler phrase book helps twice as much, and it's best inside the trees (section 8).
 
 My learned model never reads. It counts: gaps, lengths, places, words. So I tried the opposite: a small neural network that gets the comments themselves, letter by letter, and has to find out alone what a bot looks like. Trained on my own laptop, on an RTX 3050 with 4 GB.
 
@@ -125,3 +125,37 @@ The bot lab (docs/15) is the other half of the truth: bots by strong language mo
 2. **It's blind in other languages.** Of 24 bots writing in other languages in round 3 it finds none, and added up it even pulls the trees down (21 found by the trees, 14 together). So outside of English the trees should decide alone.
 3. **It sees something in the two holes** of round 3 that the trees don't: 23 of 36 bought accounts instead of 9, and 4 of 12 very short writers instead of 0. But a simple sum loses most of that again (14 and 1). Maybe a better way of combining keeps it. Careful, these are small numbers, and nearly all of them are Gemini's.
 4. The real random accounts in the lab: 1 of 40 flagged by the sum, 2 of 40 by the trees.
+
+## 8. The phrase book inside the trees: much better than a sum
+
+A sum treats every account the same. But the book is great for some accounts and useless for others. So here the book's score became **one more habit of the trees** (the 66th), and they find out by themselves when to trust it (`scripts/stack_book.py`, [output](results/text_net/stack_book.txt)).
+
+Two things matter for that. Every account of half A gets its score from a book that never read it, or the trees would trust the book far too much. And outside of English the plain trees decide alone, with their own limit from half A, because the book is blind there ("mixed" in the output).
+
+| Half B, 3% of random accounts flagged | Trees | Sum | **Book inside the trees** |
+|---|---|---|---|
+| October | 56.0% | 58.6% | **61.9%** |
+| November | 65.1% | 66.3% | **67.0%** |
+| December | 67.3% | 70.9% | **71.8%** |
+| **Mean** | 62.8% | 65.3% | **66.9%** |
+| Short comments | 45.8% | 50.5% | **51.0%** |
+
+**+4.1% against the trees alone** (95% interval +1.7% to +5.6%). Against the sum it's -0.0% to +3.0%, so on real accounts that step isn't quite certain.
+
+**And my own bots,** which none of the versions learned from:
+
+| Found at the same limits | Trees | Sum | **Inside** |
+|---|---|---|---|
+| Round 2, all 120 | 100 | 109 | 106 |
+| **Round 3 (hard), all 120** | 71 | 77 | **89** |
+| Round 3, bought accounts (36) | 9 | 12 | **22** |
+| Round 3, very short comments (12) | 0 | 1 | **4** |
+| Round 3, Claude (40) | 16 | 19 | 18 |
+| Round 3, the two Geminis (80) | 55 | 58 | **71** |
+| Real random accounts in both rounds (40) | 2 | 2 | 2 |
+
+The biggest hole, bought accounts, is more than half closed, and not one more real account of the lab is flagged. I'm really happy with this one!
+
+**What's left:** Claude. 18 of 40 is hardly more than the trees alone. And very short comments, 8 of 12 still get through.
+
+**Careful:** this is the model alone, not yet the whole detector. I looked at half B several times today while choosing between versions, so expect a bit less on new data. September and August will tell.

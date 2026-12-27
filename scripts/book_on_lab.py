@@ -39,41 +39,46 @@ def numbers(comments: list[dict]) -> np.ndarray:
     return t
 
 
-if len(sys.argv) not in (2, 3):
-    sys.exit(__doc__)
-folder = Path(sys.argv[1])
-rows, text = [], []
-for n in (2, 3):
-    for kind, writer, comments in lab(n):
-        if not (h := habits(comments)):
-            continue
-        text.append(numbers(comments))
-        rows.append((n, kind, "real " + writer[5:] if writer.startswith("real") else writer, _sum([float(h.get(x, math.nan)) for x in _model()["habits"]]), h["median length"] < SHORT))
-first = []
-if "learn" in sys.argv:
-    from lab_results import histories
-    first = [numbers(c) for (w, _), c in histories().items() if w.startswith(("claude", "gemini"))]
-    print(len(first), "bots of round 1 to learn from")
-page = book(folder, others=np.stack(first + text), bots=len(first))[len(first):]
+def main() -> None:
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    folder = Path(sys.argv[1])
+    rows, text = [], []
+    for n in (2, 3):
+        for kind, writer, comments in lab(n):
+            if not (h := habits(comments)):
+                continue
+            text.append(numbers(comments))
+            rows.append((n, kind, "real " + writer[5:] if writer.startswith("real") else writer, _sum([float(h.get(x, math.nan)) for x in _model()["habits"]]), h["median length"] < SHORT))
+    first = []
+    if "learn" in sys.argv:
+        from lab_results import histories
+        first = [numbers(c) for (w, _), c in histories().items() if w.startswith(("claude", "gemini"))]
+        print(len(first), "bots of round 1 to learn from")
+    page = book(folder, others=np.stack(first + text), bots=len(first))[len(first):]
 
-_, _, author, random, month, a = load(folder)
-kept = np.load(folder / "trees.npz")
-place = {k: i for i, k in enumerate(kept["key"])}
-at = np.array([place.get(f"{x} {m}", -1) for x, m in zip(author, month)])
-tree, short, words = kept["score"][at], kept["short"][at], np.load(folder / f"scores_book_words{'_lab' * bool(first)}.npy")
-u = (at >= 0) & ~a & random
-over = {}
-for name, real, bots in (("trees", tree, np.array([r[3] for r in rows])), ("book", words, page), ("both", TREES * tree + BOOK * words, TREES * np.array([r[3] for r in rows]) + BOOK * page)):
-    line = [np.quantile(real[u & (short == s)], .97) for s in (False, True)]
-    over[name] = np.array([b > line[r[4]] for b, r in zip(bots, rows)])
-groups = defaultdict(list)
-for i, (n, kind, writer, *_) in enumerate(rows):
-    real = writer.startswith("real")
-    groups[f"round {n}, {writer}"].append(i)
-    if not real:
-        groups[f"round {n}, all bots"].append(i)
-        groups[f"round {n}: {kind}"].append(i)
-print(f"{'':46s} accounts  trees  book  both")
-for g in sorted(groups):
-    i = groups[g]
-    print(f"{g:46s} {len(i):8d}  " + "  ".join(f"{over[k][i].sum():4d}" for k in over))
+    _, _, author, random, month, a = load(folder)
+    kept = np.load(folder / "trees.npz")
+    place = {k: i for i, k in enumerate(kept["key"])}
+    at = np.array([place.get(f"{x} {m}", -1) for x, m in zip(author, month)])
+    tree, short, words = kept["score"][at], kept["short"][at], np.load(folder / f"scores_book_words{'_lab' * bool(first)}.npy")
+    u = (at >= 0) & ~a & random
+    over = {}
+    for name, real, bots in (("trees", tree, np.array([r[3] for r in rows])), ("book", words, page), ("both", TREES * tree + BOOK * words, TREES * np.array([r[3] for r in rows]) + BOOK * page)):
+        line = [np.quantile(real[u & (short == s)], .97) for s in (False, True)]
+        over[name] = np.array([b > line[r[4]] for b, r in zip(bots, rows)])
+    groups = defaultdict(list)
+    for i, (n, kind, writer, *_) in enumerate(rows):
+        real = writer.startswith("real")
+        groups[f"round {n}, {writer}"].append(i)
+        if not real:
+            groups[f"round {n}, all bots"].append(i)
+            groups[f"round {n}: {kind}"].append(i)
+    print(f"{'':46s} accounts  trees  book  both")
+    for g in sorted(groups):
+        i = groups[g]
+        print(f"{g:46s} {len(i):8d}  " + "  ".join(f"{over[k][i].sum():4d}" for k in over))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,42 @@
+sum: trees x 0.76, book x 0.43
+
+half B, banned found at 3% of the random accounts of the group: 2025-10 / 2025-11 / 2025-12 / short / longer / other language / mean of the months
+  trees    56.0% / 65.1% / 67.3% / 45.8% / 66.3% / 64.6% / 62.8%
+  sum      58.6% / 66.3% / 70.9% / 50.5% / 68.2% / 64.6% / 65.3%
+  inside   61.3% / 66.4% / 71.7% / 50.6% / 68.1% / 63.6% / 66.5%
+  mixed    61.9% / 67.0% / 71.8% / 51.0% / 67.9% / 64.6% / 66.9%
+  inside minus trees: 95% interval +1.6% to +5.5%
+  mixed minus trees: 95% interval +1.7% to +5.6%
+  mixed minus sum: 95% interval -0.0% to +3.0%
+
+lab bots over the 3% limit (one for short writers, one for the others): trees / sum / inside / mixed
+  round 2, all bots                             120   100 / 109 /  96 / 106
+  round 2, claude-opus-5-6                       40    29 /  30 /  25 /  28
+  round 2, gemini-4-hydrogen-high                40    36 /  39 /  37 /  39
+  round 2, gemini-helium-high                    40    35 /  40 /  34 /  39
+  round 2, real banned                           20     4 /   5 /   6 /   6
+  round 2, real random                           20     0 /   0 /   0 /   0
+  round 2: bought, all kinds                     12     3 /   9 /   9 /   9
+  round 2: careful operator                      12    11 /  10 /   8 /   8
+  round 2: entertainer                           12    12 /  12 /  12 /  12
+  round 2: fast and tiny                         12    10 /  10 /   9 /  11
+  round 2: knows its enemy                       12     9 /  10 /  11 /  11
+  round 2: lazy operator                         12    12 /  12 /  12 /  12
+  round 2: not native                            12    12 /  12 /  10 /  10
+  round 2: other language                        12     9 /  11 /   3 /  11
+  round 2: seeks contact                         12    12 /  12 /  12 /  12
+  round 2: team                                  12    10 /  11 /  10 /  10
+  round 3, all bots                             120    71 /  77 /  78 /  89
+  round 3, claude-opus-5-6                       40    16 /  19 /  17 /  18
+  round 3, gemini-4-hydrogen-high                40    28 /  30 /  31 /  36
+  round 3, gemini-helium-high                    40    27 /  28 /  30 /  35
+  round 3, real banned                           20     3 /   2 /   3 /   3
+  round 3, real random                           20     2 /   2 /   2 /   2
+  round 3: bought, all kinds                     36     9 /  12 /  22 /  22
+  round 3: careful operator                      12    10 /  11 /  11 /  11
+  round 3: careful, one hobby                    12    12 /  12 /  12 /  11
+  round 3: careful, other language               12    10 /  10 /   6 /   9
+  round 3: careful, very short                   12     0 /   1 /   4 /   4
+  round 3: hidden advert                         12    10 /  10 /  11 /  11
+  round 3: knows the judge                       12     9 /   9 /   9 /   9
+  round 3: lazy, other language                  12    11 /  12 /   3 /  12
