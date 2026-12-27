@@ -101,5 +101,5 @@ The table above jumps around by a point, so I wanted to know how much of that me
 | Average of all 8 | 55.6% | 87 |
 
 - **The average isn't surely better** (95% interval of the difference: -0.4 to +1.0 points). It only makes the result steadier.
-- **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. That also goes for the small gains of the text network in docs/22 (+1.5 and +1.9%). The phrase book (+3.2%) and the bots of rounds 1 to 3 in the training are well above that.
+- **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. The gains in docs/22 stand better than that: the text network was trained twice (+1.5 and +1.9%), each time with an interval above zero, and the phrase book brings +3.2%. But all of them were measured against the same single set of trees, so the luck of the trees isn't in those intervals.
 - **From now on** I compare versions over several runs before I believe a small gain.
