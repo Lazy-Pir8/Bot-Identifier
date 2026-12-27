@@ -12,6 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from stack_book import ROUNDS
 from sudden_change import everybody, lab, one
 
 
@@ -26,7 +27,7 @@ def main(folder: Path) -> None:
     limit = {q: [np.quantile(score[:n][b & ~y & (short == s)], 1 - q) for s in (False, True)] for q in (.02, .025, .03)}
     place = {f"{a} {m}": i for i, (a, m) in enumerate(zip(T.AUTHOR[at], T.MONTH[at]))}
     # the same order as in stack_book.py
-    bots = [(r, k, w, c, h) for r in (2, 3) for k, w, _, c in lab(r) if (h := habits(c))]
+    bots = [(r, k, w, c, h) for r in ROUNDS for k, w, _, c in lab(r) if (h := habits(c))]
     if len(bots) != late:
         sys.exit("the lab accounts do not fit")
     real = [(r, place[f"{r[2]} 2025-12"]) for r in everybody() if f"{r[2]} 2025-12" in place]

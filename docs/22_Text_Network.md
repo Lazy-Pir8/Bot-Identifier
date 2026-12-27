@@ -2,7 +2,7 @@
 
 2026-12-27. Scripts: `scripts/text_net.py` and `scripts/phrase_book.py`. Raw output: [results/text_net](results/text_net).
 
-**In short:** the network helps a little, a much simpler phrase book helps twice as much, and it's best inside the trees (section 8).
+**In short:** the network helps a little, a much simpler phrase book helps twice as much, and it's best inside the trees (section 8). But against new AI bots it only helps when it has learned from many of them (section 10).
 
 My learned model never reads. It counts: gaps, lengths, places, words. So I tried the opposite: a small neural network that gets the comments themselves, letter by letter, and has to find out alone what a bot looks like. Trained on my own laptop, on an RTX 3050 with 4 GB.
 
@@ -154,7 +154,7 @@ Two things matter for that. Every account of half A gets its score from a book t
 | Round 3, the two Geminis (80) | 55 | 58 | **71** |
 | Real random accounts in both rounds (40) | 2 | 2 | 2 |
 
-The biggest hole, bought accounts, is more than half closed, and not one more real account of the lab is flagged. I'm really happy with this one!
+The biggest hole, bought accounts, is more than half closed, and not one more real account of the lab is flagged. I'm really happy with this one! **(Too early: on the new bots of round 4 this gain was gone, see section 10.)**
 
 **What's left:** Claude. 18 of 40 is hardly more than the trees alone. And very short comments, 8 of 12 still get through.
 
@@ -172,3 +172,38 @@ The signal for bought accounts (docs/15, section 15) beside the new model: BOT i
 | Model at 2.5%, or change over 7 | 58% | 61.7% | 3.4% |
 
 It's great against bought accounts from my lab, but it costs too many real people. At the same share of flagged people (3.4%) the model alone finds more banned accounts. So it doesn't become a rule. It may still be a good **hint** in the extension: "the way of writing changed in the middle of the history".
+
+## 10. Round 4: a setback, and what fixed it
+
+Round 4 of the bot lab (docs/15, section 16) came after all of this, with 120 bots nobody had seen. And there the version I was so happy about **wasn't better any more**. Same limits as before, 3% of random accounts:
+
+| Round 4 | Trees | Sum | Book inside |
+|---|---|---|---|
+| All 120, learned from round 1 only | 73 | 75 | **70** |
+| of these, Claude (40) | 18 | 15 | **8** |
+
+Why? The trees had learned to trust the book, and the book had only ever seen 104 AI bots. When a bot talked like nobody in the book, it counted as a person.
+
+**So I gave it more of my own bots:** 192 from rounds 2 and 3, without the kinds that never train ([output](results/text_net/stack_book_learned.txt)). Round 4 stayed completely unseen:
+
+| Round 4 | Trees | Sum | **Book inside** |
+|---|---|---|---|
+| **All 120, learned from rounds 1 to 3** | 86 | 90 | **93** |
+| Claude (40) | 25 | 23 | 23 |
+| Gemini 4 Hydrogen (40) | 31 | 34 | 35 |
+| Gemini Helium (40) | 30 | 33 | 35 |
+| Bought accounts (36) | 10 | 18 | **22** |
+| Very short, tired (12) | **12** | 10 | 7 |
+| Avoids the words (12, never in training) | 12 | 12 | 12 |
+| Messy person (12, never in training) | 10 | 10 | 10 |
+| Real random accounts (20) | 1 | 1 | 1 |
+
+And on real accounts of half B it stays good: 66.7% of banned accounts found, against 63.1% for the trees that learned from the same bots (+3.6%, 95% interval +1.3% to +5.3%).
+
+**What I take from this**
+
+1. **My own bots are worth a lot.** 192 more examples changed everything: 70 to 93 with the book, 73 to 86 without. That's a bigger step than the phrase book itself.
+2. **A signal that shines in one test can fail in the next.** Without round 4 I would have built in something that's worse against Claude.
+3. **The book isn't better everywhere.** For Claude and for very short comments the trees alone are as good or better.
+
+**Careful:** the three AIs that wrote round 4 also wrote the bots it learned from, and some kinds came back (bought, careful operator, hidden advert). Whether it helps against an AI it has never met, I don't know yet. That's a test worth doing: leave one of them out completely.

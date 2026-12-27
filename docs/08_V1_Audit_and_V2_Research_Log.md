@@ -675,3 +675,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **"Model or sudden change"** finds 83% of the bought lab accounts instead of 61%, but flags 5.3% instead of 3.4% of random people (docs/22, section 9). Not worth it as a rule, maybe as a hint.
 - **Round 4 of the bot lab** got fresh accounts and its own days, after I noticed that my first choice had been used in round 2.
+
+### Entry 60: 2026-12-27, round 4: a setback and a lesson
+
+- **120 new bots** (docs/15, section 16). The frozen detector finds 80. Bought accounts are the hole: 6 of 36.
+- **Bots that know the giveaway words don't get through:** 12 of 12 found. I had expected the opposite.
+- **The phrase book inside the trees wasn't better on them** (70 of 120, trees alone 73), with Claude much worse (8 against 18). Entry 58 was too happy.
+- **After learning from 192 bots of rounds 2 and 3:** 93 of 120, trees alone 86 (docs/22, section 10). My own bots help more than any single signal.
+- **Next:** does that also work for an AI it has never met?

@@ -3,7 +3,8 @@ A better way to combine habits and phrase book than a sum: the book's score beco
 Every account of half A gets its book score from a book that did not learn from it (5 folds), or the trees would trust it too much.
 Outside of English the book says nothing (missing).
 
-Usage: python scripts/stack_book.py FOLDER          FOLDER: from scripts/text_net.py prepare
+Usage: python scripts/stack_book.py FOLDER [learn]          FOLDER: from scripts/text_net.py prepare
+learn: the bots of rounds 2 and 3 are in the training too, except the kinds that never train. Then only round 4 is a test
 """
 import sys
 from collections import defaultdict
@@ -17,6 +18,9 @@ from sklearn.linear_model import LogisticRegression
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+
+ROUNDS = (2, 3, 4)       # rounds of the bot lab to ask about. It learns from round 1, and with "learn" from 2 and 3
+NEVER_TRAIN = ("entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person")
 
 
 def words(text):
@@ -32,7 +36,7 @@ def one_book(job):
     return LogisticRegression(alpha=0.5, max_iter=200).fit(x[use], y[use], sample_weight=w[use]).decision_function(x)
 
 
-def main(folder: Path) -> None:
+def main(folder: Path, more: bool = False) -> None:
     import train_months as T
     from book_on_lab import lab, numbers
     from lab_results import histories
@@ -46,7 +50,7 @@ def main(folder: Path) -> None:
     row = np.array([place.get(f"{a} {m}", -1) for a, m in zip(T.AUTHOR[:T.N], T.MONTH[:T.N])])
     real = np.flatnonzero((row >= 0) & (T.BAN | T.RND)[:T.N])
     first = {f"{w}_{n}": numbers(c) for (w, n), c in histories().items()}
-    late = [(n, k, w, c, h) for n in (2, 3) for k, w, c in lab(n) if (h := habits(c))]
+    late = [(n, k, w, c, h) for n in ROUNDS for k, w, c in lab(n) if (h := habits(c))]
     old = np.arange(T.N, len(T.M))
     x = words(np.concatenate([text[row[real]], np.stack([first[a] for a in T.AUTHOR[old]]), np.stack([numbers(c) for *_, c, _ in late])]))
     at = np.concatenate([real, old])                                    # rows of the training table
@@ -55,6 +59,10 @@ def main(folder: Path) -> None:
     w = np.append(T.WEIGHT[at], np.ones(extra))
     a = np.append((T.A | T.LAB)[at], np.zeros(extra, bool))
     fold = np.append(T.FOLD[at], np.full(extra, -1))
+    taught = np.append(np.zeros(n, bool), [more and no < 4 and not writer.startswith("real") and kind not in NEVER_TRAIN for no, kind, writer, *_ in late])
+    a, w = a | taught, np.where(taught, T.LAB_WEIGHT, w)
+    fold[taught] = np.arange(taught.sum()) % 5
+    print(taught.sum(), "bots of rounds 2 and 3 in the training")
     with ProcessPoolExecutor(3) as pool:
         books = list(pool.map(one_book, [(x, y, w, a & (fold != k)) for k in range(5)] + [(x, y, w, a)]))
     book = books[5].copy()
@@ -62,6 +70,11 @@ def main(folder: Path) -> None:
         book[a & (fold == k)] = books[k][a & (fold == k)]
     late_m = np.array([[float(h.get(c, np.nan)) for c in T.NAMES] for *_, h in late])
     learn, ask = np.vstack([T.TRAIN[at], late_m]), np.vstack([T.M[at], late_m])
+    # as in train_months.py: what lab bots never have must not mean "bot", so they borrow it from random accounts
+    rng, i = np.random.default_rng(2), np.flatnonzero(taught)
+    lend = T.TRAIN[rng.choice(np.flatnonzero(T.A & T.RND), len(i))]
+    for c in T.OFTEN_MISSING:
+        learn[i, c] = lend[:, c]
     english = ask[:, T.NAMES.index("English words")]
     said = np.where(english < 0.15, np.nan, book)
     with ProcessPoolExecutor(3) as pool:
@@ -85,7 +98,7 @@ def main(folder: Path) -> None:
         inside[a & (fold == k)] = plain[7 + k][a & (fold == k)]
     other, r = english < 0.15, a & ~y
     ways["mixed"] = np.where(other, tree - np.quantile(tree[r & other], .97) + np.quantile(inside[r & ~other], .97), inside)
-    np.savez(folder / "stack.npz", at=at, book=book, late=extra, **{k.replace(" ", "_"): v for k, v in ways.items()})
+    np.savez(folder / f"stack{'_learn' * more}.npz", at=at, book=book, late=extra, **{k.replace(" ", "_"): v for k, v in ways.items()})
     print(f"sum: trees x {add.coef_[0][0]:.2f}, book x {add.coef_[0][1]:.2f}")
 
     short, mon = ask[:, T.NAMES.index("median length")] < SHORT, np.append(T.MONTH[at], np.full(extra, "late"))
@@ -130,6 +143,6 @@ def fit_and_ask(job):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), "learn" in sys.argv[2:])

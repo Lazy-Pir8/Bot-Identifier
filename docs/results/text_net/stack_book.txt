@@ -1,3 +1,4 @@
+0 bots of rounds 2 and 3 in the training
 sum: trees x 0.76, book x 0.43
 
 half B, banned found at 3% of the random accounts of the group: 2025-10 / 2025-11 / 2025-12 / short / longer / other language / mean of the months
@@ -40,3 +41,17 @@ lab bots over the 3% limit (one for short writers, one for the others): trees / 
   round 3: hidden advert                         12    10 /  10 /  11 /  11
   round 3: knows the judge                       12     9 /   9 /   9 /   9
   round 3: lazy, other language                  12    11 /  12 /   3 /  12
+  round 4, all bots                             120    73 /  75 /  70 /  70
+  round 4, claude-opus-5-6                       40    18 /  15 /   8 /   8
+  round 4, gemini-4-hydrogen-high                40    28 /  32 /  30 /  30
+  round 4, gemini-helium-high                    40    27 /  28 /  32 /  32
+  round 4, real banned                           20     3 /   2 /   3 /   3
+  round 4, real random                           20     1 /   0 /   1 /   1
+  round 4: avoids the words                      12    12 /  11 /   9 /   9
+  round 4: bought, all kinds                     36     7 /  12 /  17 /  17
+  round 4: careful operator                      12    11 /  11 /  10 /  10
+  round 4: hidden advert                         12    11 /   9 /   8 /   8
+  round 4: messy person                          12     8 /  10 /   9 /   9
+  round 4: very short, at home                   12     7 /   7 /   8 /   8
+  round 4: very short, helpful                   12     8 /   7 /   6 /   6
+  round 4: very short, tired                     12     9 /   8 /   3 /   3

@@ -521,3 +521,38 @@ Designed on 2026-12-27, before any of these bots existed. The phrase book inside
 **"Avoids the words" and "messy person" will never be used for training,** so they stay an honest test for every later version.
 
 **What I expect:** the bots that know the words get through more often than the careful operator. If they do, the phrase book is only good against bots that don't know about it. That would be important to know, and it will be written here either way.
+
+### The result
+
+120 bots, 40 each by Claude Opus 5.6, Gemini 4 Hydrogen (High) and Gemini Helium (High), 8,883 answers (457 skipped). First the **frozen detector** ([output](results/2025-12/lab_round4.txt)):
+
+| | Accounts | BOT | SUSPECT | Not sure |
+|---|---|---|---|---|
+| Gemini 4 Hydrogen | 40 | 29 | 3 | 8 |
+| Gemini Helium | 40 | 29 | 1 | 10 |
+| Claude Opus 5.6 | 40 | 22 | 1 | 17 |
+| Real random accounts, same places | 20 | 0 | 1 | 19 |
+| Real banned accounts, same places | 20 | 1 | 4 | 15 |
+
+| BOT, of 4 | Claude | Hydrogen | Helium |
+|---|---|---|---|
+| bought, copies the owner | 1 | 1 | 1 |
+| bought, new subject | 1 | 1 | 1 |
+| **bought, stays short** | **0** | **0** | **0** |
+| very short, at home | 0 | 3 | 3 |
+| very short, tired | 4 | 4 | 4 |
+| very short, helpful | 3 | 4 | 4 |
+| **avoids the words** (never in training) | **4** | **4** | **4** |
+| messy person (never in training) | 2 | 4 | 4 |
+| careful operator | 3 | 4 | 4 |
+| hidden advert | 4 | 4 | 4 |
+
+**What this taught me**
+
+1. **I was wrong about the words.** I expected that bots which know the list get through more often. All 12 were caught, even by the frozen detector, which doesn't have the phrase book at all. They avoid the words, but not the habits.
+2. **Bought accounts are the hole that's left:** 6 of 36.
+3. **Very short isn't one thing.** "Tired" and "helpful" were nearly all found, 23 of 24. A regular who is at home somewhere is harder, and Claude's four all got through.
+
+What the new version with the phrase book makes of these bots is in docs/22, section 10. In short: only after it had learned from more of my own bots did it become clearly better.
+
+**Not perfect:** ten Claude instances wrote four accounts each. One of them read three prompts together and wrote those accounts (14, 24, 34) in one go.

@@ -79,7 +79,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 **Running again since 2026-12-27, 17:08.** The download is reading September. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
 
-**Round 4 of the bot lab** is being made (docs/15, section 16): `LAB_ROUND=4 python scripts/lab_round2.py check` shows what is there, `run MODEL 0-39 4` goes on.
+**Round 4 of the bot lab is done** (docs/15, section 16). The best version so far is the phrase book inside the trees, trained with the bots of rounds 1 to 3 (docs/22, section 10).
 
 **State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 
@@ -97,7 +97,7 @@ This is the table I like to look at when things feel slow. The first three rows 
    - **first the phrase book inside the trees** (docs/22, section 8, `scripts/stack_book.py`): +4.1% banned accounts found, hard lab bots 89 instead of 71 of 120. Train it with lab bots too, plain trees outside of English, small version (5,000 to 20,000 pieces) for the extension
    - the small neural network (docs/22): only half of that gain, probably not worth it
    - short writers: better signals for them, so that they need no loose limit
-   - round 3 bots in the training, except the kinds kept out
+   - **bots of rounds 2 to 4 in the training,** except the kinds kept out. That was the biggest step of all against new bots (docs/22, section 10). Then make a round 5 as the next unseen test
    - the banned accounts nobody recognises (docs/21): what else gives them away?
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. The output goes to `docs/results/MONTH`.
    **Months of 2026:** the Hugging Face copy I use ends with December 2025. I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).

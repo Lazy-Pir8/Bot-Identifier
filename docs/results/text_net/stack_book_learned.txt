@@ -1,0 +1,57 @@
+192 bots of rounds 2 and 3 in the training
+sum: trees x 0.76, book x 0.44
+
+half B, banned found at 3% of the random accounts of the group: 2025-10 / 2025-11 / 2025-12 / short / longer / other language / mean of the months
+  trees    56.7% / 65.0% / 67.7% / 47.0% / 66.2% / 64.7% / 63.1%
+  sum      58.9% / 65.9% / 70.7% / 49.0% / 68.0% / 64.7% / 65.2%
+  inside   60.8% / 66.2% / 71.9% / 50.6% / 68.1% / 61.7% / 66.3%
+  mixed    61.4% / 66.7% / 71.9% / 51.5% / 68.1% / 64.7% / 66.7%
+  inside minus trees: 95% interval +1.2% to +4.9%
+  mixed minus trees: 95% interval +1.3% to +5.3%
+  mixed minus sum: 95% interval -0.1% to +2.8%
+
+lab bots over the 3% limit (one for short writers, one for the others): trees / sum / inside / mixed
+  round 2, all bots                             120   109 / 112 / 114 / 113
+  round 2, claude-opus-5-6                       40    33 /  33 /  35 /  33
+  round 2, gemini-4-hydrogen-high                40    39 /  39 /  40 /  40
+  round 2, gemini-helium-high                    40    37 /  40 /  39 /  40
+  round 2, real banned                           20     7 /   6 /   8 /   8
+  round 2, real random                           20     0 /   0 /   0 /   0
+  round 2: bought, all kinds                     12     7 /   9 /  10 /   9
+  round 2: careful operator                      12    11 /  11 /  11 /  11
+  round 2: entertainer                           12    12 /  12 /  12 /  12
+  round 2: fast and tiny                         12    11 /  10 /  10 /  11
+  round 2: knows its enemy                       12     9 /  11 /  12 /  12
+  round 2: lazy operator                         12    12 /  12 /  12 /  12
+  round 2: not native                            12    12 /  12 /  12 /  12
+  round 2: other language                        12    11 /  11 /  11 /  11
+  round 2: seeks contact                         12    12 /  12 /  12 /  12
+  round 2: team                                  12    12 /  12 /  12 /  11
+  round 3, all bots                             120    82 /  93 / 102 / 100
+  round 3, claude-opus-5-6                       40    22 /  24 /  27 /  25
+  round 3, gemini-4-hydrogen-high                40    30 /  34 /  38 /  38
+  round 3, gemini-helium-high                    40    30 /  35 /  37 /  37
+  round 3, real banned                           20     5 /   3 /   3 /   3
+  round 3, real random                           20     2 /   2 /   2 /   2
+  round 3: bought, all kinds                     36    14 /  23 /  28 /  28
+  round 3: careful operator                      12    11 /  12 /  12 /  12
+  round 3: careful, one hobby                    12    12 /  12 /  12 /  12
+  round 3: careful, other language               12    11 /  11 /  10 /   9
+  round 3: careful, very short                   12     1 /   2 /   6 /   6
+  round 3: hidden advert                         12    11 /  11 /  12 /  11
+  round 3: knows the judge                       12    10 /  10 /  10 /  10
+  round 3: lazy, other language                  12    12 /  12 /  12 /  12
+  round 4, all bots                             120    86 /  90 /  93 /  93
+  round 4, claude-opus-5-6                       40    25 /  23 /  23 /  23
+  round 4, gemini-4-hydrogen-high                40    31 /  34 /  35 /  35
+  round 4, gemini-helium-high                    40    30 /  33 /  35 /  35
+  round 4, real banned                           20     3 /   3 /   4 /   4
+  round 4, real random                           20     1 /   1 /   1 /   1
+  round 4: avoids the words                      12    12 /  12 /  12 /  12
+  round 4: bought, all kinds                     36    10 /  18 /  22 /  22
+  round 4: careful operator                      12    12 /  12 /  12 /  12
+  round 4: hidden advert                         12    12 /  12 /  12 /  12
+  round 4: messy person                          12    10 /  10 /  10 /  10
+  round 4: very short, at home                   12     7 /   7 /   9 /   9
+  round 4: very short, helpful                   12    11 /   9 /   9 /   9
+  round 4: very short, tired                     12    12 /  10 /   7 /   7
