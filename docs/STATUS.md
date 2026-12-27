@@ -52,6 +52,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 | Topic | Decision |
 |---|---|
+| Research or extension | **Research first.** The best detector may be large, as long as it runs on my laptop. A light version for the extension can follow (2026-12-28) |
 | Storage | Months are kept whole in a separate folder on a second disk. Plan: a private Kaggle dataset as backup, public only without names and text (docs/13, last section) |
 | Batches (same creation hour, same place) | **Goes into the detector.** Not by size alone: the accounts must also behave alike (docs/18, sections 14 and 16) |
 | Bot | Automated accounts always. People typing by hand only when several accounts act as one will |
@@ -97,7 +98,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
 3. **Go on with the bot lab and the open ideas** of docs/24, section 5, while the download runs. First: round 6 against bought accounts, own limits by account age, and groups of accounts by one operator.
 4. **When August is complete: test the frozen detector on it before anything else.** `scripts/compare_versions.py` with unseen accounts, then with `half`, and `scripts/report_dates.py`. Then `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet` and `scripts/human_rules.py FOLDER`. The output goes to `docs/results/2025-08`.
-5. **Then build the next detector:** two judges (habits alone, or habits with the phrase book inside, docs/22, sections 8 and 11), taught by half A of all months and the lab bots of all rounds except the kinds kept out, plain trees outside of English, a small phrase book (5,000 to 20,000 pieces) for the extension, sudden change as a hint. Freeze it, and test it on a month it hasn't seen.
+5. **Then build the next detector:** two judges (habits alone, or habits with the phrase book inside, docs/22, sections 8 and 11), taught by half A of all months and the lab bots of all rounds except the kinds kept out, plain trees outside of English, the full phrase book and the writing style model (docs/22, section 14), sudden change as a hint. It may be large: research on my laptop comes first, a light version for the extension later (docs/24). Freeze it, and test it on a month it hasn't seen.
 6. **Then a new untouched month.** The Hugging Face copy of the comments ends with December 2025 (checked again on 2026-12-28; only the posts go on until February 2026). July 2025 is there, and for 2026 I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
 7. **Still to decide:** when to stop improving the detector and begin goal 2 (docs/18, section 15).
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
