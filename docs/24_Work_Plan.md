@@ -4,7 +4,11 @@ Written on 2026-12-27, from everything tried so far. This is the page to follow 
 
 **The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit. Let's achieve something really awesome.
 
-**Research comes first, the extension second.** I decided this on 2026-12-28. The best detector may be as large and slow as it needs to be, as long as it runs on my laptop over data I already have. The browser extension is still the nicest way to look at an account live, and it will come, maybe with a smaller version. But no idea gets dropped or made smaller just because the extension has to be light.
+**Research comes first, the extension second.** I decided this on 2026-12-28. The best detector may be as large and slow as it needs to be, as long as it runs on my laptop over data I already have. The browser extension is still the nicest way to look at an account live, and it will come, maybe with a smaller version. But no idea gets dropped or made smaller just because the extension has to be light. It's fine if the extension is a bit less accurate than the best model.
+
+**Every way stays open.** Maybe the best one in the end needs no neural network, or no learned model at all, but a simple rule or a completely different way of looking at it. So simple ideas get the same fair test as large models, and what works best wins.
+
+**The next detector becomes the main one** as soon as it has passed the test on August (docs/22, sections 14 and 15).
 
 **What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. Then I get a notification on the desktop. The rest goes into the docs.
 
