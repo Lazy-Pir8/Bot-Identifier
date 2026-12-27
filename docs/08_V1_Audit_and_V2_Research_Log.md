@@ -770,3 +770,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **1,732 real histories cut exactly like my lab bots** (docs/22, section 13). As counterexamples in the training they bring the wrongly flagged ones from 20.9 to 6.6%.
 - **The gain of the higher weight (entry 71) mostly disappears with them.** It was false.
 - **The frozen detector flags 10.0% of them,** because it has a stricter limit for busy accounts. Too many, and a clear job for the next version.
+
+### Entry 75: 2026-12-28, the candidate
+
+- **All blocks that held up, together, on all accounts** (docs/22, section 14): on unseen September 40.6% instead of 35.7%, equally strict. Bought accounts of round 4: 25 instead of 13 of 36. Busy real people flagged: 5.0% instead of 20.5%.
+- **Chosen before round 5 is looked at:** the version with two judges, because it has a net for unknown AIs.
+- The detector itself stays frozen until August is tested.

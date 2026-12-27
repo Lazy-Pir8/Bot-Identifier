@@ -51,6 +51,7 @@ Most of these I learned the hard way.
 | What | Gain | Where |
 |---|---|---|
 | **Written by the same hand:** how close the style of an account is to known bots | **6 points on an unseen month** (35.7 to 41.9%), 3 in known ones. Not in the detector yet | docs/23, section 12 |
+| **Everything that held up, together** (twins, same hand, phrase book, two judges) | unseen September 35.7 to about 40%, bought accounts 13 to 25 of 36, busy real people flagged 20.5 to about 6%. The candidate for the next detector | docs/22, section 14 |
 | Learned model instead of hand rules only | the biggest step: from 8.9% to about half of the banned accounts | docs/17 |
 | More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |
 | **My own bots of several rounds in the training** | round 4 of the lab: 70 to 93 of 120 | docs/22, section 10 |
@@ -97,7 +98,7 @@ Most of these I learned the hard way.
 **New models**
 
 6. **Own bots against what is missed:** which banned accounts look like none of my lab bots? Those are the kinds I haven't built yet.
-7. **Go on with the writing style of LUAR** (docs/23, sections 11 and 12): learn from all accounts, together with the phrase book, and find **groups of accounts by one operator** among accounts nobody has reported.
+7. **Go on with the writing style of LUAR** (docs/23, sections 11 and 12): find **groups of accounts by one operator** among accounts nobody has reported, and use more known accounts than 5,000 of each kind.
 8. **Learning from accounts without a label:** there are far more of them than labelled ones.
 9. **An own model for hard groups:** very short writers, other languages, new accounts.
 

@@ -278,3 +278,30 @@ Three runs each ([output](results/text_net/lab_twins.txt)):
 **And the detector as it is now?** ([output](results/text_net/lab_twins_frozen.txt)) It has its own stricter limit for busy accounts, which the trees above don't have. It flags **10.0% of the twins, or 7.4% if every person counts once.** That's half of 20.9%, but still far more than the 3 to 4% of ordinary accounts. It matters in real life, because an account that gets looked at live often has only its newest comments read.
 
 **My new choice, before round 5 is looked at:** weight 12, with twins. Round 5 should show about as many bots found as with weight 3 without twins, and fewer real people flagged.
+
+## 14. The candidate for the next detector (2026-12-28)
+
+Now everything that held up goes together, block by block, and this time with **all** accounts: 33,785 banned and 10,661 random ones to learn from, 296 lab bots, 859 twins (`scripts/next_detector.py`, [output](results/text_net/next_detector.txt)). Three runs each, limits from the random accounts of October to December, half B.
+
+| | Known months | September: banned / random | **September, equally strict (3%)** | Busy real people (twins) flagged |
+|---|---|---|---|---|
+| Now | 55.4% | 39.3 / 3.5% | 35.7% (35.2 to 36.1) | 20.5% |
+| + twins, lab bots count 12 times | 55.3% | 38.7 / 3.9% | 35.6% (34.9 to 36.3) | 6.3% |
+| + same hand (docs/23, section 12) | 55.9% | 38.6 / 2.7% | **40.2% (40.0 to 40.4)** | 4.6% |
+| **+ phrase book** (section 8) | **58.5%** | 41.0 / 3.0% | **40.6% (40.1 to 40.8)** | 5.0% |
+| Two judges (section 11) | 58.3% | 40.6 / 3.3% | 39.6% (38.9 to 40.3) | 6.3% |
+
+| Round 4 of the lab | Bought (36) | Claude (40) | Gemini (80) | Real random accounts (20) |
+|---|---|---|---|---|
+| Now | 13.0 | 25.0 | 64.0 | 1.3 |
+| + twins | 11.7 | 25.0 | 63.3 | 0.0 |
+| + same hand | 22.7 | 21.7 | 72.3 | 0.0 |
+| **+ phrase book** | **25.3** | 24.3 | 74.0 | 0.0 |
+| **Two judges** | 24.3 | **28.0** | **75.7** | 0.0 |
+
+- **Five points more on the unseen month,** three in the known ones, and four times fewer busy real people flagged. All at once, and this time no block pays for another.
+- **Bought accounts: 13 to 25 of 36,** and here it isn't the cheat of section 12. With the twins alone it's 11.7, and not one of the 20 real accounts gets flagged.
+- **Each block does its own job.** The twins protect people. The same hand carries over to a new month. The phrase book helps most in the months it knows. The two judges keep an eye on unknown AIs.
+- "Now" isn't exactly the frozen detector. It has the same trees and training, but not its hand rules, batches and special limits. So these numbers can only be compared with each other, not with docs/18.
+
+**My choice, before round 5 is looked at: two judges.** They give away about a point in September, but they find the most bots of the lab, and only they have a net for an AI nobody has met. Round 5 is the next exam, then August, once the frozen detector has been tested on it.
