@@ -45,7 +45,7 @@ def make(judge: bool = False) -> None:
         rows = con.execute("""WITH o AS (SELECT * FROM read_parquet(?) WHERE author IN (SELECT author FROM read_parquet(?) WHERE "group" = 'random')),
                 w AS (SELECT *, (created_utc - (SELECT min(created_utc) FROM o)) // ? AS part FROM o),
                 g AS (SELECT author, part FROM w GROUP BY 1, 2 HAVING count(*) BETWEEN 90 AND 600)
-            SELECT author, part, list([id, body, subreddit, created_utc::VARCHAR, parent_id, link_id] ORDER BY created_utc)[:100] FROM w SEMI JOIN g USING (author, part) GROUP BY 1, 2""",
+            SELECT author, part, list([id, body, subreddit, created_utc::VARCHAR, parent_id, link_id] ORDER BY created_utc, id)[:100] FROM w SEMI JOIN g USING (author, part) GROUP BY 1, 2 ORDER BY 1, 2""",
                            [str(d / "own_kept.parquet"), str(d / "signals.parquet"), DAYS * 86400]).fetchall()
         rng = np.random.default_rng(5)
         for a, k, c in rows:
@@ -66,6 +66,9 @@ def make(judge: bool = False) -> None:
             u = (a_day >= low) & (a_day < high)
             print(f"  {low} to {high:.0f} comments a day: {np.mean(s[u] > 0) if u.any() else 0:.1%} of {u.sum()}")
         return
+    # the texts as well, for the phrase book and the writing style (scripts/next_detector.py)
+    by = {(a, m, k): [c[1] for c in x][::-1] for a, m, k, x in ((j[0], j[1], j[2], j[3]) for j in jobs)}
+    FILE.with_name("twins_text.json").write_text(json.dumps([by[x[0], x[1], x[2]] for x in got]), encoding="utf-8")
     got = [x[:4] for x in got]
     FILE.write_text(json.dumps(got), encoding="utf-8")
     print(len(got), "twins of", len({a for a, *_ in got}), "random accounts;", len({a for a, *_ in got if half(a) == 0}), "of them in half A")

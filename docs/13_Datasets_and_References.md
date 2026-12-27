@@ -50,6 +50,8 @@ Trokhymovych, M. et al. (2026). *Adversarial Creation and Detection of AI-Genera
 
 Rivera-Soto, R. et al. (2021). *Learning Universal Authorship Representations*. EMNLP. <https://aclanthology.org/2021.emnlp-main.70.pdf>. The model LUAR-MUD (Apache 2.0, `a811e5b7bc`, <https://huggingface.co/rrivera1849/LUAR-MUD>), trained on a million Reddit users, is used in docs/23, section 11. I load only its weights and wrote the code around them again.
 
+*Attacks on Machine-Text Detectors Retain Stylistic Fingerprints* (2025, version 3 of June 2026). <https://arxiv.org/abs/2505.14608>, code: <https://github.com/rrivera1849/style-aware-paraphrasing>. Partly by the author of LUAR. Comparing the writing style with known machine texts holds up against all earlier disguises (AUC 0.87 to 0.99), and an attack made just for it gets weaker the more texts one has of an account. That supports docs/23, section 12, where I use up to 48.
+
 Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learning Framework*. <https://arxiv.org/abs/2508.17711>, code: <https://github.com/kfq20/EvoBot>. Idea for "told what gave it away" (docs/15, section 17).
 
 *Mapping the Reddit Bot Ecosystem: Taxonomy and Evolution* (2026). <https://arxiv.org/abs/2607.23941>. 3,389 bots that users voted on at <https://botrank.net>, 2005 to 2025. Mostly open, declared bots, and the authors say hidden ones are likely missing. Read for the second question of this study, not used yet.

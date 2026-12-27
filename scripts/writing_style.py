@@ -7,6 +7,7 @@ Every account: its newest 48 comments in parts of 8. Each part gives 512 numbers
 from each other: mean, highest between neighbours, and the largest jump between everything before and after one point.
 
 Usage: python scripts/writing_style.py score MODEL_FOLDER FOLDER     needs PyTorch and transformers; goes on where it stopped
+       python scripts/writing_style.py all MODEL_FOLDER FOLDER       every account, not only the sample
        python scripts/writing_style.py test FOLDER [RUNS]            the style becomes one habit through a logistic regression that did not learn from the account
 """
 import hashlib
@@ -81,6 +82,28 @@ def score(model: str, folder: Path) -> None:
         print(m, len(rows), f"accounts, {time.time() - started:.0f} s", flush=True)
 
 
+def score_all(model: str, folder: Path) -> None:
+    """the style of every account with 10 or more comments, not only of the sample"""
+    import duckdb
+    from ready_habit import NEW
+    from text_net import MONTHS
+    ask = styles(model)
+    for m in (*MONTHS, NEW):
+        out, d = folder / f"styleall_{m}.npz", ROOT / "data" / "external" / f"stream_{m}"
+        if out.exists():
+            continue
+        started, con = time.time(), duckdb.connect()
+        con.execute("SET threads = 2; SET memory_limit = '2GB'")
+        q = con.execute(f"""SELECT author, list(left(body, {LETTERS}) ORDER BY created_utc DESC)[:{MOST}] FROM read_parquet(?) WHERE author IN (SELECT author FROM read_parquet(?)
+            WHERE "group" IN ('random', 'BotBouncer list, banned')) GROUP BY 1 HAVING count(*) >= 10""", [str(d / "own_kept.parquet"), str(d / "signals.parquet")])
+        key, x = [], []
+        while rows := q.fetchmany(500):
+            key += [a for a, _ in rows]
+            x.append(ask([c for _, c in rows]).astype(np.float16))
+        np.savez(out, key=np.array(key), four=np.vstack(x))
+        print(m, len(key), f"accounts, {time.time() - started:.0f} s", flush=True)
+
+
 def shape(x, y, may, who, w):
     """the style through a logistic regression (5 folds, so that nobody is judged by one that learned from him), and the three distances"""
     from sklearn.linear_model import LogisticRegression
@@ -112,6 +135,8 @@ def alone(folder: Path) -> None:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["score"] and len(sys.argv) == 4:
         score(sys.argv[2], Path(sys.argv[3]))
+    elif sys.argv[1:2] == ["all"] and len(sys.argv) == 4:
+        score_all(sys.argv[2], Path(sys.argv[3]))
     elif sys.argv[1:2] == ["test"] and len(sys.argv) in (3, 4):
         from ready_habit import test
         alone(Path(sys.argv[2]))

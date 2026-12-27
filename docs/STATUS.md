@@ -1,6 +1,6 @@
 # Where It Stands
 
-Last updated: 2026-12-27. **Start here.** This page gets updated at the end of every working day, so I (and Claude Code) can jump straight back in.
+Last updated: 2026-12-28. **Start here.** This page gets updated at the end of every working day, so I (and Claude Code) can jump straight back in.
 
 ---
 
@@ -83,11 +83,12 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 ## Start here next time
 
-**Right now (2026-12-27, 23:40):**
+**Right now (2026-12-28, 00:45):**
 
 - **Download:** September is complete and tested. August is being read, since 22:40 again from the start with the complete ban list (docs/18, section 24).
 - **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.
-- **Bot lab:** round 5 is designed (docs/15, section 17), its bots get written next.
+- **Bot lab:** round 5 (docs/15, section 17): all 40 Claude accounts are written, 25 of 80 by Gemini. The rest is written by itself once the usage limit of the Gemini account resets.
+- **Best new idea:** how close an account writes to known bots (docs/23, section 12), 6 points more on unseen September. The candidate for the next detector (`scripts/next_detector.py`, docs/22, section 14) puts it together with the phrase book, the twins (docs/22, section 13) and two judges. Its test is running.
 - **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
 
 **In this order:**
@@ -97,7 +98,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 3. **Go on with the bot lab and the open ideas** of docs/24, section 5, while the download runs. First: round 5, and the ready-made detector.
 4. **When August is complete: test the frozen detector on it before anything else.** `scripts/compare_versions.py` with unseen accounts, then with `half`, and `scripts/report_dates.py`. Then `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet` and `scripts/human_rules.py FOLDER`. The output goes to `docs/results/2025-08`.
 5. **Then build the next detector:** two judges (habits alone, or habits with the phrase book inside, docs/22, sections 8 and 11), taught by half A of all months and the lab bots of all rounds except the kinds kept out, plain trees outside of English, a small phrase book (5,000 to 20,000 pieces) for the extension, sudden change as a hint. Freeze it, and test it on a month it hasn't seen.
-6. **Then a new untouched month.** The Hugging Face copy I use ends with December 2025. July 2025 is there, and for 2026 I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
+6. **Then a new untouched month.** The Hugging Face copy of the comments ends with December 2025 (checked again on 2026-12-28; only the posts go on until February 2026). July 2025 is there, and for 2026 I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
 7. **Still to decide:** when to stop improving the detector and begin goal 2 (docs/18, section 15).
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
 
