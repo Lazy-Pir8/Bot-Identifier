@@ -703,3 +703,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The phrase book finds only 2 of them.** Habits carry over to unknown bots, words don't.
 - **Published lists of AI words are useless here** (AUC 0.48), and a model trained on 53,949 AI Reddit texts by others drops from 0.975 at home to 0.606 on my accounts.
 - **The CMV accounts stay a test forever,** never training.
+
+### Entry 64: 2026-12-27, two honest noes
+
+- **3,000 AI agents from Moltbook in the training don't help** against an AI the trees have never met (docs/23, section 6). Tried with three weights, once without Claude and once without Gemini.
+- **The average of 8 models isn't surely better than one** (docs/23, section 7).
+- **But I learned how big luck is:** the same training with another random number moves the result by up to 2 points. Small gains need several runs from now on.

@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
 Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
 
@@ -71,6 +71,35 @@ This is the test I'm most curious about, because I had nothing to do with these 
 ## 5. What happens with it
 
 1. **Never train on the CMV accounts.** They stay a test for every later version.
-2. **Moltbook could go into the training,** as examples of many different AIs. Whether that helps against an AI it has never met can be tested the same way as in docs/22, section 11.
+2. **Moltbook stays out of the training.** I tried it, and it doesn't help (section 6).
 3. **The word lists and AIGTBench stay out.**
 
+## 6. Do thousands of AI agents help against an unknown AI? No
+
+My hope: with 3,000 agents from Moltbook in the training, the trees would learn what AIs have in common, and an AI they never met would be easier to catch. Agents that mostly repeat themselves are left out (Moltbook has real spam too). What Moltbook can't tell (time, place, age) is borrowed from random accounts of half A.
+
+One family is completely missing from the training and plays the unknown AI. Rounds 2 and 3 choose the weight, round 4 confirms it ([output](results/text_net/many_ais.txt)).
+
+| Weight of an agent | Claude never met: rounds 2+3 (80) | round 4 (40) | Gemini never met: rounds 2+3 (160) | round 4 (80) | Banned found in December, nobody left out |
+|---|---|---|---|---|---|
+| **0 (without Moltbook)** | 47 | 13 | 127 | 57 | 58.0% |
+| 0.3 | 43 | 15 | 131 | 59 | 58.4% |
+| 1 | 47 | 16 | 129 | 60 | 59.0% |
+| 3 | 45 | 14 | 128 | 60 | 58.1% |
+
+A few more here, a few fewer there. That's chance. **A guess why:** the agents talk about being agents, in long and enthusiastic comments. A bot on Reddit is told to look like a person, and that's a different job.
+
+This is only about the trees. I didn't try Moltbook in the phrase book, which learns words, and these are the wrong words.
+
+## 7. How much of a result is luck?
+
+The table above jumps around by a point, so I wanted to know how much of that means nothing. I trained the same trees 8 times. Same data, same settings, only the random number at the start is different ([output](results/text_net/many_trees.txt)).
+
+| | Banned found, mean of three months | Round 4, of 120 |
+|---|---|---|
+| Single models | **54.4% to 56.3%**, mean 55.5% | 84 to 89 |
+| Average of all 8 | 55.6% | 87 |
+
+- **The average isn't surely better** (95% interval of the difference: -0.4 to +1.0 points). It only makes the result steadier.
+- **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. That also goes for the small gains of the text network in docs/22 (+1.5 and +1.9%). The phrase book (+3.2%) and the bots of rounds 1 to 3 in the training are well above that.
+- **From now on** I compare versions over several runs before I believe a small gain.
