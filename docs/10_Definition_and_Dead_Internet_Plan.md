@@ -193,3 +193,41 @@ One at a time, each with the reason.
 | 4 | Someone with weak English writes their own opinion, and a language model rewrites it. They post it by hand. Bot or human? | **HUMAN.** From the text alone it would look like a bot, and bot-like writing should add to the score. Other factors, such as history, name, time and subreddit, should outweigh it (2026-12-23) |
 | 5 | A real person uses an account for five years, then sells it, and software now posts from it. How do we label it? | **BOT now, because its current behaviour is a bot's.** The five earlier years stay human and are counted as human for the dead internet question. How to detect the change is left for the design stage (2026-12-23) |
 | 6 | One person runs several accounts by hand. When are they BOT? | **When the accounts interact and support each other with one motive.** Separate accounts that never interact are HUMAN, and linking them would be nearly impossible anyway. Accounts are checked one by one and also together. Either can show a bot (2026-12-23) |
+
+## 7. A first, careful number: how many accounts are bots? (2026-12-28)
+
+This is the question I really want to answer one day. I don't have the answer yet, but I have a first piece of it.
+
+**Who is counted:** accounts that wrote 10 or more comments in the month. My sample is 1 in 100 of all accounts, chosen by a fixed rule, so about 45,000 of these per month (`scripts/share_of_bots.py`, [output](results/goal2/share_of_bots.txt)).
+
+**1. The known ones.** How many of them are on the ban list of BotBouncer?
+
+| Month | Banned accounts in the sample | Share of accounts | Share of these accounts' comments |
+|---|---|---|---|
+| September 2025 | 206 | 0.45% (±0.06) | 0.58% |
+| October | 202 | 0.44% (±0.06) | 0.54% |
+| November | 237 | 0.53% (±0.07) | 0.65% |
+| December | 255 | 0.55% (±0.07) | 0.69% |
+
+So about **1 in 200** of these accounts was reported and banned between August and December 2025. That's the floor: at least that many.
+
+**2. The hidden ones, as far as they look like the known ones.** Researchers have a way to estimate this when only some of the bots are labelled (learning from positive and unlabelled examples; for instance PULSNAR, <https://arxiv.org/abs/2303.08269>). The idea is simple. If a very strict line catches 33% of the known bots, it should also catch about 33% of the hidden ones. In November it catches only 0.24% of the ordinary accounts. So at most about 0.8% of them can be hidden bots of that kind.
+
+| Month | At most, of the other accounts | 95% of the draws |
+|---|---|---|
+| October | 0.7% | 0.0 to 2.4% |
+| November | 0.8% | 0.3 to 1.3% |
+| December | 0.9% | 0.0 to 2.3% |
+| September | 2.6% | 0.0 to 6.7% (my model is weak there, so this says little) |
+
+**Together: roughly 0.5% to 1.5% of the accounts with 10 or more comments are bots of the kind that BotBouncer finds.** That's far away from a dead internet.
+
+**Why this is not the answer yet**
+
+- **Bots that look like nobody on the list are invisible here.** A careful bought account, for example. My lab shows that these get through, so the real number is higher, and I can't say how much.
+- BotBouncer only sees what people report, and only in communities that use it.
+- Open, declared bots like AutoModerator aren't counted here, and neither are accounts with fewer than 10 comments. Many spam accounts are banned before they get that far.
+- The list covers reports from August to December. Accounts reported later are missing.
+- It counts accounts and comments, not posts, votes or views.
+
+**Next:** the same with declared bots, with all accounts and not only the active ones, and by community, because some places could be much worse than others.

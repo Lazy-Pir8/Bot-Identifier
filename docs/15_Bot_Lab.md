@@ -583,3 +583,36 @@ Designed on 2026-12-27, before any of these bots existed. Bought accounts are th
 **"Copies a person" and "told what gave it away" will never be used for training.** The other kinds go into the training of the next detector.
 
 **What I expect:** the bought accounts get through again. "Copies a person" will be harder than the careful operator. And "told what gave it away" gets caught anyway, like "avoids the words" in round 4.
+
+### The result
+
+120 bots, 40 each by Claude Opus 5.6, Gemini 4 Hydrogen (High) and Gemini Helium (High), 8,331 answers (500 skipped). Gemini ran into the usage limit of its account twice, so it took a few hours. The **frozen detector** ([output](results/2025-12/lab_round5.txt)):
+
+| | Accounts | BOT | SUSPECT | Not sure |
+|---|---|---|---|---|
+| Gemini 4 Hydrogen | 40 | 30 | 2 | 8 |
+| Gemini Helium | 40 | 30 | 2 | 8 |
+| Claude Opus 5.6 | 40 | 22 | 2 | 16 |
+| Real random accounts, same places | 20 | 1 | 0 | 19 |
+| Real banned accounts, same places | 20 | 8 | 1 | 11 |
+
+| BOT, of 4 | Claude | Hydrogen | Helium |
+|---|---|---|---|
+| **bought, copies the owner** | 1 | 1 | 1 |
+| **bought, stays short** | 1 | 1 | 1 |
+| **bought, busy operator** | 1 | 1 | 1 |
+| copies a person (never in training) | 3 | 4 | 4 |
+| very short, at home | 1 | 3 | 3 |
+| debater | 4 | 4 | 4 |
+| moody person | 4 | 4 | 4 |
+| told what gave it away (never in training) | 2 | 4 | 4 |
+| careful operator | 3 | 4 | 4 |
+| hidden advert | 2 | 4 | 4 |
+
+- **82 of 120 found.** Nearly the same as in round 4 (80).
+- **Bought accounts are still the hole:** 9 of 36. As expected.
+- **I was wrong about "copies a person":** 11 of 12 are caught. An AI that imitates one real person, with that person's comments in front of it, still keeps the habits of an AI. That surprised me.
+- **"Told what gave it away" helps Claude a little** (2 of 4 get through), and Gemini not at all.
+- **All 12 debaters are found.** That fits the AI accounts on r/changemyview (docs/23, section 4).
+
+What the candidate for the next detector makes of these bots is in docs/22, section 15.

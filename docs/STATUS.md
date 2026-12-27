@@ -39,7 +39,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 | Goal | State |
 |---|---|
 | 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: a bit under half, on an unseen month (docs/18, section 23) |
-| 2. How much of Reddit is human with human | I have the definition and a plan (docs/10), but no measurement yet. For that I need to know how often the detector is wrong, and correct for it |
+| 2. How much of Reddit is human with human | I have the definition and a plan (docs/10), and a first, careful estimate: about 0.5% of the accounts with 10 or more comments a month are known and banned, at most about 0.8% more hidden ones of the same kind (docs/10, section 7). Bots that look like nobody known are missing in it |
 
 ## What I want, always
 
@@ -87,7 +87,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 - **Download:** September is complete and tested. August is being read, since 22:40 again from the start with the complete ban list (docs/18, section 24).
 - **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.
-- **Bot lab:** round 5 (docs/15, section 17): all 40 Claude accounts are written, 25 of 80 by Gemini. The rest is written by itself once the usage limit of the Gemini account resets.
+- **Bot lab:** round 5 is complete. The frozen detector finds 82 of 120 (docs/15, section 17). The candidate is being tested on it (docs/22, section 15). After that: round 6, against bought accounts.
 - **Best new idea:** how close an account writes to known bots (docs/23, section 12), 6 points more on unseen September. The candidate for the next detector (`scripts/next_detector.py`, docs/22, section 14) puts it together with the phrase book, the twins (docs/22, section 13) and two judges. It's tested on September: 40% instead of 36%, equally strict, and four times fewer busy real people flagged. Next: round 5, then August.
 - **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
 

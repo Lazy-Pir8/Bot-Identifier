@@ -776,3 +776,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **All blocks that held up, together, on all accounts** (docs/22, section 14): on unseen September 40.6% instead of 35.7%, equally strict. Bought accounts of round 4: 25 instead of 13 of 36. Busy real people flagged: 5.0% instead of 20.5%.
 - **Chosen before round 5 is looked at:** the version with two judges, because it has a net for unknown AIs.
 - The detector itself stays frozen until August is tested.
+
+### Entry 76: 2026-12-28, round 5, and a first number for the big question
+
+- **Round 5 of the bot lab** (docs/15, section 17): the frozen detector finds 82 of 120, and 9 of 36 bought accounts. Bots that copy one real person get caught, 11 of 12.
+- **A first estimate of the share of bots** (docs/10, section 7): about 0.5% of the accounts with 10 or more comments a month are known and banned, and at most about 0.8% more could be hidden ones of the same kind. Bots that look like nobody known aren't in there.
