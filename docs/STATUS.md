@@ -23,6 +23,8 @@ A research study that may one day become a paper, on two questions:
 
 This is the table I like to look at when things feel slow. The first three rows compare exactly the same accounts.
 
+All the big numbers of the project, from gigabytes to bots, are in [docs/25](25_The_Project_in_Numbers.md).
+
 | Test | Early version | Now |
 |---|---|---|
 | Accounts banned in 2025 and 2026, 20+ comments (BotBouncer 2026) | 0 of 202 | 84 of 202 |
