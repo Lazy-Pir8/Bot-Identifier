@@ -599,3 +599,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Changed:** README and docs now say "I", or simply that something was done, in the way I actually talk. That I work along with Claude Code is said openly. The rewriting was done by Claude Code, from the messages I wrote during the project.
 - **Not changed:** results, tables, decisions, and the exact prompts of the bot lab (docs/16). For every rewritten page a script compared the numbers and links with the old version.
 - **All of it is on the `main` branch now.** No way I'm going back to what it was before.
+
+### Entry 50: 2026-12-27, another AI reads the accounts
+
+- **Tested:** Gemini Helium (High) judged 304 accounts of December only by reading, 144 banned and 160 random (docs/21).
+- **Result:** almost a tie. AUC 0.849 for Gemini, 0.877 for the learned model, 0.886 for both. The differences are too small to be sure with so few accounts.
+- **The surprise:** they catch the same bots. 57 of the 144 banned accounts are found by neither, and Gemini is sure that most of those are people.
+- **Decision:** Gemini stays out of the detector, but it's a good second opinion. Next: who are the 57?

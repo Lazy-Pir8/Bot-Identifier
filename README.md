@@ -51,6 +51,7 @@ The research, where most of the interesting stuff is:
 - [Two Months, New Signals](docs/18_Two_Months_New_Signals.md): whole months of Reddit, and the group signal that catches bot factories.
 - [Open Archives and Why They Matter](docs/19_Open_Archives_and_Why_They_Matter.md): why I care, and what this project should leave behind.
 - [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md): the history of saving the internet, from 1980 to now.
+- [Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md): Gemini against my detector, on the same accounts.
 
 How the program itself is built (mostly from V1):
 

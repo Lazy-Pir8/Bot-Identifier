@@ -85,7 +85,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
-3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/21.
+3. **Gemini as a blind judge: done** (docs/21). Almost a tie with the learned model, and they catch the same bots. Next: who are the 57 banned accounts that neither finds? Look at their age, batch and posts.
 4. **The new detector is built** (docs/18, section 21): three months, the limits of question 32, and batches. The comparison of old and new has to be repeated with all changes in it, on half B of the three months (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), plus the outside sets.
 5. **Freeze the model, then test it on September,** which nobody has looked at. I'm really curious about this one. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
 6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. The output goes to `docs/results/MONTH`.

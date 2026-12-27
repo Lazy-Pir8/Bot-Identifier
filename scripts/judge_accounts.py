@@ -1,6 +1,6 @@
 """
 Can a language model tell banned accounts from random ones by reading them? Accounts of half B (never used for training), in mixed
-order and without names; it is not told how many are bots. Adult places are left out. Results: docs/19.
+order and without names; it is not told how many are bots. Adult places are left out. Results: docs/21.
 
 Usage: python scripts/judge_accounts.py prepare            chooses the accounts, writes data/external/judge/accounts.json (not public)
        python scripts/judge_accounts.py run MODEL [AT_ONCE]
@@ -125,7 +125,23 @@ def show() -> None:
         ok = ~np.isnan(v)
         b, r = v[ok & ban], v[ok & ~ban]
         cut = [np.mean(b > np.quantile(r, 1 - q)) for q in (.02, .05, .10)]
-        print(f"{name:38s} {ok.sum():8d}  {auc(b, r):.3f}   " + " / ".join(f"{x:.0%}" for x in cut) + (f"        {np.mean(b >= 50):.0%} / {np.mean(r >= 50):.0%}" if name.startswith(("gemini", "claude")) and "ours" not in name else ""))
+        print(f"{name:38s} {ok.sum():8d}  {auc(b, r):.3f}   " + " / ".join(f"{x:.0%}" for x in cut) + (f"        {np.mean(b >= 50):.0%} / {np.mean(r >= 50):.0%}" if name.startswith(("gemini", "claude")) and "+" not in name else ""))
+
+    m, model = np.array([x.bot for x in learned]), score["learned model"]
+    length, rng = np.array([np.median([len(c["body"]) for c in x["comments"]]) for x in a]), np.random.default_rng(1)
+    for name in [n for n in score if n != "learned model" and "+" not in n and not np.isnan(score[n]).any()]:
+        v, both, g = score[name], score[f"{name} + learned model"], score[name] >= 50
+        d = []
+        for _ in range(1000):
+            i = np.r_[rng.choice(np.flatnonzero(ban), ban.sum()), rng.choice(np.flatnonzero(~ban), (~ban).sum())]
+            f = lambda z: auc(z[i][ban[i]], z[i][~ban[i]])
+            d.append((f(model) - f(v), f(both) - f(model)))
+        lo, hi = np.quantile(d, .025, axis=0), np.quantile(d, .975, axis=0)
+        print(f"\n{name}. Difference in AUC, 95% interval: learned model minus {name} {lo[0]:.3f} to {hi[0]:.3f}, both minus learned model {lo[1]:.3f} to {hi[1]:.3f}")
+        for n, u in ((f"{name} 50 or more", g), ("learned model BOT", m), ("either", g | m), ("both", g & m)):
+            print(f"  {n:30s} banned {u[ban].sum():3d} of {ban.sum()}, random {u[~ban].sum():2d} of {(~ban).sum()}")
+        for n, u in (("banned, found by neither", ban & ~g & ~m), ("banned, found by one or both", ban & (g | m)), ("random", ~ban)):
+            print(f"  {n:30s} {u.sum():3d} accounts, median comment {np.median(length[u]):.0f} characters, {name} says 10 or less for {(v[u] <= 10).mean():.0%}")
 
 
 if __name__ == "__main__":

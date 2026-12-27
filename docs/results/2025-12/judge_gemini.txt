@@ -1,0 +1,14 @@
+144 banned, 160 random; the learned model calls 53% / 1.9% BOT
+                                       accounts    AUC   banned found when 2% / 5% / 10% of random are flagged   says 50 or more: banned / random
+learned model                               304  0.877   58% / 63% / 72%
+gemini-helium-high                          304  0.849   53% / 60% / 68%        54% / 2%
+gemini-helium-high + learned model          304  0.886   62% / 68% / 78%
+
+gemini-helium-high. Difference in AUC, 95% interval: learned model minus gemini-helium-high -0.015 to 0.068, both minus learned model -0.013 to 0.033
+  gemini-helium-high 50 or more  banned  78 of 144, random  4 of 160
+  learned model BOT              banned  77 of 144, random  3 of 160
+  either                         banned  87 of 144, random  5 of 160
+  both                           banned  68 of 144, random  2 of 160
+  banned, found by neither        57 accounts, median comment 73 characters, gemini-helium-high says 10 or less for 77%
+  banned, found by one or both    87 accounts, median comment 119 characters, gemini-helium-high says 10 or less for 2%
+  random                         160 accounts, median comment 83 characters, gemini-helium-high says 10 or less for 90%
