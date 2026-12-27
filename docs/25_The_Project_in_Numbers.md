@@ -7,7 +7,7 @@ Counted on 2026-12-28 from the logs, the files and Git. Because sometimes it's j
 | | |
 |---|---|
 | **Downloaded from Reddit's open archives** | **about 174 GB** (packed), five months of 2025 |
-| **Comments read** | **1,420,748,065.** 1.4 billion! |
+| **Comments read** | **1,420,748,061.** 1.4 billion! |
 | Comments kept for the study | 18.6 million (1.3%), about 2.6 billion characters |
 | On my disks | about 28 GB |
 | Accounts judged | 86,438 different ones, 164,810 times in four months |
