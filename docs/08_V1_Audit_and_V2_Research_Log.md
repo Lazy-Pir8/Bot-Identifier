@@ -741,3 +741,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **docs/24 is new:** how one round of work goes, the rules of a fair test, what helped and what didn't, and 16 open ideas, best first. Claude Code follows it alone for the next days and only reports major news.
 - **STATUS is cleaned up.** Finished steps are gone, and September's honest number stands where December's was.
 - **Round 5 of the bot lab is designed** (docs/15, section 17), with two ideas from published papers.
+
+### Entry 70: 2026-12-28, a detector made by others
+
+- **Tested a published AI detector on my accounts** (docs/23, section 10). Alone it finds 26% of the banned accounts and 21 of the 23 CMV accounts, and flags 6 of 134 real debaters.
+- **Inside my trees it adds nothing.** The habits find the same accounts.
+- **Round 5 of the bot lab:** all 40 Claude accounts are written, 25 of the 80 by Gemini. Then the usage limit of the Gemini account was reached, so the rest follows after it resets.

@@ -4,7 +4,7 @@ Written on 2026-12-27, from everything tried so far. This is the page to follow 
 
 **The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit. Let's achieve something really awesome.
 
-**What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. The rest goes into the docs.
+**What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. Then I get a notification on the desktop. The rest goes into the docs.
 
 ---
 
@@ -74,6 +74,7 @@ Most of these I learned the hard way.
 | Conversations inside the trees | same reason | docs/17, "Added later" |
 | Small neural network from zero | adds nothing once the phrase book is there | docs/22 |
 | Meeting known bots in threads | only in known months. **One more try on August** | docs/18, section 25 |
+| The ready-made detector of Trokhymovych et al. inside the trees | strong alone (21 of 23 CMV accounts), but my habits find the same accounts | docs/23, section 10 |
 | Sudden change as a rule of its own | flags too many real people | docs/15, section 15 |
 | An AI as judge that reads the accounts | finds the same bots as the model | docs/21 |
 
@@ -90,7 +91,7 @@ Most of these I learned the hard way.
 
 **New models**
 
-6. **The ready-made detector of Trokhymovych et al. (2026)** on my accounts, as it is, and then with its score as one more habit.
+6. **The weight of my own bots in the training.** With fewer real accounts next to them, the trees found far more Claude bots and bought accounts. Being tested.
 7. **Ready language models that recognise a writing style,** on my graphics card. Is a comment typical for this account? Do two accounts write alike?
 8. **Learning from accounts without a label:** there are far more of them than labelled ones.
 9. **An own model for hard groups:** very short writers, other languages, new accounts.

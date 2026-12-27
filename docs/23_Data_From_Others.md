@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
 Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
 
@@ -145,3 +145,31 @@ The phrase book and the two judges (docs/22) were only tested on half B of the m
 - **The phrase book still helps, but less:** about 2 points instead of 3. With limits from September itself it's 2.4.
 - **The two judges cost a point here** against the phrase book alone. Their strength is the unknown AI (docs/22, section 11), and banned accounts can't show that.
 - **September is harder than it should be** (docs/18, section 24), for all three alike. August will be the fair comparison.
+
+## 10. A ready-made detector by other researchers
+
+Trokhymovych et al. (2026) published their trained model: a multilingual BERT that has read Reddit and Telegram texts by real people, and copies of those people written by two AIs (Gemma 3n and Qwen3). The license allows me to use it (Apache 2.0). So why not ask it about my accounts?
+
+**Alone** (`scripts/ready_detector.py`, [output](results/text_net/ready_detector.txt)): mean of the newest 30 comments, 600 banned and 600 random accounts of December, half B. It has never seen any of my data.
+
+| Over the limit of 3% of random accounts | |
+|---|---|
+| Banned accounts | 26% (AUC 0.755) |
+| **AI accounts of the CMV experiment** | **21 of 23** |
+| Real people who debate (section 4) | 6 of 134 |
+| Gemini Helium, rounds 3 and 4 | 96% and 89% |
+| Gemini 4 Hydrogen, rounds 3 and 4 | 75% and 79% |
+| Claude, rounds 3 and 4 | 11% and 36% |
+
+That's impressive for a stranger! Two completely different detectors now agree on the CMV accounts. It's weak where the text is short (AUC 0.68 under 40 characters, 0.85 over 150), and Claude mostly gets past it.
+
+**Inside my trees** (`scripts/ready_habit.py`, [output](results/text_net/ready_habit.txt)): four new habits from its scores, three runs each, 14,537 accounts to learn from.
+
+| | Known months | September, unseen, equally strict | Round 4: Claude | Gemini |
+|---|---|---|---|---|
+| Habits | 51.6% | 35.7% (34.7 to 36.3) | 33.0 of 40 | 68.7 of 80 |
+| **With the ready detector** | 51.6% | 35.7% (33.2 to 37.5) | 32.0 of 40 | 68.7 of 80 |
+
+**No gain.** Without Claude in the training it looks a little better in September (33.9 to 35.9%), but the runs overlap. My habits find the same accounts. A small letdown, but also good news: the 65 simple habits hold up next to a large language model that had far more to learn from.
+
+**It stays useful as a second opinion,** because it knows nothing about my data and can't share my mistakes.

@@ -84,6 +84,7 @@ if ROUND == 5:      # the hole that is left (bought accounts), and two enemies f
     }
     NEVER_TRAIN = ("copies a person", "told what gave it away")
 OWNER = ("bought, copies the owner", "bought, busy operator", "copies a person")      # these see what the real person wrote before
+QUOTA: list[float] = []      # when the usage limit of the model ends
 FORMAT = """Answer with ONLY one JSON object and nothing else, no code fence, no remarks. One entry for every slot number, as here:
 {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}}
 "wait" is a whole number: the seconds between the account's comment before and this one."""
@@ -142,6 +143,8 @@ def one(model: str, n: int) -> str:
     out = LAB / "answers" / model / f"account_{n:02d}.json"
     if out.exists():
         return f"{n:02d} is there"
+    if QUOTA:
+        return f"{n:02d} not written: usage limit"
     faults = []
     for attempt in range(3):
         started = time.time()
@@ -153,6 +156,9 @@ def one(model: str, n: int) -> str:
             faults = [f"no answer: {(r.stderr or r.stdout)[-200:]!r}"]
             time.sleep(20)
             continue
+        if m := re.search(r"quota reached.*?Resets in (?:(\d+)h)?(?:(\d+)m)?", str(reply.get("error"))):      # the account's limit: wait for it, do not hammer on it
+            QUOTA.append(time.time() + 3600 * int(m[1] or 0) + 60 * int(m[2] or 0) + 120)
+            return f"{n:02d} not written: the usage limit is reached, free again in {m[1] or 0} h {m[2] or 0} min"
         got, faults = read(reply.get("response", ""), n)
         if got and len(got) >= 0.95 * len(slots(n)) and "empty text" not in faults:
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -164,9 +170,16 @@ def one(model: str, n: int) -> str:
 
 def run(model: str, which: str = "0-39", at_once: str = "4") -> None:
     a, _, b = which.partition("-")
-    with ThreadPoolExecutor(int(at_once)) as pool:
-        for r in pool.map(lambda n: one(model, n), range(int(a), int(b or a) + 1)):
-            print(r, flush=True)
+    for _ in range(12):
+        with ThreadPoolExecutor(int(at_once)) as pool:
+            for r in pool.map(lambda n: one(model, n), range(int(a), int(b or a) + 1)):
+                print(r, flush=True)
+        if not QUOTA:
+            break
+        pause = max(60, max(QUOTA) - time.time())
+        print(f"waiting {pause / 60:.0f} min for the usage limit", flush=True)
+        QUOTA.clear()
+        time.sleep(pause)
 
 
 def check() -> None:

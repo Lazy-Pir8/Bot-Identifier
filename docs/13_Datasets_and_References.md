@@ -46,7 +46,7 @@ Worth reading: Li, Kang, De Bie (2026). *Current Data and Evaluation Practice Fa
 
 *Behavior Change as a Signal for Identifying Social Media Manipulation* (2026). <https://arxiv.org/abs/2603.03128>, code: <https://github.com/wm-newslab/behavior-change>. I used the idea and wrote my own code (docs/23, section 8).
 
-Trokhymovych, M. et al. (2026). *Adversarial Creation and Detection of AI-Generated Social Bot Content*. <https://arxiv.org/abs/2606.07219>. Bots with personas made from real Reddit and Telegram users. Idea for "copies a person" (docs/15, section 17).
+Trokhymovych, M. et al. (2026). *Adversarial Creation and Detection of AI-Generated Social Bot Content*. <https://arxiv.org/abs/2606.07219>. Bots with personas made from real Reddit and Telegram users. Idea for "copies a person" (docs/15, section 17). Their trained model, `trokhymovych/mbert-ai-bot-detector` (Apache 2.0, `7e276f5de9`, <https://huggingface.co/trokhymovych/mbert-ai-bot-detector>), was tested on my accounts (docs/23, section 10).
 
 Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learning Framework*. <https://arxiv.org/abs/2508.17711>, code: <https://github.com/kfq20/EvoBot>. Idea for "told what gave it away" (docs/15, section 17).
 
