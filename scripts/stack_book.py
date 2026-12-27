@@ -3,8 +3,9 @@ A better way to combine habits and phrase book than a sum: the book's score beco
 Every account of half A gets its book score from a book that did not learn from it (5 folds), or the trees would trust it too much.
 Outside of English the book says nothing (missing).
 
-Usage: python scripts/stack_book.py FOLDER [learn]          FOLDER: from scripts/text_net.py prepare
+Usage: python scripts/stack_book.py FOLDER [learn] [claude|gemini]          FOLDER: from scripts/text_net.py prepare
 learn: the bots of rounds 2 and 3 are in the training too, except the kinds that never train. Then only round 4 is a test
+claude or gemini: no bot written by this family is in the training, not even from round 1
 """
 import sys
 from collections import defaultdict
@@ -36,7 +37,7 @@ def one_book(job):
     return LogisticRegression(alpha=0.5, max_iter=200).fit(x[use], y[use], sample_weight=w[use]).decision_function(x)
 
 
-def main(folder: Path, more: bool = False) -> None:
+def main(folder: Path, more: bool = False, without: str = "") -> None:
     import train_months as T
     from book_on_lab import lab, numbers
     from lab_results import histories
@@ -60,6 +61,10 @@ def main(folder: Path, more: bool = False) -> None:
     a = np.append((T.A | T.LAB)[at], np.zeros(extra, bool))
     fold = np.append(T.FOLD[at], np.full(extra, -1))
     taught = np.append(np.zeros(n, bool), [more and no < 4 and not writer.startswith("real") and kind not in NEVER_TRAIN for no, kind, writer, *_ in late])
+    if without:
+        taught[n:] &= [not writer.startswith(without) for _, _, writer, *_ in late]
+        a[:n] &= ~np.array([lab and name.startswith(without) for lab, name in zip(T.LAB[at], T.AUTHOR[at])])
+        print("nothing by", without, "in the training;", (a[:n] & T.LAB[at]).sum(), "bots of round 1 left")
     a, w = a | taught, np.where(taught, T.LAB_WEIGHT, w)
     fold[taught] = np.arange(taught.sum()) % 5
     print(taught.sum(), "bots of rounds 2 and 3 in the training")
@@ -98,7 +103,7 @@ def main(folder: Path, more: bool = False) -> None:
         inside[a & (fold == k)] = plain[7 + k][a & (fold == k)]
     other, r = english < 0.15, a & ~y
     ways["mixed"] = np.where(other, tree - np.quantile(tree[r & other], .97) + np.quantile(inside[r & ~other], .97), inside)
-    np.savez(folder / f"stack{'_learn' * more}.npz", at=at, book=book, late=extra, **{k.replace(" ", "_"): v for k, v in ways.items()})
+    np.savez(folder / f"stack{'_learn' * more}{'_without_' * bool(without)}{without}.npz", at=at, book=book, late=extra, **{k.replace(" ", "_"): v for k, v in ways.items()})
     print(f"sum: trees x {add.coef_[0][0]:.2f}, book x {add.coef_[0][1]:.2f}")
 
     short, mon = ask[:, T.NAMES.index("median length")] < SHORT, np.append(T.MONTH[at], np.full(extra, "late"))
@@ -143,6 +148,6 @@ def fit_and_ask(job):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
+    if len(sys.argv) not in (2, 3, 4):
         sys.exit(__doc__)
-    main(Path(sys.argv[1]), "learn" in sys.argv[2:])
+    main(Path(sys.argv[1]), "learn" in sys.argv[2:], next((x for x in sys.argv[2:] if x in ("claude", "gemini")), ""))

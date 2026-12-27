@@ -683,3 +683,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The phrase book inside the trees wasn't better on them** (70 of 120, trees alone 73), with Claude much worse (8 against 18). Entry 58 was too happy.
 - **After learning from 192 bots of rounds 2 and 3:** 93 of 120, trees alone 86 (docs/22, section 10). My own bots help more than any single signal.
 - **Next:** does that also work for an AI it has never met?
+
+### Entry 61: 2026-12-27, an AI it has never met
+
+- **Without any Claude bot in the training,** the version with the phrase book finds 5 of 40 Claude bots, the habits alone 17 (docs/22, section 11). Without Gemini it hardly matters: 67 of 80, with them 70.
+- **Habits carry over to a new AI, words don't.**
+- **Two judges:** habits alone, or habits with the book, one is enough, at stricter limits. As good on real accounts (58.4% against 58.5%), and 12 instead of 5 of the unknown Claude bots. That's the plan for the next detector.

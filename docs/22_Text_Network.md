@@ -207,3 +207,29 @@ And on real accounts of half B it stays good: 66.7% of banned accounts found, ag
 3. **The book isn't better everywhere.** For Claude and for very short comments the trees alone are as good or better.
 
 **Careful:** the three AIs that wrote round 4 also wrote the bots it learned from, and some kinds came back (bought, careful operator, hidden advert). Whether it helps against an AI it has never met, I don't know yet. That's a test worth doing: leave one of them out completely.
+
+## 11. An AI it has never met, and two judges
+
+There are far more than three language models out there. So I took one family out of the training completely, from every round, and used round 4 as the exam again (outputs: [without Claude](results/text_net/stack_book_without_claude.txt), [without Gemini](results/text_net/stack_book_without_gemini.txt)).
+
+| Found in round 4 | Trees | Book inside |
+|---|---|---|
+| Claude (40), family known | 25 | 23 |
+| **Claude (40), never met** | 17 | **5** |
+| Gemini, both models (80), family known | 61 | 70 |
+| Gemini, both models (80), never met | 57 | 67 |
+
+- **Gemini gets caught either way.** Its bots talk a lot like the ones that really get banned.
+- **Claude never met is a disaster for the phrase book:** 5 of 40. The habits alone still find 17. So habits carry over to a new AI much better than words do. Words have to be learned from each family.
+
+**The idea against it: two judges** (`scripts/two_judges.py`, [output](results/text_net/two_judges.txt)). The trees alone, and the trees with the book inside. One of them is enough for BOT, but both get stricter limits, so that together they still flag 3% of the random accounts.
+
+| | Banned accounts found | Claude, known | Claude, never met | Gemini (80), known | Gemini (80), never met |
+|---|---|---|---|---|---|
+| Trees | 55.1% | 25 | 17 | 61 | 57 |
+| Book inside | 58.5% | 23 | 5 | 70 | 67 |
+| **Either of the two** | **58.4%** | **25** | **12** | **70** | **69** |
+
+(The banned numbers are lower than in section 8, because short writers have their own limit here, so that they aren't flagged more often than others. That's the fair way, and it costs about 8 points.)
+
+It gives away 0.1 points on real accounts, and is nearly as good as the better judge everywhere. Against an unknown AI it's a safety net with holes, but much better than none. **This is my plan for the next detector.** And the lab needs more families: every AI that isn't in it is a blind spot.
