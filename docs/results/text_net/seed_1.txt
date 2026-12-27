@@ -1,26 +1,26 @@
 88233 of 92013 accounts are in both
-learned from 4558 watched accounts: trees x 0.76, network x 0.27
+learned from 4558 watched accounts: trees x 0.76, reader x 0.27
 
 half B: AUC, and banned found when 1% / 3% / 5% of the random accounts of the group are flagged
 2025-10 (9666 banned, 1436 random)
   trees    0.8846   38.0% / 56.0% / 64.8%
-  network  0.8533   32.4% / 48.2% / 56.4%
+  reader   0.8533   32.4% / 48.2% / 56.4%
   both     0.8868   39.0% / 57.7% / 65.1%
 2025-11 (11475 banned, 7393 random)
   trees    0.9108   48.4% / 65.1% / 70.7%
-  network  0.8753   30.7% / 51.3% / 61.7%
+  reader   0.8753   30.7% / 51.3% / 61.7%
   both     0.9120   48.9% / 65.9% / 71.3%
 2025-12 (12321 banned, 1496 random)
   trees    0.9224   46.4% / 67.3% / 75.7%
-  network  0.8966   36.6% / 61.2% / 66.9%
+  reader   0.8966   36.6% / 61.2% / 66.9%
   both     0.9254   49.6% / 69.2% / 76.5%
 short comments (18656 banned, 2673 random)
   trees    0.8869   27.8% / 45.8% / 57.9%
-  network  0.8352   14.9% / 34.3% / 43.6%
+  reader   0.8352   14.9% / 34.3% / 43.6%
   both     0.8908   28.3% / 47.7% / 58.4%
 longer comments (14806 banned, 7652 random)
   trees    0.8839   58.3% / 66.3% / 69.4%
-  network  0.8470   52.7% / 61.6% / 64.7%
+  reader   0.8470   52.7% / 61.6% / 64.7%
   both     0.8854   60.9% / 67.7% / 70.8%
 
 both minus trees at 3%, 95% interval (1,000 draws of accounts, each with all its months)

@@ -92,7 +92,8 @@ This is the table I like to look at when things feel slow. The first three rows 
 5. **Test the frozen detector on September,** which nobody has looked at, as soon as it is read. I'm really curious about this one. Then August. Round 3 of the bot lab is done (docs/15, section 14).
    **Then make it better, everything is allowed** (models, libraries, signals, weights, new rules), as long as the test stays fair. In this order:
    - the signal for accounts that suddenly change into the model (bought accounts, tested in docs/15, section 15)
-   - the small neural network that reads the comments (docs/22): alone weaker, together with the model about 1.5% more banned accounts found. Is that worth having it in the extension?
+   - **first the phrase book** (docs/22, section 4): +3.2% banned accounts found, more for short comments, small enough for the extension
+   - the small neural network (docs/22): only half of that gain, probably not worth it
    - short writers: better signals for them, so that they need no loose limit
    - round 3 bots in the training, except the kinds kept out
    - the banned accounts nobody recognises (docs/21): what else gives them away?

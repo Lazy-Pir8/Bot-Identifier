@@ -169,7 +169,7 @@ def trees(folder: Path) -> None:
 
 
 def show(folder: Path, seed: str = "1") -> None:
-    """Three columns: trees, network, both. How to add them up is learned from the watched tenth of half A, which neither was trained on"""
+    """Three columns: trees, reader (the network or the phrase book), both. How to add them up is learned from the watched tenth of half A, which neither was trained on"""
     from sklearn.linear_model import LogisticRegression
     from word_analysis import auc
     _, _, author, random, month, a = load(folder)
@@ -187,8 +187,8 @@ def show(folder: Path, seed: str = "1") -> None:
         u = watched & (month == m)
         weight[u & random] = (u & ~random).sum() / (u & random).sum()
     add = LogisticRegression().fit(x[watched], ~random[watched], sample_weight=weight[watched])
-    print(f"learned from {watched.sum()} watched accounts: trees x {add.coef_[0][0]:.2f}, network x {add.coef_[0][1]:.2f}")
-    ways = {"trees": tree, "network": net, "both": add.decision_function(x)}
+    print(f"learned from {watched.sum()} watched accounts: trees x {add.coef_[0][0]:.2f}, reader x {add.coef_[0][1]:.2f}")
+    ways = {"trees": tree, "reader": net, "both": add.decision_function(x)}
     found = lambda s, b, r, q: float((s[b] > np.quantile(s[r], 1 - q)).mean())
     test = ok & ~a
     print("\nhalf B: AUC, and banned found when 1% / 3% / 5% of the random accounts of the group are flagged")

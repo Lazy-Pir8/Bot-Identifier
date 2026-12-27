@@ -1,6 +1,8 @@
-# Can a Small Neural Network Read What the Counting Misses?
+# Reading Instead of Counting: a Neural Network and a Phrase Book
 
-2026-12-27. Script: `scripts/text_net.py`. Raw output: [seed_1.txt](results/text_net/seed_1.txt).
+2026-12-27. Scripts: `scripts/text_net.py` and `scripts/phrase_book.py`. Raw output: [results/text_net](results/text_net).
+
+**In short:** the network helps a little, and a much simpler phrase book helps twice as much.
 
 My learned model never reads. It counts: gaps, lengths, places, words. So I tried the opposite: a small neural network that gets the comments themselves, letter by letter, and has to find out alone what a bot looks like. Trained on my own laptop, on an RTX 3050 with 4 GB.
 
@@ -40,6 +42,8 @@ These are the scores of the learned model alone, without the hand rules and batc
 | December | +1.9% | -0.3% to +5.7% |
 | **Mean of the three** | **+1.5%** | **+0.3% to +3.0%** |
 
+**A second training,** with another random start: +1.9% (+0.4% to +3.3%). The mean of both networks: +1.7% (+0.5% to +3.3%). So the gain isn't luck, and training more of them doesn't bring much.
+
 ## 3. What this taught me
 
 1. **Counting beats reading.** 300 small trees on 65 habits that I can explain are better than a network that gets the raw text. I didn't expect it to be this clear.
@@ -48,3 +52,45 @@ These are the scores of the learned model alone, without the hand rules and batc
 4. **It's the same picture as with Gemini** (docs/21): a completely different way of looking finds mostly the same bots. The ones left over are hard for everybody.
 
 **What it can't tell yet:** it learned from the same three months it's tested on (other accounts, but the same time). Whether it keeps its value in a month it has never seen will show in September.
+
+## 4. The phrase book: simpler, and better
+
+After that I tried the simplest reader I could think of. No letters, no attention, no graphics card: just a list of **words and pairs of neighbouring words**, and for each one how much it speaks for a banned account (logistic regression). Every piece counts once per account, and only pieces that at least 5 accounts wrote. Same accounts, same comments, same test. It trains in about a minute on the processor.
+
+| Half B, 3% of random flagged | Learned model | Phrase book | Both |
+|---|---|---|---|
+| October | 56.0% | 55.8% | **60.7%** |
+| November | 65.1% | 58.0% | **66.7%** |
+| December | 67.3% | 66.4% | **70.7%** |
+| Short comments, all months | 45.8% | 40.9% | **51.8%** |
+| Longer comments, all months | 66.3% | 64.5% | **68.4%** |
+
+**The gain is +3.2% on average (95% interval +1.5% to +4.7%),** and this time every single month is clear alone. Wow, I really thought the network would win.
+
+**I tried to break it:**
+
+1. **A month it has never seen.** Trained on October and November only, it still adds +3.9% in December (+0.7% to +7.9%). Alone it falls from 66.4% to 62.0% there, so phrases do get old. The learned model beside it did know December, so the real test is still September.
+2. **Does it need its size?** No. With 5,000 pieces instead of 288,000 the gain is +2.7%, with 20,000 it's +3.1%. That fits into a browser extension.
+3. **Is it unfair to other languages?** No. With one common limit, 1.4% of random accounts writing in other languages are flagged, before and after. English 2.4% before, 2.3% after. Short writers go from 9.2% to 9.8%, so they still need their own limit.
+4. **Is it only copied comments?** No. A book of whole short comments (12 words or fewer) gains +0.8% (-0.2% to +1.7%), which isn't clear.
+
+**What it looks at** (December, half A, share of banned / random accounts that wrote it):
+
+| Speaks for a bot | Banned | Random |
+|---|---|---|
+| comment starts with "honestly" | 13% | 5% |
+| "solid" | 12% | 3% |
+| "hits" | 8% | 2% |
+| "feels" | 14% | 7% |
+| comment starts with "dm" | 13% | 5% |
+| ends with 🥰 | 10% | 2% |
+
+That's the friendly, slightly polished voice of a language model, next to old-fashioned "dm me" advertising. The signs for a person are mostly small words, brackets, slashes and full stops: people who write longer and messier things.
+
+**Careful with this one:** each of these words is completely normal, and plenty of people say "honestly". Only many of them together mean something. And whoever knows the list can avoid it.
+
+I also tried several versions here on the same half B, so the best number is probably a bit too good. September decides.
+
+## 5. What happens with it
+
+It's the best new signal since batches, so it goes first when the detector may change again, after the September test. Trained once more, small (5,000 to 20,000 pieces), as one more habit beside the others.

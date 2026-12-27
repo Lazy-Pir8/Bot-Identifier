@@ -52,7 +52,7 @@ The research, where most of the interesting stuff is:
 - [Open Archives and Why They Matter](docs/19_Open_Archives_and_Why_They_Matter.md): why I care, and what this project should leave behind.
 - [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md): the history of saving the internet, from 1980 to now.
 - [Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md): Gemini against my detector, on the same accounts.
-- [Can a Small Neural Network Read What the Counting Misses?](docs/22_Text_Network.md): PyTorch on my laptop, against my detector's learned model.
+- [Reading Instead of Counting](docs/22_Text_Network.md): a neural network and a simple phrase book against my detector's learned model.
 
 How the program itself is built (mostly from V1):
 

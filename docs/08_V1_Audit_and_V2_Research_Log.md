@@ -646,3 +646,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Together they find a little more:** +1.5% on average over three months (95% interval +0.3% to +3.0%). No single month is clear alone.
 - **It doesn't solve short comments,** where it's weakest.
 - **Next:** a second training with another random start, to see if the gain stays.
+
+### Entry 56: 2026-12-27, the simple phrase book wins
+
+- **The network again,** with another random start: +1.9% (+0.4% to +3.3%). The gain stays, and it stays small.
+- **A phrase book of words and word pairs** is simpler and better: +3.2% (+1.5% to +4.7%), and 45.8% to 51.8% for short comments (docs/22, section 4).
+- **It holds in a month it never saw:** trained without December, still +3.9% there.
+- **5,000 pieces are nearly enough,** so it fits into the extension.
+- **Not in the detector yet.** It's first in line after the September test.
