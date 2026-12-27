@@ -1,0 +1,10 @@
+accounts with an earlier month: half A 11392 banned, 2118 random; half B 11370 and 1984
+mean change in half B, in usual steps: banned 1.88, random 1.62, AUC 0.595
+habits whose change says most (AUC over 0.5: banned accounts change more): brackets 0.30, paragraphs 0.31, over 200 characters 0.32, usual gap in a session 0.33, gaps under 60 s 0.67, comments per session 0.65, word in capitals 0.36, capital inside 0.36
+
+banned found in half B at 3% of the random accounts, short writers apart; mean of 3 runs (lowest to highest)
+  habits of this month   all 50.9% (50.6% to 51.2%); over a year old 23.0% (22.8% to 23.2%), random ones over a year 1.1% (1.1% to 1.2%)
+  and the change         all 51.2% (50.7% to 51.7%); over a year old 23.0% (22.8% to 23.4%), random ones over a year 1.2% (1.1% to 1.4%)
+  and the month before   all 49.5% (49.2% to 49.7%); over a year old 23.5% (23.1% to 23.9%), random ones over a year 1.2% (0.9% to 1.5%)
+  only the change        all 30.6% (30.1% to 30.9%); over a year old 15.7% (15.3% to 16.1%), random ones over a year 2.6% (2.5% to 2.6%)
+  (4597 banned and 1702 random accounts of half B are over a year old, where the age is known)

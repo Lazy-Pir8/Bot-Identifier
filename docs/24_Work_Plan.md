@@ -42,6 +42,7 @@ Most of these I learned the hard way.
 9. **The test sets that never train:** the 33 CMV accounts, "entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person", "copies a person", "told what gave it away".
 10. **Don't choose with the exam.** Settings are chosen on half A or older rounds, and the last month or round only confirms them.
 11. **Banned doesn't always mean bot, and random doesn't always mean human.** Both groups hold some of the other. So 100% isn't possible, and isn't the goal.
+12. **Test lab bots only next to real people cut the same way** (docs/22, section 13). A lab history looks special by itself.
 
 ---
 
@@ -49,6 +50,7 @@ Most of these I learned the hard way.
 
 | What | Gain | Where |
 |---|---|---|
+| **Written by the same hand:** how close the style of an account is to known bots | **6 points on an unseen month** (35.7 to 41.9%), 3 in known ones. Not in the detector yet | docs/23, section 12 |
 | Learned model instead of hand rules only | the biggest step: from 8.9% to about half of the banned accounts | docs/17 |
 | More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |
 | **My own bots of several rounds in the training** | round 4 of the lab: 70 to 93 of 120 | docs/22, section 10 |
@@ -75,6 +77,8 @@ Most of these I learned the hard way.
 | Small neural network from zero | adds nothing once the phrase book is there | docs/22 |
 | Meeting known bots in threads | only in known months. **One more try on August** | docs/18, section 25 |
 | The ready-made detector of Trokhymovych et al. inside the trees | strong alone (21 of 23 CMV accounts), but my habits find the same accounts | docs/23, section 10 |
+| An account's habits against its own earlier months | the habits of this month already tell it | docs/18, section 26 |
+| My own bots counting much more in the training | finds more of them, but partly because it learns what my lab looks like: real people cut the same way get flagged too | docs/22, section 12 |
 | Sudden change as a rule of its own | flags too many real people | docs/15, section 15 |
 | An AI as judge that reads the accounts | finds the same bots as the model | docs/21 |
 
@@ -84,15 +88,15 @@ Most of these I learned the hard way.
 
 **New information**
 1. **What others answer.** A phrase book of the replies an account gets, and of the comments it chooses to answer.
-2. **An account against its own past,** over several months. Bought accounts are the biggest hole (6 of 36 found in round 4), and one month is too short to see the change.
+2. **Own limits by account age.** Bots over a year old are found only 23% of the time, and old real accounts flagged only 1.1% (docs/18, section 26). That's where bought accounts hide.
 3. **Posts,** not only comments. Many bots mainly post.
 4. **The same text in different accounts:** nearly equal comments, shared rare phrases, copied old comments of other people.
 5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.
 
 **New models**
 
-6. **The weight of my own bots in the training.** With fewer real accounts next to them, the trees found far more Claude bots and bought accounts. Being tested.
-7. **Ready language models that recognise a writing style,** on my graphics card. Is a comment typical for this account? Do two accounts write alike?
+6. **Own bots against what is missed:** which banned accounts look like none of my lab bots? Those are the kinds I haven't built yet.
+7. **Go on with the writing style of LUAR** (docs/23, sections 11 and 12): learn from all accounts, together with the phrase book, and find **groups of accounts by one operator** among accounts nobody has reported.
 8. **Learning from accounts without a label:** there are far more of them than labelled ones.
 9. **An own model for hard groups:** very short writers, other languages, new accounts.
 

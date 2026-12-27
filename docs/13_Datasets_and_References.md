@@ -48,6 +48,8 @@ Worth reading: Li, Kang, De Bie (2026). *Current Data and Evaluation Practice Fa
 
 Trokhymovych, M. et al. (2026). *Adversarial Creation and Detection of AI-Generated Social Bot Content*. <https://arxiv.org/abs/2606.07219>. Bots with personas made from real Reddit and Telegram users. Idea for "copies a person" (docs/15, section 17). Their trained model, `trokhymovych/mbert-ai-bot-detector` (Apache 2.0, `7e276f5de9`, <https://huggingface.co/trokhymovych/mbert-ai-bot-detector>), was tested on my accounts (docs/23, section 10).
 
+Rivera-Soto, R. et al. (2021). *Learning Universal Authorship Representations*. EMNLP. <https://aclanthology.org/2021.emnlp-main.70.pdf>. The model LUAR-MUD (Apache 2.0, `a811e5b7bc`, <https://huggingface.co/rrivera1849/LUAR-MUD>), trained on a million Reddit users, is used in docs/23, section 11. I load only its weights and wrote the code around them again.
+
 Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learning Framework*. <https://arxiv.org/abs/2508.17711>, code: <https://github.com/kfq20/EvoBot>. Idea for "told what gave it away" (docs/15, section 17).
 
 *Mapping the Reddit Bot Ecosystem: Taxonomy and Evolution* (2026). <https://arxiv.org/abs/2607.23941>. 3,389 bots that users voted on at <https://botrank.net>, 2005 to 2025. Mostly open, declared bots, and the authors say hidden ones are likely missing. Read for the second question of this study, not used yet.

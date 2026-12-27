@@ -1,0 +1,35 @@
+closeness alone, half B, AUC: nearest banned one / 10 nearest / nearest random one / 10 nearest / difference of the nearest / of the 10 nearest
+  2025-10 0.788 / 0.787 / 0.646 / 0.627 / 0.793 / 0.845
+  2025-11 0.792 / 0.779 / 0.615 / 0.593 / 0.817 / 0.875
+  2025-12 0.821 / 0.810 / 0.657 / 0.618 / 0.827 / 0.877
+  2025-09 0.698 / 0.695 / 0.588 / 0.565 / 0.746 / 0.790
+  closer than 0.956 to a known banned account (1.0% of random ones): 2025-10 13.1% of banned, 1.2% of random, 2025-11 16.5% of banned, 0.4% of random, 2025-12 16.9% of banned, 1.4% of random, 2025-09 9.6% of banned, 0.6% of random
+  closer than 0.968 to a known banned account (0.5% of random ones): 2025-10 6.7% of banned, 0.5% of random, 2025-11 10.0% of banned, 0.2% of random, 2025-12 9.8% of banned, 0.8% of random, 2025-09 4.8% of banned, 0.6% of random
+half A 8987 banned, 5550 random; half B 8991 and 5430; 2025-09 3991 and 1437
+limits: 3% of the random accounts of half B, October to December, short writers apart. Mean of 3 runs (lowest to highest)
+
+nothing left out
+  habits                   known months 51.4% (51.0% to 52.0%); 2025-09 banned 36.7% (36.5% to 37.2%), random 3.2% (3.1% to 3.3%); 2025-09 equally strict 35.7% (34.0% to 36.9%); round 4: claude 33.3 of 40, gemini 71.3 of 80, bought 22.3 of 36
+  and closeness to known   known months 54.6% (54.4% to 54.9%); 2025-09 banned 39.3% (38.8% to 39.7%), random 2.7% (2.6% to 2.9%); 2025-09 equally strict 41.9% (41.5% to 42.1%); round 4: claude 31.7 of 40, gemini 78.0 of 80, bought 29.7 of 36
+
+claude never met
+  habits                   known months 52.5% (51.4% to 53.1%); 2025-09 banned 37.8% (36.9% to 38.8%), random 3.7% (3.5% to 3.8%); 2025-09 equally strict 34.5% (33.2% to 35.5%); round 4: claude 28.3 of 40, gemini 69.3 of 80, bought 18.7 of 36
+  and closeness to known   known months 54.5% (54.1% to 55.0%); 2025-09 banned 38.0% (37.8% to 38.2%), random 2.9% (2.9% to 3.0%); 2025-09 equally strict 40.5% (39.9% to 41.3%); round 4: claude 16.3 of 40, gemini 75.7 of 80, bought 26.0 of 36
+
+gemini never met
+  habits                   known months 51.7% (50.7% to 52.8%); 2025-09 banned 35.6% (34.8% to 36.7%), random 3.4% (2.9% to 3.6%); 2025-09 equally strict 33.9% (32.5% to 34.9%); round 4: claude 32.0 of 40, gemini 64.3 of 80, bought 16.3 of 36
+  and closeness to known   known months 55.1% (54.7% to 55.6%); 2025-09 banned 38.7% (38.2% to 39.2%), random 3.0% (3.0% to 3.1%); 2025-09 equally strict 39.9% (39.6% to 40.3%); round 4: claude 29.0 of 40, gemini 67.7 of 80, bought 23.3 of 36
+half A 8987 banned, 5550 random; half B 8991 and 5430; 2025-09 3991 and 1437
+limits: 3% of the random accounts of half B, October to December, short writers apart. Mean of 3 runs (lowest to highest)
+
+nothing left out
+  habits                   known months 51.4% (51.0% to 52.0%); 2025-09 banned 36.7% (36.5% to 37.2%), random 3.2% (3.1% to 3.3%); 2025-09 equally strict 35.7% (34.0% to 36.9%); round 4: claude 33.3 of 40, gemini 71.3 of 80, bought 22.3 of 36
+  closeness and style      known months 55.7% (55.6% to 55.9%); 2025-09 banned 39.7% (39.5% to 40.0%), random 3.0% (2.8% to 3.2%); 2025-09 equally strict 40.8% (40.0% to 41.3%); round 4: claude 33.0 of 40, gemini 80.0 of 80, bought 32.3 of 36
+
+claude never met
+  habits                   known months 52.5% (51.4% to 53.1%); 2025-09 banned 37.8% (36.9% to 38.8%), random 3.7% (3.5% to 3.8%); 2025-09 equally strict 34.5% (33.2% to 35.5%); round 4: claude 28.3 of 40, gemini 69.3 of 80, bought 18.7 of 36
+  closeness and style      known months 55.6% (55.2% to 55.8%); 2025-09 banned 38.2% (37.7% to 38.5%), random 2.9% (2.9% to 3.0%); 2025-09 equally strict 39.8% (39.0% to 41.2%); round 4: claude 13.0 of 40, gemini 78.7 of 80, bought 27.7 of 36
+
+gemini never met
+  habits                   known months 51.7% (50.7% to 52.8%); 2025-09 banned 35.6% (34.8% to 36.7%), random 3.4% (2.9% to 3.6%); 2025-09 equally strict 33.9% (32.5% to 34.9%); round 4: claude 32.0 of 40, gemini 64.3 of 80, bought 16.3 of 36
+  closeness and style      known months 55.8% (55.2% to 56.2%); 2025-09 banned 39.1% (38.7% to 39.5%), random 2.9% (2.9% to 3.1%); 2025-09 equally strict 40.4% (39.9% to 40.7%); round 4: claude 30.3 of 40, gemini 69.7 of 80, bought 26.0 of 36

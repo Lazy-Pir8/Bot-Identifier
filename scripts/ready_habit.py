@@ -43,10 +43,23 @@ def four(p: np.ndarray) -> list[float]:
     return [p.mean(), p.max(), p.std(), (p >= 0.4).mean()]
 
 
+def chosen(m: str, newest: int) -> list[tuple[str, list[str]]]:
+    """(author, texts, newest first): the same accounts for every study that uses this"""
+    import duckdb
+    d = ROOT / "data" / "external" / f"stream_{m}"
+    con = duckdb.connect()
+    con.execute("SET threads = 2; SET memory_limit = '2GB'")
+    con.create_function("half", lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2, ["VARCHAR"], "INTEGER")
+    who = f"""SELECT author FROM read_parquet(?) SEMI JOIN (SELECT author FROM read_parquet(?) GROUP BY 1 HAVING count(*) >= 10) USING (author)
+        WHERE {'half(author) = 1 AND' if m == NEW else ''} ("group" = 'random' AND (hash(author || 'y') % 5 = 0 OR ?) OR "group" = 'BotBouncer list, banned')
+        QUALIFY row_number() OVER (PARTITION BY "group", half(author) ORDER BY hash(author || 'c')) <= CASE WHEN "group" = 'random' THEN {RANDOM} ELSE {4000 if m == NEW else BANNED} END"""
+    return con.execute(f"SELECT author, list(left(body, 700) ORDER BY created_utc DESC)[:{newest}] FROM read_parquet(?) WHERE author IN ({who}) GROUP BY 1",
+                       [str(d / "own_kept.parquet"), str(d / "signals.parquet"), str(d / "own_kept.parquet"), m != NEW]).fetchall()
+
+
 def score(model: str, folder: Path) -> None:
     import time
 
-    import duckdb
     from steady_or_sudden import lab_rows
     from text_net import MONTHS
     ask = asked(model)
@@ -58,22 +71,15 @@ def score(model: str, folder: Path) -> None:
         if m == "lab":
             rows = [(f"{no} {w} {n or i}", [x["body"] for x in c][:NEWEST]) for i, (no, _, w, n, c) in enumerate(lab_rows())]
         else:
-            d = ROOT / "data" / "external" / f"stream_{m}"
-            con = duckdb.connect()
-            con.execute("SET threads = 2; SET memory_limit = '2GB'")
-            con.create_function("half", lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2, ["VARCHAR"], "INTEGER")
-            who = f"""SELECT author FROM read_parquet(?) SEMI JOIN (SELECT author FROM read_parquet(?) GROUP BY 1 HAVING count(*) >= 10) USING (author)
-                WHERE {'half(author) = 1 AND' if m == NEW else ''} ("group" = 'random' AND (hash(author || 'y') % 5 = 0 OR ?) OR "group" = 'BotBouncer list, banned')
-                QUALIFY row_number() OVER (PARTITION BY "group", half(author) ORDER BY hash(author || 'c')) <= CASE WHEN "group" = 'random' THEN {RANDOM} ELSE {4000 if m == NEW else BANNED} END"""
-            rows = con.execute(f"SELECT author, list(left(body, 700) ORDER BY created_utc DESC)[:{NEWEST}] FROM read_parquet(?) WHERE author IN ({who}) GROUP BY 1",
-                               [str(d / "own_kept.parquet"), str(d / "signals.parquet"), str(d / "own_kept.parquet"), m != NEW]).fetchall()
+            rows = chosen(m, NEWEST)
         s = ask([t for _, c in rows for t in c])
         parts = np.split(s, np.cumsum([len(c) for _, c in rows])[:-1])
         np.savez(out, key=np.array([k for k, _ in rows]), four=np.array([four(p) for p in parts], np.float32))
         print(m, len(rows), "accounts,", len(s), f"comments, {time.time() - started:.0f} s", flush=True)
 
 
-def test(folder: Path, runs: int) -> None:
+def test(folder: Path, runs: int, name: str = "ready", say_new: str = "and the ready detector", shape=None, weight: float = 0) -> None:
+    """shape: makes the new habits out of the numbers of an account, from (numbers, y, may be learned from, author)"""
     import train_months as T
     from src.features.habits import habits
     from src.models.learned import SHORT
@@ -85,7 +91,7 @@ def test(folder: Path, runs: int) -> None:
         sys.exit("the training months are not the expected ones")
     got = {}
     for m in (*MONTHS, NEW, "lab"):
-        d = np.load(folder / f"ready_{m}.npz")
+        d = np.load(folder / f"{name}_{m}.npz")
         got |= {f"{k} {m}": v for k, v in zip(d["key"], d["four"])}
     lab = [(no, k, w, got[f"{no} {w} {n or i} lab"], habits(c)) for i, (no, k, w, n, c) in enumerate(lab_rows())]
     lab = [r for r in lab if r[4] and (r[0] > 1 or r[2].startswith(("claude", "gemini")))]
@@ -111,29 +117,35 @@ def test(folder: Path, runs: int) -> None:
     pad = lambda v: np.concatenate([np.zeros(n, bool), v, np.zeros(len(seen), bool)])
     print(f"half A {(a & y).sum()} banned, {(a & ~y).sum()} random; half B {(b & y).sum()} and {(b & ~y).sum()}; {NEW} {sum(bool(r[0]) for r in seen)} and {sum(not r[0] for r in seen)}")
     both = np.hstack([learn, new]), np.hstack([ask, new])
-    ways, families = {"habits": (learn, ask), "and the ready detector": both}, ("", "claude", "gemini")
+    ways, families = {"habits": (learn, ask), say_new: both}, ("", "claude", "gemini")
+    who = np.concatenate([T.AUTHOR[real], [f"lab {i}" for i in range(k)], [r[1] for r in seen]])
     jobs, names = [], []
     for without in families:
         taught = pad(np.array([no < 4 and w_.startswith(("claude", "gemini")) and kind not in NEVER_TRAIN and not (without and w_.startswith(without)) for no, kind, w_, *_ in lab]))
-        u, weight = a | taught, np.where(taught, T.LAB_WEIGHT, w)
-        for name, (x, q) in ways.items():
+        u, heavy = a | taught, np.where(taught, weight or T.LAB_WEIGHT, w)
+        if shape:
+            made = shape(new, y, u, who, heavy)
+            ways[say_new] = np.hstack([learn, made]), np.hstack([ask, made])
+        for way, (x, q) in ways.items():
             for s in range(1, runs + 1):
-                jobs.append((x[u], y[u], weight[u], q, s))
-                names.append((without, name))
+                jobs.append((x[u], y[u], heavy[u], q, s))
+                names.append((without, way))
     with ProcessPoolExecutor(2) as pool:
         scores = list(pool.map(fit, jobs))
     print(f"limits: 3% of the random accounts of half B, October to December, short writers apart. Mean of {runs} runs (lowest to highest)")
     late = {f: pad(np.array([no == 4 and w_.startswith(f) for no, _, w_, *_ in lab])) for f in ("claude", "gemini")}
+    # real accounts from the places of the lab, rounds 2 and up: are they flagged as well?
+    late["real random accounts of the lab"] = pad(np.array([no > 1 and w_ == "real random" for no, _, w_, *_ in lab]))
     late["bought"] = pad(np.array([no == 4 and kind.startswith("bought") and not w_.startswith("real") for no, kind, w_, *_ in lab]))
     for without in families:
         print(f"\n{'nothing left out' if not without else without + ' never met'}")
-        for name in ways:
+        for way in ways:
             f = []
-            for s in (v for v, q in zip(scores, names) if q == (without, name)):
+            for s in (v for v, q in zip(scores, names) if q == (without, way)):
                 lim = lambda r: s > np.where(short, np.quantile(s[r & short], .97), np.quantile(s[r & ~short], .97))
                 f.append((lim(b & ~y), lim((mon == NEW) & ~y)))
             say = lambda u, j=0: f"{np.mean([v[j][u].mean() for v in f]):.1%} ({min(v[j][u].mean() for v in f):.1%} to {max(v[j][u].mean() for v in f):.1%})"
-            print(f"  {name:24s} known months {say(b & y)}; {NEW} banned {say((mon == NEW) & y)}, random {say((mon == NEW) & ~y)}; {NEW} equally strict {say((mon == NEW) & y, 1)}; "
+            print(f"  {way:24s} known months {say(b & y)}; {NEW} banned {say((mon == NEW) & y)}, random {say((mon == NEW) & ~y)}; {NEW} equally strict {say((mon == NEW) & y, 1)}; "
                   + "round 4: " + ", ".join(f"{g} {np.mean([v[0][u].sum() for v in f]):.1f} of {u.sum()}" for g, u in late.items()))
 
 

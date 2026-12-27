@@ -252,4 +252,6 @@ I found this by accident. In another test (docs/23, section 10) the trees learne
 - **It costs next to nothing** on real accounts: 0.1 points in the known months and 0.4 in September, both within what luck does.
 - **Over 6 it gets risky.** The gain is small, and more real people from the same lab places get flagged. With only 20 of them that's no proof, but it could mean that the trees start to learn how my lab is built, and not what a bot is.
 
+**Correction, an hour later: part of this gain isn't real.** I looked at the 60 real random accounts that sat in the places of my lab in rounds 2 to 4. In a smaller training set, where the lab bots count for even more, **15 of these 60 real people were flagged** (docs/23, section 11, first output). The trees partly learned what a history from my lab looks like (very busy accounts, 60 to 100 comments cut out of a few days), and a bought account is made from exactly such a history. So the higher weight must not go into the detector like this. The fix is in section 13.
+
 **My choice: 6.** This was written down and pushed before round 5 was looked at. Round 5 (docs/15, section 17) is the confirmation: with 6, the trees should find more of its bought accounts and Claude bots than with 3, without flagging more of its real people.

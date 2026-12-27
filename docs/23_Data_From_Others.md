@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`, `scripts/writing_style.py`, `scripts/same_hand.py`, `scripts/same_hand_check.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
 Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
 
@@ -173,3 +173,63 @@ That's impressive for a stranger! Two completely different detectors now agree o
 **No gain.** Without Claude in the training it looks a little better in September (33.9 to 35.9%), but the runs overlap. My habits find the same accounts. A small letdown, but also good news: the 65 simple habits hold up next to a large language model that had far more to learn from.
 
 **It stays useful as a second opinion,** because it knows nothing about my data and can't share my mistakes.
+
+## 11. How an account writes, seen by a model that knows a million Reddit users
+
+LUAR (Rivera-Soto et al. 2021) is a ready language model, trained on the comments of a million Reddit users for one job: recognise the same author again. My own check with 60 real people, first against last 24 comments: **it picks the right person out of 60 in 72% of the cases,** and one person's two halves are more alike than two strangers in 99.4% of the comparisons. Wow.
+
+It brings its own program code. I read it, it's harmless, but I wrote those few lines again myself and load only the weights.
+
+Every account gives its newest 48 comments in parts of 8, and each part becomes 512 numbers (`scripts/writing_style.py`). A logistic regression turns the mean of them into one new habit, and three more say how far the parts lie from each other.
+
+**Three runs each,** 14,537 accounts to learn from, lab bots with weight 6 ([output](results/text_net/writing_style.txt)):
+
+| | Known months | September, equally strict | Bought, round 4 (36) | Real people from the places of my lab (60) |
+|---|---|---|---|---|
+| Habits | 51.4% (51.0 to 52.0) | 35.7% (34.0 to 36.9) | 22.3 | **15.0 flagged** |
+| **And the writing style** | 53.3% (53.1 to 53.6) | 35.1% (34.6 to 35.4) | **29.0** | **7.7 flagged** |
+
+- About 2 points more in known months, nothing in September.
+- More bought accounts found **and** fewer real people flagged. But 15 of 60 real people flagged by the habits alone is a bad sign for the high weight of my lab bots (docs/22, section 12).
+- **An AI it never met gets worse,** like with the phrase book: without any Claude in the training, 18 instead of 28 of the 40 Claude bots.
+- I expected that a jump in style gives away bought accounts. It's the other way round: banned accounts are **more** alike in themselves than people (AUC 0.39 to 0.47).
+
+## 12. Written by the same hand: the first idea that holds on an unseen month
+
+If LUAR recognises a person again, it should also recognise a **bot operator** again. So: how close is the style of an account to its nearest known banned accounts, and how close to the nearest random ones? (`scripts/same_hand.py`, [output](results/text_net/same_hand.txt)) Known are only accounts of half A, up to 5,000 of each kind. The account itself never counts, not in another month either.
+
+**Alone,** the difference between both has an AUC of 0.85 to 0.88 in the known months, and 0.79 in September.
+
+**In the trees,** six new habits, three runs each, 3% of random accounts flagged in every row:
+
+| | Known months | **September, unseen** | Bought, round 4 (36) | Gemini (80) | Claude (40) |
+|---|---|---|---|---|---|
+| Habits | 51.4% (51.0 to 52.0) | 35.7% (34.0 to 36.9) | 22.3 | 71.3 | 33.3 |
+| **And closeness to known accounts** | **54.6% (54.4 to 54.9)** | **41.9% (41.5 to 42.1)** | 29.7 | 78.0 | 31.7 |
+| Closeness and style (section 11) | 55.7% (55.6 to 55.9) | 40.8% (40.0 to 41.3) | 32.3 | 80.0 | 33.0 |
+
+**Six points more on a month it has never seen,** and the runs don't even touch. Nothing before did that: the phrase book brought about 2 there.
+
+**It looked too good, so I tried to break it** (`scripts/same_hand_check.py`, [output](results/text_net/same_hand_check.txt)):
+
+| | Habits, September | And closeness, September |
+|---|---|---|
+| Everything, trained without lab bots | 33.9% (31.7 to 35.2) | **40.6% (39.8 to 41.3)** |
+| **Without the 10 places with most banned accounts** (12% of them), neither known nor asked | 29.1% (28.6 to 29.6) | **35.8% (35.3 to 36.2)** |
+| Only 1,000 known bots | | 38.3% |
+| Only 200 known bots | | 37.6% |
+
+| Only the past is known: learns from October and November, judges December | Habits | And closeness |
+|---|---|---|
+| December | 54.4% (52.6 to 56.2) | **57.2% (56.3 to 57.8)** |
+
+- **It isn't one factory.** The gain stays the same without the biggest places.
+- **It works forward in time too,** as in real life, but there it's only about 3 points, and the runs nearly touch.
+- **200 known bots already bring half of it.** More are better.
+
+**What to be careful about**
+
+- For September, the known bots come from the months after it. In real life I only know the past. The December row is the fair one for that.
+- "The same hand" is my explanation. It could also be the same AI with the same kind of instruction. The model can't tell me which.
+- **Claude never met:** 16 instead of 28 of 40. An unknown AI is close to nobody known. So the habits alone have to stay as a second judge (docs/22, section 11).
+- It was trained on a sample of the accounts, not on all of them, and it isn't in the detector. That's frozen until August is tested. Then August can confirm this too.

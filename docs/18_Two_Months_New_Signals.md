@@ -579,3 +579,20 @@ Counting more habits of one single account brings nothing new (docs/23, section 
 - 2 to 4 points more in the months it learned from, **nothing sure on the unseen month.** So I don't take it in now.
 - **It may deserve a second chance.** The signal lives from knowing current bots, and for September my list was missing the reports of that very month (section 24). August has the complete list. After the frozen detector is tested there, I can ask again.
 - **A trap I fell into and noticed:** in my first count an account could meet itself in a thread. Banned accounts of half A showed 20% there and those of half B 4%. In the training that would have been the answer on a plate. Comparing the two halves before every test is worth it.
+
+## 26. An account against its own past (2026-12-28)
+
+If an account gets sold, its habits should jump. One month is too short to see that (docs/15, section 15), but I have up to four. So: **how far have the habits of an account moved since the last month I have of it?** (`scripts/own_past.py`, [output](results/text_net/own_past.txt))
+
+Accounts of November and December that were also there in an earlier month from October on. 11,392 banned and 2,118 random ones to learn from, 11,370 and 1,984 in half B. Three runs, 3% of random accounts flagged:
+
+| | Banned found | Over a year old: banned found | Over a year old: random flagged |
+|---|---|---|---|
+| Habits of this month | 50.9% (50.6 to 51.2) | 23.0% | 1.1% |
+| **And the change of all 65 habits** | 51.2% (50.7 to 51.7) | 23.0% | 1.2% |
+| And the habits of the month before | 49.5% (49.2 to 49.7) | 23.5% | 1.2% |
+| Only the change | 30.6% (30.1 to 30.9) | 15.7% | 2.6% |
+
+Banned accounts do move a bit more (1.88 usual steps against 1.62, AUC 0.60). But the habits of this month already tell the rest. **No gain, so it stays out.**
+
+**Something else stands out here:** of the bots that are over a year old only 23% get found, and old real accounts get flagged only 1.1% of the time. For all accounts together it's 51% and 3%. So the trees trust old accounts a lot. That's kind to real people, but exactly where bought accounts hide. Own limits by account age could be worth a test, together with question 32.

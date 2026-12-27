@@ -1,0 +1,18 @@
+2025-10, half B, distances between the parts of an account (mean, neighbours, largest jump): AUC 0.434 / 0.470 / 0.439
+2025-11, half B, distances between the parts of an account (mean, neighbours, largest jump): AUC 0.393 / 0.420 / 0.434
+2025-12, half B, distances between the parts of an account (mean, neighbours, largest jump): AUC 0.400 / 0.436 / 0.419
+2025-09, half B, distances between the parts of an account (mean, neighbours, largest jump): AUC 0.426 / 0.443 / 0.442
+half A 8987 banned, 5550 random; half B 8991 and 5430; 2025-09 3991 and 1437
+limits: 3% of the random accounts of half B, October to December, short writers apart. Mean of 3 runs (lowest to highest)
+
+nothing left out
+  habits                   known months 51.4% (51.0% to 52.0%); 2025-09 banned 36.7% (36.5% to 37.2%), random 3.2% (3.1% to 3.3%); 2025-09 equally strict 35.7% (34.0% to 36.9%); round 4: claude 33.3 of 40, gemini 71.3 of 80, real random accounts of the lab 15.0 of 60, bought 22.3 of 36
+  and the writing style    known months 53.3% (53.1% to 53.6%); 2025-09 banned 37.0% (36.7% to 37.4%), random 3.3% (3.1% to 3.5%); 2025-09 equally strict 35.1% (34.6% to 35.4%); round 4: claude 35.7 of 40, gemini 75.7 of 80, real random accounts of the lab 7.7 of 60, bought 29.0 of 36
+
+claude never met
+  habits                   known months 52.5% (51.4% to 53.1%); 2025-09 banned 37.8% (36.9% to 38.8%), random 3.7% (3.5% to 3.8%); 2025-09 equally strict 34.5% (33.2% to 35.5%); round 4: claude 28.3 of 40, gemini 69.3 of 80, real random accounts of the lab 11.3 of 60, bought 18.7 of 36
+  and the writing style    known months 53.4% (53.0% to 53.6%); 2025-09 banned 36.9% (36.8% to 37.1%), random 3.1% (2.9% to 3.1%); 2025-09 equally strict 36.9% (36.3% to 37.5%); round 4: claude 18.3 of 40, gemini 73.3 of 80, real random accounts of the lab 6.3 of 60, bought 20.7 of 36
+
+gemini never met
+  habits                   known months 51.7% (50.7% to 52.8%); 2025-09 banned 35.6% (34.8% to 36.7%), random 3.4% (2.9% to 3.6%); 2025-09 equally strict 33.9% (32.5% to 34.9%); round 4: claude 32.0 of 40, gemini 64.3 of 80, real random accounts of the lab 14.3 of 60, bought 16.3 of 36
+  and the writing style    known months 54.0% (53.4% to 54.5%); 2025-09 banned 37.6% (37.2% to 37.9%), random 3.5% (3.2% to 4.0%); 2025-09 equally strict 36.2% (35.9% to 36.6%); round 4: claude 33.0 of 40, gemini 74.0 of 80, real random accounts of the lab 8.0 of 60, bought 25.7 of 36

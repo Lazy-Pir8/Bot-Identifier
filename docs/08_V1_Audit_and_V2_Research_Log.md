@@ -752,3 +752,15 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Each lab bot counted three times in the training. With six,** the trees find 20 instead of 13 of the 36 bought accounts of round 4, and 30 instead of 24 of the 40 Claude bots (docs/22, section 12). Real accounts lose almost nothing.
 - **6 is chosen before round 5 is looked at.** Round 5 will confirm it, or not.
+
+### Entry 72: 2026-12-28, an account against its own past
+
+- **No gain** from comparing an account's habits with its earlier months (docs/18, section 26): 50.9% without, 51.2% with it.
+- **But old accounts are the blind spot:** only 23% of the bots over a year old are found, against 51% of all.
+- **A great find for the next test:** LUAR, a published model that recognises people by their writing style. In my own check it picked the right one out of 60 real people in 72% of the cases.
+
+### Entry 73: 2026-12-28, written by the same hand
+
+- **The best idea in a long time:** a published model that recognises people by their writing style (LUAR) tells how close an account is to known bots (docs/23, section 12).
+- **On unseen September the trees find 41.9% instead of 35.7%** of the banned accounts, equally strict. It survives without the ten biggest bot places (35.8 against 29.1%), and forward in time (57.2 against 54.4% in December).
+- **A mistake of mine, found the same hour:** the higher weight of my own bots (entry 71) also flags real people whose history was cut like my lab bots. The gain was partly false. Corrected in docs/22, section 12, and I'm testing a fix.

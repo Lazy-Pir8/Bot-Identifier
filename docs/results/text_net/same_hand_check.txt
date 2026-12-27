@@ -1,0 +1,10 @@
+the 10 places with most banned accounts: r/AITAH, r/Advice, r/AskReddit, r/BossFights, r/Catnames, r/GOONED, r/NoStupidQuestions, r/cats, r/memes, r/sexchatpartners; 12% of the banned and 2% of the random accounts of half B
+banned found at 3% of the random accounts of the same months (short writers apart), half B, mean of 3 runs (lowest to highest)
+  everything               habits         known months 52.4% (52.1% to 52.6%); 2025-09 33.9% (31.7% to 35.2%)
+  everything               and closeness  known months 55.1% (55.0% to 55.2%); 2025-09 40.6% (39.8% to 41.3%)
+  without the 10 places    habits         known months 49.0% (48.4% to 49.6%); 2025-09 29.1% (28.6% to 29.6%)
+  without the 10 places    and closeness  known months 52.3% (51.5% to 53.2%); 2025-09 35.8% (35.3% to 36.2%)
+  only the past is known   habits         2025-12 54.4% (52.6% to 56.2%)
+  only the past is known   and closeness  2025-12 57.2% (56.3% to 57.8%)
+  only 1,000 known bots    and closeness  known months 53.3% (52.7% to 53.7%); 2025-09 38.3% (38.2% to 38.5%)
+  only 200 known bots      and closeness  known months 53.3% (53.1% to 53.3%); 2025-09 37.6% (37.3% to 38.2%)
