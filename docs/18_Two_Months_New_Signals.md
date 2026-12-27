@@ -441,7 +441,7 @@ The first training on October, November and December looked better than ever (AU
 | November | 50.0% | **59.9%** | 2.7% | 2.9% |
 | December | 56.6% | **69.2%** | 3.3% | 4.3% |
 
-- That looks great! But these runs were made before the last two changes (few words, batches). **They must be repeated.**
+- That looks great! But these runs were made before the last two changes (few words, batches). **They must be repeated.** (Done, see section 22.)
 - Half B was never learned from, but the limits were chosen after seeing it. The fair test is September.
 - **Weak spot found here:** random accounts with under 60 words in all were called BOT in 13.7% to 35.8% of cases (43 to 53 accounts per month). They are now a group with its own limit. For the model alone that is 4.1%, with the text rules 5.7%.
 
@@ -461,3 +461,31 @@ No gain there. These accounts have no known age, and most are from other years. 
 **Tried and taken back: text rules only when the model leans the same way.** On modern accounts it looked right (`scripts/rules_and_model.py`, [output](results/2025-11/rules_and_model.txt)): 56.9% banned at 3.0% random, against 57.3% at 3.8%. But of the simulated language model bots of BotSim-24 it found 15 of 426 instead of 367. Yikes. The text rules find kinds of bots that the banned accounts don't contain. **Lesson:** never judge a change on banned accounts alone.
 
 **Batches in the detector.** `data/batches.json` (made by `scripts/batch_table.py`) lists 2,482 alike batches of November in 979 subreddits: only subreddit and hour of creation, no account. An account made in that hour that writes in that place is BOT, or SUSPECT when it has too few comments to be judged. Check on 78,208 accounts: the detector finds 626 of the 627 accounts the study found, and no other. The table must be made again for every new month. November is no fair test for this signal, because the table comes from it.
+
+## 22. With everything in it, and then frozen (2026-12-27)
+
+**The same comparison again, now with all changes** (`scripts/compare_versions.py`; [October](results/2025-10/half_b_frozen.txt), [November](results/2025-11/half_b_frozen.txt), [December](results/2025-12/half_b_frozen.txt)). Half B, 4,000 banned and about 1,450 random accounts a month:
+
+| Month | Banned: BOT before | now | Random: BOT before | now |
+|---|---|---|---|---|
+| October | 46.3% | **59.7%** | 3.8% | 5.4% |
+| November | 50.0% | **59.1%** | 2.7% | 3.4% |
+| December | 56.6% | **68.4%** | 3.3% | 4.1% |
+
+It held! Against section 21 it finds about 1 point less, that's what the stricter limit for accounts with few words costs. The outside sets stayed exactly where they were: June 2014 91 of 106 bots and 0 of 120 people, Palmer 2020 235 of 315 and 3 of 109, BotSim-24 367 of 426 and 25 of 600, BotBouncer 2026 82 of 202 and 0 of 290, Claude's labels 58 of 64 and 11 of 231.
+
+**My mistake on the way:** I first compared October and December with saved results of an even older detector, and the gain looked bigger than it is. It was noticed because "before" didn't fit section 21, and the old side was run again.
+
+**Who flags the short writers?** Random accounts that mostly write under 40 characters are called BOT in 10.3% of cases (106 of 1,030), all random accounts in 4.3% (189 of 4,373). That's 2.4 times as often, and I was aiming for at most 2. Is it the text rules? Mostly not (`scripts/who_flags.py`, [output](results/2025-12/who_flags.txt)):
+
+| Random accounts with short comments | Whole detector | Learned model alone | Only the rules |
+|---|---|---|---|
+| October (316) | 13.9% | 10.8% | 3.2% |
+| November (354) | 8.2% | 6.2% | 2.0% |
+| December (360) | 9.2% | 7.5% | 1.7% |
+
+The model's own limit allows them 6%. November is right there and October well above. The rules put about 2 points on top. Some of these accounts will be bots nobody reported, but surely not all. It's a price I know about and not a bug, and changing it now would mean tuning on accounts I've already looked at.
+
+**Frozen.** From here on nothing in the detector changes until September has been tested. No September result has been looked at, and round 3 of the bot lab had no result either when this was written. To check it later: `src` is tree `e46f3a3`, `data/learned_model.json` starts with sha256 `06ecd028d154`, `data/batches.json` with `cc92b3528426`.
+
+**What I expect for September:** somewhat less than the numbers above, because half B helped to choose the limits, September has no batch table made from it, and the real world likes to surprise me.

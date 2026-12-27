@@ -1,0 +1,27 @@
+stream_2025-10: share called BOT.                 accounts   whole detector   model alone   only the rules   only the model
+  all                banned                4000          59.7%         55.5%           4.2%           0.0%
+  all                random                1440           5.4%          4.0%           1.5%           0.0%
+  median under 40    banned                2087          61.8%         56.0%           5.8%           0.0%
+  median under 40    random                 316          13.9%         10.8%           3.2%           0.0%
+  40 to 100          banned                1143          55.2%         52.3%           2.9%           0.0%
+  40 to 100          random                 603           3.3%          2.2%           1.2%           0.0%
+  100 and more       banned                 770          60.4%         58.7%           1.7%           0.0%
+  100 and more       random                 521           2.7%          1.9%           0.8%           0.0%
+stream_2025-11: share called BOT.                 accounts   whole detector   model alone   only the rules   only the model
+  all                banned                4000          59.1%         52.2%           6.9%           0.0%
+  all                random                1436           3.4%          2.2%           1.2%           0.0%
+  median under 40    banned                2205          56.8%         47.0%           9.8%           0.0%
+  median under 40    random                 354           8.2%          6.2%           2.0%           0.0%
+  40 to 100          banned                1058          59.9%         56.6%           3.3%           0.0%
+  40 to 100          random                 548           1.8%          0.9%           0.9%           0.0%
+  100 and more       banned                 737          64.6%         61.2%           3.4%           0.0%
+  100 and more       random                 534           1.9%          0.9%           0.9%           0.0%
+stream_2025-12: share called BOT.                 accounts   whole detector   model alone   only the rules   only the model
+  all                banned                4000          68.4%         64.8%           3.6%           0.0%
+  all                random                1497           4.1%          2.9%           1.2%           0.0%
+  median under 40    banned                2135          68.9%         64.2%           4.7%           0.0%
+  median under 40    random                 360           9.2%          7.5%           1.7%           0.0%
+  40 to 100          banned                 944          60.7%         57.7%           3.0%           0.0%
+  40 to 100          random                 564           2.3%          1.6%           0.7%           0.0%
+  100 and more       banned                 921          75.0%         73.5%           1.5%           0.0%
+  100 and more       random                 573           2.8%          1.4%           1.4%           0.0%

@@ -606,3 +606,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Result:** almost a tie. AUC 0.849 for Gemini, 0.877 for the learned model, 0.886 for both. The differences are too small to be sure with so few accounts.
 - **The surprise:** they catch the same bots. 57 of the 144 banned accounts are found by neither, and Gemini is sure that most of those are people.
 - **Decision:** Gemini stays out of the detector, but it's a good second opinion. Next: who are the 57?
+
+### Entry 51: 2026-12-27, frozen!
+
+- **Repeated with everything in it:** banned accounts found 46 to 57% before, 59 to 68% now. Random accounts flagged 2.7 to 3.8% before, 3.4 to 5.4% now (docs/18, section 22).
+- **Mistake found and repaired:** the first comparison used saved results of the wrong old version, which made the gain look bigger.
+- **Known price:** people who write very short comments are flagged 2.4 times as often as everybody. It's mostly the learned model, not the rules.
+- **Decision:** the detector is frozen until September is tested. No more changes, no matter how tempting.
+- **Round 3 of the bot lab is running:** 40 accounts each for two Gemini models and Claude (docs/15, section 14).
