@@ -781,3 +781,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Round 5 of the bot lab** (docs/15, section 17): the frozen detector finds 82 of 120, and 9 of 36 bought accounts. Bots that copy one real person get caught, 11 of 12.
 - **A first estimate of the share of bots** (docs/10, section 7): about 0.5% of the accounts with 10 or more comments a month are known and banned, and at most about 0.8% more could be hidden ones of the same kind. Bots that look like nobody known aren't in there.
+
+### Entry 77: 2026-12-28, the candidate passes its exam
+
+- **Round 5, never learned from:** the candidate finds 104 of 120 bots, the trees as they are now 92 (docs/22, section 15). Bought accounts: 23 instead of 13 of 36. Real people flagged: 0 instead of 1 of 20.
+- **Stopped for the night** in the middle of August, at the 19th. It goes on from its last saved state.

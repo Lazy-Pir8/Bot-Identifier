@@ -305,3 +305,22 @@ Now everything that held up goes together, block by block, and this time with **
 - "Now" isn't exactly the frozen detector. It has the same trees and training, but not its hand rules, batches and special limits. So these numbers can only be compared with each other, not with docs/18.
 
 **My choice, before round 5 is looked at: two judges.** They give away about a point in September, but they find the most bots of the lab, and only they have a net for an AI nobody has met. Round 5 is the next exam, then August, once the frozen detector has been tested on it.
+
+## 15. The exam: round 5 (2026-12-28)
+
+Round 5 (docs/15, section 17) was finished after I had chosen the version with two judges (section 14). Nothing has learned from its 120 bots. Same script, three runs ([output](results/text_net/next_detector_round5.txt)):
+
+| Round 5 | Bought (36) | Claude (40) | Gemini (80) | **All (120)** | Real random accounts flagged (20) |
+|---|---|---|---|---|---|
+| Now | 13.3 | 28.7 | 63.7 | 92.4 | 1.0 |
+| + twins | 6.7 | 26.7 | 60.0 | 86.7 | 0.3 |
+| + same hand | 16.3 | 26.0 | 70.7 | 96.7 | 0.0 |
+| + phrase book | 24.0 | 32.0 | 74.0 | 106.0 | 0.0 |
+| **Two judges (my choice)** | **23.0** | **30.0** | **74.0** | **104.0** | **0.0** |
+
+- **Passed.** 104 instead of 92 of 120 bots, 23 instead of 13 of the bought accounts, and not one of the 20 real accounts flagged.
+- **"+ phrase book" alone is a bit better** here (106), as in September. The second judge is my insurance against an unknown AI. Round 5 has no unknown AI in it, so it can't show what the insurance is worth.
+- **The twins alone cost bots** (86.7), most of all bought ones. Together with the other blocks that's made up for several times over.
+- The other numbers of this run (known months, September) are the same as in section 14, within luck.
+
+**Next:** August. First the frozen detector, then this candidate. If it holds there too, it goes into the detector.
