@@ -747,3 +747,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Tested a published AI detector on my accounts** (docs/23, section 10). Alone it finds 26% of the banned accounts and 21 of the 23 CMV accounts, and flags 6 of 134 real debaters.
 - **Inside my trees it adds nothing.** The habits find the same accounts.
 - **Round 5 of the bot lab:** all 40 Claude accounts are written, 25 of the 80 by Gemini. Then the usage limit of the Gemini account was reached, so the rest follows after it resets.
+
+### Entry 71: 2026-12-28, listening more to my own bots
+
+- **Each lab bot counted three times in the training. With six,** the trees find 20 instead of 13 of the 36 bought accounts of round 4, and 30 instead of 24 of the 40 Claude bots (docs/22, section 12). Real accounts lose almost nothing.
+- **6 is chosen before round 5 is looked at.** Round 5 will confirm it, or not.

@@ -233,3 +233,23 @@ There are far more than three language models out there. So I took one family ou
 (The banned numbers are lower than in section 8, because short writers have their own limit here, so that they aren't flagged more often than others. That's the fair way, and it costs about 8 points.)
 
 It gives away 0.1 points on real accounts, and is nearly as good as the better judge everywhere. Against an unknown AI it's a safety net with holes, but much better than none. **This is my plan for the next detector.** And the lab needs more families: every AI that isn't in it is a blind spot.
+
+## 12. How much should my own bots count? (2026-12-28)
+
+I found this by accident. In another test (docs/23, section 10) the trees learned from fewer real accounts than usual, and suddenly they caught many more of my lab bots. There are 296 lab bots in the training against 33,785 banned accounts, so maybe they just don't get heard. Each one has counted three times so far. I had set that number once and never questioned it.
+
+**The test** (`scripts/lab_weight.py`, [output](results/text_net/lab_weight.txt)): the same trees with five different weights, three runs each. They learn from rounds 1 to 3, so round 4 is new to them.
+
+| Weight of a lab bot | Bought accounts (36) | Claude (40) | Gemini (80) | Banned, known months | Banned / random, unseen September | Real random accounts of round 4 (20) |
+|---|---|---|---|---|---|---|
+| 1 | 10.3 | 21.3 | 61.7 | 55.7% | 39.7 / 3.7% | 1.3 |
+| 3 (until now) | 13.0 | 24.3 | 64.0 | 55.5% | 39.7 / 3.4% | 1.0 |
+| **6** | **20.3** | **29.7** | **68.3** | 55.4% | 39.3 / 3.6% | 1.7 |
+| 12 | 22.3 | 30.7 | 70.3 | 55.0% | 39.3 / 3.4% | 3.3 |
+| 25 | 23.3 | 32.3 | 72.0 | 54.7% | 38.9 / 3.4% | 2.7 |
+
+- **The bought accounts, my biggest hole, go from 13 to 20 of 36** just by listening more to my own bots. No new signal, no new model.
+- **It costs next to nothing** on real accounts: 0.1 points in the known months and 0.4 in September, both within what luck does.
+- **Over 6 it gets risky.** The gain is small, and more real people from the same lab places get flagged. With only 20 of them that's no proof, but it could mean that the trees start to learn how my lab is built, and not what a bot is.
+
+**My choice: 6.** This was written down and pushed before round 5 was looked at. Round 5 (docs/15, section 17) is the confirmation: with 6, the trees should find more of its bought accounts and Claude bots than with 3, without flagging more of its real people.
