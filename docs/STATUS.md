@@ -77,7 +77,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 ## Start here next time
 
-**Stopped on 2026-12-27 at 12:17, battery nearly empty.** All saved, nothing is running. When it starts again: the download goes on from piece 450 of September (2025-09-10), command in step 1. Then the small neural network: install PyTorch (`pip install --target` into the `pytorch/packages` folder on the second disk, with `TMPDIR` there too, because home has only 3 GB), then `scripts/text_net.py train FOLDER` and `show`. The comments are already prepared in `pytorch/net`. The result goes into docs/22, which doesn't exist yet.
+**Running again since 2026-12-27, 17:08.** The download is reading September. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
 
 **State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 
@@ -92,7 +92,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 5. **Test the frozen detector on September,** which nobody has looked at, as soon as it is read. I'm really curious about this one. Then August. Round 3 of the bot lab is done (docs/15, section 14).
    **Then make it better, everything is allowed** (models, libraries, signals, weights, new rules), as long as the test stays fair. In this order:
    - the signal for accounts that suddenly change into the model (bought accounts, tested in docs/15, section 15)
-   - a small neural network (PyTorch) that reads the comments themselves, as one more habit for the trees
+   - the small neural network that reads the comments (docs/22): alone weaker, together with the model about 1.5% more banned accounts found. Is that worth having it in the extension?
    - short writers: better signals for them, so that they need no loose limit
    - round 3 bots in the training, except the kinds kept out
    - the banned accounts nobody recognises (docs/21): what else gives them away?

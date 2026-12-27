@@ -638,3 +638,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Claude is the harder opponent:** 14 of 40 found.
 - **The change signal closes much of the first hole:** 22 of the 36 bought accounts, 25 together with the detector.
 - **Next:** the second hole, very short comments. And a small neural network that reads the comments.
+
+### Entry 55: 2026-12-27, a neural network that reads
+
+- **New study:** a small PyTorch network reads the comments letter by letter (docs/22). It's beside the detector, which stays frozen.
+- **Alone it loses** to the learned model in every month (48 to 61% of banned accounts found at 3%, against 56 to 67%).
+- **Together they find a little more:** +1.5% on average over three months (95% interval +0.3% to +3.0%). No single month is clear alone.
+- **It doesn't solve short comments,** where it's weakest.
+- **Next:** a second training with another random start, to see if the gain stays.

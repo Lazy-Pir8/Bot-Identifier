@@ -94,6 +94,7 @@ def network():
 def train(folder: Path, rounds: int = 5, seed: int = 1) -> None:
     import torch
     torch.manual_seed(seed)
+    torch.backends.cudnn.benchmark = True
     rng, where = np.random.default_rng(seed), "cuda" if torch.cuda.is_available() else "cpu"
     text, more, author, random, month, a = load(folder)
     # As for the trees: random accounts of every month weigh as much as its banned ones, or the month tells the answer
@@ -110,19 +111,22 @@ def train(folder: Path, rounds: int = 5, seed: int = 1) -> None:
     plan = torch.optim.lr_scheduler.OneCycleLR(opt, 1.5e-3, total_steps=steps, pct_start=0.1)
     scale = torch.amp.GradScaler(where, enabled=where == "cuda")
 
+    text, more = torch.from_numpy(text).to(where), torch.from_numpy(more).to(where)     # 0.6 GB: the card never waits for the disk
+
     def batch(i, learn=False):
-        t, k = torch.from_numpy(np.ascontiguousarray(text[i])), torch.from_numpy(more[i])
+        i = torch.from_numpy(i).to(where)
+        t, k = text[i], more[i]
         if learn:       # hide some comments, so that it does not hang on a single one
-            k = k * (torch.rand(k.shape[:2]) > 0.2)[..., None]
+            k = k * (torch.rand(k.shape[:2], device=where) > 0.2)[..., None]
             k[:, 0, 0] = 1
-        return t.to(where, non_blocking=True), k.to(where, non_blocking=True)
+        return t, k
 
     def ask(index):
         net.eval()
         out = []
         with torch.no_grad(), torch.autocast(where, enabled=where == "cuda"):
-            for j in range(0, len(index), 256):
-                out.append(net(*batch(index[j:j + 256])).float().cpu().numpy())
+            for j in range(0, len(index), 128):
+                out.append(net(*batch(index[j:j + 128])).float().cpu().numpy())
         net.train()
         return np.concatenate(out)
 
@@ -195,11 +199,17 @@ def show(folder: Path, seed: str = "1") -> None:
         for n, s in ways.items():
             print(f"  {n:8s} {auc(s[b], s[r]):.4f}   " + " / ".join(f"{found(s, b, r, q):.1%}" for q in (.01, .03, .05)))
     rng = np.random.default_rng(1)
-    print("\nboth minus trees at 3%, 95% interval (1,000 draws of accounts)")
-    for m in MONTHS:
-        b, r = np.flatnonzero(test & (month == m) & ~random), np.flatnonzero(test & (month == m) & random)
-        d = [found(ways["both"], i, k, .03) - found(tree, i, k, .03) for i, k in ((rng.choice(b, len(b)), rng.choice(r, len(r))) for _ in range(1000))]
-        print(f"  {m}: {found(ways['both'], b, r, .03) - found(tree, b, r, .03):+.1%}   ({np.quantile(d, .025):+.1%} to {np.quantile(d, .975):+.1%})")
+    print("\nboth minus trees at 3%, 95% interval (1,000 draws of accounts, each with all its months)")
+    sets = [(np.flatnonzero(test & (month == m) & ~random), np.flatnonzero(test & (month == m) & random)) for m in MONTHS]
+    gain = lambda b, r: found(ways["both"], b, r, .03) - found(tree, b, r, .03)
+    _, who = np.unique(author, return_inverse=True)
+    draws = []
+    for _ in range(1000):
+        times = rng.multinomial(who.max() + 1, np.full(who.max() + 1, 1 / (who.max() + 1)))[who]
+        draws.append([gain(np.repeat(b, times[b]), np.repeat(r, times[r])) for b, r in sets])
+    draws, seen = np.array(draws), [gain(b, r) for b, r in sets]
+    for name, x, d in [*zip(MONTHS, seen, draws.T), ("mean of the months", np.mean(seen), draws.mean(axis=1))]:
+        print(f"  {name}: {x:+.1%}   ({np.quantile(d, .025):+.1%} to {np.quantile(d, .975):+.1%})")
 
 
 if __name__ == "__main__":
