@@ -77,6 +77,8 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 ## Start here next time
 
+**Stopped on 2026-12-27 at 12:17, battery nearly empty.** All saved, nothing is running. When it starts again: the download goes on from piece 450 of September (2025-09-10), command in step 1. Then the small neural network: install PyTorch (`pip install --target` into the `pytorch/packages` folder on the second disk, with `TMPDIR` there too, because home has only 3 GB), then `scripts/text_net.py train FOLDER` and `show`. The comments are already prepared in `pytorch/net`. The result goes into docs/22, which doesn't exist yet.
+
 **State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 
 **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
