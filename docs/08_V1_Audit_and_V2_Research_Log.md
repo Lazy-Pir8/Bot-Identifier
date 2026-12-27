@@ -709,3 +709,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **3,000 AI agents from Moltbook in the training don't help** against an AI the trees have never met (docs/23, section 6). Tried with three weights, once without Claude and once without Gemini.
 - **The average of 8 models isn't surely better than one** (docs/23, section 7).
 - **But I learned how big luck is:** the same training with another random number moves the result by up to 2 points. Small gains need several runs from now on.
+
+### Entry 65: 2026-12-27, too steady or too sudden
+
+- **An idea from a new paper:** bots stay too much the same. True on Reddit too: 42% of neighbouring parts are nearly the same for banned accounts, 20% for random ones (docs/23, section 8).
+- **No gain over six runs** (55.7% without, 55.5% with it). The habits already know it, so it stays out.
+- **The direction from here:** not more counting on single accounts, but new kinds of information, like words, groups of accounts and new bots.

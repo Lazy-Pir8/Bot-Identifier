@@ -1,0 +1,17 @@
+new habits known for 89.6% of the training accounts and 89.5% of half B, banned 89.9%, random 88.4%
+
+share of the distances in 10 steps from 'the same' to 'all different', mean in half B
+  done, set before   banned  42%  24%  15%   8%   4%   3%   2%   1%   1%   0%
+  done, set before   random  20%  27%  21%  15%   7%   5%   3%   1%   1%   0%
+  done, all before   banned   1%   4%   8%  12%  15%  19%  19%  19%   2%   0%
+  done, all before   random   0%   1%   4%   8%  14%  19%  22%  27%   4%   0%
+  looks, set before  banned  28%  23%  16%  12%   8%   5%   3%   2%   1%   1%
+  looks, set before  random  10%  23%  22%  17%  12%   7%   4%   2%   1%   1%
+  looks, all before  banned   3%   2%   5%   6%   9%  14%  20%  28%  14%   0%
+  looks, all before  random   0%   0%   1%   2%   5%  11%  23%  37%  21%   0%
+
+banned found in half B at 3% of random accounts (short writers apart), mean of the runs: 2025-10 / 2025-11 / 2025-12 / short / longer / mean of the months | round 4 bots of 120, round 4 bought of 36, real random of 60
+  65 habits        51.1% / 57.3% / 58.5% / 47.8% / 66.3% / 55.7% | 86.8, 11.0, 3.0
+  and 40 new       51.1% / 57.0% / 58.3% / 47.7% / 66.0% / 55.5% | 87.0, 11.8, 3.3
+  only the 40 new  19.3% / 22.9% / 23.3% / 17.6% / 27.6% / 21.8% | 64.0, 10.0, 7.0
+  each run: 55.2% -> 55.0%; 56.3% -> 55.9%; 55.9% -> 56.0%; 55.7% -> 55.3%; 56.1% -> 55.6%; 54.8% -> 55.1%

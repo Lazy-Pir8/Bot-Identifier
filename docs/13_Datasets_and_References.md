@@ -44,6 +44,10 @@ Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" mean
 
 Worth reading: Li, Kang, De Bie (2026). *Current Data and Evaluation Practice Fail to Show Whether Content-Based Detection of LLM-Era Bots Works*. <https://arxiv.org/html/2612.16595>. It names BotSim-24 as one of the sets where the way of collecting already gives the label away, so my numbers on that set prove little.
 
+*Behavior Change as a Signal for Identifying Social Media Manipulation* (2026). <https://arxiv.org/abs/2603.03128>, code: <https://github.com/wm-newslab/behavior-change>. I used the idea and wrote my own code (docs/23, section 8).
+
+*Mapping the Reddit Bot Ecosystem: Taxonomy and Evolution* (2026). <https://arxiv.org/abs/2607.23941>. 3,389 bots that users voted on at <https://botrank.net>, 2005 to 2025. Mostly open, declared bots, and the authors say hidden ones are likely missing. Read for the second question of this study, not used yet.
+
 ### Lists of names
 
 | List | Names used | Licence, version | Reference |

@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
 Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
 
@@ -103,3 +103,30 @@ The table above jumps around by a point, so I wanted to know how much of that me
 - **The average isn't surely better** (95% interval of the difference: -0.4 to +1.0 points). It only makes the result steadier.
 - **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. The gains in docs/22 stand better than that: the text network was trained twice (+1.5 and +1.9%), each time with an interval above zero, and the phrase book brings +3.2%. But all of them were measured against the same single set of trees, so the luck of the trees isn't in those intervals.
 - **From now on** I compare versions over several runs before I believe a small gain.
+
+## 8. Too steady or too sudden: a real signal that my trees already know
+
+My sudden change test (docs/15, section 15) asks whether somebody suddenly writes like another person. A paper from March 2026 (arXiv 2603.03128) goes further: **people change a little all the time, bots change almost never or a lot.** On Twitter it reached F1 0.86 with only that.
+
+So I built it for Reddit (`scripts/steady_or_sudden.py`, [output](results/text_net/steady_or_sudden.txt)). Every comment becomes a few signs (post or reply, pause, length, emoji, small start and so on). The history is cut into sets of 4, and each set is compared with the one before and with everything before.
+
+**The idea holds on Reddit.** Neighbouring sets that are nearly the same (lowest of 10 steps), half B:
+
+| | Banned | Random |
+|---|---|---|
+| What is done | **42%** | 20% |
+| How it looks | **28%** | 10% |
+
+(The other half of the idea, "a lot of change", doesn't show in these averages.)
+
+**But the trees gain nothing.** Six runs each, because of section 7:
+
+| | Banned found, mean of three months | Round 4, of 120 | Bought in round 4, of 36 |
+|---|---|---|---|
+| 65 habits | 55.7% | 86.8 | 11.0 |
+| **65 habits and the 40 new ones** | 55.5% | 87.0 | 11.8 |
+| Only the 40 new ones (one run) | 21.8% | 64 | 10 |
+
+The habits I have already measure how much an account varies, in length, hours, gaps and so on. This is the same thing in other clothes, so it stays out.
+
+**What I take from sections 6 to 8:** three different ideas, and none moves the trees. It looks like they've squeezed out nearly everything that the counted habits of one single account can tell. What did help was information of a new kind: words (docs/22), accounts together (batches, docs/18) and new bots in the training. That's where I should dig.
