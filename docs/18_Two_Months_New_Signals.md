@@ -555,3 +555,27 @@ It also means there are a few real bots among the "random" accounts that count a
 - **August starts again from zero with the complete list.** Only 18 minutes of reading were lost. Nobody has looked at an August result, so it's still a clean test, and this time a fair one.
 - **September keeps its number.** I won't replace it, but it always comes with this explanation. To repair it I'd have to read the whole month again, which I'll decide after August.
 - **For every new month:** first the list of that month, then the comments.
+
+## 25. The company an account keeps (2026-12-27)
+
+Counting more habits of one single account brings nothing new (docs/23, section 8). So here's another kind of information: **does an account meet known bots?** In the same threads, under the same comment, within 10 minutes, or by talking with them (`scripts/company.py`, [output](results/2025-09/company.txt)). Known bots are only the banned accounts of half A of the same month, and the test is on half B.
+
+**They do meet more often.** Part of an account's threads with at least one known bot, mean of half B:
+
+| | October | November | December | September |
+|---|---|---|---|---|
+| Banned | 25% | 27% | 24% | 18% |
+| Random | 13% | 13% | 13% | 12% |
+
+**But it's mostly the place.** Compared with what's usual in each subreddit, nothing is left (AUC 0.48 to 0.50). Bots like certain communities, and that's where they meet. Talking with each other is rare: 2 to 3% of what banned accounts answer was written by a known bot, for random accounts it's under 1%.
+
+**In the trees,** three runs each, limits from October to December. Banned found / random flagged:
+
+| | October | November | December | September | September, equally strict (3%) |
+|---|---|---|---|---|---|
+| Habits | 51.0 / 3.5% | 54.9 / 2.9% | 60.0 / 3.2% | 39.6 / 3.6% | 36.1% (35.4 to 36.9) |
+| **Habits and company** | 52.8 / 3.4% | **58.8 / 3.0%** | 62.5 / 2.9% | 35.8 / 2.7% | **36.5% (34.7 to 37.6)** |
+
+- 2 to 4 points more in the months it learned from, **nothing sure on the unseen month.** So I don't take it in now.
+- **It may deserve a second chance.** The signal lives from knowing current bots, and for September my list was missing the reports of that very month (section 24). August has the complete list. After the frozen detector is tested there, I can ask again.
+- **A trap I fell into and noticed:** in my first count an account could meet itself in a thread. Banned accounts of half A showed 20% there and those of half B 4%. In the training that would have been the answer on a plate. Comparing the two halves before every test is worth it.

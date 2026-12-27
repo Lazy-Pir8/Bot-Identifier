@@ -729,3 +729,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **A hint of the fair number:** of 33 random accounts that turned out to be banned in August or September, the frozen detector had called 18 BOT (55%).
 - **Repaired for August:** its reports and those of September are in the list now (229,599 banned accounts), and August is read again from the start. No August result has been looked at.
 - **The phrase book holds on the unseen month,** but brings about 2 points instead of 3 (docs/23, section 9).
+
+### Entry 68: 2026-12-27, the company an account keeps
+
+- **Banned accounts meet known bots about twice as often** in their threads, but that's because they like the same communities (docs/18, section 25).
+- **2 to 4 points more in the known months, nothing sure in September.** Not taken in. A second chance on August, after the frozen test.
+- **Caught a leak in my own measure** before any test: accounts were meeting themselves.
