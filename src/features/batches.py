@@ -1,7 +1,7 @@
 """
 Batches: accounts made in the same hour that write in the same subreddit and behave alike, far more of them than chance gives (docs/18,
 sections 14 to 18). data/batches.json lists them as subreddit and hour of creation, without any account. Made by scripts/batch_table.py.
-Only months we have read are in it, so no batch says nothing.
+Only months already read are in it, so no batch says nothing.
 """
 import json
 from functools import lru_cache

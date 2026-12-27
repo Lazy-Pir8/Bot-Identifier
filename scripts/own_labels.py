@@ -1,5 +1,5 @@
 """
-Accounts that we labelled ourselves (data/review_*.csv), all of June 2014. They include the
+Accounts labelled for this project by Claude (data/review_*.csv), all of June 2014. They include the
 hardest people: moderators, fast posters, people who rarely sleep, people who paste.
 
   python scripts/own_labels.py FOLDER          run the detector on them (docs/12, section 9)
@@ -56,7 +56,7 @@ def _order(text: str) -> str:
 
 
 def sheet(data: dict[str, dict[str, list[dict]]]) -> None:
-    """Fifty accounts in random order, eight random comments each, without names or our labels."""
+    """Fifty accounts in random order, eight random comments each, without names or labels."""
     chosen = [(a, label) for label, n in PER_LABEL.items() for a in sorted(data[label], key=_order)[:n]]
     chosen.sort(key=lambda x: _order(x[0] + "order"))
     cards = []
@@ -106,5 +106,5 @@ if __name__ == "__main__":
     else:
         for name, wanted in (("bot", "BOT"), ("looks_human", "HUMAN")):
             found = evaluate(accounts[name])
-            report(f"our label {name}", found)
+            report(f"Claude's label {name}", found)
             show(found, lambda got: got != wanted)

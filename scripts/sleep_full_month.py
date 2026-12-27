@@ -1,6 +1,6 @@
 """
 Check the "never sleeps" rule on every account over all of June 2014 (the rule was fitted on 11 days).
-Prints how many accounts each limit catches and how we labelled them. Results: docs/12, section 5.
+Prints how many accounts each limit catches and how they were labelled. Results: docs/12, section 5.
 
 Usage: python scripts/sleep_full_month.py FOLDER   (made by build_june.py)
 """

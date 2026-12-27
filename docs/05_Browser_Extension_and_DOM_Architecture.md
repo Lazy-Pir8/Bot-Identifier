@@ -1,28 +1,28 @@
-# Browser Extension & DOM Architecture
+# The Browser Extension
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 05 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 05 | *Status:* finished, V2 took over  
 > *Navigation:* [← 04 Evidence Hierarchy](04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | **05 Extension UI** | [06 Benchmark Validation →](06_Benchmark_Methodology_and_Validation.md)
 
 ---
 
-## 1. Overview & Extension Principles
+## 1. A label next to every name
 
-The **Reddit Bot Identifier Extension** (`extension/`) is a client-side interface built for Google Chrome, Brave, and Edge using **Manifest V3**. It injects real-time bot probability metrics directly into Reddit discussion threads.
+This is the part you actually see. The first version wanted a username typed in, one at a time. I wanted it to work on the page itself: scan everybody there and put a small label next to each name. A browser extension (`extension/`, for Chrome, Brave and Edge, **Manifest V3**) fits best, since it only needs to see the page and not the whole screen.
 
-The extension is designed around four strict principles:
-1. **Zero DOM Pollution & No Layout Shifts:** Avoid shifting comment layouts or obscuring user flairs, awards, or profile pictures.
-2. **Single-Badge Discipline:** Render exactly one badge per comment, positioned consistently to the right of the author handle.
-3. **No Overflow Clipping:** Prevent tooltips from being clipped by nested comment containers with `overflow: hidden`.
-4. **Multi-Generation DOM Compatibility:** Support Old Reddit, New Reddit, and Modern Reddit (Shreddit Web Components).
+Four rules for it:
+1. **Don't mess up the page.** Nothing jumps, nothing covers flairs, awards or pictures.
+2. **One badge per comment,** always right after the name.
+3. **The info card must never be cut off** by Reddit's nested boxes (`overflow: hidden`).
+4. **Work on every Reddit:** Old, New, and the newest one (Shreddit).
 
 ---
 
-## 2. Multi-Generation Reddit DOM Parsing
+## 2. Three Reddits in one
 
-Reddit's frontend exists in three distinct architectures, all of which are actively served depending on user preferences and Reddit's A/B tests:
+There isn't one Reddit page, there are three, and which one you get depends on your settings and on Reddit's experiments:
 
 ```mermaid
 graph TD
@@ -38,7 +38,7 @@ graph TD
     Validator --> BatchQueue["Pending Batch Queue (Debounced)"]
 ```
 
-### Targeted DOM Selectors ([`extension/content.js`](../extension/content.js#L274-L290)):
+### Where to look for names ([`extension/content.js`](../extension/content.js#L274-L290)):
 ```javascript
 const selectors = [
   '[slot="authorName"]:not([data-rbi-checked])',                     // Shreddit comments & posts
@@ -54,11 +54,11 @@ const selectors = [
 
 ---
 
-## 3. Anti-False-Positive DOM Validation Engine
+## 3. Is this really the author?
 
-Reddit's DOM contains user links in avatars, badges, comment body mentions (e.g. *"talk to u/someone"*), and navigation menus. Naive DOM scanners produce multiple badges across a single comment or tag user mentions inside quote blocks.
+User links are everywhere: on pictures, in menus, inside comments (*"talk to u/someone"*). Grab them all and one comment ends up with three badges, or a quoted person gets one.
 
-To solve this, every candidate element passes through [`isValidAuthorElement(el, username)`](../extension/content.js#L181-L228):
+So each candidate has to pass [`isValidAuthorElement(el, username)`](../extension/content.js#L181-L228):
 
 ```javascript
 function isValidAuthorElement(el, username) {
@@ -94,26 +94,26 @@ function isValidAuthorElement(el, username) {
 }
 ```
 
-This ensures that **exactly one badge** is created per comment or post, placed strictly next to the true author name.
+What's left is **exactly one badge**, next to the real author.
 
 ---
 
-## 4. The Single-Badge UI Philosophy
+## 4. Less is more
 
-In early UI iterations, the extension displayed redundant, bulky indicators:
-- A badge over the profile avatar picture (which glitched and overlapped with Reddit's native flairs).
-- A second badge displaying words like `[BOT: 98%]` or `[HUMAN: 4%]`, creating visual noise.
+The first design was too much:
+- One badge on the profile picture, which glitched and sat on top of Reddit's own flairs.
+- A second one with words like `[BOT: 98%]` or `[HUMAN: 4%]`. Noise.
 
-### The Modern Unified Badge
-The current interface streamlines the display to a **single percentage pill**:
+### Now
+Just **one small percentage**:
 
 ```
 [Profile Pic]   u/AutoModerator  [ 98% ]   •  2h ago
 ```
 
-- Shows **only the percentage** (e.g. `98%`, `4%`), leaving the interface clean and legible.
-- Placed directly into the author row via `insertAfter(authorElement, badgeElement)`.
-- Accessible via keyboard navigation and screen readers with proper ARIA attributes:
+- **Only the number** (e.g. `98%`, `4%`).
+- Put right behind the name with `insertAfter(authorElement, badgeElement)`.
+- Works with the keyboard and with screen readers (ARIA):
   ```javascript
   badge.setAttribute("role", "status");
   badge.setAttribute("aria-label", `Bot likelihood: ${scorePct}%`);
@@ -121,9 +121,9 @@ The current interface streamlines the display to a **single percentage pill**:
 
 ---
 
-## 5. Continuous 7-Tier Color Gradient Spectrum
+## 5. Seven colours
 
-To convey nuanced probability without arbitrary black-and-white binning, scores are mapped to a continuous 7-tier chromatic spectrum ([`extension/styles.css`](../extension/styles.css#L31-L86)):
+Life isn't only BOT or HUMAN, so the colour goes from green to red in 7 steps ([`extension/styles.css`](../extension/styles.css#L31-L86)):
 
 ```
   0% ─────────── 30% ─────────── 60% ─────────── 85% ─────────── 100%
@@ -143,12 +143,12 @@ To convey nuanced probability without arbitrary black-and-white binning, scores 
 
 ---
 
-## 6. High-Performance Global Floating Tooltip
+## 6. The card that floats
 
-A common issue in modern web extensions is tooltip clipping: when a tooltip is appended inside a deeply nested comment component with `overflow: hidden`, the card gets cut off by the container edge.
+Put the info card inside a comment and Reddit's nested boxes (`overflow: hidden`) cut it in half. Annoying.
 
-### The Singleton Body-Anchored Architecture
-The extension utilizes a single persistent tooltip element attached directly to `document.body` ([`extension/content.js`](../extension/content.js#L19-L94)):
+### One card for the whole page
+So there's only one card, attached to `document.body`, and it moves to wherever you point ([`extension/content.js`](../extension/content.js#L19-L94)):
 
 ```javascript
 // Singleton attached to document.body
@@ -167,27 +167,27 @@ let globalTooltip = document.getElementById("rbi-global-tooltip");
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Viewport Boundary Collision Detection
-When a user hovers over a badge, `showTooltip(badgeEl, data)` dynamically calculates viewport coordinates:
-1. Centers horizontally over the badge: `rect.left + (rect.width / 2) - (tooltipRect.width / 2)`.
-2. Clamps against left and right window borders with a $10\text{px}$ safety margin.
-3. Detects top viewport boundary clipping: if `rect.top - tooltipHeight < 0`, the tooltip smoothly flips to render **below** the badge instead of above it.
+### Staying on the screen
+When you hover, `showTooltip(badgeEl, data)` works out where to put it:
+1. Centred above the badge: `rect.left + (rect.width / 2) - (tooltipRect.width / 2)`.
+2. Never closer than $10\text{px}$ to the left or right edge.
+3. No room above (`rect.top - tooltipHeight < 0`)? Then it flips **below** the badge.
 
 ---
 
-## 7. Real-Time On-Page Comment Extraction
+## 7. Hidden history? Read what's on the page
 
-When an account has their Reddit profile history set to private, traditional API lookups fail. However, the comment the user just posted is **plainly visible right on the page**.
+Somebody can hide their profile. But the comment they just wrote is **right there on the page**, so why not use it?
 
-The content script extracts this visible text via [`extractCommentBody(element)`](../extension/content.js#L109-L132) across:
+[`extractCommentBody(element)`](../extension/content.js#L109-L132) finds the text in:
 - Shreddit slots: `[slot="comment"]` and `div[id*="-comment-rtjson-content"]`
 - React test IDs: `div[data-testid="comment-body"]`
 - Old Reddit markdown: `div.usertext-body, div.md`
 
-This extracted body is packaged into the batch payload and sent to the API server. Even with zero historical comments on file, the backend can immediately run Layer 3 text forensics on the visible comment.
+It goes along with the request. Even with zero comments on file, Layer 3 has something to read.
 
 ---
 
 > [!TIP]
-> **Next Step:** To inspect the real-world validation results, edge-case bot analyses, and quantitative benchmark scores, proceed to **[06 Benchmark Methodology & Real-World Validation](06_Benchmark_Methodology_and_Validation.md)**.
+> **Next:** the V1 benchmark, and please read the warning on top first: **[06 Benchmark Methodology & Real-World Validation](06_Benchmark_Methodology_and_Validation.md)**.
 

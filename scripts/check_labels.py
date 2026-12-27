@@ -1,5 +1,5 @@
 """
-The three answers of the detector itself, with whole threads, on accounts we have labels for.
+The three answers of the detector itself, with whole threads, on accounts with known labels.
 
 1. 2014: old bots and people (docs/12, section 9).
 2. A month of stream_month.py: accounts split into those the human rule was chosen on (half A)

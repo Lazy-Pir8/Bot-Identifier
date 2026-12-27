@@ -1,7 +1,7 @@
 """
-Read a whole month of Reddit comments without storing it: download a piece, keep what we
-need, delete the piece, take the next one. A month is about 38 GB compressed, and what we
-keep is about 1% of it. Results: docs/12, section 9.
+Read a whole month of Reddit comments without storing it: download a piece, keep what is
+needed, delete the piece, take the next one. A month is about 38 GB compressed, and what is
+kept is about 1% of it. Results: docs/12, section 9.
 
 Kept, for every account in a public labelled set or reported to BotBouncer, and for a random 1 in 100 of all accounts:
   own       their comments
@@ -61,7 +61,7 @@ COLUMNS = ("{id: 'VARCHAR', author: 'VARCHAR', body: 'VARCHAR', subreddit: 'VARC
 
 
 def download(url: str, sink, state: dict, done: int = 0) -> None:
-    """Feed the file to `sink`; go on where we were when the connection breaks."""
+    """Feed the file to `sink`; go on from the same place when the connection breaks."""
     failures = 0
     try:
         while True:
@@ -127,7 +127,7 @@ def run(month: str, out: Path, days: float) -> None:
     names |= set(bouncer_list.names())
     con.execute("INSERT OR IGNORE INTO known SELECT DISTINCT unnest(?)", [list(names)])
     print(len(names), "known accounts", flush=True)
-    con.execute("CREATE TABLE mine (id VARCHAR)")    # ids of all comments of our accounts so far
+    con.execute("CREATE TABLE mine (id VARCHAR)")    # ids of all comments of the kept accounts so far
 
     start, first, raw = time.time(), None, Path(tempfile.mkdtemp()) / "piece.jsonl"
     if at:
@@ -168,7 +168,7 @@ def run(month: str, out: Path, days: float) -> None:
             GROUP BY 1 HAVING count(DISTINCT author) >= 3) TO '{out}/shared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
         con.execute(f"""COPY (SELECT author, count(*) AS comments, any_value(subreddit) AS subreddit, any_value(left(body, 300)) AS body FROM piece
             WHERE regexp_matches(body, '{DECLARED}', 'i') GROUP BY 1) TO '{out}/declared_{n:05d}.parquet' (FORMAT parquet, COMPRESSION zstd)""")
-        # Everybody, without names: only so can we see that many young accounts of the same kind meet in one place (docs/18)
+        # Everybody, without names: the only way to see that many young accounts of the same kind meet in one place (docs/18)
         con.execute(f"""COPY (SELECT subreddit, hash(author) AS who, any_value(author_fullname) AS number, min(created_utc) AS first, count(*)::INTEGER AS comments,
             sum(length(body))::INTEGER AS characters, count(*) FILTER (length(body) < 40)::INTEGER AS short, count(*) FILTER (parent_id LIKE 't3_%')::INTEGER AS answers_posts
             FROM piece GROUP BY 1, 2 ORDER BY 1, number) TO '{slim}/crowd.unfinished' (FORMAT parquet, COMPRESSION zstd)""")

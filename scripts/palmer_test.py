@@ -47,7 +47,7 @@ def main(folder: Path, details: bool) -> None:
         rows = evaluate(enough)
         report(label, rows)
         if label == "BOT":
-            report("BOT, not in our benchmark", [r for r in rows if account_key(r["name"]) not in used])
+            report("BOT, not in the benchmark", [r for r in rows if account_key(r["name"]) not in used])
         if details:
             show(rows, lambda got: (got == "BOT") != (label == "BOT"))
 

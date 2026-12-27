@@ -35,7 +35,7 @@ from src.db import database as db
 
 console = Console()
 
-# How often (seconds) we re-analyze a user even without phrase match
+# How often (seconds) a user is analyzed again even without phrase match
 REANALYZE_INTERVAL = 6 * 3600   # 6 hours
 # Brief cooldown between API calls per-user to avoid rate limits
 PER_USER_COOLDOWN = 60           # 1 minute

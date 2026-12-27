@@ -98,8 +98,8 @@ def score_metadata(
         account_age_days = (now - profile.created_utc) / 86400
 
         # Sampling Truncation Guard:
-        # If the account has established karma (>150) or our comment sample reaches
-        # the collector limit (>=20 comments), the oldest comment in our sample is strictly
+        # If the account has established karma (>150) or the comment sample reaches
+        # the collector limit (>=20 comments), the oldest comment in the sample is strictly
         # a sample boundary cutoff, NOT the account's historical first comment!
         has_established_history = (
             len(comments) >= 20
@@ -208,7 +208,7 @@ def score_metadata(
     elif profile.history_hidden:
         flag_score = 0.25
         detail.notes.append("Comment history is hidden/private")
-    if profile.has_verified_email is False:  # None means we could not check
+    if profile.has_verified_email is False:  # None means it could not be checked
         flag_score = min(flag_score + 0.08, 1.0)
         detail.notes.append("No verified email")
     detail.flag_score = flag_score

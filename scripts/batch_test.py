@@ -1,6 +1,6 @@
 """
 Group signal: were many accounts in a place made in the same days? A factory makes its accounts in batches and sends them to the
-same places. Counted over everybody (crowd_*.parquet, no names) against what the age of all accounts lets us expect.
+same places. Counted over everybody (crowd_*.parquet, no names) against what the age of all accounts would suggest.
 Results: docs/18. Usage: python scripts/batch_test.py FOLDER
 """
 import sys

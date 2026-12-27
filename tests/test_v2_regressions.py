@@ -569,7 +569,7 @@ def test_never_answering_with_a_second_sign_is_a_bot():
 
 @pytest.mark.parametrize("comments", [
     threads(uneven, parent=lambda i: "t1_someone" if i == 7 else "t3_post"),    # answered one person
-    threads(uneven, parent=lambda i: ""),                                       # we do not know
+    threads(uneven, parent=lambda i: ""),                                       # not known
     threads(uneven, count=9),                                                   # too few
     threads(lambda i: uneven(i) + " I was told you would have 3"),              # human words protect
     threads(lambda i: fresh(i, 2 + (i * 7 % 10) ** 2)),                         # short and long

@@ -1,25 +1,27 @@
 # Open Archives, and Why This Project Needs Them
 
-Written 2026-12-27, from our discussion. **The long version, to be read as a story: [docs/20](20_The_Story_of_the_Open_Record.md).** The paper can use sections 1 to 6 for its introduction and its discussion. Each source says how far we checked it.
+Written 2026-12-27. **The long version, to be read as a story: [docs/20](20_The_Story_of_the_Open_Record.md).** This is the short one with tables, and the paper can use sections 1 to 6 for its introduction and discussion. Each source says how far it was checked.
+
+This page exists because something started to bother me. Judging an account by its history is about the only thing that works against LLM bots, and exactly that history is getting locked away. I have huge respect for projects like the Internet Archive, Arctic Shift and Hugging Face, and I want something to come out of this project for that cause.
 
 ## 1. The point
 
 **Finding modern bots depends on history, and access to history is closing.**
 
-- One comment by a language model says little. What gives bots away is many comments together: times, lengths, places, the age of the account, other accounts made in the same hour. Our detector finds about 60 to 69% of banned accounts this way ([docs/18](18_Two_Months_New_Signals.md), section 21), and needs at least 10 comments to use its learned model. Batches need *everybody's* comments, not only those of one account.
-- So checking history is **not dead as a method. It is what works.** What is dying is the outsider's access to it. Without open archives only the platform itself could check how many of its users are people, and nobody could check the platform.
+- One comment by a language model says little. What gives bots away is many comments together: times, lengths, places, the age of the account, other accounts made in the same hour. The detector finds about 60 to 69% of banned accounts this way ([docs/18](18_Two_Months_New_Signals.md), section 21, still to be confirmed), and needs at least 10 comments to use its learned model. Batches need *everybody's* comments, not only those of one account.
+- At first I thought checking history was pretty much dead. It's the other way round: **it is what works.** What's dying is the outsider's access to it. Without open archives only the platform itself could check how many of its users are people, and nobody could check the platform.
 
 ## 2. The long story: three lines that meet
 
-Our motive in one paragraph: **bots became good at sounding like people. At the same time readers and detectors lost the ability to tell from the text. What is left is long public history, and exactly that is being closed or lost.** Each step below has its own good reason. Together they leave the public unable to check who it is talking to.
+The whole motive in one paragraph: **bots became good at sounding like people. At the same time readers and detectors lost the ability to tell from the text. What is left is long public history, and exactly that is being closed or lost.** Each step below has its own good reason. Together they leave the public unable to check who it is talking to.
 
-"Abstract" means we read the authors' abstract. "Search summary" means we know the article only from a search result, and it should be opened before it is cited in the paper.
+"Abstract" means the authors' abstract was read. "Search summary" means the article is known only from a search result, and it should be opened before the paper cites it.
 
 ### Line 1: the bots come
 
 | Date | What happened | Source | Checked |
 |---|---|---|---|
-| 2014 | Reddit bots are mostly open helpers. In our own data of June 2014 the known ones are easy to find by repeated text | docs/09, docs/10 | Ours |
+| 2014 | Reddit bots are mostly open helpers. In the June 2014 data of this study the known ones are easy to find by repeated text | docs/09, docs/10 | Measured here |
 | 2018-04 | Reddit publishes 944 accounts tied to a Russian influence operation: people and programs posing as ordinary users | docs/11, section 5 | Dataset used |
 | 2020-10 | An account run with GPT-3 answers questions in r/AskReddit for about a week before it is noticed, some answers with hundreds of upvotes. **It was given away by its history: "I looked at the history and saw they were posting once per minute"** | [The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/), [The Next Web](https://thenextweb.com/news/someone-let-a-gpt-3-bot-loose-on-reddit-it-didnt-end-well) | Opened, in part |
 | 2021 | The "dead internet theory" gets its name in a forum post. The Atlantic makes it widely known, and calls it far-fetched with some truth in it | [Wikipedia](https://en.wikipedia.org/wiki/Dead_Internet_theory), survey: [Muzumdar et al. 2025](https://arxiv.org/abs/2502.00007) | Search summary |
@@ -38,7 +40,7 @@ Our motive in one paragraph: **bots became good at sounding like people. At the 
 | 2023 to 2025 | 15 Reddit moderators: no robust tools, their own signs are slow and inaccurate, "there has to be a lot that we're missing" | [Moderating AI-Generated Content on Reddit](https://arxiv.org/abs/2311.12702) | Abstract |
 | 2025-03 | In five-minute talks with a person and a machine at once, GPT-4.5 with a persona was taken for the human 73% of the time, more often than the real people | [Large Language Models Pass the Turing Test](https://arxiv.org/abs/2503.23674) | Abstract |
 | 2026-06 | In 25 million comments, accusing others of being AI grows fast, but the signs that really separate AI text do not predict who is accused. **So people are also hurt by wrong suspicion** | ["That's AI Slop, You Bot!"](https://arxiv.org/abs/2606.12073) | Abstract |
-| 2026-12 | Our own data: a strong language model that reads the same accounts blind is about as good as our detector, not better. The best single signs are habits over many comments | docs/18, docs/12 | Ours, the comparison is not complete yet |
+| 2026-12 | Data of this study: a strong language model that reads the same accounts blind is about as good as this detector, not better. The best single signs are habits over many comments | docs/18, docs/12 | Measured here, the comparison is not complete yet |
 
 **What this means for method:** look at behaviour over time and across accounts, not at single texts. The bot of 2020 was already caught that way.
 
@@ -62,11 +64,11 @@ Our motive in one paragraph: **bots became good at sounding like people. At the 
 1. Language models were trained on open conversation between people.
 2. They now write into the same places, and nobody can tell from one comment.
 3. To protect the data from AI companies, platforms close it to everybody, also to archives and researchers.
-4. So the public loses the means to measure how much of the conversation is still human, at the moment when it matters most.
+4. So the public loses the means to measure how much of the conversation is still human, at the very moment when it matters most.
 
-That is our reason for this study. **It is an argument, not a finding:** we have not shown that bots drive people away, nor that closing the data was done to hide bots.
+That's why I'm doing this. **It is an argument, not a finding:** nothing here shows that bots drive people away, or that closing the data was done to hide bots.
 
-**To disclose in the paper:** Claude, made by Anthropic, is a partner in this project and wrote this text. Anthropic is one of the companies in this story, as a maker of language models and as a defendant in Reddit's lawsuit.
+**To disclose in the paper:** Claude, made by Anthropic, works on this project with me and wrote this text. Anthropic is one of the companies in this story, as a maker of language models and as a defendant in Reddit's lawsuit. Yes, I see the irony.
 
 ## 3. What has happened to access on Reddit
 
@@ -82,11 +84,13 @@ That is our reason for this study. **It is an argument, not a finding:** we have
 
 **Both sides, to be fair**
 
-- Reddit's reasons are not empty: companies do take data without asking, and archives keep comments that people wanted to erase. We feel this too, and publish no names and no text.
+- Reddit's reasons aren't empty: companies do take data without asking, and archives keep comments that people wanted to erase. That applies to this project too, so no names and no texts of people get published.
 - Hidden profiles protect real people from being followed around. The same switch protects bot farms.
-- There is still a door for some: Reddit for Researchers, by application. We have not tried it, and do not know whether it stays open after March 2027.
+- There is still a door for some: Reddit for Researchers, by application. I haven't tried it, and it's not clear whether it stays open after March 2027.
 
 ## 4. How many bots are on Reddit? Nobody outside knows
+
+There has to be something for that! I went looking, and this is all there is:
 
 | Number | What it really says | Source |
 |---|---|---|
@@ -94,11 +98,11 @@ That is our reason for this study. **It is an argument, not a finding:** we have
 | 4.5% of comments, 7.8% of posts | From **known** bots only, October 2025 to September 2026, and 69% of those comments are AutoModerator. Hidden bots are missing, so it is a floor | [Krutytskyi 2026](https://doi.org/10.5281/zenodo.24141580), not peer reviewed |
 | About 2%, up to 9% in some places and months | Text written by a machine, 2022 to 2024, in 51 subreddits. Not bots. The authors call it very conservative | [La Cava et al. 2025](https://arxiv.org/abs/2510.07226) |
 
-We found no number for **hidden** bots, and no Reddit report that gives their share.
+No number for **hidden** bots was found, and no Reddit report that gives their share.
 
 **A number to avoid:** a search summary said that AI text on Reddit rose to 24% in 2026. The abstract of [that study](https://arxiv.org/abs/2606.12073) is about how people *accuse* others of using AI, not about how much AI text there is.
 
-**How it can be measured.** The detector does not have to be perfect. If we know its mistakes, we can correct for them:
+**How it can be measured.** This is the cool part: the detector doesn't have to be perfect. If its mistakes are known, they can be corrected for:
 
 > share of bots = (share flagged − share of people flagged by mistake) / (share of bots found − share of people flagged by mistake)
 
@@ -106,25 +110,25 @@ An example with invented mistakes, **not a result:** 2.9% of accounts flagged, 6
 
 What makes it hard:
 
-1. The share of people flagged by mistake is not known exactly, because our "random" accounts hold unreported bots (docs/18, section 16). It is the most important number, and the label check by hand (docs/14) is how to get it.
-2. We know how many *banned* bots we find. Bots that nobody caught may be harder.
+1. The share of people flagged by mistake isn't known exactly, because the "random" accounts hold unreported bots (docs/18, section 16). It is the most important number, and the label check by hand (docs/14) is how to get it.
+2. It's known how many *banned* bots are found. Bots that nobody caught may be harder.
 3. Accounts with fewer than 10 comments are hardly judged. Bots write more than people, so accounts, comments and replies need separate numbers.
 
-This is our second research question (docs/10, section 5).
+This is the second research question (docs/10, section 5).
 
 ## 5. Thank you: the people who keep the record
 
-**This study stands on work that others did, mostly unpaid, for everybody.** We have huge respect for them. While much of section 2 is about loss, this is the other half of the story: each time something was about to disappear, somebody saved it.
+**This study stands on work that others did, mostly unpaid, for everybody.** While much of section 2 is about loss, this is the other half of the story, and the one that gives me hope: each time something was about to disappear, somebody saved it.
 
-### Those we use directly
+### Those this project uses directly
 
-| Project | What it gave us | Link |
+| Project | What it gave this project | Link |
 |---|---|---|
 | **Arctic Shift**, by Arthur Heitmann | Since 2023 it has carried on where Pushshift was cut off: monthly files of nearly all public Reddit comments. Every modern month in this study comes from it. When Reddit changed its comment numbers in 2026, the maintainer found another way within weeks | [GitHub](https://github.com/ArthurHeitmann/arctic_shift) |
-| **Pushshift**, by Jason Baumgartner and others | The first large open Reddit archive, collected since 2015 and going back to Reddit's beginning. Our data of 2014 goes back to this work | [Paper](https://arxiv.org/abs/2001.08435), [2015 collection at the Internet Archive](https://archive.org/details/2015_reddit_comments_corpus) |
-| **Hugging Face**, and the people who upload there | Free hosting of files we could never store ourselves. We read a month of 38 GB from there in pieces | [open-index/arctic](https://huggingface.co/datasets/open-index/arctic), [Binxk/pushshift-reddit](https://huggingface.co/datasets/Binxk/pushshift-reddit) |
+| **Pushshift**, by Jason Baumgartner and others | The first large open Reddit archive, collected since 2015 and going back to Reddit's beginning. The 2014 data here goes back to this work | [Paper](https://arxiv.org/abs/2001.08435), [2015 collection at the Internet Archive](https://archive.org/details/2015_reddit_comments_corpus) |
+| **Hugging Face**, and the people who upload there | Free hosting of files I could never store on my laptop. A month of 38 GB is read from there in pieces | [open-index/arctic](https://huggingface.co/datasets/open-index/arctic), [Binxk/pushshift-reddit](https://huggingface.co/datasets/Binxk/pushshift-reddit) |
 | **PullPush** | Open search in old Reddit data | [pullpush.io](https://pullpush.io/) |
-| **BotBouncer**, by fsvreddit, and the moderators who report to it | The largest open list of banned bots we know. Our detector learned from it | [GitHub](https://github.com/fsvreddit/bot-bouncer) |
+| **BotBouncer**, by fsvreddit, and the moderators who report to it | The largest open list of banned bots I know. The detector learned from it | [GitHub](https://github.com/fsvreddit/bot-bouncer) |
 | The makers of the labelled sets | BotSim-24, Palmer 2020, BotBouncer 2026 and others | [docs/13](13_Datasets_and_References.md) |
 
 ### Those who keep the whole web
@@ -140,28 +144,28 @@ This is our second research question (docs/10, section 5).
 | 2025-02 | US government data disappears from websites. Volunteers form the **Data Rescue Project**. After a year it reports over 2,500 datasets saved by over 900 volunteers | [A Year in Data Rescue](https://www.datarescueproject.org/a-year-in-data-rescue/) | Opened. Its own count |
 | 2025-10 | The Wayback Machine reaches **one trillion saved pages**, a year after the attack on it, and two months after Reddit shut it out | [Internet Archive blog](https://blog.archive.org/2025/10/31/one-trillion-web-pages-archived-internet-archive-celebrates-a-civilization-scale-milestone/) | Opened, in part |
 
-**What this history teaches (our own conclusion).** The record was rarely saved by the company that owned it. It was saved by a few people who began in time. Several of the archives above hang on one person or a handful, and in December 2026 the one we depend on stood still: Reddit had blocked something, the site broke, and its only maintainer was travelling. **So the best thanks is to help carry the load:** keep copies, share what may be shared, cite them, and donate where one can.
+**What this history teaches (a conclusion of this project, not a quote).** The record was rarely saved by the company that owned it. It was saved by a few people who began in time. Several of the archives above hang on one person or a handful, and in December 2026 the one this study depends on stood still: Reddit had blocked something, the site broke, and its only maintainer was travelling. **So the best thanks is to help carry the load:** keep copies, share what may be shared, cite them, and donate where one can.
 
-**How we thank them:** by name in the paper, with a full reference for each source (docs/13), and by keeping our own results as open as theirs.
+**How I want to thank them:** by name in the paper, with a full reference for each source (docs/13), and by keeping my own results as open as theirs.
 
-## 6. What we want this project to leave behind
+## 6. What I want this project to leave behind
 
-**Our view, as stated in our discussion:** the internet is freer and better when people talk with people. Its public record should not belong to a few companies. We owe that record to the projects in section 5.
+I don't like things getting monopolised and capitalised by corporations. The internet is free, and it's better when humans interact with humans, not bots. Its public record shouldn't belong to a few companies.
 
-**What we can give back**
+**What can be given back**
 
 | Idea | State |
 |---|---|
 | **An open bot index of Reddit:** the share of accounts, comments and replies that come from bots, month by month, with an honest range and the method in the open. The number nobody publishes | Goal 2. Possible for every month in the archives |
 | An open detector that anybody can run and check | In this repository |
 | Tables without names: batches of accounts, places full of bots, limits, results | Partly in this repository |
-| Our mistakes and dropped ideas, written down, so that others do not repeat them | In these notes |
-| A copy of the months we read | On our second disk. Private Kaggle copy planned. Public only without names and text (docs/13) |
+| My mistakes and dropped ideas, written down, so that others do not repeat them | In these docs |
+| A copy of the months that were read | On my second disk. Private Kaggle copy planned. Public only without names and text (docs/13) |
 | A way to read a month of 38 GB on a laptop, also with interruptions | `scripts/stream_month.py`, `scripts/resumable_zstd.c` |
 
-**What follows for our own work**
+**What follows for the work itself**
 
-1. **The past is safe for now, the future is not.** Months up to November 2026 are published. After that nobody can promise anything. So we read the published months while they are there, and prefer those of 2026. The copy on Hugging Face that we use ends with December 2025, so for 2026 we need the download links of Arctic Shift itself.
+1. **The past is safe for now, the future isn't.** Months up to November 2026 are published. After that nobody can promise anything. So the published months should be read while they're there, and best those of 2026. The copy on Hugging Face used here ends with December 2025, so for 2026 the download links of Arctic Shift itself are needed.
 2. **From October 2026 on the files miss about 5 to 10% of comments.** Comparisons with earlier months must allow for it.
 3. The table of account creation dates (`src/features/account_number.py`) should be extended while new accounts can still be seen in the data.
 4. A detector that needs live access may stop working in 2027. The study must not depend on it. The browser extension should be able to work with what is visible on the page.

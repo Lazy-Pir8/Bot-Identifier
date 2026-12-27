@@ -1,5 +1,5 @@
 """
-Accounts labelled by other people, from every dataset we could find, in one format:
+Accounts labelled by other people, from every dataset I could find, in one format:
 {set name: {"BOT" or "HUMAN": {account: comments, newest first}}}.
 
 Sources, licences and how each label was made are in docs/13.

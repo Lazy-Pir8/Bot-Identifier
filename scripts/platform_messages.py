@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.features.platform_messages import KEY_LEAST, LIST, message_key
 from src.features.text_forensics import is_erased
 
-ACCOUNTS = 8         # from at least this many accounts of our sample of 1 in 100
+ACCOUNTS = 8         # from at least this many accounts of the sample of 1 in 100
 ACCOUNTS_ALL = 60    # or this many of all accounts, where the month was searched as a whole
 SUBREDDITS = 3       # in at most this many subreddits
 FIELDS = ["key", "use", "accounts", "comments", "subreddits", "main_subreddit", "seen_in"]

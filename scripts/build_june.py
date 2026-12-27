@@ -1,11 +1,11 @@
 """
-Collect June 2014 for accounts whose label comes from someone other than us.
+Collect June 2014 for accounts whose label comes from someone outside this project.
 
   bots    names on public bot lists (data/bot_candidates.csv)
   people  accounts with an expert tag in r/askscience or r/AskHistorians. The
           moderators of those subreddits approve the tags.
 
-Keeps all comments of these accounts, of the benchmark and of the accounts we
+Keeps all comments of these accounts, of the benchmark and of the accounts I
 labelled, plus the bare posting times of everyone. Results are in docs/12, section 9.
 
 Usage: python scripts/build_june.py FOLDER     downloads 3.8 GB, keeps about 0.5 GB

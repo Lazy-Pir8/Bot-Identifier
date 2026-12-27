@@ -1,13 +1,13 @@
 # Research Evidence
 
-Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets, experiments, earlier studies, platform news and known gaps. Add to it with each piece of work.
+Started 2026-12-23. Who knows, maybe this ends up as a real research paper one day. So everything a paper would need to cite or repeat gets collected here from the very beginning: datasets, experiments, earlier studies, platform news, and the gaps I know about. It grows with every piece of work.
 
-**How far each source was checked** is stated, because a citation should not rest on a summary:
+**How far was each source checked?** It says so every time, because citing something from a summary is how wrong facts spread:
 
-- **Full text:** we read the relevant parts.
-- **Abstract:** we read only the abstract.
-- **Record:** we confirmed only that it exists, its authors and its DOI.
-- **News summary:** we saw search summaries, not the article.
+- **Full text:** the relevant parts were read.
+- **Abstract:** only the abstract was read.
+- **Record:** only confirmed that it exists, its authors and its DOI.
+- **News summary:** only search summaries were seen, not the article.
 
 ---
 
@@ -32,7 +32,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 
 ### Used
 
-| Dataset | What we used | Licence | Notes |
+| Dataset | What was used | Licence | Notes |
 |---|---|---|---|
 | [open-index/arctic](https://huggingface.co/datasets/open-index/arctic), version `da567f94` seen 2026-12-23 | 28 comment files, 1 to 11 June 2014 | "other" | 14,000,000 comments. 1,772,302 have a deleted author, leaving 12,227,698 |
 | [lanapalmer/Reddit_Bot_Classifier](https://github.com/lanapalmer/Reddit_Bot_Classifier) | 366 bot names | None given | Names only |
@@ -56,12 +56,12 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 |---|---|
 | `data/benchmark_v2.json` | 305 labelled accounts |
 | `data/bot_candidates.csv` | 1,864 names with check status |
-| `data/review_simple_rule.csv` | Our labels for 60 random flagged accounts, by hash |
-| `data/review_identical_rule.csv` | Our labels for the 23 accounts in E12, by hash |
-| `data/review_never_sleeps.csv` | Our labels for the 102 accounts in E14 and E16, by hash |
-| `data/review_sleep_blind.csv` | Our labels for 154 accounts in E17, made with names hidden, by hash |
-| `data/review_fast_posters.csv` | Our labels for 78 accounts in E20, made with names hidden, by hash |
-| `data/review_listed_bots.csv` | Our check of 46 listed bots that the detector missed, by hash |
+| `data/review_simple_rule.csv` | Claude's labels for 60 random flagged accounts, by hash |
+| `data/review_identical_rule.csv` | Claude's labels for the 23 accounts in E12, by hash |
+| `data/review_never_sleeps.csv` | Claude's labels for the 102 accounts in E14 and E16, by hash |
+| `data/review_sleep_blind.csv` | Claude's labels for 154 accounts in E17, made with names hidden, by hash |
+| `data/review_fast_posters.csv` | Claude's labels for 78 accounts in E20, made with names hidden, by hash |
+| `data/review_listed_bots.csv` | Claude's check of 46 listed bots that the detector missed, by hash |
 | [Palmer, Reddit_Bot_Classifier](https://github.com/lanapalmer/Reddit_Bot_Classifier) | Comments of 366 listed bots and 114 people. Not copied here |
 | `data/label_check_answers.csv` | The model's labels for the 50 accounts in docs/14, by hash |
 | `data/benchmark_history.json` | Every recorded benchmark run |
@@ -69,6 +69,8 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 ---
 
 ## 3. Experiments
+
+Every single one, good or bad.
 
 | No. | Experiment | Main result | Reproduce |
 |---|---|---|---|
@@ -99,7 +101,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E25 | Nine behaviours on known bots and people | Resemblance between comments is best: AUC 0.985 and 0.938 | `python scripts/known_behaviour.py` |
 | E26 | Sleep rule on the full month, 360,432 accounts | The 48 and 96 hour limits flag 1 likely person. 66 and 192 flag none, and 58 bots | `python scripts/sleep_full_month.py` |
 | E27 | Detector on five sets labelled by others, with resemblance in the code | Simple bots: 88 of 106 and 203 of 315. **Modern bots: 0 of 426 and 0 of 202** | `python scripts/all_sets.py` |
-| E28 | Detector on our hardest labels | Bots 56 of 64. Likely people wrong: 2 of 231 | `python scripts/own_labels.py` |
+| E28 | Detector on the hardest labels of this project | Bots 56 of 64. Likely people wrong: 2 of 231 | `python scripts/own_labels.py` |
 | E29 | Sleep limits, bots gained against people flagged | 48 and 96 hours: 77 bots, 1 likely person. 66 and 192: 58 and 0 | `python scripts/sleep_full_month.py` |
 | E30 | Even comment length among 34,752 random accounts | 95 meet the rule, about 47 of them ordinary people (1.4 in 1,000) | `python scripts/even_length.py` |
 | E31 | Detector with even length | BotBouncer 2026: 123 of 429 bots, 0 of 458 people. BotSim-24: 0 of 563 bots | `python scripts/all_sets.py`, `--few` |
@@ -124,7 +126,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E50 | How surely humans can be recognised, preliminary | The detector calls 85.4% of banned accounts HUMAN. Among the 25% of random accounts that look most human, 5.9% of banned slip in | `python scripts/sure_humans.py FILE` |
 | E51 | Variety as a sign of a human, preliminary | 3+ subreddits and 95%+ different messages: 53.4% of banned, 72.3% of random. Low resemblance and answering people: 4.3% and 15.9% | `python scripts/human_rules.py FOLDER` |
 | E52 | Three answers of the detector | HUMAN: 3.7% of 2,727 banned, 13.7% of 4,000 random (1 to 9 October 2025). 2014: 0 of 117 bots, 151 of 531 people | `python scripts/check_labels.py month FILE`, `python scripts/check_labels.py 2014 FOLDER` |
-| E53 | Our own bots, Claude Opus 5.6, first try | BOT: 8, 4 and 0 of 8 accounts at three levels. Length spread separates all levels from the real accounts | `python scripts/own_bots.py compare` |
+| E53 | My own lab bots, Claude Opus 5.6, first try | BOT: 8, 4 and 0 of 8 accounts at three levels. Length spread separates all levels from the real accounts | `python scripts/own_bots.py compare` |
 | E54 | How banned accounts write, preliminary | Median comment 36 characters, random accounts 78. Under 40 characters: AUC 0.66 / 0.69 | `python scripts/own_bots_check.py FOLDER` |
 | E55 | Bot lab, detector on 104 bots of two models | BOT: Gemini 38 of 40, plain Claude 8 of 8, other Claude 3 of 56 | `python scripts/lab_results.py` |
 | E56 | Even length for short comments | Banned 5.9% to 11.8% of 4,910, random 0.6% to 1.0% of 4,905 | `python scripts/even_short.py FOLDER` |
@@ -142,7 +144,7 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | E68 | Do own bots help? | Kinds never seen: Claude 4 to 31 of 64, Gemini 16 to 23 of 40. Banned 30.1% to 31.6% | `python scripts/train_trees.py study` |
 | E69 | Unfairness by language | Old text rules flag 6.1% of random accounts in other languages, 1.5% in English. Learned model 0.9% both | `python scripts/train_trees.py study` |
 
-**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15.
+**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15. I'm keeping these on purpose. An idea that didn't work is still something learned.
 
 ---
 
@@ -150,10 +152,10 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 
 | Study | What it says | Why it matters here | Checked |
 |---|---|---|---|
-| La Cava, Aiello, Tagarelli (2025), [Machines in the Crowd?](https://arxiv.org/abs/2510.07226) | See below | Closest study to our second question | Full text, in part |
+| La Cava, Aiello, Tagarelli (2025), [Machines in the Crowd?](https://arxiv.org/abs/2510.07226) | See below | Closest study to my second question | Full text, in part |
 | Im et al. (2019), [Still out there](https://arxiv.org/abs/1901.11162) | Russian trolls on Twitter "are not merely software-controlled bots". Trolls were told apart with 78.5% precision, AUC 98.9% | Supports treating them as a separate kind, and shows they can be detected | Abstract |
 | Crothers, Japkowicz, Viktor (2019), [Towards Ethical Content-Based Detection](https://arxiv.org/abs/1908.11030) | Uses Reddit's 2018 list. Text models wrongly flag more English written by native Russian speakers | Warning about bias against non-native writers | Abstract, parts of text |
-| Li, Kang, De Bie (2026), [Current Data and Evaluation Practice](https://arxiv.org/abs/2612.16595) | No existing dataset meets their four criteria for testing detection of language-model bots from text. Single posts are often too short for AI-text detectors | Very recent. Read in full before designing our next test | Abstract |
+| Li, Kang, De Bie (2026), [Current Data and Evaluation Practice](https://arxiv.org/abs/2612.16595) | No existing dataset meets their four criteria for testing detection of language-model bots from text. Single posts are often too short for AI-text detectors | Very recent. Read in full before designing the next test | Abstract |
 | Qiao et al. (2024), [BotSim](https://arxiv.org/abs/2412.13420) | Older detection methods do worse on language-model bots | Possible test set | Abstract, parts of text |
 | Feng et al. (2024), [What Does the Bot Say?](https://arxiv.org/abs/2402.00371) | Language models help detection, but also cut detector performance by up to 29.6% when used to evade | Limits of any detector | Abstract |
 | Ng, Carley (2025), [Are LLM-Powered Social Media Bots Realistic?](https://arxiv.org/abs/2508.00998) | Simulated bots differ from real bots and humans | Caution about BotSim-24 | Abstract |
@@ -161,24 +163,26 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | Sun, Gaskin, Blagojevic, Tsvetkova (2026), [Mapping the Reddit Bot Ecosystem](https://arxiv.org/abs/2607.23941) | Sorts 3,389 Reddit bots into 18 types by their activity | Closest study of openly known Reddit bots. Read in full | In part |
 | Katyal (2026), [Account-History Features](https://arxiv.org/abs/2606.26127) | On 2,432 Twitter accounts, account details beat text (AUC 0.977 against 0.830), and rewriting text with a language model does not hurt them | Suggests that account details may find modern bots where text cannot | Abstract |
 | Baumgartner et al. (2020), [The Pushshift Reddit Dataset](https://arxiv.org/abs/2001.08435) | Describes a widely used Reddit archive | Cite for archive background | Abstract |
-| Rauchfleisch, Kaiser (2020), [False positive problem of automatic bot detection](https://doi.org/10.1371/journal.pone.0241045) | Title matches our result E7 | Read next | Record |
+| Rauchfleisch, Kaiser (2020), [False positive problem of automatic bot detection](https://doi.org/10.1371/journal.pone.0241045) | Title matches result E7 here | Read next | Record |
 | Pacheco et al. (2021), [Uncovering Coordinated Networks](https://doi.org/10.1609/icwsm.v15i1.18075) | Methods for finding coordinated accounts | Read before designing swarm detection | Record |
 | Hurtado, Ray, Marculescu (2019), [Bot Detection in Reddit Political Discussion](https://doi.org/10.1145/3313294.3313386) | Same platform and topic | Read next | Record |
 | Ferrara et al. (2016), [The rise of social bots](https://doi.org/10.1145/2818717) | Common reference | Compare definitions | Record |
 | Cresci (2020), [A decade of social bot detection](https://doi.org/10.1145/3409116) | Overview of the field | Compare definitions | Record |
-| Reagle (2023), [Even pseudonyms and throwaways delete their Reddit posts](https://doi.org/10.5210/fm.v28i6.13193) | About half of posts in three advice subreddits are deleted by their authors | Erasing is normal human behaviour. Read in full, since the figures we saw did not all match | Search summary |
+| Reagle (2023), [Even pseudonyms and throwaways delete their Reddit posts](https://doi.org/10.5210/fm.v28i6.13193) | About half of posts in three advice subreddits are deleted by their authors | Erasing is normal human behaviour. Read in full, since the figures seen did not all match | Search summary |
 | Minaei, Mondal, Kate, [Empirical Understanding of Deletion Privacy](https://arxiv.org/abs/2008.11317) | 82% of 191 people had deleted posts. Main reason: no longer relevant | Reasons for erasing, though not about Reddit | Full text, in part |
 | Torres-Lugo et al. (2022), [Manipulating Twitter Through Deletions](https://arxiv.org/abs/2203.13893) | Studied over a billion deletions by 11 million accounts, and found abuse | Bots can erase to hide | Abstract |
 
 ### The 51-subreddit study in detail
 
+This is the closest thing to my dead internet question that anybody has done, so it deserves a closer look.
+
 - **Data:** 38,074,021 comments and 4,073,586 submissions, 2022 to 2024, from 51 popular subreddits (totals from a search summary).
-- **Method:** a statistical detector of machine-generated text, set to be conservative. It is more reliable on longer text.
+- **Method:** a statistical detector of machine-made text, set to be careful. It works better on longer text.
 - **Amount:** the monthly average peaked at about 2%, and the highest values reached 3%. Some communities reached up to 9% in some months.
 - **By community:** `askscience` peaked at 6.33% (July 2023), `malefashionadvice` at 7.69% (July 2023), `teenagers` at 8.46%, `funny` at 3.13% (May 2023), `politics` at no more than 1.28% (September 2023).
-- **Who:** about 2% of active users produced all of it.
+- **Who:** about 2% of active users produced all of it. So few!
 - **Engagement:** similar to human text, and sometimes higher.
-- **Difference from our study:** it measures AI-written *text*, not bots. A person who pastes AI text counts, and a template bot may not. It also does not measure human-to-human replies.
+- **How mine is different:** they measure AI-written *text*, not bots. A person who pastes AI text counts, and a template bot may not. They also don't measure humans replying to humans.
 
 ---
 
@@ -193,20 +197,22 @@ Started 2026-12-23. Everything a paper would need to cite or reproduce: datasets
 | 2023-07-01 | Paid API access began | [TechTarget](https://www.techtarget.com/whatis/feature/Reddit-pricing-API-charge-explained) | News summary |
 | 2024-11 to 2025-03 | University of Zurich researchers secretly ran AI accounts in r/changemyview, posting over 1,700 comments. The results were not published | [404 Media](https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/), [The Register](https://www.theregister.com/2025/04/29/swiss_boffins_admit_to_secretly) | News summary |
 | 2026-03-25 | Reddit announced human checks for suspected bots and an [App] label for approved ones. It said it removes about 100,000 accounts a day | [TechCrunch](https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements), [Engadget](https://www.engadget.com/social-media/reddit-will-prompt-some-accounts-to-verify-humanness-in-latest-bot-crackdown-161000181.html) | News summary |
-| 2026-12-22 to 23 | Arctic Shift live search outage. Its monthly downloads are separate. All our keyless sources failed | docs/09 | Tested by us |
+| 2026-12-22 to 23 | Arctic Shift live search outage. Its monthly downloads are separate. All keyless sources failed | docs/09 | Tested here |
 | 2027-01 to 03 | Public Reddit API access reported to end | [Arctic Shift issue](https://github.com/ArthurHeitmann/arctic_shift/issues/76) | Not confirmed with Reddit |
 | 2025-06 to 2026-12 | Hidden profiles, the Internet Archive limited, comment numbers out of order, Arctic Shift stopped on 2026-12-17 | [docs/19](19_Open_Archives_and_Why_They_Matter.md), sections 2 and 3 | See there |
 
-The Zurich accounts would be real language-model bots on real Reddit, which is rare. We have not found a full list of them.
+The Zurich accounts would be real language-model bots on real Reddit, which is super rare to have. A full list of them is nowhere to be found so far.
 
 ---
 
 ## 6. Points a reviewer will raise
 
-1. **Our definition is wider than usual.** We count coordinated people typing by hand as bots. Im et al. treat such trolls as different from software bots. The paper must state our definition early and report the two kinds separately.
+Better to say them myself first.
+
+1. **My definition is wider than usual.** Coordinated people typing by hand count as bots here. Im et al. treat such trolls as different from software bots. The paper must give the definition early and report the two kinds separately.
 2. **Labels come from one reviewer.** Claude Opus 5.6 read samples. A second person should label the same accounts so agreement can be reported.
 3. **The benchmark is old and easy.** 2014, openly automated bots.
 4. **Presumed humans.** Random accounts may include hidden bots.
 5. **The archive misses deleted accounts.** 12.7% of comments in the window have a deleted author. Removed bots may be over-represented among them.
-6. **Privacy and ethics.** We study public posts of real people without asking them. Names of humans are not published, but the hashes can be matched to known names. Check your institution's ethics rules before publishing.
-7. **AI assistance.** This is a pair programming project of a person and Claude. In these notes "we" means both. Questions and decisions were discussed one at a time, and the final decision was the person's. Claude wrote code, labelled accounts and drafted these notes. It also wrote 64 of the 104 lab bots, and then analysed them, so it judged its own text. Gemini Helium (High) wrote the other 40. Many venues require this to be disclosed.
+6. **Privacy and ethics.** This studies public posts of real people without asking them. Names of humans are not published, but the hashes can be matched to known names. The ethics rules of an institution have to be checked before publishing.
+7. **AI assistance.** This is my project, and I built it along with Claude Code, Anthropic's AI. In these notes "I" means me. The questions were discussed one at a time, and the final decisions were mine. Claude Code wrote the code, labelled accounts, and wrote these notes in my voice, based on my own messages. Claude also wrote 64 of the 104 lab bots and then analysed them, so it judged its own text. Gemini Helium (High) wrote the other 40. Many venues want this disclosed, and I don't see any reason to hide it.

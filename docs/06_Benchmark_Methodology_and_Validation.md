@@ -1,27 +1,27 @@
-# Benchmark Methodology & Real-World Validation
+# The V1 Benchmark, and Its 100% That Wasn't
 
 > **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 06 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 06 | *Status:* finished, V2 took over  
 > *Navigation:* [← 05 Extension UI](05_Browser_Extension_and_DOM_Architecture.md) | **06 Benchmark Validation** | [Overview Index →](00_Architecture_and_System_Overview.md)
 
 ---
 
-## 1. Overview & Evaluation Goals
+## 1. Why a benchmark
 
-To measure algorithmic progress objectively and prevent regression, the Reddit Bot Identifier is evaluated against a curated, versioned ground-truth dataset ([`data/benchmark_dataset.json`](../data/benchmark_dataset.json)).
+I change something, does it get better or worse? Without a fixed test nobody knows. So V1 has a list of accounts with known answers ([`data/benchmark_dataset.json`](../data/benchmark_dataset.json)).
 
-The primary evaluation goals are:
-1. **Zero False Positive Rate (FPR $\le 0.05$):** Real humans must not be flagged as bots. In social platforms, falsely labeling a genuine user degrades trust.
-2. **Detection of Camouflaged Bots:** Unofficial bots that lack standard `"I am a bot"` disclaimers (e.g. crypto tipping bots, telegram cross-posters) must be identified through behavioral patterns alone.
-3. **Continuous Regression Testing:** Automated execution via `botid benchmark` stores timestamped metric runs into [`data/benchmark_history.json`](../data/benchmark_history.json).
+What it should check:
+1. **Leave real people alone (FPR $\le 0.05$).** Calling a person a bot is a nasty mistake.
+2. **Find bots that don't say so.** Crypto tip bots or Telegram cross-posters never write `"I am a bot"`, so their behaviour has to give them away.
+3. **Notice when something breaks.** `botid benchmark` saves each run in [`data/benchmark_history.json`](../data/benchmark_history.json).
 
 ---
 
-## 2. Ground-Truth Taxonomy Archetypes
+## 2. Who is in it
 
-The benchmark dataset consists of 15 audited accounts spanning six distinct behavioral archetypes:
+15 accounts of six kinds. Yes, only 15:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -36,7 +36,7 @@ The benchmark dataset consists of 15 audited accounts spanning six distinct beha
 └───────────────────────────────┴────────────────────────────────────────┘
 ```
 
-### Dataset Registry Breakdown:
+### The whole list:
 
 | Account | True Category | Expected Label | Unique Behavioral Characteristics |
 |---|---|---|---|
@@ -58,13 +58,13 @@ The benchmark dataset consists of 15 audited accounts spanning six distinct beha
 
 ---
 
-## 3. Deep-Dive Case Studies: Resolving Challenging Bots
+## 3. Two bots that got away
 
-In early system versions, several unofficial bots completely evaded detection. Below are audits of how the new architecture resolved two key edge cases:
+The first version missed some bots completely. Two of them bugged me enough to look into how they work:
 
 ---
 
-### Case Study A: u/tippr (The Camouflaged Financial Tip Bot)
+### Case A: u/tippr, the tip bot
 
 ```
 [Challenge Profile]
@@ -87,15 +87,15 @@ flowchart TD
     DynEngine --> Verdict["Final Score: 0.99 (BOT) — Successfully Flagged"]
 ```
 
-#### How the Updated Engine Resolves `tippr`:
-1. **OSINT Archive Recovery:** The collector automatically queries Arctic Shift and PullPush, successfully retrieving its historical tipping transactions across `r/btc`, `r/cryptocurrency`, and `r/memes`.
-2. **Pattern Regex Matching:** The text forensics engine matches transaction strings (`"(?i)tip\\s+[0-9.]+\\s+(bch|bitcoin|sats)"`).
-3. **Temporal Dispersion:** The temporal analyzer flags that `tippr` switches subreddits within seconds to confirm tips across unrelated communities.
+#### How `tippr` was meant to be caught:
+1. **History from the archives:** Arctic Shift and PullPush still hold its old tips in `r/btc`, `r/cryptocurrency` and `r/memes`.
+2. **A pattern for tips:** (`"(?i)tip\\s+[0-9.]+\\s+(bch|bitcoin|sats)"`).
+3. **Jumping around:** `tippr` confirms tips in unrelated subreddits within seconds.
 4. **Final Result:** Classified as **`BOT`** with a score of **$0.99$**.
 
 ---
 
-### Case Study B: u/r2tg_bot (The Submission-Only Cross-Post Bot)
+### Case B: u/r2tg_bot, which only posts and never comments
 
 ```
 [Challenge Profile]
@@ -104,17 +104,17 @@ flowchart TD
 • Traditional bot engines analyzing only comments saw an empty history and returned HUMAN.
 ```
 
-#### How the Updated Engine Resolves `r2tg_bot`:
-1. **Dual-Entity Ingestion:** As documented in [01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md), the collector now fetches both `comments` AND `submissions`.
-2. **Title & Selftext Analysis:** Post titles are ingested into the textual timeline. The text forensics engine identifies automated repost templates and Telegram handle patterns (`t.me/...`).
-3. **Superhuman Burst Velocity:** Ingested post timestamps reveal batch submission bursts of $\ge 15\text{ submissions}$ across dozens of subreddits in under 5 minutes.
+#### How `r2tg_bot` was meant to be caught:
+1. **Read posts too:** the collector now gets `comments` AND `submissions` (see [01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md)).
+2. **Read the titles:** repost templates and Telegram links (`t.me/...`) stand out.
+3. **Far too fast:** $\ge 15\text{ submissions}$ over dozens of subreddits in under 5 minutes.
 4. **Final Result:** Classified as **`BOT`** with a score of **$0.99$**.
 
 ---
 
-## 4. Quantitative Benchmark Performance Metrics
+## 4. The numbers (not valid, see the top of the page)
 
-Running the benchmark test suite via [`src/benchmark.py`](../src/benchmark.py):
+This is what [`src/benchmark.py`](../src/benchmark.py) gave back then:
 
 ```bash
 python -m src.benchmark
@@ -122,7 +122,7 @@ python -m src.benchmark
 botid benchmark
 ```
 
-### Evaluation Output Summary:
+### Summary:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -139,7 +139,7 @@ botid benchmark
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Full Benchmark Item Results:
+### Account by account:
 
 | Account | Archetype | Expected | Predicted | Bot Score | Status | Primary Detected Signals |
 |---|---|---|---|---|---|---|
@@ -161,22 +161,22 @@ botid benchmark
 
 ---
 
-## 5. Continuous Auditing Tools
+## 5. Look at any account yourself
 
-Developers and security researchers can audit any arbitrary Reddit username in real-time using the interactive audit command:
+Curious about somebody? This shows all there is to see:
 
 ```bash
 botid audit <username>
 ```
 
-This displays a deep-dive forensic audit report detailing:
-- Active Evidence Tier (`TIER_1`, `TIER_2`, `TIER_3`).
-- Sub-feature metrics ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$).
-- Circadian rest gap measurements and sleep window length.
-- Topical monomania and political cluster concentration ratios.
-- The exact dynamic weights computed and normalized for that specific account.
+You get:
+- The tier of evidence (`TIER_1`, `TIER_2`, `TIER_3`).
+- The four scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$).
+- When and how long it seems to sleep.
+- Whether it lives in one subreddit, or only in politics.
+- The exact weights used for this account.
 
-In addition, the automated unit test suite covers all feature extractors and classifier logic:
+And there are unit tests for the layers and the scoring:
 ```bash
 pytest tests/
 # Output: 23 passed in 0.76s
@@ -185,10 +185,10 @@ pytest tests/
 ---
 
 > [!NOTE]
-> All benchmark results are automatically appended to `data/benchmark_history.json` on each run, providing a tamper-proof regression history as new features or phrase databases are introduced.
+> Every run is added to `data/benchmark_history.json`, so you can see how things changed. (V1 called that "tamper-proof". It's a plain file, anybody can edit it.)
 
 ---
 
 > [!TIP]
-> **Documentation Complete:** Return to the **[Overview Index](00_Architecture_and_System_Overview.md)** to navigate across any module of the Reddit Bot Identifier documentation suite.
+> **That's the V1 tour.** Back to the **[Overview](00_Architecture_and_System_Overview.md)**, or on to the interesting part, [docs/08](08_V1_Audit_and_V2_Research_Log.md), where it all gets questioned.
 

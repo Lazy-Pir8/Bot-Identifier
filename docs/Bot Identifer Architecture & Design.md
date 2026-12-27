@@ -1,9 +1,11 @@
 
-# Reddit Bot Identifier: System Architecture & Technical Implementation Report
+# The First Technical Report
 
-## 1. Executive Architecture Overview
+> **V1 document.** The very first version, before the weights could move. Much has changed since, see [docs/00](00_Architecture_and_System_Overview.md) for the later V1 and [docs/08](08_V1_Audit_and_V2_Research_Log.md) for what came after.
 
-The **Reddit Bot Identifier** is an asynchronous, multi-tiered detection engine engineered to monitor, analyze, and classify Reddit accounts in real-time. It operates on a **defense-in-depth scoring model** that combines account metadata heuristics, temporal and activity velocity forensics, natural language processing (NLP) stylometry, and graph co-occurrence analysis.
+## 1. The whole thing in one picture
+
+The program watches Reddit accounts and scores each one from four sides: the account, its timing, its text, and the company it keeps. The four scores become one number, and the number becomes a verdict.
 
 ```mermaid
 flowchart TD
@@ -47,7 +49,7 @@ flowchart TD
 
 ---
 
-## 2. File Organization & Module Responsibilities
+## 2. Which file does what
 
 | Path | Purpose & Responsibilities |
 | :--- | :--- |
@@ -66,10 +68,10 @@ flowchart TD
 
 ---
 
-## 3. Detailed Logic & Check Criteria by Module
+## 3. What each part checks
 
-### 3.1 Data Ingestion (`reddit_collector.py`)
-To prevent the application from failing when Reddit credentials are unavailable or blocked by Reddit's "Responsible Builder Policy", the collector employs an **automatic dual-engine strategy**:
+### 3.1 Getting the data (`reddit_collector.py`)
+No Reddit key, or blocked by Reddit's "Responsible Builder Policy"? The program shouldn't die because of that, so there are two ways in:
 
 ```
 Has Valid Credentials?
@@ -77,109 +79,109 @@ Has Valid Credentials?
  └── NO  ──> Arctic Shift REST API ──> Public Open Stream / Archive (Zero Keys Required)
 ```
 
-1. **Profile Recovery**:
-   * Extracts `created_utc`, `comment_karma`, `link_karma`, `is_suspended`, `has_verified_email`.
-   * When history is hidden by privacy settings or API blocks, sets `profile.history_hidden = True` to notify downstream scoring modules.
-2. **Comment Streaming**:
-   * Yields a normalized `LiveComment` dataclass containing `id`, `username`, `subreddit`, `body`, `created_utc`, `score`, `submission_id`, and `parent_id`.
+1. **The profile**:
+   * Reads `created_utc`, `comment_karma`, `link_karma`, `is_suspended`, `has_verified_email`.
+   * If the history is hidden or blocked, it sets `profile.history_hidden = True` so the scoring knows.
+2. **The live stream**:
+   * Each comment comes as a `LiveComment` with `id`, `username`, `subreddit`, `body`, `created_utc`, `score`, `submission_id`, and `parent_id`.
 
 ---
 
-### 3.2 Layer 1: Account Metadata ($S_{\text{meta}}$)
+### 3.2 Layer 1: the account ($S_{\text{meta}}$)
 Implemented in [`metadata_extractor.py`](../src/features/metadata_extractor.py).
 
 $$S_{\text{meta}} = 0.25 U + 0.25 D + 0.20 K + 0.15 A + 0.15 F$$
 
-* **Username Pattern ($U$)**:
-  * **Explicit Bot Handles** (`_BOT_NAME_RE`): Matches `(?i)(^bot|bot$|[-_]bot|\bbot\b|automod)`. Score = **0.95**.
-  * **Default Reddit Auto-Names** (`_DEFAULT_NAME_RE`): Matches `^[A-Za-z]+[_-][A-Za-z]+[_-]?\d{3,5}$` (e.g., `Cautious_Ad_8492`, `Flat-Mirror-9566`). Score = **0.85**.
-  * **Throwaways** (`_THROWAWAY_RE`): Matches `throwaway\d*`, `burner_99`. Score = **0.50**.
-* **Dormancy Gap ($D$)**:
-  * Calculates: $\Delta_{\text{dormant}} = t_{\text{first\_comment}} - t_{\text{account\_created}}$.
-  * If $\text{Age} > 90\text{ days}$ and $\Delta_{\text{dormant}} > 60\text{ days}$, flags as an incubated "sleeper" account:
+* **The name ($U$)**:
+  * **Says it's a bot** (`_BOT_NAME_RE`): `(?i)(^bot|bot$|[-_]bot|\bbot\b|automod)`. Score = **0.95**.
+  * **Suggested by Reddit** (`_DEFAULT_NAME_RE`): `^[A-Za-z]+[_-][A-Za-z]+[_-]?\d{3,5}$` (e.g., `Cautious_Ad_8492`, `Flat-Mirror-9566`). Score = **0.85**. (Far too harsh, see [docs/07](07_Dormancy_Calibration_and_Coordination_Forensics.md).)
+  * **Throwaways** (`_THROWAWAY_RE`): `throwaway\d*`, `burner_99`. Score = **0.50**.
+* **The long sleep ($D$)**:
+  * How long until the first comment: $\Delta_{\text{dormant}} = t_{\text{first\_comment}} - t_{\text{account\_created}}$.
+  * With $\text{Age} > 90\text{ days}$ and $\Delta_{\text{dormant}} > 60\text{ days}$ it counts as a sleeper:
     $$D = \min\left(\frac{\Delta_{\text{dormant}}}{365}, 1.0\right) \times 0.9$$
-* **Karma Asymmetry ($K$)**:
-  * Pure link reposters: Link karma $> 95\%$ of total and link karma $> 5000 \implies K = 0.80$.
-  * Superhuman comment farming: Karma per day $> 200 \implies K = 0.75$.
-* **Account Age ($A$)**:
-  * Account $< 3\text{ days old} \implies A = 0.70$.
-  * Account $< 14\text{ days old} \implies A = 0.40$.
-* **Account Flags ($F$)**:
-  * Account suspended $\implies F = 1.0$.
+* **Odd karma ($K$)**:
+  * Only links: link karma $> 95\%$ of the total and $> 5000 \implies K = 0.80$.
+  * Too fast: more than $200$ karma per day $\implies K = 0.75$.
+* **Age ($A$)**:
+  * Younger than $3\text{ days} \implies A = 0.70$.
+  * Younger than $14\text{ days} \implies A = 0.40$.
+* **Flags ($F$)**:
+  * Suspended $\implies F = 1.0$.
   * History hidden $\implies F = 0.30$.
   * Unverified email $\implies F = \min(F + 0.10, 1.0)$.
 
 ---
 
-### 3.3 Layer 2: Temporal & Activity Dynamics ($S_{\text{temporal}}$)
+### 3.3 Layer 2: time ($S_{\text{temporal}}$)
 Implemented in [`temporal_analyzer.py`](../src/features/temporal_analyzer.py).
 
-#### Baseline Score:
+#### The basic score:
 $$S_{\text{base}} = 0.35 C + 0.30 I + 0.20 B + 0.15 D_{\text{sub}}$$
 
-* **Circadian Entropy ($C$)**:
-  * Comments are bucketed into 24 one-hour UTC bins: $\{n_0, n_1, \dots, n_{23}\}$.
-  * Computes Shannon Entropy:
+* **Spread over the day ($C$)**:
+  * Comments go into 24 one-hour boxes (UTC): $\{n_0, n_1, \dots, n_{23}\}$.
+  * Shannon entropy says how evenly:
     $$H = -\sum_{i=0}^{23} p_i \log_2(p_i), \quad p_i = \frac{n_i}{N}$$
-  * Normalized against maximum theoretical entropy $H_{\max} = \log_2(24) \approx 4.585$:
+  * Divided by the highest possible value, $H_{\max} = \log_2(24) \approx 4.585$:
     $$C = \frac{H}{H_{\max}}$$
-  * Biological humans exhibit a sleep trough ($C < 0.75$). Bots operating around the clock exhibit uniform distributions ($C > 0.90$).
-* **Inter-Arrival Time (IAT) Regularity ($I$)**:
-  * Measures $\Delta t_i = t_i - t_{i-1}$ for active gaps ($< 6\text{ hours}$).
-  * Computes coefficient of variation:
+  * People sleep ($C < 0.75$). Bots that run all day don't ($C > 0.90$).
+* **The gaps, IAT ($I$)**:
+  * Every gap $\Delta t_i = t_i - t_{i-1}$ shorter than a night ($< 6\text{ hours}$).
+  * How much they vary:
     $$CV = \frac{\sigma_{\Delta t}}{\mu_{\Delta t}}$$
-  * If $CV < 0.15$ (rigid timer loop), $I = 0.95$. If $CV < 0.30$, $I = 0.65$.
-* **Sliding-Window Burst Posting ($B$)**:
-  * Slides a 300-second window across timestamps.
+  * $CV < 0.15$ is a timer, $I = 0.95$. $CV < 0.30$ gives $I = 0.65$.
+* **Bursts ($B$)**:
+  * A window of 300 seconds moves over all comments.
   * $\ge 15\text{ comments in 5 min} \implies B = 1.00$.
   * $\ge 8\text{ comments in 5 min} \implies B = 0.60$.
-* **Subreddit Dispersion Velocity ($D_{\text{sub}}$)**:
-  * Measures rapid topic switching: proportion of consecutive comment pairs where $\text{subreddit}_{i} \neq \text{subreddit}_{i-1}$ and $\Delta t < 120\text{ seconds}$.
-  * Switch rate $> 50\% \implies D_{\text{sub}} = 0.85$.
+* **Jumping between subreddits ($D_{\text{sub}}$)**:
+  * The share of comments where the next one is somewhere else ($\text{subreddit}_{i} \neq \text{subreddit}_{i-1}$) within $\Delta t < 120\text{ seconds}$.
+  * More than $50\% \implies D_{\text{sub}} = 0.85$.
 
-#### Superhuman Velocity Dominance:
-To ensure high burst rates are not diluted by compressed samples where circadian entropy cannot be measured (e.g. 100 comments occurring in a 5-minute slice):
+#### Speed can decide alone:
+100 comments in 5 minutes say nothing about sleep, so the sleep part would drag the score down. That would be silly, so a strong burst wins:
 $$S_{\text{temporal}} = \max\Big(S_{\text{base}},\, B \times 0.90,\, D_{\text{sub}} \times 0.85\Big)$$
 
 ---
 
-### 3.4 Layer 3: Linguistic & Text Forensics ($S_{\text{linguistic}}$)
+### 3.4 Layer 3: the text ($S_{\text{linguistic}}$)
 Implemented in [`text_forensics.py`](../src/features/text_forensics.py).
 
 $$S_{\text{linguistic}} = 0.40 P + 0.25 L + 0.20 R + 0.15 G$$
 
-* **Phrase Database Matching ($P$)**:
-  * **Exact Substring Matching**: Verifies whether normalized phrase strings exist inside normalized comment bodies. Avoids string-length penalty pitfalls.
-  * **Windowed Fuzzy Matching**: For phrases without exact substring matches, slides an $N$-word window matching the phrase length and calculates Jaro-Winkler similarity:
+* **Known phrases ($P$)**:
+  * **Exact**: is the phrase somewhere in the comment? The length of the comment doesn't matter.
+  * **Nearly**: otherwise a window of $N$ words, as long as the phrase, slides over the comment and measures Jaro-Winkler similarity:
     $$\text{sim}_{\text{JW}} \ge 0.88 \implies \text{Match flagged}$$
-  * **Decay Aggregation**: Comments are weighted using an exponential recency decay $w_i = e^{-0.10 \cdot i}$.
-* **LLM / RLHF Stylometric Markers ($L$)**:
-  * Pre-compiled patterns scanning for diplomatic hedging (*"while both sides have valid points"*, *"it's important to remember that"*), excessive formal greetings (*"That's a fantastic observation!"*), and service closers (*"Hope this clears things up! Feel free to ask..."*).
-  * Measures the proportion of comments containing $\ge 2$ distinct markers.
-* **Readability Uniformity ($R$)**:
-  * Calculates Flesch Reading Ease across the user's comment sample.
-  * Measures $\sigma_{\text{FRE}}$. Human writing varies across moods and subreddits ($\sigma > 20$). LLMs produce uniform readability bands ($\sigma_{\text{FRE}} < 5 \implies R = 0.90$).
-* **Generic Platitude Heuristic ($G$)**:
-  * Identifies short comments ($< 80$ characters) stripped of personal pronouns (`I`, `we`, `my`) and logical conjunctions (`because`, `however`). High ratio indicates universal karma baiting.
+  * **New counts more**: weights fall off as $w_i = e^{-0.10 \cdot i}$.
+* **AI manners ($L$)**:
+  * Looks for both-sides talk (*"while both sides have valid points"*, *"it's important to remember that"*), too much enthusiasm (*"That's a fantastic observation!"*) and service endings (*"Hope this clears things up! Feel free to ask..."*).
+  * Counts the share of comments with $\ge 2$ of them.
+* **Always the same reading level ($R$)**:
+  * Flesch Reading Ease of each comment.
+  * People vary with mood and place ($\sigma > 20$). Models don't ($\sigma_{\text{FRE}} < 5 \implies R = 0.90$).
+* **Says nothing ($G$)**:
+  * Short comments ($< 80$ characters) without personal words (`I`, `we`, `my`) or reasons (`because`, `however`). Many of those look like karma bait. (V2 measured it: this one points the wrong way! See [docs/12](12_Signals_and_Weights.md).)
 
 ---
 
-### 3.5 Layer 4: Network & Graph Coordination ($S_{\text{network}}$)
+### 3.5 Layer 4: the company ($S_{\text{network}}$)
 Implemented in [`network_mapper.py`](../src/features/network_mapper.py).
 
 $$S_{\text{network}} = 0.45 \text{CoOccur} + 0.30 \text{ReplyPairs} + 0.25 \text{KnownBotAssoc}$$
 
-* **Co-Occurrence Analysis**: Queries SQLite for other accounts appearing in the same thread IDs within 90 seconds. Flags users who co-occur in $>30\%$ of observed threads.
-* **Reply-Pair Tracking**: Detects synthetic conversation loops where Bot B repeatedly replies to Bot A to create artificial debate or post phishing links.
-* **Known Bot Association**: Checks what fraction of co-occurring accounts are already labeled `BOT` or `SUSPECT` in the local database.
+* **The same threads**: accounts that turn up in the same thread within 90 seconds, in $>30\%$ of the threads seen.
+* **Fake conversations**: B keeps replying to A, to stage a debate or drop a link.
+* **Bad company**: how many of these companions are already `BOT` or `SUSPECT` in the local database.
 
 ---
 
-## 4. Scoring Ensemble & Non-Linear Veto Logic
+## 4. From four scores to one verdict
 
 Implemented in [`bot_classifier.py`](../src/models/bot_classifier.py).
 
-### 4.1 Nominal Weighted Average
+### 4.1 The weighted average
 $$\text{RawScore} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
 
 | Weight Configuration | $w_1$ (Meta) | $w_2$ (Temporal) | $w_3$ (Linguistic) | $w_4$ (Network) |
@@ -187,30 +189,30 @@ $$\text{RawScore} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text
 | **Standard Profile** | `0.25` | `0.25` | `0.30` | `0.20` |
 | **Hidden History Fallback** ($<5$ comments) | `0.40` | `0.05` | `0.45` | `0.10` |
 
-### 4.2 Non-Linear "Smoking Gun" Veto Rules
-Real-world bot detection cannot rely purely on linear weighted averages, as high account age or karma can mask blatant automation. The classifier evaluates three definitive overrides:
+### 4.2 The "smoking gun" rules
+An old account with good karma can hide the most obvious bot in an average. So three signs could overrule it. (These are what caused the "always 0.98" puzzle, see [docs/04](04_Three_Tier_Evidence_Hierarchy_and_Latency.md).)
 
-1. **Self-Identified Bot Disclaimer**:
-   * If any comment contains an automated disclaimer (`"I am a bot, and this action was performed automatically"`):
+1. **It says so itself**:
+   * A comment with `"I am a bot, and this action was performed automatically"`:
    $$\text{FinalScore} = \max(\text{RawScore}, 0.98) \implies \mathbf{BOT}$$
-2. **Superhuman Velocity Override**:
-   * If $B \ge 1.0$ ($>15$ comments in 5 min) and $D_{\text{sub}} \ge 0.80$ ($>50\%$ multi-sub rapid hopping):
+2. **Nobody is that fast**:
+   * $B \ge 1.0$ ($>15$ comments in 5 min) and $D_{\text{sub}} \ge 0.80$ (more than $50\%$ jumps between subreddits):
    $$\text{FinalScore} = \max(\text{RawScore}, 0.92) \implies \mathbf{BOT}$$
-3. **Explicit Bot Naming Override**:
-   * If the handle contains an explicit bot name and exhibits elevated temporal or linguistic signals:
+3. **"Bot" in the name**:
+   * Together with odd timing or odd text:
    $$\text{FinalScore} = \max(\text{RawScore}, 0.85) \implies \mathbf{BOT}$$
 
-### 4.3 Classification Thresholds
+### 4.3 The limits
 * $\text{Score} \ge 0.65 \implies$ **`BOT`**
 * $0.40 \le \text{Score} < 0.65 \implies$ **`SUSPECT`**
 * $\text{Score} < 0.40 \implies$ **`HUMAN`**
 
 ---
 
-## 5. Storage Architecture & Real-Time Monitor
+## 5. Storage and the live monitor
 
-### 5.1 SQLite Schema & Optimization (`database.py`)
-The system uses an asynchronous SQLite database (`aiosqlite`) stored at `./data/botdb.sqlite` configured with indexing for sub-millisecond lookups:
+### 5.1 The database (`database.py`)
+SQLite (`aiosqlite`) at `./data/botdb.sqlite`, with indexes so lookups take less than a millisecond:
 
 ```mermaid
 erDiagram
@@ -272,23 +274,23 @@ erDiagram
     }
 ```
 
-### 5.2 Stream Monitor Engine (`monitor.py`)
-The streaming pipeline uses an asynchronous producer-consumer architecture:
+### 5.2 The live monitor (`monitor.py`)
+One part reads, another part judges, with a queue between them:
 
-1. **Producer (`stream_subreddit_comments`)**:
-   * Ingests real-time comments.
-   * Runs an immediate, non-blocking $O(1)$ substring/regex check against `data/bot_phrases.py`.
-   * Stores the comment in `comments` table.
-2. **Consumer (`_analysis_worker`)**:
-   * Pulls from an in-memory `asyncio.Queue(maxsize=500)`.
-   * Enforces a 60-second per-user cooldown and a 6-hour re-analysis cycle to avoid redundant processing.
-   * Renders colorized classification cards to the terminal in real-time.
+1. **The reader (`stream_subreddit_comments`)**:
+   * Takes comments as they come.
+   * Checks each quickly, in $O(1)$, against `data/bot_phrases.py`.
+   * Saves it in the `comments` table.
+2. **The judge (`_analysis_worker`)**:
+   * Takes accounts from an `asyncio.Queue(maxsize=500)`.
+   * Leaves a user alone for 60 seconds, and looks again only after 6 hours.
+   * Prints a coloured card in the terminal.
 
 ---
 
-## 6. Verification & Test Coverage
+## 6. Tests at that time
 
-The engine is covered by an automated test suite ([`tests/test_features.py`](../tests/test_features.py)):
+In [`tests/test_features.py`](../tests/test_features.py):
 
 * **`TestMetadataExtractor` (6 tests)**:
   * Default username pattern recognition (`Adjective_Noun_1234`).

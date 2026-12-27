@@ -105,8 +105,8 @@ def show() -> None:
     from word_analysis import auc
     a = json.loads((HOME / "accounts.json").read_text(encoding="utf-8"))
     ban = np.array([x["banned"] for x in a])
-    ours = [learned_score(x["comments"]) for x in a]
-    score = {"our learned model": np.array([s.score for s in ours])}
+    learned = [learned_score(x["comments"]) for x in a]
+    score = {"learned model": np.array([s.score for s in learned])}
     for d in sorted(p for p in HOME.glob("*") if p.is_dir()):
         v = np.full(len(a), np.nan)
         for f in d.glob("batch_*.json"):
@@ -117,9 +117,9 @@ def show() -> None:
     for name in list(score)[1:]:
         ok = ~np.isnan(score[name])
         both = np.full(len(a), np.nan)
-        both[ok] = rank(score[name][ok]) + rank(score["our learned model"][ok])
-        score[f"{name} + ours"] = both
-    print(f"{ban.sum()} banned, {(~ban).sum()} random; our model calls {np.mean([s.bot for s, b in zip(ours, ban) if b]):.0%} / {np.mean([s.bot for s, b in zip(ours, ban) if not b]):.1%} BOT")
+        both[ok] = rank(score[name][ok]) + rank(score["learned model"][ok])
+        score[f"{name} + learned model"] = both
+    print(f"{ban.sum()} banned, {(~ban).sum()} random; the learned model calls {np.mean([s.bot for s, b in zip(learned, ban) if b]):.0%} / {np.mean([s.bot for s, b in zip(learned, ban) if not b]):.1%} BOT")
     print(f"{'':38s} accounts    AUC   banned found when 2% / 5% / 10% of random are flagged   says 50 or more: banned / random")
     for name, v in score.items():
         ok = ~np.isnan(v)

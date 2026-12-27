@@ -1,14 +1,15 @@
-# Two Months: New Signals, a New Model, and Fairer Rules
+# Whole Months of Reddit: New Signals, a New Model, and Bot Factories
 
-2026-12-26. October and December 2025 together. November was still being downloaded and was not looked at, so it is the fair test of everything here.
+Started 2026-12-26 with October and December 2025 together. November was still downloading and nobody looked at it, so it could be the fair test of everything here. Since then this page has grown into the diary of the most exciting days so far.
 
 **In short**
 
 - **18 new signals** went into the learned model. They help in both months.
 - The model now judges accounts **from 10 comments** (before: 15).
-- **Other languages:** 4.7% of random accounts were called BOT, now 1.4% (half B, 215 accounts).
+- **Other languages:** 4.7% of random accounts were called BOT, now 1.4% (half B, 215 accounts). Finally fairer.
 - **Whole detector, half B of both months:** banned accounts found 42.5% → **51.7%**, random accounts flagged 2.8% → **3.3%**.
-- The older test sets stay where they were. A serious mistake was found by them and repaired (section 6).
+- The older test sets stay where they were. They caught a serious mistake, which got repaired (section 6).
+- **And then: whole bot factories became visible,** just from the hour their accounts were made (sections 14 to 18). I really like this signal.
 
 ## 1. Data
 
@@ -23,7 +24,7 @@ Half A (by a hash of the name) learns and chooses, half B tests. An account that
 
 ## 2. Why other languages were flagged
 
-The rules that use English words already left other languages alone. The flags came from two others:
+The language rule definitely needed some dedicated work. The rules that use English words already left other languages alone. The flags came from two others:
 
 - **Resemblance of comments, with even length as the second sign.** It goes wrong with very short comments: an account that writes one emoji gets 0.97 of 1.
 - **Even length alone,** which needs only 10 comments.
@@ -47,7 +48,7 @@ AUC in half A and half B of each month (0.5 = no difference). Full list: [new_si
 
 Also added: share of English words, letters outside ASCII, three words used again, busiest day, comments in its own thread, edited comments, whether length follows the length before, repeated letters ("soooo"), small "i", no apostrophe ("dont").
 
-**Banned accounts use fewer hours of the day, but more of the days.** People come and go. These accounts work a shift nearly every day.
+**Banned accounts use fewer hours of the day, but more of the days.** People come and go. These accounts work a shift nearly every day. Isn't that fascinating? They literally have a job.
 
 **What each group adds to the 46 old habits** (half B, banned found when 3% of random accounts are flagged, [full table](results/2025-12/new_signals_groups.txt)):
 
@@ -63,9 +64,9 @@ Also added: share of English words, letters outside ASCII, three words used agai
 | Conversations | 50.1% | 65.4% |
 | Everything | 53.9% | 69.9% |
 
-These limits are set on half B itself, with about 1,470 random accounts a month. That is good for comparing rows, but too kind as a result, and differences of about one point can be chance.
+These limits are set on half B itself, with about 1,470 random accounts a month. That's good for comparing rows, but too kind as a result, and differences of about one point can be chance.
 
-**Left out:** votes (they depend on when Reddit was read), the number of comments (depends on how we sample a month), common words (about 90 more numbers, English only, for a small gain), conversations (small gain, need whole threads).
+**Left out:** votes (they depend on when Reddit was read), the number of comments (depends on how a month is sampled), common words (about 90 more numbers, English only, for a small gain), conversations (small gain, need whole threads).
 
 ## 4. The new model
 
@@ -79,7 +80,7 @@ These limits are set on half B itself, with about 1,470 random accounts a month.
 | 5%, for SUSPECT | 56.1% | 4.3% |
 | 8%, "leaning", new | 62.9% | 6.9% |
 
-The model alone now finds more than the whole detector did before (42.5%), with fewer random accounts flagged. **People of other languages have their own limit** if they need a stricter one. With the present trees they do not.
+The model alone now finds more than the whole detector did before (42.5%), with fewer random accounts flagged. **People of other languages have their own limit** if they need a stricter one. With the present trees they don't.
 
 **It carries over to another month:** trained on one month and tested on the other, the 46 old habits have an AUC of 0.857 (October) and 0.899 (December). With the new signals and conversations it is 0.867 and 0.908.
 
@@ -104,13 +105,13 @@ Half B, banned / random called BOT:
 - **The price:** fewer bots are found in other languages.
 - **Not solved:** accounts with under 60 words. Only 110 random ones, so 4.5% and 5.5% are 5 and 6 accounts.
 
-**Tried and rejected: text rules always need the model.** On the two months it looked best (50.9% / 2.3%). But BotSim fell from 372 to 40 of 426 bots, because the model has never seen that kind. A model only knows the bots it was trained on. Rules cover others.
+**Tried and rejected: text rules always need the model.** On the two months it looked best (50.9% / 2.3%). But BotSim fell from 372 to 40 of 426 bots, because the model has never seen that kind. A model only knows the bots it was trained on. Rules cover the others.
 
 ## 6. A mistake, found by the older test sets
 
-The first new model was excellent on both months, and called **137 of 209 people of our benchmark BOT**, 61 of 120 in June 2014 and 72 of 109 in Palmer 2020.
+The first new model was excellent on both months. Then it met the 2014 benchmark and called **137 of 209 people BOT**, plus 61 of 120 in June 2014 and 72 of 109 in Palmer 2020. A total disaster hiding behind beautiful numbers.
 
-**Cause:** two new signals, "in its own thread" and "edited", were missing for all lab bots and present for all real accounts. The trees learned "missing means bot". The older sets do not have these fields either. A random account rose from -0.55 to 2.0 when the two fields were taken away.
+**Cause:** two new signals, "in its own thread" and "edited", were missing for all lab bots and present for all real accounts. The trees learned "missing means bot". The older sets don't have these fields either. A random account rose from -0.55 to 2.0 when the two fields were taken away.
 
 **Repair:** lab bots get the values of random accounts, and in training the two fields are hidden for 3 in 10 accounts of every kind. A test now checks that a missing field changes little.
 
@@ -120,14 +121,14 @@ The first new model was excellent on both months, and called **137 of 209 people
 
 | Set | Bots before | Bots now | People called BOT, before | Now |
 |---|---|---|---|---|
-| Our benchmark | 84 of 96 | 83 of 96 | 0 of 209 | 1 of 209 |
+| The 2014 benchmark | 84 of 96 | 83 of 96 | 0 of 209 | 1 of 209 |
 | June 2014 | 94 of 106 | 92 of 106 | 0 of 120 | 0 of 120 |
 | Palmer 2020 | 232 of 315 | 232 of 315 | 3 of 109 | 2 of 109 |
 | BotSim-24 | 372 of 426 | 369 of 426 | 30 of 600 | 28 of 600 |
 | BotBouncer 2026, 20+ comments | 84 of 202 | 87 of 202 | 0 of 290 | 0 of 290 |
-| Our own labels | 60 of 64 | 58 of 64 | 6 of 231 | 6 of 231 |
+| Claude's labels | 60 of 64 | 58 of 64 | 6 of 231 | 6 of 231 |
 
-New signals from 2025 do not help on these sets. They keep them where they were.
+New signals from 2025 don't help on these sets. They keep them where they were.
 
 ## 8. Limits
 
@@ -138,7 +139,7 @@ New signals from 2025 do not help on these sets. They keep them where they were.
 
 ## 9. The test on November: better in general, and one factory lost
 
-The detector was frozen and pushed (`54a8bd8`) before any November result was read. November had stopped after 11.6 days, because the disk was full. Used are accounts seen in no other month and in no training data: 3,207 banned and 697 random. The old version (`d1b1fd9`) and the new one judge exactly the same accounts: `python scripts/compare_versions.py`, output in [results/2025-11](results/2025-11/compare_versions.txt).
+The detector was frozen and pushed (`54a8bd8`) before any November result was read. November had stopped after 11.6 days, because the disk was full (of course it was). Used are accounts seen in no other month and in no training data: 3,207 banned and 697 random. The old version (`d1b1fd9`) and the new one judge exactly the same accounts: `python scripts/compare_versions.py`, output in [results/2025-11](results/2025-11/compare_versions.txt).
 
 | | Banned: before | Banned: now | Random: before | Random: now |
 |---|---|---|---|---|
@@ -149,23 +150,25 @@ The detector was frozen and pushed (`54a8bd8`) before any November result was re
 | Other language (141, 60) | 65.2% | 59.6% | 11.7% | 8.3% |
 | Under 60 words (1,111, 42) | 62.2% | 16.7% | 19.0% | 7.1% |
 
-**On all accounts the new version is worse.** The reason is one factory: about 590 accounts in r/Catnames, nearly all from 5 to 11 November, that answer posts with one-word names for cats. October had 17 banned accounts there, December 5.
+**On all accounts the new version is worse.** Ugh. The reason is one single factory, and it's a funny one: about 590 accounts in r/Catnames, nearly all from 5 to 11 November, that answer posts with one-word names for cats. Somebody built an army of bots to name cats. October had 17 banned accounts there, December 5.
 
-- **Why the old version found them:** one-word comments get a wrong, high resemblance, and are of even length. It is the same fault that was unfair to people who write very little. So it was right for a bad reason.
-- **Why the new one does not:** the model had not seen this kind, and does not lean towards bot.
-- **Nothing was changed to win them back.** With a rule made after seeing them, this would not be a test any more.
+- **Why the old version found them:** one-word comments get a wrong, high resemblance, and are of even length. It's the same fault that was unfair to people who write very little. So it was right for a bad reason.
+- **Why the new one doesn't:** the model had not seen this kind, and doesn't lean towards bot.
+- **Nothing was changed to win them back.** With a rule made after seeing them, this wouldn't be a test any more.
 
-**Random accounts are flagged more often than in half B** (6.3% against 3.3%). These are accounts first seen in November, and among the flagged ones that do not write English many write in places for promotion, collecting karma or adult content. Some are probably bots that nobody reported, but we did not check. The aim for other languages is only partly confirmed: 11.7% to 8.3% is 7 against 5 of 60 people.
+**Random accounts are flagged more often than in half B** (6.3% against 3.3%). These are accounts first seen in November, and among the flagged ones that don't write English many write in places for promotion, collecting karma or adult content. Some are probably bots that nobody reported, but that wasn't checked. The aim for other languages is only partly confirmed: 11.7% to 8.3% is 7 against 5 of 60 people.
 
-**What we learn**
+**What this taught me**
 
-1. **Accounts of one factory are not independent.** 561 accounts are one case, not 561. So the ranges in our tables are too narrow, and half B is too kind, because the same factories are in both halves. From now on the largest factory is shown apart.
+1. **Accounts of one factory are not independent.** 561 accounts are one case, not 561. So the ranges in these tables are too narrow, and half B is too kind, because the same factories are in both halves. From now on the largest factory is shown apart.
 2. **One account of such a factory looks harmless.** A person may well write "Pebble" under a picture of a cat. That 590 accounts do so in one week gives them away. **The next signal must look at groups, not at single accounts:** a place where many accounts of the same habits appear within days.
 3. A model must be trained again often. New kinds appear within weeks.
 
-## 10. Checking our own numbers (2026-12-26)
+## 10. Double checking the numbers (2026-12-26)
 
-**Real detector against the study.** The numbers for half B in section 5 came from a study that imitated the detector. We ran both real versions on half B: up to 4,000 banned accounts per month, and all 2,937 random ones (`compare_versions.py run ... half`, output in [compare_half_b.txt](results/2025-12/compare_half_b.txt)).
+I asked for the calculations to be checked properly, because remarkable results are worthless if they're wrong.
+
+**Real detector against the study.** The numbers for half B in section 5 came from a study that imitated the detector. So both real versions were run on half B: up to 4,000 banned accounts per month, and all 2,937 random ones (`compare_versions.py run ... half`, output in [compare_half_b.txt](results/2025-12/compare_half_b.txt)).
 
 | BOT | Banned: before | Banned: now | Random: before | Random: now |
 |---|---|---|---|---|
@@ -173,18 +176,18 @@ The detector was frozen and pushed (`54a8bd8`) before any November result was re
 | December, half B | 47.4% | 56.6% | 3.1% | 3.3% |
 
 - **The gain is real**, and study and detector agree on 98% of the accounts. The detector flags a few more (10 random accounts), because it has more rules than the study.
-- **"Other language" improved less than we wrote.** October 2.9% before and now, December 7.8% to 4.3%. The study said 4.7% to 1.4%. These are 104 and 116 people, so one or two accounts decide.
+- **"Other language" improved less than written above.** October 2.9% before and now, December 7.8% to 4.3%. The study said 4.7% to 1.4%. These are 104 and 116 people, so one or two accounts decide.
 - **A fault in the export:** the limits inside the trees were rounded to six digits. Many of them sit exactly on a value (such as 1/3), so 26% of accounts got a slightly different score, 8% by more than 0.05. The rounding is removed; it takes effect with the next model.
 
-**Better settings do not help.** 16 variants (more trees, larger trees, several models together, other weights, factories counted less, a second kind of model) were compared in subreddits left out of training, so that no factory is on both sides: `python scripts/best_model.py`, [output](results/2025-12/best_model.txt). At 3% false flags all find 53% to 56%. The model has taken what these habits can give. **Only new information can help.**
+**Better settings don't help.** 16 variants (more trees, larger trees, several models together, other weights, factories counted less, a second kind of model) were compared in subreddits left out of training, so that no factory is on both sides: `python scripts/best_model.py`, [output](results/2025-12/best_model.txt). At 3% false flags all find 53% to 56%. The model has squeezed out what these habits can give. **Only new information can help.**
 
-## 11. The age of an account: a new strong signal
+## 11. The age of an account: a strong new signal that was there all along
 
-Reddit numbers accounts in the order they are made (`author_fullname`, such as `t2_abc123`). Our reader had thrown this field away in every month.
+It started with a question about a field called author fullname. Reddit numbers accounts in the order they are made (`author_fullname`, such as `t2_abc123`), and the reader had been throwing this field away in every month!
 
-**The number is a date.** We read the first minutes of 31 months from July 2018 to December 2025 and took the newest number in each (`scripts/account_dates.py`). The numbers rise in every single month, so a number gives the date by reading between two months (`src/features/account_number.py`). Accounts older than July 2018 only get "older".
+**The number is a date.** The first minutes of 31 months from July 2018 to December 2025 were read, and the newest number in each was taken (`scripts/account_dates.py`). The numbers rise in every single month, so a number gives the date by reading between two months (`src/features/account_number.py`). So simple, so beautiful. Accounts older than July 2018 only get "older".
 
-**First test**, accounts of October and December whose number we know from the first hours of November: 12% of the banned, 16% of the random ones.
+**First test**, accounts of October and December whose number is known from the first hours of November: 12% of the banned, 16% of the random ones.
 
 | Age | Banned | Random |
 |---|---|---|
@@ -203,17 +206,17 @@ Reddit numbers accounts in the order they are made (`author_fullname`, such as `
 **What to be careful about**
 
 - BotBouncer may itself look at the age. Then part of this signal is their habit and not a fact about bots.
-- Every person is new once. So the age only counts inside the model, together with the other habits, and we must show the false flags among young accounts apart.
+- Every person is new once. So the age only counts inside the model, together with the other habits, and the false flags among young accounts must be shown apart.
 - Bought accounts are old.
 - The number is known only if the account also wrote in a month read with numbers. "Unknown" is a little more common for banned accounts, so in training it is made equally common in both groups.
 
-**A mistake on the way.** The first test said that age is worthless (AUC 0.47). The word "None" is itself a number in base 36, so every missing number became a very old account. "100% have a number" could not be true, and that gave it away. There is a test for it now.
+**A mistake on the way.** The first test said that age is worthless (AUC 0.47). Turns out the word "None" is itself a number in base 36, so every missing number became a very old account. "100% have a number" couldn't be true, and that gave it away. There is a test for it now.
 
-**For groups:** from now on the reader also keeps, without names, one row per account and subreddit for everybody (a hash, number, comments, length). Only with everybody can we see that many young accounts of one kind meet in one place.
+**For groups:** from now on the reader also keeps, without names, one row per account and subreddit for everybody (a hash, number, comments, length). Only with everybody can you see many young accounts of one kind meeting in one place.
 
 ## 12. The crowd in a place: a first group signal
 
-For every subreddit we count over **everybody** who wrote there: how many accounts are under about half a year old, and how many write mostly under 40 characters. An account gets the average of its places (`scripts/place_crowd.py`, `crowd()` in `src/features/habits.py`). Accounts without a known place get no value.
+For every subreddit, **everybody** who wrote there is counted: how many accounts are under about half a year old, and how many write mostly under 40 characters. An account gets the average of its places (`scripts/place_crowd.py`, `crowd()` in `src/features/habits.py`). Accounts without a known place get no value.
 
 First test on 16 pieces (8 hours of November: 2.2 million rows, 1.3 million accounts, 14% made since April 2025), 5,040 banned and 12,672 random accounts (`python scripts/crowd_test.py`):
 
@@ -226,7 +229,7 @@ First test on 16 pieces (8 hours of November: 2.2 million rows, 1.3 million acco
 
 On October and December, with the places counted in November: 0.74 in both halves. r/BossFights, the factory of October, is among the 25 places with the largest share of young accounts (44%), without anybody telling the program so.
 
-**But on top of the other habits it adds almost nothing so far**: 54.3% against 54.8% at 3% false flags, AUC 0.897 against 0.895, in places never seen in training. The place is told by other habits already (short comments, answers to posts). To be repeated with a whole month.
+**But on top of the other habits it adds almost nothing so far**: 54.3% against 54.8% at 3% false flags, AUC 0.897 against 0.895, in places never seen in training. Other habits already tell the place (short comments, answers to posts). To be repeated with a whole month.
 
 **To be fair about it:** places of young people, of countries where Reddit is new, and adult places also have many young accounts (r/TeenIndia 42%). The crowd says something about the place, not about the person. It must never decide alone.
 
@@ -245,23 +248,23 @@ The first two days of November, read with account numbers: 2,481 banned and 3,96
 
 The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 
-**But most of it is paid for by newcomers.** "Young" is under 180 days: 48% of the banned and 14% of the random accounts. When young and old random accounts must be flagged equally often:
+**But newcomers pay for most of it.** "Young" is under 180 days: 48% of the banned and 14% of the random accounts. When young and old random accounts must be flagged equally often:
 
 | Equal limits | Without both | With both | Gain |
 |---|---|---|---|
 | 3% of each | 32.3% | 33.9% | +1.6 |
 | 5% of each | 38.3% | 43.9% | +5.6 |
 
-- So age mainly says "there are more bots among young accounts". That is true, but it is a fact about the group, not about the person.
-- A new account of a real person must not become BOT for being new. **The next model gets an own limit for young accounts**, as for other languages. How strict is chosen on half A, and the false flags among young accounts are always shown apart.
-- Some of the flagged young "random" accounts may be bots nobody reported. We have not checked this.
+- So age mainly says "there are more bots among young accounts". True, but it's a fact about the group, not about the person.
+- A real person's new account must not become BOT for being new. We were all new here once. **The next model gets its own limit for young accounts**, as for other languages. How strict is chosen on half A, and the false flags among young accounts are always shown apart.
+- Some of the flagged young "random" accounts may be bots nobody reported. Not checked yet.
 - Two days give short histories, so all rates are lower than for whole months. The settings were not tuned. The place table was counted in the same days, which may help the crowd rows a little.
 
-## 14. Batches: a group signal that needs no text
+## 14. Batches: catching a factory without reading a single word
 
-**The idea.** A factory makes its accounts one after the other and sends them to the same places. So we look for subreddits where many accounts were made **within the same hour**. Counted over everybody who wrote on 1 to 3 November 2025, without names (4.2 million accounts made since July 2018).
+**The idea.** A factory makes its accounts one after the other and sends them to the same places. So look for subreddits where many accounts were made **within the same hour**. That's it. Counted over everybody who wrote on 1 to 3 November 2025, without names (4.2 million accounts made since July 2018).
 
-**A batch** is at least N accounts of one hour in one subreddit, and at least 10 times what we expect. "Expected" is the larger of two: what the ages of all Reddit accounts give, and the 72 hours before and after in the same subreddit. So a place that just attracts new people is not a batch. Scripts: `scripts/batches.py FOLDER [chance]`, `scripts/batch_test.py`. Output: [against the list](results/2025-11/batches_against_list.txt), [chance](results/2025-11/batches_chance.txt).
+**A batch** is at least N accounts of one hour in one subreddit, and at least 10 times what you'd expect. "Expected" is the larger of two: what the ages of all Reddit accounts give, and the 72 hours before and after in the same subreddit. So a place that just attracts new people is not a batch. Scripts: `scripts/batches.py FOLDER [chance]`, `scripts/batch_test.py`. Output: [against the list](results/2025-11/batches_against_list.txt), [chance](results/2025-11/batches_chance.txt).
 
 | | Accounts | On BotBouncer's list | Explained by chance |
 |---|---|---|---|
@@ -277,30 +280,34 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 
 **What it means**
 
-- Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. The program looked at no text and no label.
-- About three in four are **not** on the list. Hardly any of these batches are chance, so many may be bots nobody reported. **This is not proven:** a viral post can also bring many new people to one place in one hour. Of 357 batches 152 have nobody on the list (r/LivingAlone, r/ExNoContact), 118 have half or more (r/labrador: 11 of 13). The unlisted ones must be read before we call them bots.
+- Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. And the program looked at no text and no label! I was amazed.
+- About three in four are **not** on the list. Hardly any of these batches are chance, so many may be bots nobody reported. **This is not proven:** a viral post can also bring many new people to one place in one hour. Of 357 batches 152 have nobody on the list (r/LivingAlone, r/ExNoContact), 118 have half or more (r/labrador: 11 of 13). The unlisted ones must be read before anybody calls them bots.
 - **It works with one comment per account.** Of 268 listed accounts in batches, 209 have fewer than 10 comments in these days, too few for the learned model. Of the other 59 the model calls 56 BOT (some may have been in its training). So the two fit together: the model for long histories, batches for short ones.
 
-**What it does not do**
+**What it doesn't do**
 
 - **Reach is small:** 268 of 15,921 listed accounts, 1.7%, in three days. A whole month will show more or not.
-- It cannot be used for one account alone. The detector needs a table of the batches of a month (hour and place, no names).
+- It can't be used for one account alone. The detector needs a table of the batches of a month (hour and place, no names).
 - As a number for single accounts it is weak: AUC 0.65 for all, 0.64 among young accounts, 1% of random flagged finds 8.8% of the banned ([output](results/2025-11/batches_first_days.txt)).
 
 **Tried and dropped: companions** (`scripts/companions.py`, [output](results/2025-11/companions_first_days.txt)). Accounts of the same hour that share two or more places. Chance explains 51% to 75% of them, and only 3% to 11% are on the list: people of one country or hobby share places too.
 
-**A mistake on the way.** Our first table said 33% for batches of 5 and 61% for 12. It counted an account once for each of its batches. Counted once per account it is 23% and 58%.
+**A mistake on the way.** The first table said 33% for batches of 5 and 61% for 12. It counted an account once for each of its batches. Counted once per account it is 23% and 58%.
 
-**Our decision, 2026-12-26:** the batch signal stays and goes into the detector. Still to do: build the table of batches from a whole month, and choose how much a batch counts for one account.
+**My decision, 2026-12-26:** the group signal stays, definitely using it. It goes into the detector. Still to do at that point: build the table of batches from a whole month, and choose how much a batch counts for one account.
 
-## 15. Discussion: is this the right way, and what can we expect? (2026-12-26)
+## 15. Is this the right way, and what can I expect? (2026-12-26)
 
-- **One account at a time is near its ceiling.** 16 model variants gave the same result (section 10), and age adds little once newcomers are treated fairly (section 13). A strong language model that reads the same accounts is, so far, about as good as ours.
+I stopped for a moment and asked Claude exactly that. Where can this road lead, and is it worth more days? The answer, in short:
+
+- **One account at a time is near its ceiling.** 16 model variants gave the same result (section 10), and age adds little once newcomers are treated fairly (section 13). A strong language model that reads the same accounts is, so far, about as good as this detector.
 - **So the next gains should come from groups and from more months**, not from a cleverer model. Groups also reach accounts with few comments.
 - **Expectation, a guess and not a measurement:** from about 50% to 55-65% of banned accounts found, at 3 to 4% of random accounts flagged. 90% is not realistic with public comments alone.
-- **Second goal:** we agree that it waits for the better model. But it needs known error rates more than a perfect model: with them the share of bots can be corrected for what we miss and for what we flag wrongly.
-- **Labels:** we take them as they are. Two things do not depend on them: our own bots, where the truth is certain, and batches, where chance is the comparison.
-- **When to stop:** if groups and new months add less than about 3 points on an unseen month, we stop improving the detector and answer the second goal with it.
+- **The dead internet question:** it waits for the better model, that's how I want it. But it needs known error rates more than a perfect model: with them the share of bots can be corrected for what is missed and what is flagged wrongly.
+- **Labels:** nothing more to do about them for now, they're taken as they are. Two things don't depend on them: my own bots, where the truth is certain, and batches, where chance is the comparison.
+- **When to stop:** the suggestion is that if groups and new months add less than about 3 points on an unseen month, the detector is done and the second question gets answered with it. Not decided yet.
+
+So the plan: give it a few more days, same way, and see how far it goes.
 
 ## 16. Batches after ten days: whole factories become visible
 
@@ -313,28 +320,28 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 | 8 or more | 1,036 | 18.8% | 0% |
 | 12 or more | 574 | 16.9% | 0% |
 
-- With more days, chance explains even less, but large batches are listed **less** often than after three days (17% against 58% for 12 or more). The reason is the second factory below, which is not on the list.
+- With more days, chance explains even less, but large batches are listed **less** often than after three days (17% against 58% for 12 or more). The reason is the second factory below, which isn't on the list.
 - **Reach stays small:** batches of 5 hold 3.0% of the listed accounts made since October 2024, batches of 3 hold 9.0%, but there chance explains 65%.
 
 **Factory 1, known to BotBouncer in part.** 70 accounts made on 21 August 2025 between 09:00 and 10:00 UTC, in batches in 76 subreddits. 60% are listed. About 30 comments each in 25 places. The average comment length per account is 72 to 77 characters for the middle half of the accounts. Neighbouring hours look the same (28 accounts at 08:00, more on 20 August).
 
-**Factory 2, almost unknown.** r/cats, r/OneOrangeBraincell, r/meme, r/anime_random: 249 accounts in r/cats in batches of single hours between 20 and 30 October. They waited a week or two, then wrote about 5 comments of about 62 characters in 3 or 4 places, nearly all under posts. **8 of 249 (3%) are listed.**
+**Factory 2, almost unknown.** r/cats, r/OneOrangeBraincell, r/meme, r/anime_random: 249 accounts in r/cats in batches of single hours between 20 and 30 October. They waited a week or two, then wrote about 5 comments of about 62 characters in 3 or 4 places, nearly all under posts. **8 of 249 (3%) are listed.** Practically nobody had noticed them!
 
 **Factory 3, mostly unknown.** Hours on 26 September, 4, 6 and 19 October: 15 to 20 accounts each, 24 to 59 comments per account in 15 to 26 places, average length 53 to 56 characters in the middle half. 7% to 27% listed.
 
-Accounts that share the hour of creation, the places, the number of comments and the length to within two or three characters are not strangers to each other. We take them as run by one hand each (BOT by docs/10). This is our conclusion from the numbers; we have not read their comments, and the crowd data holds no names.
+Accounts that share the hour of creation, the places, the number of comments and the length to within two or three characters are not strangers to each other. I take them as run by one hand each, so BOT by my definition (docs/10). That's a conclusion from the numbers; nobody has read their comments, and the crowd data holds no names.
 
-**Not every batch is a factory.** In r/CATpreparation (an exam in India) 19 accounts wrote within the hour of their creation, 68% of them once, 249 characters. These look like people with one urgent question.
+**Not every batch is a factory.** In r/CATpreparation (an exam in India, nothing to do with cats this time) 19 accounts wrote within the hour of their creation, 68% of them once, 249 characters. These look like people with one urgent question.
 
-**Does waiting tell them apart? Only a little.** Of accounts in batches that wrote within 6 hours 14.7% are listed, after 6 to 48 hours 7.1%, after 2 to 14 days 20.9%, later 21.7%. For accounts made before November the wait is only known to be "at most", since we see comments from 1 November on.
+**Does waiting tell them apart? Only a little.** Of accounts in batches that wrote within 6 hours 14.7% are listed, after 6 to 48 hours 7.1%, after 2 to 14 days 20.9%, later 21.7%. For accounts made before November the wait is only known to be "at most", since only comments from 1 November on are seen.
 
 **What a batch rule should therefore use:** size (8 or more, where chance gives none), and likeness inside the batch (number of comments, length, places), not the size alone. To be built and tested with the whole month.
 
-**For the second goal:** BotBouncer's list misses whole factories. So "random" accounts in our tests hold some bots, and the false flags we report are an upper limit.
+**For the second question:** BotBouncer's list misses whole factories. So "random" accounts in these tests hold some bots, and the false flags reported here are an upper limit.
 
 ## 17. Are the accounts of a batch alike? (2026-12-27)
 
-**Method.** For each batch we take three habits: comments per account, characters per comment, share of answers to posts. We compare how much they spread inside the batch with 1,000 sets of the same size, drawn from up to 300 other young accounts of the same subreddit (made up to 30 days before or after, in no batch). For length and answers the drawn accounts have about the same number of comments. The three chances become one score: strangers reach 12.6 in 5% of cases, 16.8 in 1%, 22.5 in 0.1%. This takes the three habits as independent, which is only roughly true. No name, text or label is used. Script: `scripts/batch_alike.py`. [Output](results/2025-11/batch_alike_28_days.txt), 1 to 28 November.
+**Method.** For each batch three habits are taken: comments per account, characters per comment, share of answers to posts. Then comes the comparison: how much do they spread inside the batch, against 1,000 sets of the same size, drawn from up to 300 other young accounts of the same subreddit (made up to 30 days before or after, in no batch). For length and answers the drawn accounts have about the same number of comments. The three chances become one score: strangers reach 12.6 in 5% of cases, 16.8 in 1%, 22.5 in 0.1%. This takes the three habits as independent, which is only roughly true. No name, text or label is used. Script: `scripts/batch_alike.py`. [Output](results/2025-11/batch_alike_28_days.txt), 1 to 28 November.
 
 | Size of the batch | Not alike (under 12.6): on the list | Very alike (22.5 or more): batches | strangers would give | on the list |
 |---|---|---|---|---|
@@ -350,12 +357,12 @@ Accounts that share the hour of creation, the places, the number of comments and
 
 - **Likeness does what size alone could not.** Alike accounts are on the list 20% to 30% of the time at every size, and not only in large batches.
 - **Small batches become usable.** Chance explains most batches of 3 or 4, but not the very alike ones.
-- **Harmless waves drop out by themselves:** the least alike large batches are college forums (r/vitbhopal, r/mumbaicolleges) and a game forum (r/BingoBlitz_Official), all with nobody on the list. A few mixed ones also drop out though 27% to 63% are listed (r/CollegeHomeworkTips, r/crafts, r/AnimalCrossing).
-- 616 very alike batches have nobody on the list (about 24 of all 1,663 would be chance). We think most are unreported factories, but nobody has read their comments.
+- **Harmless waves drop out by themselves,** which is so satisfying: the least alike large batches are college forums (r/vitbhopal, r/mumbaicolleges) and a game forum (r/BingoBlitz_Official), all with nobody on the list. A few mixed ones also drop out though 27% to 63% are listed (r/CollegeHomeworkTips, r/crafts, r/AnimalCrossing).
+- 616 very alike batches have nobody on the list (about 24 of all 1,663 would be chance). Most are probably unreported factories, but nobody has read their comments.
 
-**The rule.** Its limits come from chance, not from the list, but we had seen the table above when we set them. So September is its fair test: a batch counts if it has 3 or more accounts and a score of 22.5, or 4 and 16.8, or 8 and 12.6. Next: the whole month, and how many it adds to what the detector already finds.
+**The rule.** Its limits come from chance, not from the list, but the table above had been seen when they were set. So September is its fair test: a batch counts if it has 3 or more accounts and a score of 22.5, or 4 and 16.8, or 8 and 12.6. Next: the whole month, and how many it adds to what the detector already finds.
 
-## 18. Batches on the whole of November, and what they add to the detector (2026-12-27)
+## 18. Batches on the whole of November, and what they add (2026-12-27)
 
 Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](results/2025-11/batch_adds.txt), [batches by size](results/2025-11/batches_month.txt), [chance](results/2025-11/batches_chance_month.txt). Scripts: `batch_alike.py`, `batch_adds.py`. The rule of section 17 was not changed.
 
@@ -369,28 +376,28 @@ Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](resu
 
 **What it means**
 
-- **Very precise:** banned accounts are in alike batches about 100 times as often as random ones (7 random accounts, so this is a rough number).
-- **It adds little to the detector: 0.7 points.** Of the 1,149 banned accounts in alike batches it already called 989 BOT. Two independent methods agree on the same accounts, which is good evidence that both are right, but it is not many new bots.
+- **Super precise:** banned accounts are in alike batches about 100 times as often as random ones (7 random accounts, so this is a rough number).
+- **It adds little to the detector: 0.7 points.** I had hoped for more. Of the 1,149 banned accounts in alike batches it already called 989 BOT. Two totally independent methods agree on the same accounts, which is good evidence that both are right, but it isn't many new bots.
 - **Its real use is elsewhere:** accounts with too few comments for the detector, and factories that are on no list.
 - The detector's numbers here are not a fair test: they cover all accounts of November, also those the model learned from in other months.
-- Our hope that groups would bring the big gain (section 15) is not confirmed so far. The banned accounts we miss are mostly not made in batches we can see.
+- The hope that groups would bring the big jump (section 15) isn't confirmed so far. The banned accounts still missed are mostly not made in batches anybody can see.
 
 ## 19. Training on three months: the model learned the month (2026-12-27)
 
-The first training on October, November and December looked better than before (AUC 0.926 on half B). **It was wrong.** Split by month, at the 3% limit, it flagged 5.6% of the random accounts of October, 0.45% of November and 4.8% of December. The model had learned to tell the months apart, and used that as a sign of a bot. Two causes:
+The first training on October, November and December looked better than ever (AUC 0.926 on half B). **It was wrong.** Split by month, at the 3% limit, it flagged 5.6% of the random accounts of October, 0.45% of November and 4.8% of December. The sneaky thing had learned to tell the months apart, and used that as a sign of a bot. Two causes:
 
-1. **Column names.** Habits that were new when October was read are called "new: ..." in the tables of October and December, and have no such prefix in November. Our script took only one of the two columns, so 19 habits were missing for two months, and "missing" told the month.
-2. **Unequal months.** We kept 15,000 random accounts of November, but about 3,000 of each other month. So anything typical for November looked human. Account age helped it: it is known for 99% of the accounts of November, but for about 57 to 60% of the others.
+1. **Column names.** Habits that were new when October was read are called "new: ..." in the tables of October and December, and have no such prefix in November. The script took only one of the two columns, so 19 habits were missing for two months, and "missing" told the month.
+2. **Unequal months.** 15,000 random accounts of November were kept, but about 3,000 of each other month. So anything typical for November looked human. Account age helped it: it is known for 99% of the accounts of November, but for about 57 to 60% of the others.
 
 **Repairs:** both names are joined into one column. Banned and random accounts have the same weight against each other in every month. Account age is hidden so that it is missing equally often for both groups within every month.
 
-**Lesson:** always look at each month alone. The overall number improved because of the mistake.
+**Lesson:** always look at each month alone. The overall number improved *because of* the mistake.
 
 **Limits.** The stricter limits for busy people, new accounts and other languages were added one after the other, so a limit named 3% really flagged 1.1% of random accounts. They are now fitted together, in turns.
 
-**The crowd in a place is left out of the model.** It added nothing (section 12), and counting it for a whole month needs more memory than we have.
+**The crowd in a place is left out of the model.** It added nothing (section 12), and counting it for a whole month needs more memory than my laptop has.
 
-## 20. What helps, and what our own limits cost (2026-12-27)
+## 20. What helps, and what being fair costs (2026-12-27)
 
 **What helps the model** (`scripts/what_helps.py`, [output](results/2025-11/what_helps.txt)). Every version is asked about the same accounts of half B, each month alone, with one limit that flags 3% of the random accounts of that month.
 
@@ -401,10 +408,10 @@ The first training on October, November and December looked better than before (
 | without November, with age | 55.4% | 61.6% | 66.8% |
 
 - **Account age** adds about 4 to 5 points in October and November, none in December. Among accounts not known to be new it adds next to nothing: the gain is in new accounts.
-- **More months** add little for the older months: a month learned from the two others is judged almost as well as with itself in training. That is good for the future: the model carries over from month to month.
+- **More months** add little for the older months: a month learned from the two others is judged almost as well as with itself in training. That's great for the future: the model carries over from month to month.
 - The ranges are wide (about 4 points up or down for October and December, which have only 1,500 random accounts in half B).
 
-**What our limits cost** (`scripts/limit_costs.py`, [3%](results/2025-11/limit_costs.txt), [2%](results/2025-11/limit_costs_2.txt)). Until now we wanted every group (short comments, 12 or more comments a day, accounts under 180 days, other languages) to be flagged no more often than everybody else. Limits set on half A for 3% of all random accounts, counted on half B, every month with the same weight:
+**What the limits cost** (`scripts/limit_costs.py`, [3%](results/2025-11/limit_costs.txt), [2%](results/2025-11/limit_costs_2.txt)). Until now every group (short comments, 12 or more comments a day, accounts under 180 days, other languages) had to be flagged no more often than everybody else. Limits set on half A for 3% of all random accounts, counted on half B, every month with the same weight:
 
 | Limits | Banned found | Random flagged | random: short | busy | new | other language |
 |---|---|---|---|---|---|---|
@@ -414,13 +421,13 @@ The first training on October, November and December looked better than before (
 | a group up to 3 times | 61.0% | 3.0% | 9.7% | 10.2% | 6.8% | 1.5% |
 | one limit for all | 62.5% | 3.0% | 9.3% | 10.3% | 13.8% | 1.4% |
 
-- **Equal treatment costs 21 points.** Bots are mostly new accounts (44% of banned, 9% of random) and write short comments (56% against 26%). The limit for new accounts and the one for short comments cost the most.
+- **Treating everyone equally costs 21 points.** Bots are mostly new accounts (44% of banned, 9% of random) and write short comments (56% against 26%). The limit for new accounts and the one for short comments cost the most.
 - **Twice the usual rate gets back most of it:** 16 of the 21 points, with the same number of random accounts flagged.
 - Part of the random accounts flagged among new ones are bots that nobody has reported (sections 16 and 18), so the true rate of mistakes there is lower.
-- The other language group needs no own limit in this model.
+- The other language group needs no limit of its own in this model.
 - These numbers are for the model alone. The text rules come on top. The choice between the rows was made after seeing half B, so September is the fair test.
 
-**Question 32, open:** how much more often may new accounts, short writers and busy people be flagged by mistake than others? Until it is answered we build the next detector with "up to 2 times".
+**Question 32, still open for me to answer:** how much more often may new accounts, short writers and busy people be flagged by mistake than others? Until then the next detector is built with "up to 2 times".
 
 ## 21. The new detector: three months, new limits, batches (2026-12-27)
 
@@ -434,9 +441,9 @@ The first training on October, November and December looked better than before (
 | November | 50.0% | **59.9%** | 2.7% | 2.9% |
 | December | 56.6% | **69.2%** | 3.3% | 4.3% |
 
-- These runs were made before the last two changes (few words, batches). **They must be repeated.**
-- Half B was never learned from, but we chose the limits after seeing it. The fair test is September.
-- **Weak spot found here:** random accounts with under 60 words in all were called BOT in 13.7% to 35.8% of cases (43 to 53 accounts per month). They are now a group with an own limit. For the model alone that is 4.1%, with the text rules 5.7%.
+- That looks great! But these runs were made before the last two changes (few words, batches). **They must be repeated.**
+- Half B was never learned from, but the limits were chosen after seeing it. The fair test is September.
+- **Weak spot found here:** random accounts with under 60 words in all were called BOT in 13.7% to 35.8% of cases (43 to 53 accounts per month). They are now a group with its own limit. For the model alone that is 4.1%, with the text rules 5.7%.
 
 **Older test sets** (new model with all limits, before batches):
 
@@ -447,11 +454,10 @@ The first training on October, November and December looked better than before (
 | Palmer 2020 | 232 of 315 | 235 | 2 of 109 | 3 |
 | BotSim-24 | 369 of 426 | 367 | 28 of 600 | 25 |
 | BotBouncer 2026 | 87 of 202 | 82 | 0 of 290 | 0 |
-| Our own labels | 58 of 64 | 58 | 6 of 231 | **11** |
+| Claude's labels | 58 of 64 | 58 | 6 of 231 | **11** |
 
-No gain there. These accounts have no known age, and most are from other years. Five more people of our own labels are called BOT: a price to watch.
+No gain there. These accounts have no known age, and most are from other years. Five more people of Claude's labels are called BOT: a price to watch.
 
-**Tried and taken back: text rules only when the model leans the same way.** On modern accounts it looked right (`scripts/rules_and_model.py`, [output](results/2025-11/rules_and_model.txt)): 56.9% banned at 3.0% random, against 57.3% at 3.8%. But of the simulated language model bots of BotSim-24 it found 15 of 426 instead of 367. The text rules find kinds of bots that our banned accounts do not contain. **Lesson:** never judge a change on banned accounts alone.
+**Tried and taken back: text rules only when the model leans the same way.** On modern accounts it looked right (`scripts/rules_and_model.py`, [output](results/2025-11/rules_and_model.txt)): 56.9% banned at 3.0% random, against 57.3% at 3.8%. But of the simulated language model bots of BotSim-24 it found 15 of 426 instead of 367. Yikes. The text rules find kinds of bots that the banned accounts don't contain. **Lesson:** never judge a change on banned accounts alone.
 
 **Batches in the detector.** `data/batches.json` (made by `scripts/batch_table.py`) lists 2,482 alike batches of November in 979 subreddits: only subreddit and hour of creation, no account. An account made in that hour that writes in that place is BOT, or SUSPECT when it has too few comments to be judged. Check on 78,208 accounts: the detector finds 626 of the 627 accounts the study found, and no other. The table must be made again for every new month. November is no fair test for this signal, because the table comes from it.
-

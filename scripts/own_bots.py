@@ -1,5 +1,5 @@
 """
-Our own bots, written by a language model into local files. Nothing is ever posted.
+My own bots, written by a language model into local files. Nothing is ever posted.
 Each bot answers the same real comments that one random real account answered, so subreddit,
 topic and time are the same and only the writing differs. Results: docs/12, section 9.
 

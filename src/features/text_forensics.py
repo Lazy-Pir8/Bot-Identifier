@@ -6,7 +6,7 @@ Scores comments on:
   2. LLM stylometric markers (hedging, uniform structure, formality)
   3. Readability uniformity (humans vary; LLMs are strangely consistent)
   4. Generic/universal comment detection (safe upvote-farming)
-  5. Repost/duplicate detection within our captured comment DB
+  5. Repost/duplicate detection within the captured comment DB
 
 Returns S_linguistic in [0.0, 1.0] — higher = more bot-like.
 """
@@ -276,7 +276,7 @@ _ANY_WORD = re.compile(r"[^\W\d_]+")
 def other_language(texts: list[str]) -> bool:
     """
     Written mostly in another language than English. The human words are English, so rules that
-    use them would take every such person for a bot (docs/17). With under 60 words we cannot tell.
+    use them would take every such person for a bot (docs/17). With under 60 words nobody can tell.
     """
     words = [w for t in _kept(texts)[:100] for w in _ANY_WORD.findall(t.lower())]
     return len(words) >= 60 and sum(w in _ENGLISH for w in words) < 0.1 * len(words)

@@ -4,42 +4,68 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests: Pytest](https://img.shields.io/badge/tests-pytest-green.svg)](tests/)
 
-A real-time Reddit bot detection and monitoring engine. It can monitor live pages on reddit, specific users/subreddits and from their behaviour identify whether the user is a human or a bot. It creates a score on a 0-100 scale where a higher score means BOT. The score is calculated using a multi-factor behavioural algorithm along with some pre-determined constraints.
+You know that feeling when you're reading a Reddit thread and suddenly wonder: is there even a person behind this comment? I kept having it, so I started this project to find out.
 
-It doesn't require any API keys or credentials, as it falls back to third party sources (Arctic Shift and PullPush) that provide public archives without credentials.
+Two questions drive everything here:
 
-> **Status, 2026-12-23:** this is a research study: can a bot be told from a human on Reddit, and how accurately? All three keyless live sources (Reddit public JSON, Arctic Shift, PullPush) failed when last checked, so live scans mostly return UNKNOWN. The offline benchmark works. See [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
+1. **Can you tell a bot from a human on Reddit, and how accurately?**
+2. **How much of Reddit is still humans talking to humans?** Yes, the dead internet theory. I want to actually measure it instead of just feeling it.
+
+It began as a small bot detector with a browser extension, and it has honestly grown into a full research study. I build it together with [Claude Code](https://claude.com/claude-code). I bring the ideas, the definitions and the decisions, and Claude Code does most of the coding, the number crunching and the first drafts of these docs. No reason to hide that, and it's a big part of what makes this fun.
+
+## Where it stands
+
+- **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
+- **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work it finds 49.4% of the banned accounts of December 2025, a month it had never seen, and wrongly flags 4.2% of random accounts. A newer version looks better still, but it needs one more proper test before I brag about it.
+- **The dead internet question:** no number yet. I need a detector I can trust first.
+
+Everything I try gets written down, including the stuff that failed. **Start with [Where It Stands](docs/STATUS.md)**, or if you just want a good read, take [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md).
+
+> **Heads up (last checked 2026-12-23):** all three free live sources (Reddit public JSON, Arctic Shift, PullPush) were down, so live scans mostly come back as UNKNOWN. The offline benchmark works fine. More in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
+
+---
+
+## What it does
+
+It looks at how an account behaves (when it posts, how it writes, whether it ever answers anybody, who it hangs around with) and gives it a score from 0 to 100. The higher, the more it smells like a bot. You can scan one account, watch whole subreddits live, or see the scores right on Reddit pages with the browser extension.
+
+It doesn't need any API keys, because it can fall back on public archives (Arctic Shift and PullPush), when they're up.
 
 ---
 
 ## Documentation
 
-Detailed architectural, mathematical, and design reports are available in the [`docs/`](docs/) directory:
+The research, where most of the interesting stuff is:
 
-- **[Where We Are](docs/STATUS.md): current state, decisions and next steps. Start here.**
-- [Architecture and System Overview](docs/00_Architecture_and_System_Overview.md): Core design decisions, system components, and data flow.
-- [Data Pipeline and Multi-Archive OSINT](docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md): Dual-entity ingestion, public archive fallback strategies, and local caching.
-- [Context-Aware Dynamic Weighting Engine](docs/02_Context_Aware_Dynamic_Weighting_Engine.md): Dynamic weight rebalancing, linguistic decoupling for LLMs, and unity normalization.
-- [Four-Layer Behavioral Forensics](docs/03_Four_Layer_Behavioral_Forensics.md): Implementation details of metadata, temporal, linguistic, and network layers.
-- [Three-Tier Evidence Hierarchy and Latency](docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md): Deterministic rules, watchlist caching, probabilistic scoring, and Bayesian boost calibration.
-- [Browser Extension and DOM Architecture](docs/05_Browser_Extension_and_DOM_Architecture.md): Chromium extension structure, DOM observer, single-badge UI, and hover cards.
-- [Benchmark Methodology and Validation](docs/06_Benchmark_Methodology_and_Validation.md): Ground-truth dataset, evaluation framework, and performance metrics across bot archetypes.
-- [Dormancy Calibration and Coordination Forensics](docs/07_Dormancy_Calibration_and_Coordination_Forensics.md): Remediation of sample truncation dormancy false positives, username recalibration, biological sleep trough confirmation, domain syndication, and the Organic Human Shield.
-- [V1 Audit and V2 Research Log](docs/08_V1_Audit_and_V2_Research_Log.md): Faults found in V1, and a log of every V2 experiment and decision. Where it disagrees with docs 00 to 07, it is the current one.
-- [Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md): Which history sources work, how the benchmark was built, results and limits.
-- [Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md): What we count as a bot, first measurements, and the plan to measure human and bot interaction.
-- [Research Evidence](docs/11_Research_Evidence.md): Datasets, experiments, earlier studies and news, kept for a future paper.
-- [Signals and Weights](docs/12_Signals_and_Weights.md): What we measure, how well each signal works, and every version of every rule.
-- [Datasets and References](docs/13_Datasets_and_References.md): Every archive, dataset and bot list used, with source, version and licence.
-- [Label Check](docs/14_Label_Check.md): 50 accounts for a person to label, to test the labels made by a language model.
-- [Bot Lab](docs/15_Bot_Lab.md): 104 bot accounts written by two language models in local files, never posted, and what they teach.
-- [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): The exact prompts and procedure.
-- [Learned Model](docs/17_Learned_Model.md): Banned accounts with short comments, weights learned from 36,000 accounts, and tests.
-- [Status](docs/STATUS.md): Where the work stands. Start here.
+- **[Where It Stands](docs/STATUS.md): the current state, decisions and next steps. Start here.**
+- [V1 Audit and V2 Research Log](docs/08_V1_Audit_and_V2_Research_Log.md): everything that was wrong with V1, and a diary of every V2 experiment. If it disagrees with docs 00 to 07, this one is right.
+- [Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md): where to get Reddit history when every door is closing, and how the benchmark was built.
+- [Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md): what is a bot, really? Harder than it sounds.
+- [Research Evidence](docs/11_Research_Evidence.md): earlier studies, experiments and news, kept for a future paper.
+- [Signals and Weights](docs/12_Signals_and_Weights.md): what gives a bot away, how well each sign works, and every version of every rule.
+- [Datasets and References](docs/13_Datasets_and_References.md): every archive, dataset and bot list used, with credit.
+- [Label Check](docs/14_Label_Check.md): 50 accounts for a person to judge, to check the judge.
+- [Bot Lab](docs/15_Bot_Lab.md): 104 bots made by Claude and Gemini, never posted anywhere, just to learn how they behave. One of my favourite parts.
+- [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): the exact prompts for them.
+- [Learned Model](docs/17_Learned_Model.md): short comments, 36,000 accounts, and a model that learns the weights itself.
+- [Two Months, New Signals](docs/18_Two_Months_New_Signals.md): whole months of Reddit, and the group signal that catches bot factories.
+- [Open Archives and Why They Matter](docs/19_Open_Archives_and_Why_They_Matter.md): why I care, and what this project should leave behind.
+- [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md): the history of saving the internet, from 1980 to now.
+
+How the program itself is built (mostly from V1):
+
+- [Architecture and System Overview](docs/00_Architecture_and_System_Overview.md)
+- [Data Pipeline and Multi-Archive OSINT](docs/01_Data_Pipeline_and_Multi_Archive_OSINT.md)
+- [Context-Aware Dynamic Weighting Engine](docs/02_Context_Aware_Dynamic_Weighting_Engine.md)
+- [Four-Layer Behavioral Forensics](docs/03_Four_Layer_Behavioral_Forensics.md)
+- [Three-Tier Evidence Hierarchy and Latency](docs/04_Three_Tier_Evidence_Hierarchy_and_Latency.md)
+- [Browser Extension and DOM Architecture](docs/05_Browser_Extension_and_DOM_Architecture.md)
+- [Benchmark Methodology and Validation](docs/06_Benchmark_Methodology_and_Validation.md)
+- [Dormancy Calibration and Coordination Forensics](docs/07_Dormancy_Calibration_and_Coordination_Forensics.md)
 
 ---
 
-## System Architecture
+## What's in the box
 
 ```
 reddit-bot-identifier/
@@ -54,7 +80,7 @@ reddit-bot-identifier/
 │   ├── bot_candidates.csv       # Names from public bot lists, mostly unverified
 │   ├── benchmark_dataset.json   # 15 V1 accounts, live
 │   └── benchmark_history.json   # Historical benchmark evaluation logs
-├── docs/                        # Technical documentation suite
+├── docs/                        # The research, written down
 │   ├── STATUS.md                # Current state and next steps
 │   ├── 00_Architecture_and_System_Overview.md
 │   ├── 01_Data_Pipeline_and_Multi_Archive_OSINT.md
@@ -74,6 +100,9 @@ reddit-bot-identifier/
 │   ├── 15_Bot_Lab.md
 │   ├── 16_Bot_Lab_Prompts.md
 │   ├── 17_Learned_Model.md
+│   ├── 18_Two_Months_New_Signals.md
+│   ├── 19_Open_Archives_and_Why_They_Matter.md
+│   ├── 20_The_Story_of_the_Open_Record.md
 │   ├── Benchmark Methodology & Real World Validation.md
 │   ├── Bot Behavior Patterns & Indentification.md
 │   ├── Bot Identifer Architecture & Design.md
@@ -130,9 +159,9 @@ reddit-bot-identifier/
 
 ---
 
-## Multi-Factor Scoring Formula
+## How the score works
 
-The baseline score combines four independent behavioral layers:
+Four layers each look at an account from a different angle, and their scores are added up:
 
 $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
 
@@ -143,37 +172,35 @@ $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_
 | **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
 | **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
 
-Next to the layers, a **learned model** (300 small decision trees over 64 habits, `data/learned_model.json`) can lift an account to SUSPECT or just over the BOT line. It was trained on accounts banned by BotBouncer against random accounts. On accounts it never saw, from October and December 2025, the detector calls 51.7% of banned and 3.3% of random accounts BOT ([docs/17](docs/17_Learned_Model.md), [docs/18](docs/18_Two_Months_New_Signals.md)).
+Next to the layers sits a **learned model**: 300 small decision trees that look at an account's habits (`data/learned_model.json`). It can lift an account to SUSPECT or just over the BOT line. It learned from accounts banned by BotBouncer compared with random ones. The first version used 64 habits, and on accounts from October and December 2025 that it had never seen, the detector called 51.7% of the banned and 3.3% of the random ones BOT ([docs/17](docs/17_Learned_Model.md), [docs/18](docs/18_Two_Months_New_Signals.md)).
 
-### Classification Thresholds
+### What the labels mean
 
-- **BOT**: Score >= 0.65
-- **SUSPECT**: 0.40 <= Score < 0.65
-- **HUMAN**: Score < 0.40, and signs of a person: its comments do not resemble each other, and it answers people who reply to it. This needs whole threads
-- **UNSURE**: Score < 0.40 without those signs. No sign of a bot is not proof of a person
-- **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. This is not a verdict.
+- **BOT**: score of 0.65 or more.
+- **SUSPECT**: 0.40 up to 0.65. Something is off.
+- **HUMAN**: below 0.40, *and* it shows signs of a person: its comments don't all resemble each other, and it answers people who reply to it. This needs whole threads.
+- **UNSURE**: below 0.40 without those signs. Not looking like a bot doesn't prove you're a person, and I'd rather say "not sure" than make something up.
+- **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. That's not a verdict.
 
-Humans who spam are still HUMAN. The definition of a bot is being refined in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).
-
----
-
-## Context-Aware Dynamic Weighting Engine
-
-A static linear weighted average can fail against modern automated accounts. For example, an LLM-assisted bot generating natural, grammatically correct text will receive a very low linguistic score ($S_{\text{linguistic}} \approx 0.05$). Under static weighting, this clean text dilutes strong behavioral signals ($S_{\text{temporal}} = 0.90, S_{\text{meta}} = 0.85$) down to $0.45$, wrongly classifying the account as human.
-
-The Context-Aware Dynamic Weighting Engine addresses this through contextual adaptations:
-
-1. **Linguistic Decoupling**: If text appears clean ($S_{\text{linguistic}} < 0.25$) but temporal or metadata signals are elevated ($\max \ge 0.50$), $w_{\text{linguistic}}$ drops to `0.08` while $w_{\text{temporal}}$ increases to `0.45` and $w_{\text{meta}}$ to `0.32`. Clean writing alone cannot mask automated activity schedules.
-2. **Topical Monomania and Propaganda Clusters**: Accounts with over 80% of their activity concentrated in a single community or politically sensitive discussions receive targeted temporal and metadata weight adjustments.
-3. **High-Entropy Subreddit Dispersion**: Accounts rapidly switching across unrelated subreddits within seconds receive an increased temporal velocity weight.
-4. **Continuous 24/7 Activity**: Accounts operating continuously without a natural human sleep gap receive elevated temporal weights.
-5. **Strict Unity Normalization**: All weight adjustments are re-normalized ($\sum w_i = 1.000$) so the final score remains mathematically sound without arbitrary score clamping.
+People who spam are still HUMAN. Annoying, but human. The full definition is in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).
 
 ---
 
-## Three-Tier Evidence Hierarchy and Latency
+## Why the weights move
 
-To provide fast responses on live web pages without waiting for redundant network requests, the system organizes evaluation into three tiers:
+Fixed weights have a nasty hole. A bot that writes with a good language model has perfect, natural text, so its writing score is close to zero ($S_{\text{linguistic}} \approx 0.05$). In a plain average that clean text waters down the signs that really matter ($S_{\text{temporal}} = 0.90, S_{\text{meta}} = 0.85$) to $0.45$, and the bot walks free. So the weights shift with the situation:
+
+1. **Nice writing is no alibi.** If the text looks clean ($S_{\text{linguistic}} < 0.25$) but timing or profile look suspicious ($\max \ge 0.50$), $w_{\text{linguistic}}$ drops to `0.08`, while $w_{\text{temporal}}$ goes up to `0.45` and $w_{\text{meta}}$ to `0.32`.
+2. **Only one topic, ever.** Accounts with over 80% of their activity in one community or in heated political talk get more weight on timing and profile.
+3. **Jumping around like crazy.** Hopping between unrelated subreddits within seconds puts more weight on timing.
+4. **Never sleeping.** No natural sleep gap, more weight on timing.
+5. **The sum stays 1.** After every change the weights are scaled back ($\sum w_i = 1.000$), so the score stays honest.
+
+---
+
+## Keeping it fast
+
+Nobody wants to wait while scrolling, so easy cases are answered at once and only the rest get the full treatment:
 
 ```
 [Target Account]
@@ -188,51 +215,49 @@ To provide fast responses on live web pages without waiting for redundant networ
              Full four-layer dynamic evaluation for uncataloged accounts.
 ```
 
-### Bayesian Boost Calibration
+### Strong evidence pushes, it doesn't slam
 
-Rather than applying rigid score overrides that set every bot to an identical value, decisive indicators use a smooth Bayesian calibration curve:
+Really strong signs don't set every bot to the same fixed number. They push the score part of the way that is left to 1:
 
 $$\text{Score}_{\text{final}} = \text{Score}_{\text{raw}} + (1.0 - \text{Score}_{\text{raw}}) \times \beta$$
 
-Decisive signals (such as explicit disclaimers with $\beta=0.85$, superhuman burst speeds with $\beta=0.80$, or repetitive comment templates with $\beta=0.70$) cleanly move the score into the bot classification range while preserving variance reflecting the underlying evidence.
+An account that openly says it's a bot gets $\beta=0.85$, superhuman bursts $\beta=0.80$, the same template over and over $\beta=0.70$. So you can still see who has more evidence against them.
 
 ---
 
-## Multi-Source OSINT and Hidden History Handling
+## When an account hides its history
 
-When Reddit accounts hide their comment or post history:
+Reddit lets people hide their profile, which is fair for people and very handy for bots. Here is what the program does then:
 
-1. **Tri-Source Public Retrieval**: The system queries the Reddit public API first. If history is hidden or throttled, it queries public archives from Arctic Shift and PullPush.
-2. **Dual-Entity Analysis**: The engine collects both comments and submissions. This ensures that accounts that post submissions rather than comments (such as automated bridge bots or content syndicators) are identified.
-3. **On-Page DOM Scraping**: If an account has no public archive history, the browser extension captures the visible on-page comment and passes it to the server for text forensics.
-4. **Weight Redistribution for Sparse Data**: When an account's history is completely private and fewer than 5 comments exist in storage, weights adjust to reflect observable data:
-   - Metadata: 40%
-   - Linguistic: 45%
-   - Temporal: 5%
-   - Network: 10%
+1. **Ask around.** Reddit's public API first, then the archives of Arctic Shift and PullPush.
+2. **Look at posts too, not only comments.** Some bots only ever post links.
+3. **Use what's on the page.** If there is no history anywhere, the extension passes on the comment you can see.
+4. **Be careful with little data.** With fewer than 5 comments the weights change to Metadata 40%, Linguistic 45%, Temporal 5%, Network 10%.
 
 ---
 
-## Benchmark Results
+## Benchmark results
 
-305 accounts from June 2014 (96 bots, 209 humans), watchlist off:
+305 accounts from June 2014 (96 bots, 209 humans), with the list of known accounts switched off:
 
 | | Normal | Usernames and "bot" lines hidden |
 | :--- | :---: | :---: |
 | Bots found (BOT) | 87.5% | 84.0% |
 | Humans wrongly called BOT | 0.0% | 0.0% |
 
-- These are openly automated bots from public lists. **The result does not apply to modern bots: the detector finds 168 of 429 accounts (39%) that were banned in 2025 and 2026, and only 8.9% of 2,392 banned accounts in a newer, larger sample.**
-- One simple rule (30% of comments start with the same 3 tokens) finds as many here (87.5%), but most accounts it flags on the whole population are people.
-- The 100% accuracy reported for V1 was not valid, because the watchlist contained every test account.
+Before you get too excited (I did):
 
-Method, confidence intervals and limits: [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
+- These are openly automated bots from public lists, the easy kind. **It doesn't carry over to modern bots.** Of accounts banned in 2025 and 2026 the detector found 168 of 429 (39%), and in the first look at a larger, newer sample only 8.9% of 2,392.
+- One dumb little rule (30% of comments start with the same 3 tokens) finds as many here (87.5%). That was humbling. But let it loose on all of Reddit and most accounts it flags are people.
+- V1 claimed 100% accuracy. That wasn't real: every test account was already on the watchlist. My mistake, and a good lesson.
+
+Method, confidence intervals and limits are in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
 ---
 
-## Quick Start
+## Try it
 
-### 1. Installation
+### 1. Install
 
 ```bash
 git clone https://github.com/Lazy-Pir8/Bot-Identifier.git
@@ -245,16 +270,16 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-### 2. Environment Configuration (Optional)
+### 2. Keys (optional)
 
-Keys are optional, but live scans currently need them because the keyless sources are down. To use the official Reddit API:
+You don't need any, but while the free sources are down, live scans only work with them. For the official Reddit API:
 
 ```bash
 cp .env.example .env
 # Edit .env with your REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET
 ```
 
-### 3. Run the Test Suite
+### 3. Run the tests
 
 ```bash
 python -m pytest tests/ -v
@@ -262,11 +287,11 @@ python -m pytest tests/ -v
 
 ---
 
-## Command-Line Interface
+## Command line
 
-Commands can be run using `python -m src.cli` or the installed entrypoint `botid`.
+Use `python -m src.cli`, or `botid` once it's installed.
 
-### Scan an Account
+### Scan an account
 
 ```bash
 # Scan any Reddit account
@@ -279,14 +304,14 @@ python -m src.cli scan AutoModerator --json-out
 python -m src.cli scan AutoModerator --no-watchlist
 ```
 
-### Forensic Audit
+### See the full reasoning
 
 ```bash
 # Detailed inspection showing sleep gaps, topical focus, and dynamic weights
 python -m src.cli audit tippr
 ```
 
-### Run Benchmark Suite
+### Run the benchmark
 
 ```bash
 # Once: download the comment histories (about 1.2 GB of traffic, 10 MB kept)
@@ -298,14 +323,14 @@ python -m src.cli benchmark --split dev    # the half to tune on
 python -m src.cli benchmark --blind        # hide usernames and lines that mention a bot
 ```
 
-### Start Local API Server
+### Start the local server
 
 ```bash
 # Starts the backend server for the browser extension on http://127.0.0.1:8000
 python -m src.cli serve
 ```
 
-### Live Stream Monitor
+### Watch Reddit live
 
 ```bash
 # Stream and analyze comments from r/all
@@ -315,7 +340,7 @@ python -m src.cli monitor
 python -m src.cli monitor --subreddits "AskReddit,technology,science"
 ```
 
-### Database Inspection
+### Look into the database
 
 ```bash
 # List accounts stored in the local database
@@ -328,7 +353,7 @@ python -m src.cli list-bots --label BOT --limit 25
 python -m src.cli stats
 ```
 
-### Add Custom Bot Phrases
+### Add your own bot phrases
 
 ```bash
 python -m src.cli add-phrase "contact me on telegram" --type exact
@@ -337,24 +362,24 @@ python -m src.cli add-phrase "check out my bio for more" --type fuzzy
 
 ---
 
-## Browser Extension
+## Browser extension
 
-The repository includes a Chromium browser extension in the [`extension/`](extension/) directory.
+This is the fun part to look at: a score next to every username, right on Reddit. It lives in [`extension/`](extension/).
 
-### Loading the Extension
+### Load it
 
 1. Start the local server:
    ```bash
    python -m src.cli serve
    ```
-2. Navigate to your browser's extension management page (`chrome://extensions`, `brave://extensions`, or `edge://extensions`).
-3. Enable **Developer mode** in the upper right.
-4. Click **Load unpacked** and select the [`extension/`](extension/) directory.
+2. Open your browser's extension page (`chrome://extensions`, `brave://extensions` or `edge://extensions`).
+3. Switch on **Developer mode** in the upper right.
+4. Click **Load unpacked** and pick the [`extension/`](extension/) folder.
 
-### Visual Indicators and Hover Details
+### What you see
 
-- **Single Badge**: A percentage indicator is placed to the right of each username on Reddit pages.
-- **Color Spectrum**:
+- **One badge** with a percentage to the right of each username.
+- **Colours**, from calm to alarm:
   - `0% - 14%`: Green (`#10b981`)
   - `15% - 29%`: Teal (`#14b8a6`)
   - `30% - 44%`: Sky Blue (`#06b6d4`)
@@ -363,14 +388,15 @@ The repository includes a Chromium browser extension in the [`extension/`](exten
   - `75% - 85%`: Red-Orange (`#f43f5e`)
   - `86% - 100%`: Bright Red (`#ff1744`)
   - `?`: Grey, not enough data
-- **Hover Menu**: Hovering over a badge displays a floating details card. This card explains the exact basis of the score, including:
-  - Overall verdict summary and primary driver
-  - Specific behavioral observations (e.g. sleep window duration, interval regularity, subreddit concentration, template phrasing)
-  - Breakdown across all four layers with active dynamic weights
-- **Performance**: In-memory tab caching prevents duplicate network lookups during page scrolling, providing immediate badge rendering for previously evaluated authors.
+- **Hover over a badge** and a card tells you why: the verdict and its main reason, what was noticed (sleep, timing, subreddits, templates), and how the four layers were weighted.
+- **It remembers** accounts it has already checked, so scrolling stays smooth.
 
 ---
 
+## Thank you
+
+None of this would exist without the people who keep the open record alive: Arctic Shift, Pushshift, the Internet Archive, everyone sharing datasets on Hugging Face and GitHub, and the BotBouncer team. I have huge respect for them. Their story is in [docs/20](docs/20_The_Story_of_the_Open_Record.md).
+
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT. Take it, use it, make it better. See [LICENSE](LICENSE).

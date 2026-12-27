@@ -1,25 +1,25 @@
-# System Architecture & Technical Design Overview
+# How V1 Was Built: the Overview
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
+> **Reddit Bot Identifier, the V1 docs**  
 > *Version:* 2.0  
-> *Status:* Production Ready  
+> *Status:* finished, V2 took over  
 > *Module Index:* [Index](00_Architecture_and_System_Overview.md) | [01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md) | [02 Dynamic Weighting](02_Context_Aware_Dynamic_Weighting_Engine.md) | [03 Behavioral Forensics](03_Four_Layer_Behavioral_Forensics.md) | [04 Evidence Hierarchy](04_Three_Tier_Evidence_Hierarchy_and_Latency.md) | [05 Extension UI](05_Browser_Extension_and_DOM_Architecture.md) | [06 Benchmark Validation](06_Benchmark_Methodology_and_Validation.md)
 
 ---
 
-## 1. Executive Summary & Design Philosophy
+## 1. The idea
 
-The **Reddit Bot Identifier** is a real-time, multi-layered threat detection and behavioral analysis platform designed to distinguish automated bots, coordinated astroturfing rings, and programmatic propaganda accounts from genuine human Redditors. 
+The **Reddit Bot Identifier** looks at Reddit accounts while you browse and tries to tell bots, organised fake crowds and propaganda accounts from real people. This is how V1 was meant to work. Big ambitions! Not all of it worked out, and docs/08 tells that part honestly.
 
-Modern social media manipulation has evolved past crude, high-frequency script bots. Today's adversarial landscape features:
-1. **LLM-Powered Astroturfers:** Accounts generating fluent, contextually relevant, and polite English text that defeats traditional keyword and sentiment analysis.
-2. **Sleeper & Aged Sockpuppets:** Accounts registered years in advance, left dormant to accrue age, and then activated for political propaganda or stock manipulation.
-3. **Hidden-Profile Evasion:** Accounts utilizing Reddit's native privacy toggle to hide comment histories from standard public endpoints (`/user/<username>/comments.json`).
-4. **Coordinated Multi-Account Rings:** Syndicates that coordinate upvotes, cross-post links across hundreds of subreddits, and employ reciprocal comment pairs.
+The simple script bots that post a hundred times an hour are the easy ones. These are the scary ones:
+1. **Language model bots:** they write fluent, polite comments that fit the conversation. Looking for keywords or mood gets you nowhere.
+2. **Sleepers:** accounts made years ago, left alone to get old, then woken up for political propaganda or stock manipulation.
+3. **Hidden profiles:** Reddit lets anybody hide their comment history, so the public page (`/user/<username>/comments.json`) shows nothing. Handy for shy people, and just as handy for bots.
+4. **Rings of accounts:** groups that upvote together, spread links over hundreds of subreddits, and reply to each other.
 
-To defeat these modern evasions, the Reddit Bot Identifier abandons naive static weighting and single-vector classification in favor of a **non-linear, multi-tier forensic pipeline** backed by real-time OSINT historical recovery and a **Context-Aware Dynamic Weighting Engine**.
+One fixed formula won't catch all of these. So V1 looks from several sides, gets hidden history back from public archives, and shifts its weights depending on the account (the **Context-Aware Dynamic Weighting Engine**).
 
 ```mermaid
 flowchart TD
@@ -55,44 +55,44 @@ flowchart TD
 
 ---
 
-## 2. High-Level Component Architecture
+## 2. The five parts
 
-The system is composed of five decoupled, specialized subsystems:
+Five parts, each with one job:
 
-### A. Client-Side Browser Extension (`extension/`)
-- Built on **Manifest V3** with zero external dependencies for maximum speed and security.
-- Operates a high-performance `MutationObserver` targeting Old Reddit, New Reddit, and Modern Reddit (Shreddit).
-- Features a **Single-Badge UI philosophy**: eliminates visual clutter by rendering a subtle percentage badge strictly adjacent to author handles.
-- Renders a floating, viewport-aware global tooltip containing granular layer breakdowns, active signals, and evidentiary tiers without DOM clipping.
+### A. The browser extension (`extension/`)
+- **Manifest V3**, with no external dependencies at all. Fast and safe.
+- Watches the page for new names with a `MutationObserver`, on Old Reddit, New Reddit and the newest one (Shreddit).
+- **One badge only:** a small percentage next to the name. I didn't want to clutter the page.
+- Hover over it and a card shows the scores of each layer, the signals found and how strong the evidence is, without being cut off by the page.
 
-### B. High-Throughput Local REST API (`src/server.py`)
-- Asynchronous HTTP server powered by `aiohttp.web` serving `http://127.0.0.1:8000`.
-- Provides batch scanning endpoints (`/api/scan-users`) capable of evaluating up to 50 users concurrently.
-- Enforces an **In-Memory LRU Cache ($TTL = 3600\text{s}$)** and an $O(1)$ memory registry for instant $(<1\text{ms})$ responses on common accounts.
+### B. The local server (`src/server.py`)
+- A small `aiohttp.web` server on your own machine, at `http://127.0.0.1:8000`.
+- Checks up to 50 users in one go (`/api/scan-users`).
+- Remembers results for an hour (**LRU cache, $TTL = 3600\text{s}$**) and keeps known accounts in memory, looked up in $O(1)$, so they answer in $(<1\text{ms})$.
 
-### C. Multi-Source OSINT Recovery Pipeline (`src/collectors/reddit_collector.py`)
-- Solves Reddit's comment-hiding privacy features by orchestrating automated fallbacks across public archives:
+### C. Getting the history back (`src/collectors/reddit_collector.py`)
+- When a profile is hidden, it asks one source after another. Huge respect to the people who run these archives:
   1. Primary: AsyncPRAW (Official Reddit API)
   2. Public OSINT 1: **Arctic Shift API** (Historical comments and submissions)
   3. Public OSINT 2: **PullPush API** (Alternative Pushshift archive)
   4. Real-Time Scraping: Direct On-Page DOM Comment Harvesting
 
-### D. Four-Layer Forensic Feature Engine (`src/features/`)
-- **Metadata Extractor (`metadata_extractor.py`):** Algorithmic username patterns, account age decay, dormancy sleepers, and karma asymmetry.
-- **Temporal Analyzer (`temporal_analyzer.py`):** 24-bucket Circadian entropy, 48-hour circular rest-gap analysis (sleep absence), Inter-Arrival Time (IAT) regularity, burst density, and subreddit topical monomania.
-- **Text Forensics (`text_forensics.py`):** Exact and fuzzy Jaro-Winkler bot phrase matching, LLM stylometric marker extraction, Flesch Reading Ease consistency, and template duplication.
-- **Network Mapper (`network_mapper.py`):** Thread co-occurrence tracking, reciprocal reply clustering, and associative guilt with known malicious actors.
+### D. The four layers (`src/features/`)
+- **Metadata (`metadata_extractor.py`):** what the username looks like, account age, long sleep before the first comment, odd karma.
+- **Time (`temporal_analyzer.py`):** is the account awake at all 24 hours, is there a sleep gap (looked for in a 48-hour circle), are the gaps between comments (IAT) too regular, are there bursts, is it all in one subreddit.
+- **Text (`text_forensics.py`):** known bot phrases, exact or nearly (Jaro-Winkler), typical AI wording, how even the reading level is (Flesch), repeated templates.
+- **Network (`network_mapper.py`):** who keeps turning up in the same threads, who keeps replying to whom, and are those known bots.
 
-### E. Context-Aware Dynamic Weighting Engine (`src/models/bot_classifier.py`)
-- Dynamically redistributes scoring weights based on contextual anomaly profiles.
-- Solves the **Clean Grammar Dilution Vulnerability** via **Linguistic Decoupling**: slashes text weighting when clean grammar masks superhuman posting schedules.
-- Dynamically adapts to single-subreddit monomania, propaganda cluster activity, and sparse histories while enforcing strict mathematical normalization ($\sum w_i = 1.000$).
+### E. The weights that move (`src/models/bot_classifier.py`)
+- The weights change with what looks strange about the account.
+- Good grammar shouldn't save a bot that never sleeps. So when the text is clean but the schedule isn't human, the text counts less (**Linguistic Decoupling**).
+- It also adapts to accounts living in one subreddit, propaganda clusters and very short histories. The weights always add up to one ($\sum w_i = 1.000$).
 
 ---
 
-## 3. Modular Documentation Map
+## 3. Where to read what
 
-To provide deep technical clarity without information overload, this documentation suite is organized into modular, interlinked reports:
+Each part has its own page, so nobody has to read it all at once:
 
 | Report | Document Title | Primary Focus & System Covered |
 |---|---|---|
@@ -105,26 +105,26 @@ To provide deep technical clarity without information overload, this documentati
 
 ---
 
-## 4. Architectural Decisions & Design Trade-Offs
+## 4. Four decisions, and why
 
-### Decision 1: Local HTTP API Server vs. Pure In-Browser Client
-- *Alternative Considered:* Running all feature extraction and API calls directly inside the browser extension content script.
-- *Rationale for Decision:* Browser extensions face CORS limitations, severe memory constraints, lack SQLite persistence, and cannot easily maintain long-lived connection pools to Reddit/OSINT endpoints. By running a lightweight local daemon ([`server.py`](../src/server.py)), the extension acts strictly as a lightweight DOM renderer, while heavy natural language processing, regex compilations, and asynchronous archive fetching run in Python.
+### 1. A local server, not everything in the browser
+- *The other option:* do all of it inside the extension.
+- *Why not:* extensions run into CORS, have little memory, no SQLite, and can't keep connections open for long. So the small server ([`server.py`](../src/server.py)) does the heavy work in Python and the extension only draws.
 
-### Decision 2: Tri-Source OSINT Recovery vs. Reliance on Official Reddit API
-- *Alternative Considered:* Relying solely on official Reddit OAuth2 / AsyncPRAW.
-- *Rationale for Decision:* Modern bot operators deliberately hide their comment history or operate across shadowbanned states. Furthermore, Reddit's strict rate limits frequently disrupt live scanning. Integrating **Arctic Shift** and **PullPush** public archives guarantees reliable history reconstruction even when the target's Reddit profile is private or the official API is rate-limited.
+### 2. Three sources, not only Reddit's API
+- *The other option:* only the official API (OAuth2 / AsyncPRAW).
+- *Why not:* bots hide their history or are shadowbanned, and Reddit's rate limits keep breaking live scans. **Arctic Shift** and **PullPush** often still have the history, even of a private profile. (V1 said this was "guaranteed". It isn't, all three sources were down on the first day of V2.)
 
-### Decision 3: Dynamic Context-Aware Weighting vs. Static Linear Model
-- *Alternative Considered:* Using a fixed weighted sum (e.g. $0.25 \times S_{\text{meta}} + 0.25 \times S_{\text{temp}} + 0.30 \times S_{\text{ling}} + 0.20 \times S_{\text{net}}$).
-- *Rationale for Decision:* Fixed weights suffer from the **dilution vulnerability**. A bot running GPT-4 generates near-perfect human text ($S_{\text{ling}} \approx 0.05$). Under static weighting, this human-like text score severely dilutes an otherwise blatant temporal anomaly ($S_{\text{temp}} = 0.90$), causing the bot to score $0.55$ (SUSPECT/HUMAN). The dynamic weighting engine identifies this incongruity and automatically decouples linguistic weighting, allowing behavioral signals to dominate.
+### 3. Moving weights, not a fixed sum
+- *The other option:* a fixed sum (e.g. $0.25 \times S_{\text{meta}} + 0.25 \times S_{\text{temp}} + 0.30 \times S_{\text{ling}} + 0.20 \times S_{\text{net}}$).
+- *Why not:* one good score can hide a terrible one. A bot running GPT-4 writes nearly perfect human text ($S_{\text{ling}} \approx 0.05$). In a fixed sum that pulls down a blatant sign like never sleeping ($S_{\text{temp}} = 0.90$), and the bot ends at $0.55$ (SUSPECT/HUMAN). With moving weights the behaviour gets the bigger say.
 
-### Decision 4: In-Memory O(1) Watchlist Registry vs. Database Lookup
-- *Alternative Considered:* Querying SQLite for every single username encountered on a Reddit page.
-- *Rationale for Decision:* Reddit threads frequently contain 200+ comments. Repeated SQLite queries create disk I/O bottlenecks and introduce visible lag (10–15 seconds). Pre-loading known community bots and validated humans into a memory hash map ([`_WATCHLIST_MAP`](../src/server.py#L35)) enables $O(1)$ sub-millisecond evaluation for instant UI badge rendering.
+### 4. Known accounts in memory, not in the database
+- *The other option:* ask SQLite for every name on the page.
+- *Why not:* a thread can hold 200+ comments, and asking the disk each time meant waiting 10–15 seconds. Known bots and people now sit in memory ([`_WATCHLIST_MAP`](../src/server.py#L35)), found in $O(1)$, in under a millisecond.
 
 ---
 
 > [!TIP]
-> **Next Step:** To explore how data is ingested, cached, and recovered from public archives when profiles are hidden, proceed to **[01 Data Pipeline & Multi-Archive OSINT](01_Data_Pipeline_and_Multi_Archive_OSINT.md)**.
+> **Next:** how the data is collected, and what happens when a profile is hidden: **[01 Data Pipeline & Multi-Archive OSINT](01_Data_Pipeline_and_Multi_Archive_OSINT.md)**.
 

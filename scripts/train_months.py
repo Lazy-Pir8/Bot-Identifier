@@ -101,7 +101,7 @@ for _m in sorted(set(MONTH[:N])):       # in every month, or "missing" tells the
     _least = min(_known[A & g & (MONTH == _m)].mean() for g in (BAN, RND))
     for _g in (BAN, RND):
         TRAIN[_g & (MONTH == _m) & (_rng.random(len(M)) > _least / _known[A & _g & (MONTH == _m)].mean()), _age] = np.nan
-# Months differ in how many random accounts we kept. With equal weights for all of them, whatever tells the month would tell bot or not
+# Months differ in how many random accounts were kept. With equal weights for all of them, whatever tells the month would tell bot or not
 WEIGHT = np.where(LAB, LAB_WEIGHT, 1.0)
 for _m in sorted(set(MONTH[:N])):
     WEIGHT[RND & (MONTH == _m)] = (BAN & A & (MONTH == _m)).sum() / (RND & A & (MONTH == _m)).sum() / BANNED_PER_RANDOM

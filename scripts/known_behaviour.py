@@ -81,7 +81,7 @@ def usable(comments: list[dict]) -> bool:
 
 
 def hard_cases(june: str) -> None:
-    """The resemblance score on accounts we labelled ourselves: moderators, fast and busy people."""
+    """The resemblance score on the accounts labelled by Claude: moderators, fast and busy people."""
     labels = {}
     for path in sorted(set((ROOT / "data").glob("review_*.csv")) - {ROOT / "data" / "review_listed_bots.csv"}):
         for row in csv.DictReader(open(path, encoding="utf-8")):

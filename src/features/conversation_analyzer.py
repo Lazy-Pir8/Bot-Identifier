@@ -13,7 +13,7 @@ NEVER_ANSWERS_PROTECTED = 0.5
 
 
 def starts_threads(comments: list[dict]) -> tuple[float, int]:
-    """(share of comments that answer a post and not a person, comments where we know this)"""
+    """(share of comments that answer a post and not a person, comments where this is known)"""
     parents = [p for c in comments if (p := str(c.get("parent_id") or "")).startswith(("t1_", "t3_"))]
     return (sum(p.startswith("t3_") for p in parents) / len(parents) if parents else 0.0), len(parents)
 
@@ -46,7 +46,7 @@ class ReplyHabits:
     """Needs whole threads, so it is only known for data read by scripts/stream_month.py and the like."""
     replies_received: int = 0
     replies_answered: int = 0
-    answers: int = 0                    # comments that answer another person, where we know when that person wrote
+    answers: int = 0                    # comments that answer another person, where the time of that person's comment is known
     answers_within_30_seconds: int = 0
     people_answered: int = 0            # different accounts among those whose replies it answered
 
@@ -76,9 +76,9 @@ HUMAN_PEOPLE_LEAST = 2         # so that two bots talking to each other do not p
 
 
 def surely_human(habits: ReplyHabits | None, resemblance: float) -> tuple[bool, str]:
-    """(is it, what we saw or what is missing)"""
+    """(is it, what was seen or what is missing)"""
     if habits is None:
-        return False, "Whole threads were not available, so we cannot see whether it answers people"
+        return False, "Whole threads were not available, so nobody can see whether it answers people"
     if resemblance <= 0:
         return False, "Too few comments to compare them with each other"
     if habits.replies_received < HUMAN_REPLIES_LEAST:

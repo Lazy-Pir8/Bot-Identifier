@@ -1,16 +1,16 @@
-# Four-Layer Behavioral Forensics
+# The Four Layers
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 03 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 03 | *Status:* finished, V2 took over  
 > *Navigation:* [← 02 Dynamic Weighting](02_Context_Aware_Dynamic_Weighting_Engine.md) | **03 Four-Layer Forensics** | [04 Evidence Hierarchy →](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)
 
 ---
 
-## 1. Overview of the Layered Architecture
+## 1. Four ways to look at an account
 
-To achieve high classification precision without overfitting to superficial signals, the Reddit Bot Identifier divides behavioral analysis into four orthogonal forensic layers:
+One sign alone fools you easily. So V1 looks at an account from four sides:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -21,13 +21,13 @@ To achieve high classification precision without overfitting to superficial sign
 └──────────────────┴──────────────────┴──────────────────┴───────────────┘
 ```
 
-Each layer maps observed artifacts into a normalized suspicion interval $[0.0, 1.0]$, accompanied by human-readable forensic audit notes explaining the underlying rationale.
+Each layer gives a number in $[0.0, 1.0]$, and says in plain words why.
 
 ---
 
-## 2. Layer 1: Account Metadata Forensics ($S_{\text{meta}}$)
+## 2. Layer 1: the account itself ($S_{\text{meta}}$)
 
-Implemented in [`src/features/metadata_extractor.py`](../src/features/metadata_extractor.py), Layer 1 extracts persistent account identity traits.
+What the account looks like before reading a single comment ([`src/features/metadata_extractor.py`](../src/features/metadata_extractor.py)).
 
 ```python
 detail.final_score = (
@@ -41,35 +41,35 @@ detail.final_score = (
 
 ### Key Sub-Metrics & Algorithmic Rules:
 
-1. **Algorithmic Username Detection:**
-   - Detects Reddit's auto-generation pattern via regular expression:
+1. **The username:**
+   - Names that Reddit suggests by itself, found with this pattern:
      ```python
      _DEFAULT_NAME_RE = re.compile(r"^[A-Z][a-z]+[_-][A-Z][a-z]+[_-]\d{3,5}$")
      ```
      *Score:* $0.85$ (e.g. `Adjective_Noun_1234`).
-   - Detects throwaway/burner naming conventions (`(?i)(throwaway|burner|anon)\d*`) $\to 0.50$.
-   - Detects high-entropy random character strings ($\ge 12$ alphanumeric characters) $\to 0.35$.
-   - Detects overt bot naming (`(?i)(_bot$|^bot_|-bot$)`) $\to 1.00$.
+   - Throwaway names (`(?i)(throwaway|burner|anon)\d*`) $\to 0.50$.
+   - Random strings ($\ge 12$ letters and digits) $\to 0.35$.
+   - Names that simply say bot (`(?i)(_bot$|^bot_|-bot$)`) $\to 1.00$.
 
-2. **Sleeper Account Dormancy Gap:**
-   - Bot farms register thousands of accounts and let them age untouched to bypass spam filters that target new accounts.
-   - If an account is $>90$ days old and remained dormant for $>60$ days before its first recorded comment:
+2. **The long sleep before the first comment:**
+   - Bot farms make thousands of accounts and let them get old, because many filters only distrust new ones. Sneaky.
+   - If the account is $>90$ days old and was silent for $>60$ days before its first known comment:
      $$S_{\text{dormancy}} = \min\left(\frac{\text{dormancy\_days}}{365}, 1.0\right) \times 0.90$$
 
-3. **Karma Asymmetry & Velocity:**
-   - **Link Karma Dominance:** Link-to-total karma ratio $> 0.95$ with $> 5,000$ link karma indicates an automated content reposter $\to 0.80$.
-   - **Superhuman Karma Velocity:** If comment karma exceeds $200 \text{ karma/day}$ since creation $\to 0.75$.
+3. **Odd karma:**
+   - **Nearly all from links:** link karma $> 0.95$ of the total, and $> 5,000$ of it, smells like a reposter $\to 0.80$.
+   - **Too fast:** more than $200 \text{ karma/day}$ since the account was made $\to 0.75$.
 
-4. **Account Flags:**
+4. **Flags:**
    - `is_suspended = True` $\to 1.00$.
    - `history_hidden = True` $\to 0.30$.
    - `has_verified_email = False` $\to +0.10$.
 
 ---
 
-## 3. Layer 2: Temporal & Activity Dynamics ($S_{\text{temporal}}$)
+## 3. Layer 2: time ($S_{\text{temporal}}$)
 
-Implemented in [`src/features/temporal_analyzer.py`](../src/features/temporal_analyzer.py), Layer 2 models the chronological distribution of timestamps across an account's history.
+When does the account post? Everybody has to sleep, and that makes this layer so interesting ([`src/features/temporal_analyzer.py`](../src/features/temporal_analyzer.py)).
 
 ```mermaid
 flowchart LR
@@ -85,58 +85,58 @@ flowchart LR
 
 ### Key Sub-Metrics & Algorithmic Rules:
 
-1. **Circadian Entropy:**
-   - Timestamps are bucketed into 24 one-hour UTC slots. Human circadian rhythms naturally generate a sleep trough (4–8 hours of near-zero activity).
-   - Shannon entropy is computed:
+1. **Spread over the day:**
+   - All comments go into 24 one-hour boxes (UTC). People leave a hole of 4–8 hours where they sleep.
+   - Shannon entropy measures how evenly they're spread:
      $$H(X) = -\sum_{i=0}^{23} p(x_i) \log_2 p(x_i), \quad H_{\max} = \log_2(24) \approx 4.585$$
-   - Normalized Circadian Score:
+   - Scaled to 0 to 1:
      $$S_{\text{circadian}} = \frac{H(X)}{H_{\max}}$$
-   - If $S_{\text{circadian}} > 0.92$, the account exhibits a near-uniform 24-hour distribution characteristic of cloud workers.
+   - Above $S_{\text{circadian}} > 0.92$ the account is awake at practically all 24 hours, like a program on a server.
 
-2. **Circular Sleep Trough Absence (24/7 Continuous Operation):**
-   - Because humans sleep across the UTC midnight boundary (e.g. 22:00 to 06:00 UTC), linear array checks fail.
-   - The analyzer duplicates the 24-hour array to create a **48-hour circular sliding window** (`extended_hours = hour_buckets + hour_buckets`), computing the longest continuous zero-activity gap.
-   - If an account is active in $\ge 20$ of 24 hours with a maximum rest gap $<4\text{ hours}$ over $\ge 15$ comments:
+2. **No sleep at all (24/7):**
+   - Sleep often crosses midnight (e.g. 22:00 to 06:00 UTC), and a simple list from 0 to 23 cuts it in half.
+   - A neat trick: put the 24 hours twice in a row to get a **48-hour circle** (`extended_hours = hour_buckets + hour_buckets`), then look for the longest quiet stretch.
+   - Active in $\ge 20$ of 24 hours, never quiet for $4\text{ hours}$ ($<4$), with $\ge 15$ comments:
      $$S_{\text{shift\_pattern}} = 0.90 \quad \text{(Flagged: Superhuman 24/7 Activity)}$$
 
-3. **Inter-Arrival Time (IAT) Regularity:**
-   - Natural human posting intervals vary wildly (reading, thinking, working). Programmatic timers sleep for fixed intervals ($N$ seconds $\pm \epsilon$).
-   - The Coefficient of Variation ($CV$) of consecutive comment time deltas ($\Delta t < 6\text{h}$) is calculated:
+3. **Gaps between comments (IAT):**
+   - People read, think, go to work, so their gaps are all over the place. A program waits $N$ seconds $\pm \epsilon$, every time.
+   - Measured by the coefficient of variation ($CV$) of the gaps ($\Delta t < 6\text{h}$):
      $$CV = \frac{\sigma_{\Delta t}}{\mu_{\Delta t}}$$
-   - If $CV < 0.15 \to S_{\text{iat}} = 0.95$ (Extremely regular timer).
-   - If $CV < 0.30 \to S_{\text{iat}} = 0.65$.
+   - $CV < 0.15 \to S_{\text{iat}} = 0.95$ (like a clock).
+   - $CV < 0.30 \to S_{\text{iat}} = 0.65$.
 
-4. **Burst Density Scanning:**
-   - Slides a 300-second (5-minute) window across all sorted timestamps.
-   - If $\ge 15$ comments occur within 300 seconds $\to S_{\text{burst}} = 1.00$ (Batch API script).
-   - If $\ge 8$ comments in 300 seconds $\to S_{\text{burst}} = 0.60$.
+4. **Bursts:**
+   - A window of 300 seconds (5 minutes) moves over all comments.
+   - $\ge 15$ comments within 300 seconds $\to S_{\text{burst}} = 1.00$ (nobody types that fast).
+   - $\ge 8$ comments in 300 seconds $\to S_{\text{burst}} = 0.60$.
 
-5. **Topical Monomania & Propaganda Cluster Scoring:**
-   - **Monomania Index:** If $\ge 80\%$ of all comments are concentrated in a single subreddit over $\ge 8$ actions $\to S_{\text{monomania}} = 0.90$.
-   - **Propaganda Cluster Risk:** If $\ge 80\%$ of activity is concentrated in controversial political/geopolitical conflict subreddits (`r/politics`, `r/worldnews`, `r/wallstreetbets`, `r/cryptocurrency`) $\to S_{\text{propaganda}} = 0.85$.
-   - **Randomness / Scatter:** If an account scatters across $>80\%$ unique subreddits with high entropy $\to S_{\text{randomness}} = 0.90$ (Web crawler / scraper).
+5. **Where it posts:**
+   - **One place only:** $\ge 80\%$ of comments in one subreddit, over $\ge 8$ actions $\to S_{\text{monomania}} = 0.90$.
+   - **Heated topics only:** $\ge 80\%$ in political or money subreddits (`r/politics`, `r/worldnews`, `r/wallstreetbets`, `r/cryptocurrency`) $\to S_{\text{propaganda}} = 0.85$.
+   - **All over the place:** $>80\%$ of subreddits visited only once, with high entropy $\to S_{\text{randomness}} = 0.90$ (a crawler).
 
 ---
 
-## 4. Layer 3: Linguistic & Stylometric Forensics ($S_{\text{linguistic}}$)
+## 4. Layer 3: the text ($S_{\text{linguistic}}$)
 
-Implemented in [`src/features/text_forensics.py`](../src/features/text_forensics.py), Layer 3 performs text analysis on comment bodies and submission titles/selftext.
+How does it write, in comments and in posts ([`src/features/text_forensics.py`](../src/features/text_forensics.py))?
 
 ### Key Sub-Metrics & Algorithmic Rules:
 
-1. **Jaro-Winkler Curated Phrase Matching:**
-   - Evaluates strings against the curated repository in [`data/bot_phrases.py`](../data/bot_phrases.py).
-   - Exact phrases require Jaro-Winkler similarity $\ge 0.92$ (e.g. *"I am a bot, and this action was performed automatically"*).
-   - Fuzzy phrases require similarity $\ge 0.88$ (e.g. *"beep boop", "good bot", "bad bot", "tip sent via"*).
-   - Regular expression pattern strings detect tip bot commands, image recognition transcripts, and cross-post headers.
+1. **Known bot phrases:**
+   - Compared with the list in [`data/bot_phrases.py`](../data/bot_phrases.py).
+   - Exact phrases need a Jaro-Winkler similarity of $\ge 0.92$ (e.g. *"I am a bot, and this action was performed automatically"*).
+   - Looser ones need $\ge 0.88$ (e.g. *"beep boop", "good bot", "bad bot", "tip sent via"*).
+   - Patterns catch tip commands, image descriptions and cross-post headers.
 
-2. **Exponential Recency Decay Weighting:**
-   - Rather than averaging all comments equally, recent comments are prioritized using exponential decay:
+2. **New comments count more:**
+   - An account can change hands, so older comments fade away:
      $$w_i = e^{-0.1 \cdot i}$$
-     Where $i = 0$ is the most recent (or triggering on-page) comment.
+     $i = 0$ is the newest comment, or the one on the page.
 
-3. **LLM Stylometric Markers:**
-   - Scans for conversational AI hedges and polite customer-service openers:
+3. **AI manners:**
+   - Careful both-sides phrases and customer service greetings:
      ```python
      _LLM_MARKERS = [
          r"(?i)great (question|insight|point|observation)",
@@ -146,23 +146,23 @@ Implemented in [`src/features/text_forensics.py`](../src/features/text_forensics
          r"(?i)i (completely |fully )?(understand|see) where you'?re coming from"
      ]
      ```
-   - Accounts averaging $\ge 2$ markers per comment over $30\%$ of comments receive elevated LLM stylometric scores.
+   - $\ge 2$ of these per comment, in more than $30\%$ of comments, raises the score.
 
-4. **Readability Variance Uniformity:**
-   - Measures Flesch Reading Ease across the history:
+4. **Always the same reading level:**
+   - Flesch Reading Ease of every comment:
      $$\text{FRE} = 206.835 - 1.015 \left(\frac{\text{total words}}{\text{total sentences}}\right) - 84.6 \left(\frac{\text{total syllables}}{\text{total words}}\right)$$
-   - Human writing naturally fluctuates across topics ($\sigma_{\text{FRE}} \in [20, 40]$). LLM generation clusters tightly around a standard grade reading level ($\sigma_{\text{FRE}} < 5$).
-   - If $\sigma_{\text{FRE}} < 5 \to S_{\text{readability}} = 0.90$.
+   - People jump around: a rant here, two words there ($\sigma_{\text{FRE}} \in [20, 40]$). Models stay in a narrow band ($\sigma_{\text{FRE}} < 5$).
+   - $\sigma_{\text{FRE}} < 5 \to S_{\text{readability}} = 0.90$.
 
-5. **Programmatic Template Detection:**
-   - Computes pairwise Jaro-Winkler similarity across all historical comments.
-   - If $\ge 70\%$ of comments share $\ge 0.75$ similarity, the account is running a fixed script template.
+5. **Templates:**
+   - Every comment is compared with every other (Jaro-Winkler).
+   - If $\ge 70\%$ of them are $\ge 0.75$ alike, it's filling in a template.
 
 ---
 
-## 5. Layer 4: Network & Coordination Graph ($S_{\text{network}}$)
+## 5. Layer 4: the company it keeps ($S_{\text{network}}$)
 
-Implemented in [`src/features/network_mapper.py`](../src/features/network_mapper.py), Layer 4 models relational behavior across threads.
+Who does this account hang around with ([`src/features/network_mapper.py`](../src/features/network_mapper.py))?
 
 ```python
 detail.final_score = (
@@ -173,22 +173,22 @@ detail.final_score = (
 ```
 
 ### Key Sub-Metrics:
-1. **Thread Co-Occurrence Clustering:**
-   - Scans SQLite for other accounts frequently appearing in the same `submission_id` threads.
-   - If another user appears in $>30\%$ of the same threads ($\ge 2$ instances), they are classified as frequent associates.
-2. **Reciprocal Reply Pairs:**
-   - Identifies accounts that repeatedly reply to this user within minutes of posting ($\ge 2$ direct replies to comment parent IDs).
-3. **Associative Guilt:**
-   - If identified frequent associates are already registered in SQLite as confirmed `BOT` or `SUSPECT` accounts, the known bot association score scales proportionally:
+1. **The same threads:**
+   - Looks for other accounts that keep appearing under the same `submission_id`.
+   - In $>30\%$ of the same threads ($\ge 2$ times), they count as regular companions.
+2. **Replying to each other:**
+   - Accounts that keep answering this one within minutes ($\ge 2$ direct replies).
+3. **Bad company:**
+   - If the companions are known `BOT` or `SUSPECT` accounts, the score grows with their share:
      $$S_{\text{known\_bot}} = \min\left(\frac{N_{\text{bots}}}{N_{\text{associates}}}, 1.0\right)$$
 
 ---
 
 > [!NOTE]
-> Network scores are conservative by design. For newly observed accounts with no shared thread history in the local DB, $S_{\text{network}} = 0.0$ and its weight is dynamically redistributed to other layers without penalizing the user.
+> This layer is careful on purpose. If nothing is known about an account's company, $S_{\text{network}} = 0.0$ and its weight goes to the other layers. Nobody is punished for being unknown.
 
 ---
 
 > [!TIP]
-> **Next Step:** To learn how these forensic layers interact with deterministic disclaimers and the $O(1)$ fast-path registry, proceed to **[04 Three-Tier Evidence Hierarchy & Latency](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)**.
+> **Next:** how strong each kind of evidence is, the $O(1)$ shortcut for known accounts, and how it got fast: **[04 Three-Tier Evidence Hierarchy & Latency](04_Three_Tier_Evidence_Hierarchy_and_Latency.md)**.
 

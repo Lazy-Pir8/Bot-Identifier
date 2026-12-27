@@ -18,7 +18,7 @@ from collections import Counter
 import numpy as np
 
 
-# An hour-of-day gap only says something about sleep if we saw several days.
+# An hour-of-day gap only says something about sleep if several days were seen.
 MIN_SPAN_FOR_SLEEP_HOURS = 72
 
 # Hard rule: active for this many hours without one break of the given length.

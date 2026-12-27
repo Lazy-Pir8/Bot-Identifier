@@ -1,27 +1,27 @@
-# Where We Are
+# Where It Stands
 
-Last updated: 2026-12-26. **Start here.** Update this file at the end of each working day.
+Last updated: 2026-12-27. **Start here.** This page gets updated at the end of every working day, so I (and Claude Code) can jump straight back in.
 
 ---
 
-## Goal
+## What this is about
 
-A research study, possibly a paper, on two questions:
+A research study that may one day become a paper, on two questions:
 
 1. Can a bot be told from a human on Reddit, and how accurately?
-2. How much interaction on Reddit is human with human? Does the dead internet theory hold there?
+2. How much of Reddit is humans talking to humans? Does the dead internet theory hold there?
 
 ## Done so far
 
-- V1 audited, and most of its faults fixed ([docs/08](08_V1_Audit_and_V2_Research_Log.md)).
-- Offline benchmark built: 96 automated bots and 209 humans, 11 days of June 2014 ([docs/09](09_Data_Sources_and_Benchmark_V2.md)).
-- Definition of a bot agreed after six questions ([docs/10](10_Definition_and_Dead_Internet_Plan.md), section 2).
-- Each current signal measured alone ([docs/12](12_Signals_and_Weights.md), section 2).
-- Datasets, earlier studies and news recorded for a paper ([docs/11](11_Research_Evidence.md)).
+- V1 went through a full audit, and most of what was wrong is fixed ([docs/08](08_V1_Audit_and_V2_Research_Log.md)).
+- There's an offline benchmark: 96 automated bots and 209 humans from 11 days of June 2014 ([docs/09](09_Data_Sources_and_Benchmark_V2.md)).
+- I settled what a bot *is*, after six surprisingly tricky questions ([docs/10](10_Definition_and_Dead_Internet_Plan.md), section 2).
+- Every signal was measured on its own ([docs/12](12_Signals_and_Weights.md), section 2).
+- Datasets, earlier studies and news are collected for a paper ([docs/11](11_Research_Evidence.md)).
 
-## How far we are (2026-12-26)
+## How far it has come (2026-12-26)
 
-Only the same accounts are compared in the first three rows.
+This is the table I like to look at when things feel slow. The first three rows compare exactly the same accounts.
 
 | Test | Early version | Now |
 |---|---|---|
@@ -37,14 +37,14 @@ Only the same accounts are compared in the first three rows.
 | Goal | State |
 |---|---|
 | 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: about half, on an unseen month (docs/17) |
-| 2. How much of Reddit is human with human | Definition and plan exist (docs/10), no measurement yet. It needs a known error rate, and a way to correct for it |
+| 2. How much of Reddit is human with human | I have the definition and a plan (docs/10), but no measurement yet. For that I need to know how often the detector is wrong, and correct for it |
 
-## Standing wishes
+## What I want, always
 
-- **Leave something behind for the open internet:** an open bot index of Reddit with an honest range, an open detector, and data without names (docs/19, and as a story docs/20).
-- New signals and new weights from data and analysis, continuously.
-- New behaviours for our own bots, then analyse their data. Plan: docs/15, section 12.
-- After every result, say where it is saved.
+- **Leave something behind for the open internet:** an open count of bots on Reddit with an honest range, an open detector, and data without names (docs/19, and as a story docs/20).
+- New signals and new weights from data, all the time.
+- New behaviours for my own lab bots, and then a good look at what they do. Plan: docs/15, section 12.
+- After every result, it should be clear where it's saved.
 
 ## Decisions in force
 
@@ -61,13 +61,13 @@ Only the same accounts are compared in the first three rows.
 | Learned model | In the code, decides alone. Trained on half A of October 2025 and the bot lab. Limits: 3% of random accounts for BOT, 5% for SUSPECT (question 31, docs/17) |
 | Where an account writes | Only support, never BOT alone (question 30). Tested, goes in after the December test (docs/17) |
 | Build order | Automated single accounts first, groups working together later |
-| Data | Use every useful source and year. We will free up storage |
+| Data | Use every useful source and year. I will free up storage |
 | Live collection | Paused |
 | Same comment every time, for 7 or more days | BOT, hard rule, in the code. Erased comments do not count |
 | 48 hours without a 3-hour break, or 96 hours without a 5-hour break | BOT, hard rule, in the code |
 | Comments that resemble each other | Strong signal, in the code. BOT only with a second sign |
 | Bot-like name | Small signal, never enough |
-| New data | Use every bot list and dataset we can find, and reference it in docs/13 |
+| New data | Use every bot list and dataset I can find, and reference it in docs/13 |
 | Template comments | Signal only. Moderators are HUMAN if they also write ordinary comments |
 | Comments read per account | All available |
 | Messages of games and apps | Ignored, like erased comments (`data/platform_messages.csv`) |
@@ -77,27 +77,27 @@ Only the same accounts are compared in the first three rows.
 
 ## Start here next time
 
-**State on 2026-12-27:** for some days we run the same loop by ourselves: read months, look for signals, make bots, train, test. November is complete, September is being read. Alike batches are measured (docs/18, sections 17 and 18), and go into the next detector together with account age.
+**State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 
-**Question 32 is open** (docs/18, section 20): how much more often may new accounts, short writers and busy people be flagged by mistake? Working answer: up to 2 times.
+**Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
 
-**When we start again, in this order:**
+**When it starts again, in this order:**
 
-1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk must be mounted. A month that is cut off goes on from its last saved state, a few minutes back.
-2. **Check that all is well:** the commands under "Setup" below. Expected: 168 tests pass.
+1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
+2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
 3. **Gemini as a blind judge:** 36 of 38 parts are answered (`scripts/judge_accounts.py show`). When all are there, write docs/21.
-4. **The new detector is built** (docs/18, section 21): three months, limits of question 32, batches. Repeat the comparison of old and new on half B of the three months with all changes in it (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), and the outside sets.
-5. **Freeze the model, then test on September,** which nobody has looked at. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
-6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. Save the output in `docs/results/MONTH`.
-   **Months of 2026:** our Hugging Face copy ends with December 2025. Find a source we can read in pieces (the download links of Arctic Shift), soon, because access is closing (docs/19).
-7. **Open for discussion:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
+4. **The new detector is built** (docs/18, section 21): three months, the limits of question 32, and batches. The comparison of old and new has to be repeated with all changes in it, on half B of the three months (`compare_versions.py run ... half`, about 15 minutes, old version in `data/external/old_version`), plus the outside sets.
+5. **Freeze the model, then test it on September,** which nobody has looked at. I'm really curious about this one. Then August. Then new lab bots with Gemini and Claude: bought accounts, careful people, other languages.
+6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. The output goes to `docs/results/MONTH`.
+   **Months of 2026:** the Hugging Face copy I use ends with December 2025. I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
+7. **Still to decide:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
 
-**Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts in the changes. "users" and "00468" are harmless. Working files of 2026-12-26 are in `data/external/work_2026-12-26`.
+**Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts. "users" and "00468" are harmless. The working files of 2026-12-26 are in `data/external/work_2026-12-26`.
 
-**Reminder, for later:** a long run over much more data, either on bigger storage or with download, analyse, delete. Then fix the signals and the weights with it.
+**Reminder for later:** a really long run over much more data, either on bigger storage or by download, analyse, delete. Then fix the signals and weights with it.
 
-**Setup, already on our computer:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`, and all comments of 1 to 11 June in `data/external/june_11days`. Check that all is well with:
+**Setup, already on my laptop:** Python is in `.venv`, the June 2014 data in `data/external/june_2014`, and all comments of 1 to 11 June in `data/external/june_11days`. To check it:
 
 ```
 .venv/bin/python -m pytest -q
@@ -107,32 +107,34 @@ Only the same accounts are compared in the first three rows.
 .venv/bin/botid benchmark
 ```
 
-1. **Agree on signals**, one question at a time: which to keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are a signal only (section 7). Bursts and sleep are gradients in the code (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in the code (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
+The older plan, and how much of it is done:
+
+1. **Decide on the signals**, one question at a time: keep, rebuild or drop. Repeated and erased comments are decided (docs/12, sections 3 and 4). The sleep rule is decided and in the code (section 5). Templates are only a signal (section 7). Bursts and sleep are gradients (section 5). Names count little (question 15). Accounts labelled by others are the new test (section 9): no expert or verified person is called BOT. Resemblance is in (question 16). Even comment length counts on its own (question 17). Agreeing and rarely saying "I" support fairly even length (question 18).
    - The same-comment rule is in the code and skips erased comments (question 19).
-   - **Label check (question 20):** done by hand later, before the weights are final (docs/14).
-   - **Being tested:** behaviour in conversations (docs/12, section 9). "Never answers anyone" is in the code. Replies only add to other signals. As a group, conversations are the best signals on modern bots.
+   - **Label check (question 20):** I'll do it by hand later, before the weights are final (docs/14).
+   - **Being tested:** how accounts behave in conversations (docs/12, section 9). "Never answers anyone" is in the code. Replies only add to other signals. As a group, conversations are the best signals on modern bots.
    - Every version of every rule is in docs/12, section 10.
-2. **Agree on weights**, later, using the `dev` half only.
-3. **Get newer data** in a few weeks, when we have more storage. Then repeat every test, and study why and when people erase comments. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2). Choose months and check free space first.
+2. **Decide on the weights**, later, using only the `dev` half.
+3. **Get newer data.** This one took off: whole months of 2025 are being read now. Still to do is a study of why and when people erase their comments, which I find kinda strange and fascinating. Arctic Shift has monthly downloads up to November 2026 (docs/11, section 2).
 4. Rebuild the automated score, then test it on new accounts.
 
-## Known open problems
+## What still bugs me
 
-- **The detector misses most modern bots.** In December 2025, on accounts it never saw, it finds 49.4% of banned ones and flags 4.2% of random ones (first look in October: 8.9% and 1.8%). On older test sets it looks better: It finds 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
-- **Language models that play a person well are not caught:** the rules find 3 of 56 such Claude bots. The learned model finds about half of the kinds it never saw (docs/17, section 5), but none of 4 with very short comments.
-- **People writing in other languages are flagged about three times as often** as English writers (10 of 106 against 3.3%, December).
+- **The detector still misses about half of the modern bots.** In December 2025, on accounts it never saw, it finds 49.4% of the banned ones and flags 4.2% of the random ones (the first look in October gave 8.9% and 1.8%). Before the learned model it found 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
+- **A language model that plays a person well gets away.** The rules find 3 of 56 such Claude bots. The learned model finds about half of the kinds it never saw (docs/17, section 5), but none of 4 with very short comments.
+- **People writing in other languages are flagged about three times as often** as English writers (10 of 106 against 3.3%, December). That's not fair to them, and it has to get better.
 - No person has done the label check yet (docs/14).
-- Reading full histories page by page is untested on live sources, because all were down on 2026-12-24.
-- Accounts that erased most comments cannot be judged by the replies they received yet. That needs whole threads.
-- Hidden bots exist. Four were found that people believed, and the detector gives them only SUSPECT (docs/12, section 6).
-- The detector finds only 6 of 225 influence accounts.
-- Benchmark labels come from one reviewer. A second person should check them.
-- The benchmark is old, short, and has only easy bots.
-- Live sources were down when last checked on 2026-12-23.
+- Reading full histories page by page is untested on live sources, because all of them were down on 2026-12-24.
+- Accounts that erased most of their comments can't be judged by the replies they got yet. That needs whole threads.
+- Hidden bots exist. Four were found that people really believed, and the detector only gives them SUSPECT (docs/12, section 6).
+- Only 6 of 225 influence accounts are found.
+- The benchmark labels come from one reviewer, Claude. A second pair of eyes should check them.
+- The benchmark is old, short, and only has easy bots.
+- The live sources were down when last checked on 2026-12-23.
 
 ## What is not in the repository
 
-These stay on our computer, because they contain real people's names and comments:
+These files stay on my laptop, because they contain real people's names and comments:
 
 | File | How to get it back |
 |---|---|

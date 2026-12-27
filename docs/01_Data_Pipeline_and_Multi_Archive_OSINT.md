@@ -1,27 +1,27 @@
-# Data Pipeline & Multi-Archive OSINT Recovery
+# Getting the Data, Even When It's Hidden
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 01 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 01 | *Status:* finished, V2 took over  
 > *Navigation:* [← Overview](00_Architecture_and_System_Overview.md) | **01 Data Pipeline** | [02 Dynamic Weighting →](02_Context_Aware_Dynamic_Weighting_Engine.md)
 
 ---
 
-## 1. The Challenge: Reddit Data Obfuscation & Ephemerality
+## 1. The problem: history that isn't there
 
-To conduct robust forensic analysis of any Reddit account, an engine must inspect a representative sample of historical activity (timestamps, subreddits, karma accrual, and linguistic style). However, real-world data collection faces significant obstacles:
+To judge an account you need its past: when it posted, where, how its karma grew, how it writes. Getting that is harder than it sounds:
 
-1. **Native Profile Privacy Toggles:** Reddit allows users to toggle their post and comment histories to private. When enabled, requests to `/user/<username>/comments.json` return an empty list or HTTP 403 Forbidden.
-2. **Account Deletions & Shadowbans:** Bots that wipe their previous comments or operate under shadowbanned states fail native profile resolution (`asyncpraw.exceptions.NotFound`).
-3. **API Rate Limiting & Outages:** Reddit's official API enforces strict rate limits (60–100 requests per minute). During high-traffic comment streaming or bulk page audits, unauthenticated or standard script keys quickly encounter HTTP 429 throttling.
-4. **Post Submission Ignorance:** Many spam engines operate primarily by submitting links or text posts rather than commenting. Analyzing only comments leaves a blind spot for link-farming networks.
+1. **Hidden profiles.** Reddit lets users hide their posts and comments. Then `/user/<username>/comments.json` gives an empty list or HTTP 403 Forbidden.
+2. **Deleted and shadowbanned accounts.** The profile can't be found at all (`asyncpraw.exceptions.NotFound`).
+3. **Limits and outages.** Reddit allows 60–100 requests per minute. Scan one busy page and you get HTTP 429, slow down.
+4. **Posts, not only comments.** Many spam accounts only post links and never comment. Look at comments alone and you miss them completely.
 
 ---
 
-## 2. Multi-Archive Tri-Source Fallback Pipeline
+## 2. If one source fails, ask the next
 
-To guarantee data availability, the Reddit Bot Identifier implements a multi-tiered ingestion engine in [`src/collectors/reddit_collector.py`](../src/collectors/reddit_collector.py#L67-L174). When a user profile is fetched, the system follows a resilient fallback hierarchy:
+The collector ([`src/collectors/reddit_collector.py`](../src/collectors/reddit_collector.py#L67-L174)) goes down a list until somebody answers:
 
 ```mermaid
 sequenceDiagram
@@ -52,7 +52,7 @@ sequenceDiagram
     end
 ```
 
-### Ingestion Source Specifications
+### The sources
 
 | Ingestion Tier | Primary Endpoint / Mechanism | Data Retrieved | Failure Triggers |
 |---|---|---|---|
@@ -63,9 +63,9 @@ sequenceDiagram
 
 ---
 
-## 3. Dual-Entity Ingestion: Merging Comments & Post Submissions
+## 3. Comments and posts together
 
-Historically, bot identifiers only evaluated comments (`comment.body`). This proved fatal when classifying bots like `r2tg_bot` (which cross-posts image submissions across telegram-bridging subreddits) or crypto tip bots that post selftext summaries.
+V1 first read only comments (`comment.body`). That's why it was blind to `r2tg_bot`, which only cross-posts images for Telegram, and to crypto tip bots that write their summaries in posts. So now both are fetched and put together:
 
 The updated pipeline explicitly fetches, normalizes, and unifies both entities:
 
@@ -91,20 +91,20 @@ async for sub in redditor.submissions.new(limit=min(max_comments // 2, 50)):
 profile.recent_posts = posts
 ```
 
-### De-duplication and Synthesis
-In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L284-L327), comments and posts are merged into a unified timeline:
-1. Historical comments from the local SQLite database are retrieved.
-2. Posts are transformed into standard textual records where `body = title + "\n" + selftext`.
-3. An active set of observed IDs (`known_ids`) prevents duplicate analysis across archive sources.
-4. If an on-page visible comment was scraped by the browser extension, it is prepended to the head of the timeline.
+### One timeline, nothing twice
+[`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L284-L327) merges everything:
+1. Comments already in the local database are loaded.
+2. Posts become text like any comment: `body = title + "\n" + selftext`.
+3. A list of seen IDs (`known_ids`) makes sure nothing counts twice, whichever archive it came from.
+4. If the extension saw a comment on the page, it goes first.
 
-This synthesis ensures that temporal analyzers inspect the **true circadian activity pattern** of the user across both posting and commenting modes.
+So the time signals see when the account was **really** active, posting and commenting.
 
 ---
 
-## 4. Local State Caching & Persistence Architecture
+## 4. Remembering what was already seen
 
-To guarantee low latency and prevent redundant external API requests, data persistence is handled via a multi-tiered caching strategy:
+Asking the internet again for the same account is slow and a waste. So there are several layers of memory:
 
 ```
 [Incoming Request]
@@ -121,38 +121,38 @@ To guarantee low latency and prevent redundant external API requests, data persi
 [Network OSINT Pipeline] ──(1-3 seconds)───► Compute, Upsert SQLite, Update RAM Cache
 ```
 
-### SQLite Database Design ([`src/db/database.py`](../src/db/database.py))
-The local database utilizes **SQLite in WAL (Write-Ahead Logging) mode**, allowing non-blocking concurrent reads by the API server while background comment stream monitors perform write transactions:
+### The database ([`src/db/database.py`](../src/db/database.py))
+It's **SQLite in WAL (Write-Ahead Logging) mode**, so the server can read while the stream monitor writes:
 
 ```sql
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 ```
 
-#### Core Database Tables:
-- `users`: Tracks known Redditors, their latest aggregate scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$), account creation date, karma tallies, and private history indicators.
-- `comments`: Historical comment and submission log containing comment bodies, timestamps, subreddits, and matched bot phrases.
-- `analysis_log`: Audit trail recording timestamped forensic breakdowns, active dynamic weights, and detected signal notes for every scan execution.
-- `watchlists`: Curated repository of verified bots and human controls for $O(1)$ fast-path resolution.
+#### The tables
+- `users`: accounts seen, their latest scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$), creation date, karma, and whether the history is hidden.
+- `comments`: comments and posts with text, time, subreddit and any bot phrase found.
+- `analysis_log`: a diary of every scan, with scores, weights and signals.
+- `watchlists`: known bots and known people, for the $O(1)$ shortcut.
 
 ---
 
-## 5. Graceful Degradation Under Sparse Data
+## 5. When there's almost nothing to go on
 
-When an account is newly registered ($<7\text{ days}$) or has zero historical records in both Reddit and public archives, the data pipeline flags `history_hidden = True` and sets `sample_size = 0`.
+A brand new account ($<7\text{ days}$), or one with no history anywhere, gets `history_hidden = True` and `sample_size = 0`.
 
-Rather than failing or producing a false-positive classification, the pipeline passes the sparse record to the **Context-Aware Dynamic Weighting Engine**, which automatically:
-- Downweights unobservable temporal variance from $0.25 \to 0.05$.
-- Eliminates missing network graphs ($w_{\text{network}} \to 0.00$).
-- Concentrates evaluation weight on observable metadata ($w_{\text{meta}} = 0.40$) and the on-page triggering comment ($w_{\text{linguistic}} = 0.45$).
+It shouldn't crash, and it shouldn't call somebody a bot just for being new. So the weights shift to what can be seen:
+- Time counts less, $0.25 \to 0.05$.
+- The network counts nothing ($w_{\text{network}} \to 0.00$).
+- The account itself ($w_{\text{meta}} = 0.40$) and the comment on the page ($w_{\text{linguistic}} = 0.45$) carry the rest.
 
 ---
 
 > [!NOTE]
-> The multi-archive fallback guarantees that even if a bot operator deliberately sets their Reddit profile to private, their historical footprint across public mirrors is ingested seamlessly.
+> Setting a profile to private doesn't erase what public archives already hold. For catching bots that's a gift. For real people it's a reason to be careful with what gets published.
 
 ---
 
 > [!TIP]
-> **Next Step:** To examine the mathematical mechanics of how weights shift when analyzing different account profiles, proceed to **[02 Context-Aware Dynamic Weighting Engine](02_Context_Aware_Dynamic_Weighting_Engine.md)**.
+> **Next:** how exactly the weights move: **[02 Context-Aware Dynamic Weighting Engine](02_Context_Aware_Dynamic_Weighting_Engine.md)**.
 

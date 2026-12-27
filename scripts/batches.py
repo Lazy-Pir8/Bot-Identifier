@@ -1,6 +1,6 @@
 """
 Batches: accounts made within one hour of each other that write in the same place, many more than the days around that hour
-in the same place, and than all of Reddit, let us expect. Counted over everybody, without names. How many of them are on
+in the same place, and than all of Reddit, would suggest. Counted over everybody, without names. How many of them are on
 BotBouncer's list? Results: docs/18.
 
 Usage: python scripts/batches.py FOLDER            batches against the list

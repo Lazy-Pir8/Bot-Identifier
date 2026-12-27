@@ -1,46 +1,46 @@
-# Context-Aware Dynamic Weighting Engine
+# Weights That Move
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 02 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 02 | *Status:* finished, V2 took over  
 > *Navigation:* [← 01 Data Pipeline](01_Data_Pipeline_and_Multi_Archive_OSINT.md) | **02 Dynamic Weighting** | [03 Four-Layer Forensics →](03_Four_Layer_Behavioral_Forensics.md)
 
 ---
 
-## 1. The Critical Failure Mode of Static Linear Weighting
+## 1. What's wrong with a fixed sum
 
-Traditional bot detection architectures calculate an overall suspicion score using a fixed linear combination of individual feature layers:
+The obvious way to score an account is to add up the layers with fixed weights:
 
 $$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
 
-Where static weights are fixed globally, such as:
+With weights that never change, like:
 
 $$\vec{w}_{\text{static}} = [w_{\text{meta}}=0.25, \; w_{\text{temporal}}=0.25, \; w_{\text{linguistic}}=0.30, \; w_{\text{network}}=0.20]$$
 
-### The "Clean Grammar Dilution Vulnerability"
-In 2024 and beyond, the widespread availability of Large Language Models (LLMs) like GPT-4 and Claude has rendered static weighting vulnerable to exploitation:
-- Sophisticated bot operators, state-sponsored propaganda farms, and commercial astroturfers use LLMs to generate high-variety, fluent, grammatically clean English comments.
-- Consequently, their linguistic suspicion score collapses to zero ($S_{\text{linguistic}} \approx 0.05$).
-- In a static model, this pristine text score **dilutes** blatant non-linguistic anomalies.
+### Good grammar as a disguise
+I already guessed in my first notes that a plain weighted average won't be very accurate. Since language models like GPT-4 and Claude are everywhere (2024 and later), here's why:
+- Bot operators, propaganda farms and hidden advertisers let a model write varied, fluent, clean English.
+- So their text score drops to nearly nothing ($S_{\text{linguistic}} \approx 0.05$).
+- And in a fixed sum that lovely text **waters down** everything else that screams bot.
 
-#### Concrete Failure Scenario (Static Model):
-Consider a sleeper propaganda account:
-- $S_{\text{meta}} = 0.85$ (Account created 2 years ago, 0 activity for 700 days, activated 3 days ago with an auto-generated username `Adjective_Noun_1234`).
-- $S_{\text{temporal}} = 0.90$ (Posts 24/7 with zero sleep trough, uniform circadian entropy, 80% concentrated in `r/politics`).
-- $S_{\text{linguistic}} = 0.05$ (Uses LLM prompting: *"I respectfully disagree with this policy because..."*).
-- $S_{\text{network}} = 0.00$ (No local graph data yet).
+#### An example
+Take a sleeper account used for propaganda:
+- $S_{\text{meta}} = 0.85$ (made 2 years ago, 0 activity for 700 days, woke up 3 days ago, name like `Adjective_Noun_1234`).
+- $S_{\text{temporal}} = 0.90$ (posts 24/7, never sleeps, 80% of it in `r/politics`).
+- $S_{\text{linguistic}} = 0.05$ (a model writes: *"I respectfully disagree with this policy because..."*).
+- $S_{\text{network}} = 0.00$ (nothing known about its friends yet).
 
-Under static weights:
+With fixed weights:
 $$\text{Score} = (0.25 \times 0.85) + (0.25 \times 0.90) + (0.30 \times 0.05) + (0.20 \times 0.00) = 0.2125 + 0.2250 + 0.0150 + 0.0000 = \mathbf{0.4525}$$
 
-**Result:** The bot receives a score of **0.45**, which sits in the **SUSPECT/HUMAN boundary**, completely evading the bot threshold ($\ge 0.65$). The high-quality prose effectively acted as an algorithmic shield.
+**Result:** **0.45**. That's **SUSPECT at most**, far from the bot limit ($\ge 0.65$). It never sleeps and still walks free, because it writes nicely!
 
 ---
 
-## 2. The Solution: Dynamic Context-Aware Weight Redistribution
+## 2. The idea: let the account decide the weights
 
-The **Context-Aware Dynamic Weighting Engine** ([`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L66-L179)) replaces fixed coefficients with a vector function $\vec{w}(x)$ that responds dynamically to the target's behavioral posture:
+So the weights ([`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L66-L179)) aren't fixed numbers any more. They're a function $\vec{w}(x)$ of how the account behaves:
 
 $$\text{Score}_{\text{bot}} = \vec{w}(x) \cdot \vec{S} = w_{\text{meta}}(x) S_{\text{meta}} + w_{\text{temp}}(x) S_{\text{temp}} + w_{\text{ling}}(x) S_{\text{ling}} + w_{\text{net}}(x) S_{\text{net}}$$
 
@@ -84,10 +84,10 @@ flowchart TD
 
 ---
 
-## 3. Algorithmic Modules & Adaptation Rules
+## 3. The six rules
 
-### Rule 1: Linguistic Decoupling (The "Clean Grammar Shield Breaker")
-When the linguistic score is low ($S_{\text{ling}} < 0.25$) but any non-linguistic signal is distinctly anomalous ($\max(S_{\text{temp}}, S_{\text{meta}}, S_{\text{net}}) \ge 0.50$):
+### Rule 1: Don't be fooled by clean grammar
+When the text looks human ($S_{\text{ling}} < 0.25$) but something else is clearly odd ($\max(S_{\text{temp}}, S_{\text{meta}}, S_{\text{net}}) \ge 0.50$):
 
 ```python
 if s_ling < 0.25 and non_ling_max >= 0.50:
@@ -97,8 +97,8 @@ if s_ling < 0.25 and non_ling_max >= 0.50:
     w_network = 0.15 if has_network_data else 0.0
 ```
 
-#### Re-evaluating the Sleeper Astroturfer under Linguistic Decoupling:
-- With $w_{\text{net}} = 0.0$, the weights are normalized:
+#### The same sleeper again
+- With $w_{\text{net}} = 0.0$, scale the weights so they add up to one:
   - $\sum w = 0.08 + 0.45 + 0.32 = 0.85$
   - Normalized $w_{\text{temp}} = 0.45 / 0.85 = \mathbf{0.529}$
   - Normalized $w_{\text{meta}} = 0.32 / 0.85 = \mathbf{0.376}$
@@ -106,12 +106,12 @@ if s_ling < 0.25 and non_ling_max >= 0.50:
 
 $$\text{Score} = (0.376 \times 0.85) + (0.529 \times 0.90) + (0.094 \times 0.05) = 0.3196 + 0.4761 + 0.0047 = \mathbf{0.8004}$$
 
-**Result:** The score jumps from **0.45** to **0.80**, correctly classifying the account as **BOT** with high confidence. The human-like text can no longer suppress the underlying behavioral evidence.
+**Result:** from **0.45** to **0.80**, **BOT**. Got you. The nice text can't cover for the rest any more.
 
 ---
 
-### Rule 2: Topical Monomania & Political Propaganda Focus
-When a user exhibits hyper-concentration in a single subreddit or within high-conflict political/ideological communities:
+### Rule 2: One topic and nothing else, or only politics
+When an account lives in one subreddit, or only in heated political ones:
 
 $$\text{Condition: } \text{monomania\_score} \ge 0.60 \quad \lor \quad \text{propaganda\_risk\_score} \ge 0.60$$
 
@@ -119,12 +119,12 @@ $$\text{Condition: } \text{monomania\_score} \ge 0.60 \quad \lor \quad \text{pro
 - $w_{\text{meta}} \leftarrow w_{\text{meta}} + 0.08$
 - $w_{\text{linguistic}} \leftarrow \max(w_{\text{linguistic}} - 0.15, 0.10)$
 
-*Rationale:* Political troll accounts and corporate brand reps often vary their phrasing to evade simple text filters. The strongest evidence is their relentless, obsessive community focus and sleep-free timing patterns.
+*Why:* troll accounts and company accounts change their wording to slip past text filters. Their obsession with one place and their missing sleep are harder to hide. (Careful: many real people are like that too. V2 looks at this again.)
 
 ---
 
-### Rule 3: High-Entropy Subreddit Scatter (Scrapers & Crawlers)
-When an account scatters its activity randomly across dozens of unrelated communities ($>80\%$ unique subreddits):
+### Rule 3: Everywhere at once
+When an account jumps between dozens of unrelated communities ($>80\%$ unique subreddits):
 
 $$\text{Condition: } \text{randomness\_score} \ge 0.65$$
 
@@ -132,12 +132,12 @@ $$\text{Condition: } \text{randomness\_score} \ge 0.65$$
 - $w_{\text{meta}} \leftarrow w_{\text{meta}} + 0.05$
 - $w_{\text{linguistic}} \leftarrow \max(w_{\text{linguistic}} - 0.10, 0.12)$
 
-*Rationale:* Programmatic crawlers (e.g. repost bot scanners, sentiment scrapers) hop from `r/AskReddit` to `r/aww` to `r/gaming` within seconds. Velocity and dispersion take precedence over individual comment phrasing.
+*Why:* a crawler goes from `r/AskReddit` to `r/aww` to `r/gaming` within seconds. Speed and spread say more than the words.
 
 ---
 
-### Rule 4: Superhuman 24/7 Sleep Absence
-When an account posts around the clock across 20+ hourly buckets with no discernible rest period ($<4\text{h}$ max window):
+### Rule 4: Never sleeps
+When an account posts in 20+ different hours of the day and never rests ($<4\text{h}$ at most):
 
 $$\text{Condition: } \text{shift\_pattern\_score} \ge 0.65$$
 
@@ -146,8 +146,8 @@ $$\text{Condition: } \text{shift\_pattern\_score} \ge 0.65$$
 
 ---
 
-### Rule 5: Coordinated Network Cluster Ring
-When an account consistently co-occurs in the same comment threads or shares reciprocal reply pairs with known flagged bots:
+### Rule 5: Always with the same friends
+When an account keeps turning up in the same threads as known bots, or they keep replying to each other:
 
 $$\text{Condition: } S_{\text{network}} \ge 0.50 \quad \land \quad \text{has\_network\_data} = \text{True}$$
 
@@ -156,29 +156,29 @@ $$\text{Condition: } S_{\text{network}} \ge 0.50 \quad \land \quad \text{has\_ne
 
 ---
 
-### Rule 6: Sparse / Hidden History Redistribution
-When an account has hidden history and fewer than 5 captured comments:
+### Rule 6: Hardly any history
+When the history is hidden and there are fewer than 5 comments:
 
 $$\text{Condition: } \text{history\_hidden} = \text{True} \quad \land \quad \text{comment\_count} < 5$$
 
 - $w_{\text{meta}} = 0.40$
-- $w_{\text{temporal}} = 0.05$ (temporal variance cannot be reliably measured on $<5$ samples)
-- $w_{\text{linguistic}} = 0.45$ (concentrates on the on-page triggering comment)
+- $w_{\text{temporal}} = 0.05$ (with $<5$ comments, time tells you nothing)
+- $w_{\text{linguistic}} = 0.45$ (mostly the comment on the page)
 - $w_{\text{network}} = 0.10 \text{ if network data exists, else } 0.00$
 
 ---
 
-## 4. Strict Normalization Theorem
+## 4. The weights must add up to one
 
-A critical requirement of any dynamic weighting system is **strict unity normalization**:
+If you move weights around, one thing must stay true:
 
 $$\sum_{i \in \{\text{meta}, \text{temporal}, \text{linguistic}, \text{network}\}} w_i = 1.000$$
 
-If weights are modified without re-normalization, the composite score could either:
-1. Exceed $1.0$, producing mathematically invalid probabilities.
-2. Deflate below the true probability, causing systematic false negatives.
+Otherwise the score could:
+1. Go above $1.0$, which makes no sense for a probability.
+2. Come out too low, so bots slip through.
 
-In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L168-L178), normalization is strictly enforced as the terminal step:
+So the last step in [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L168-L178) always scales them back:
 
 ```python
 total = w_meta + w_temporal + w_linguistic + w_network
@@ -195,7 +195,7 @@ return round(w_meta, 4), round(w_temporal, 4), round(w_linguistic, 4), round(w_n
 
 ---
 
-## 5. Comparative Evaluation Summary
+## 5. Fixed against moving weights
 
 | Target Persona | Layer Scores $[S_m, S_t, S_l, S_n]$ | Static Score | Dynamic Weights Applied | Dynamic Score | Verdict |
 |---|---|---|---|---|---|
@@ -208,5 +208,5 @@ return round(w_meta, 4), round(w_temporal, 4), round(w_linguistic, 4), round(w_n
 ---
 
 > [!TIP]
-> **Next Step:** To see how the four individual forensic layer scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$) are computed under the hood, proceed to **[03 Four-Layer Behavioral Forensics](03_Four_Layer_Behavioral_Forensics.md)**.
+> **Next:** where the four scores ($S_{\text{meta}}, S_{\text{temporal}}, S_{\text{linguistic}}, S_{\text{network}}$) come from: **[03 Four-Layer Behavioral Forensics](03_Four_Layer_Behavioral_Forensics.md)**.
 

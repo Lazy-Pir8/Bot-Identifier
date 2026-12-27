@@ -3,7 +3,7 @@ Closeness to the comment that is answered, for real accounts. The bot lab found 
 the words of what they answer (lab_context.py). Do really banned accounts do so? Results: docs/15.
 
 Share of a reply's content words that also stand in the parent comment, minus the same share for the parent of
-another reply of the same account. Only replies to comments we hold, at least 8 per account.
+another reply of the same account. Only replies to comments that were kept, at least 8 per account.
 
 Usage: python scripts/close_to_parent.py FOLDER     a stream_month.py folder
 """

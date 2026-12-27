@@ -1,5 +1,5 @@
 """
-Do the accounts of a batch behave alike? A factory should, a wave of new people should not. For every batch we compare the spread of
+Do the accounts of a batch behave alike? A factory should, a wave of new people should not. For every batch this compares the spread of
 three habits (comments per account, characters per comment, share of answers to posts) with sets of the same size drawn from other
 young accounts of the same subreddit, made up to 30 days before or after, that are in no batch. For length and answers the drawn
 accounts have about the same number of comments, because few comments alone make an average jump about.

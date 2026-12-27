@@ -4,7 +4,7 @@ Every word, word pair and symbol, per 100 words, so that long comments get no ad
 Results: docs/12, section 9.
 
 A sign is chosen on half of the accounts (A), and must point the same way in both modern
-sets: otherwise we would find the topics of a set, not habits. Half B then checks it.
+sets: otherwise it would find the topics of a set, not habits. Half B then checks it.
 
 Usage:
   python scripts/word_analysis.py          the signs, about 75 seconds

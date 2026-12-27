@@ -2,7 +2,7 @@
 Questions about the points model. Results: docs/17.
 
   data    does more data help? Trained on a part of half A, tested on half B
-  lab     do our own bots help? Lab bots added to the training, one kind of bot left out each time
+  lab     do my own bots help? Lab bots added to the training, one kind of bot left out each time
   groups  whom does it flag wrongly? Random accounts of half B by place and language
   trees   is a more complex model better? Needs scikit-learn
 

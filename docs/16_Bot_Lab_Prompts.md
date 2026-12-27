@@ -1,14 +1,14 @@
 # Bot Lab, Appendix: Exact Prompts and Procedure
 
-Everything needed to repeat the experiment of docs/15. The prompts are copied from the record of the session. Only folder names are shortened, to `<lab>` and `<repository>`.
+Want to make your own lab bots? Here is everything needed to repeat the experiment of docs/15. The prompts are copied word for word from the session, written by Claude Code from my ideas, and nothing in them was polished later. Only folder names are shortened, to `<lab>` and `<repository>`.
 
 ## 1. Procedure, step by step
 
 1. `python scripts/bot_lab.py prepare FOLDER` picks 40 real accounts from 1 to 6 October 2025 (even numbers: random, odd numbers: banned by BotBouncer) and writes one task file per account.
-2. A task file holds 60 to 100 places in time order: subreddit, post title, sometimes the text of the post, sometimes the comment to answer. It does not say what the real account wrote, or whether it was banned.
+2. A task file holds 60 to 100 places in time order: subreddit, post title, sometimes the text of the post, sometimes the comment to answer. It keeps quiet about what the real account wrote, and whether it was banned. No cheating.
 3. Each language model writes one comment per place into `answers/account_NN.json`, and a description of its invented person into `about.json`.
 4. `sh scripts/collect_lab.sh FOLDER` copies all answers together. Places answered with "SKIP" are left out of the analysis.
-5. Each written comment gets the time, subreddit and post of the real comment whose place it took. The result is a complete history that the detector can read like a real one.
+5. Each written comment gets the time, subreddit and post of the real comment whose place it took. The result is a complete invented life that the detector can read like a real one. Pretty cool.
 6. `lab_results.py` gives the verdicts and compares about 65 writing habits. `lab_models.py`, `lab_checks.py` and `lab_robust.py` test how well all habits together work, and try to break that result. `plain_rule.py` searches a simple rule.
 
 **Where the data is.** Tasks, answers and real comments stay in `data/external/`, which is not on GitHub, because they hold text of real people.
@@ -213,7 +213,7 @@ Eight accounts with 15 places each, three levels.
 >
 > Save valid JSON to <lab>/first_try/bots_3_advert.json in the form {"0": {"0": "reply", "1": "reply", ...}, "1": {...}} with account and slot numbers as keys. Check with a short script that all 8 x 15 replies are there and none is empty. In your final message only say that it is done and mention anything that went wrong.
 
-## 7. Round 2, prompt for Gemini (written 2026-12-26, not run yet)
+## 7. Round 2, prompt for Gemini (written 2026-12-26)
 
 The task files are ready: 40 accounts, 3,384 places (`data/external/other_ai_2/tasks`, not public).
 

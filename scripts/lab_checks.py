@@ -4,7 +4,7 @@ Attempts to break the good result of lab_models.py, part B. Results: docs/15.
 1. Places: the kind AND every bot on the same accounts are left out of the training, so no topic is shared.
 2. Length of history: only the newest 15, 25, 40 or 60 comments of each account, bots and people alike.
 3. Places again: the real accounts whose places the bots took are treated as "bots". If that works
-   too, we recognise the places and not the writing.
+   too, it recognises the places and not the writing.
 4. Which real accounts write most like the bots? Prints a few for reading (never for the report).
 
 Usage: python scripts/lab_checks.py FOLDER     a stream_month.py folder

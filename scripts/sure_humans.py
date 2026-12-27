@@ -1,8 +1,8 @@
 """
-Can we pick accounts that are surely human? Results: docs/12, section 9.
+Can accounts be picked that are surely human? Results: docs/12, section 9.
 
 1. What the label HUMAN of the detector is worth: how many banned accounts also get it.
-2. All signals together, fitted on half A. On half B: when we keep only the accounts that look
+2. All signals together, fitted on half A. On half B: when only the accounts are kept that look
    most human, how many random accounts are left, and how many banned accounts slip in.
 3. The same with each group of signals alone. Humans chosen with one group could be used to test another.
 

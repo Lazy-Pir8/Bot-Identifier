@@ -18,7 +18,7 @@ if __name__ == "__main__":
     con.execute("CREATE TABLE m AS SELECT subreddit, born, who FROM seat JOIN cell USING (subreddit, born) WHERE n >= 5 AND n >= 10 * expected")
     con.execute("CREATE TABLE act AS SELECT who, sum(comments) AS c, sum(characters) / sum(comments) AS len, count(DISTINCT subreddit) AS places, min(first) / 3600.0 AS f FROM read_parquet(?) WHERE who IN (SELECT who FROM m) GROUP BY 1", [files])
     con.execute("""CREATE TABLE b AS SELECT subreddit, born, count(*) AS n, median(f - born) AS wait, avg((who IN (SELECT who FROM listed))::INT) AS listed FROM m JOIN act USING (who) GROUP BY 1, 2""")
-    print("batches of 5 or more, by the median time from creation to the first comment we see. batches | accounts | on the list | batches with nobody on the list")
+    print("batches of 5 or more, by the median time from creation to the first comment seen. batches | accounts | on the list | batches with nobody on the list")
     for name, rule in (("under 6 hours", "wait < 6"), ("6 to 48 hours", "wait >= 6 AND wait < 48"), ("2 to 14 days", "wait >= 48 AND wait < 336"), ("longer", "wait >= 336")):
         print(f"  {name:14s}", *con.execute(f"""SELECT (SELECT count(*) FROM b WHERE {rule}), count(DISTINCT who), round(count(DISTINCT who) FILTER (who IN (SELECT who FROM listed)) / count(DISTINCT who), 3),
             (SELECT count(*) FROM b WHERE {rule} AND listed = 0) FROM m JOIN b USING (subreddit, born) WHERE {rule}""").fetchone(), sep=" | ")

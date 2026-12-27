@@ -1,27 +1,27 @@
-# Three-Tier Evidence Hierarchy & Latency Optimization
+# How Strong Is the Evidence, and How It Got Fast
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
-> **Reddit Bot Identifier — Architectural Documentation Suite**  
-> *Module:* 04 | *Status:* Production Ready  
+> **Reddit Bot Identifier, the V1 docs**  
+> *Module:* 04 | *Status:* finished, V2 took over  
 > *Navigation:* [← 03 Four-Layer Forensics](03_Four_Layer_Behavioral_Forensics.md) | **04 Evidence Hierarchy & Latency** | [05 Extension UI →](05_Browser_Extension_and_DOM_Architecture.md)
 
 ---
 
-## 1. The Latency Crisis in Live Web Browsing
+## 1. It was really slow
 
-When browsing Reddit, a typical discussion thread contains between 50 and 300 visible comments. In early prototype versions of the identifier:
-1. Every username detected by the DOM scanner initiated a separate HTTP request to the local server.
-2. The server made external API calls to Reddit and public archives for each user sequentially.
-3. Users experienced noticeable lag: badges took **10 to 18 seconds** to appear, creating layout shifting and poor UX.
+A normal thread shows 50 to 300 comments. The first version handled that badly:
+1. Every single name sent its own request to the local server.
+2. The server asked Reddit and the archives for one user after the other.
+3. The badges took **10 to 18 seconds** to appear, and the page jumped around. Nobody waits for that.
 
-Furthermore, analyzing well-known utility bots like `AutoModerator` or `RemindMeBot` through full forensic pipelines was wasteful—these accounts are verified by community consensus.
+And why study `AutoModerator` or `RemindMeBot` every time? Everybody knows they're bots.
 
-To eliminate latency while maintaining rigorous accuracy, the system implements a **Three-Tier Evidence Hierarchy** coupled with an **In-Memory $O(1)$ Watchlist Registry**.
+So two things were added: a **Three-Tier Evidence Hierarchy**, and a list of known accounts in memory that answers in **$O(1)$**.
 
 ---
 
-## 2. The Three-Tier Evidence Hierarchy
+## 2. Three tiers of evidence
 
 ```mermaid
 graph TD
@@ -42,7 +42,7 @@ graph TD
     BayesianBoost --> RetTier3[Return Tier 3 Result]
 ```
 
-### Hierarchy Definitions:
+### What each tier means
 
 | Tier | Tier Classification | Trigger Conditions | Resolution Speed | Expected Output |
 |---|---|---|---|---|
@@ -52,12 +52,12 @@ graph TD
 
 ---
 
-## 3. High-Throughput Latency Optimization Architecture
+## 3. Three tricks that made it fast
 
-To achieve instant visual badge rendering, the server and extension implement three complementary optimizations:
+The badge should be there before you notice it's missing. Three things help:
 
-### A. O(1) In-Memory Watchlist Registry
-On startup in [`src/server.py`](../src/server.py#L35-L36), all verified bots and human controls from SQLite are loaded into a Python dictionary (`_WATCHLIST_MAP`):
+### A. Known accounts in memory, O(1)
+When [`src/server.py`](../src/server.py#L35-L36) starts, all known bots and people go from SQLite into a Python dictionary (`_WATCHLIST_MAP`):
 
 ```python
 # Server initialization
@@ -69,58 +69,58 @@ if u_lower in _WATCHLIST_MAP:
     return format_watchlist_response(wl)  # Execution time: 0.04 milliseconds
 ```
 
-This transforms repetitive checks on high-frequency bots (`AutoModerator`, `SaveVideo`, `RemindMeBot`, `tippr`) into instantaneous operations.
+After that the usual suspects (`AutoModerator`, `SaveVideo`, `RemindMeBot`, `tippr`) are answered instantly.
 
-### B. Batching with Concurrent Worker Coroutines
-The browser extension aggregates all unparsed usernames into a single JSON batch payload sent to `/api/scan-users`. 
+### B. Everybody at once
+The extension collects all new names and sends them in one request to `/api/scan-users`.
 
-Inside [`src/server.py`](../src/server.py#L148-L240):
-1. The batch (up to 50 users) is partitioned into immediate cache/watchlist hits and network cache misses.
-2. Uncached users are processed concurrently using `asyncio.gather()` with throttled worker pools.
-3. The browser receives the combined dictionary in a single round-trip, preventing connection exhaustion.
+Then [`src/server.py`](../src/server.py#L148-L240) does this:
+1. Splits the batch (up to 50 users) into those already known and those that need a look.
+2. Checks the unknown ones side by side with `asyncio.gather()`, not too many at a time.
+3. Sends back one answer for all, so connections don't run out.
 
-### C. Tier 1 On-Page DOM Scraping (Fast-Path)
-If a bot posts a standard disclaimer in the comment currently visible on the page, the content script extracts that text and sends it in the request payload.
+### C. Tier 1, read straight from the page
+Some bots politely say so in the comment you're looking at. The extension sends that text along.
 
-The server inspects `comment_body` before issuing external network requests. If a definitive disclaimer pattern is matched, it immediately confirms the bot status as **Tier 1 Deterministic**, bypassing external network overhead entirely.
+The server reads `comment_body` before it asks the internet anything. If the text clearly says "I am a bot", that's **Tier 1**, done, no network needed.
 
 ---
 
-## 4. Bayesian Boosts & Resolution of the Historical "0.98 Bug"
+## 4. Why was it always 0.98?
 
-### The Issue: The "0.98 Score Peaking" Phenomenon
-During initial testing, users noticed that whenever an account was classified as a bot, the score was frequently pinned at exactly `0.98`.
+### The mystery
+Something odd caught my eye: whenever the verdict was BOT, the score was exactly `0.98`. Coincidence, or a bug?
 
-Investigation revealed the root cause:
-- Early prototypes contained rigid non-linear overrides:
+A bug, in the design:
+- The first version had hard overrides:
   ```python
   # Old code (flawed rigid veto)
   if "bot" in username or has_phrase:
       return 0.98  # Hardcoded override
   ```
-- These rigid vetoes bypassed the weighted scoring engine entirely, wiping out nuance and producing identical scores for a simple reminder bot and a hostile state-sponsored propaganda ring.
+- They threw the whole weighted score away. A friendly reminder bot and a state propaganda ring got the very same number.
 
-### The Solution: Non-Linear Bayesian Boost Calibration
-In [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L360-L393), rigid hardcoded assignments were replaced with a **probabilistic Bayesian boost curve**:
+### The fix: push the score up instead of replacing it
+Now a strong sign in [`src/models/bot_classifier.py`](../src/models/bot_classifier.py#L360-L393) closes part of the distance to 1. V1 called this a **"Bayesian boost"**, a big name for a simple formula:
 
 $$\text{Score}_{\text{calibrated}} = \text{Score}_{\text{raw}} + (1.0 - \text{Score}_{\text{raw}}) \times \beta$$
 
-Where $\beta \in [0.0, 0.85]$ is the confidence factor of the decisive signal:
-- Disclaimer in text: $\beta = 0.85$
-- Superhuman burst velocity: $\beta = 0.80$
-- Programmatic comment template: $\beta = 0.70$
-- Bot-named account with activity: $\beta = 0.55$
+$\beta \in [0.0, 0.85]$ says how convincing the sign is:
+- Says it's a bot: $\beta = 0.85$
+- Posts faster than any human: $\beta = 0.80$
+- Fills in a template: $\beta = 0.70$
+- Has "bot" in the name and is active: $\beta = 0.55$
 
-#### Mathematical Behavior of the Boost:
-1. **Preserves Variance:** An account with high raw behavioral flags ($\text{Score}_{\text{raw}} = 0.82$) boosted by a template disclaimer reaches:
+#### What it does to the numbers
+1. **High scores stay different from each other.** An account at $\text{Score}_{\text{raw}} = 0.82$ that also says it's a bot gets:
    $$0.82 + (1.0 - 0.82) \times 0.85 = 0.82 + 0.153 = \mathbf{0.973}$$
-2. **Accounts with Lower Raw Scores:** An account with $\text{Score}_{\text{raw}} = 0.35$ boosted by a template reaches:
+2. **Low scores get lifted.** An account at $\text{Score}_{\text{raw}} = 0.35$ with a template gets:
    $$0.35 + (1.0 - 0.35) \times 0.70 = 0.35 + 0.455 = \mathbf{0.805}$$
 
-This restores continuous probabilistic behavior across the spectrum while guaranteeing that decisive forensic evidence elevates the score into the BOT category.
+So the numbers mean something again, and strong evidence still ends in BOT.
 
 ---
 
 > [!TIP]
-> **Next Step:** To see how these scores and evidence tiers are rendered in the browser UI, proceed to **[05 Browser Extension & DOM Architecture](05_Browser_Extension_and_DOM_Architecture.md)**.
+> **Next:** how all this looks in the browser: **[05 Browser Extension & DOM Architecture](05_Browser_Extension_and_DOM_Architecture.md)**.
 

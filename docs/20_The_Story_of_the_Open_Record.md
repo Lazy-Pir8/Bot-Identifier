@@ -1,20 +1,20 @@
 # The Story of the Open Record
 
-Written 2026-12-27. This is the long version, made to be read from beginning to end. The short version with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
+Written 2026-12-27. The long version, made to be read from beginning to end, maybe with a cup of tea. The short one with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
 
-**How to read the sources:** links with ● were opened by us and the sentence was found there. Links with ○ are known to us only from search results and must be opened before the paper cites them. Wikipedia is fine for reading, but the paper should cite what stands behind it.
+**How to read the sources:** links with ● were opened and the sentence was found there. Links with ○ are known only from search results and must be opened before the paper cites them. Wikipedia is fine for reading, but the paper should cite what stands behind it.
 
 ---
 
-## Why we wrote this
+## Why I wanted this written
 
-From our discussion, in our own words (spelling and order lightly edited):
-
-> I don't like things getting monopolised and capitalised by corporations. The internet is free, and it is better if humans interact with humans, not bots. One concern is losing history. I have huge respect for projects like the Internet Archive, Arctic Shift, Hugging Face and many others. I want to see something come out of this project for that cause.
+I don't like things getting monopolised and capitalised by corporations. The internet is free, and it's better if humans interact with humans, not bots. And I worry about losing history. I have huge respect for projects like the Internet Archive, Arctic Shift, Hugging Face and many others, and I want to see something come out of my project for that cause. This page grew out of that.
 
 There is a particular sadness in losing the history of the internet. A book that is lost was at least once printed. What people wrote online was often the only copy: advice given at night to a stranger, jokes, quarrels, first steps in a hobby. Nobody thought of it as history while it was happening. When it goes, nobody is even told what was in it.
 
-And now there is a second loss on top. Even where the words remain, we are less and less sure that a person wrote them. **Old conversation is the last large record of people talking before machines could join in.** It cannot be made again.
+And now there is a second loss on top. Even where the words remain, it gets less and less certain that a person wrote them. **Old conversation is the last large record of people talking before machines could join in.** It cannot be made again.
+
+Claude Code dug up these stories, checked the sources and wrote them down for this project. Some are infuriating, some are beautiful.
 
 ---
 
@@ -26,7 +26,7 @@ And now there is a second loss on top. Even where the words remain, we are less 
 
 **One man who thought ahead.** In May 1996 Brewster Kahle founded the **Internet Archive**, a library for a thing that most people did not yet think worth keeping. The web was a few years old. In 2001 the collection was opened to all as the Wayback Machine ([● Wikipedia](https://en.wikipedia.org/wiki/Internet_Archive)). Without that decision, made early, much of the web of the 1990s would be gone.
 
-**Reddit, and a small irony.** Steve Huffman and Alexis Ohanian started Reddit in June 2005. The site looked empty, **so the founders made hundreds of fake users to make it look alive** ([● Wikipedia: Reddit](https://en.wikipedia.org/wiki/Reddit)). The question of this study, who here is real, is as old as Reddit itself.
+**Reddit, and a small irony.** Steve Huffman and Alexis Ohanian started Reddit in June 2005. The site looked empty, **so the founders made hundreds of fake users to make it look alive** ([● Wikipedia: Reddit](https://en.wikipedia.org/wiki/Reddit)). So the question of this study, who here is real, is as old as Reddit itself! Fascinating.
 
 **Aaron Swartz.** In the winter of 2005 his company was merged with Reddit, and he helped to rewrite its code. His other software later carried the **Open Library** of the Internet Archive. So one person stood at the beginning of both: the place where people talk, and a library that is open to all. He believed that knowledge paid for by the public should be free to the public. In 2011 he was arrested for downloading a great number of scientific articles from the JSTOR database. The charges carried up to 35 years in prison. He died by suicide in January 2013, aged 26, before a trial ([● Wikipedia](https://en.wikipedia.org/wiki/Aaron_Swartz)). People still disagree about what he did. Hardly anybody who cares about open knowledge has forgotten him.
 
@@ -36,7 +36,7 @@ And now there is a second loss on top. Even where the words remain, we are less 
 
 **GeoCities is deleted, 2009.** In April Yahoo said it would close it, and on 26 October it did. A group of volunteers called **Archive Team**, around Jason Scott, had copied what it could. A year later they gave it to everybody as one download of about 1 TB ([○ Techdirt](https://www.techdirt.com/articles/20101029/03055711647/archive-of-geocities-released-as-a-1tb-torrent.shtml)). Their own page still speaks with anger. Yahoo, it says, "succeeded in destroying the most amount of history in the shortest amount of time" ([● Archive Team](https://wiki.archiveteam.org/index.php/GeoCities)).
 
-**The library that got every tweet, 2010 to 2017.** Twitter gave the Library of Congress all public tweets since 2006, and every new one. It sounded like the perfect ending. But the collection grew too large and too complicated. From January 2018 on the library takes only selected tweets, and at that time the collection remained **closed** until access could be solved ([● Library of Congress](https://blogs.loc.gov/loc/2017/12/update-on-the-twitter-archive-at-the-library-of-congress-2/)). We do not know its state today. The lesson: saving is not enough. Somebody must also be able to look.
+**The library that got every tweet, 2010 to 2017.** Twitter gave the Library of Congress all public tweets since 2006, and every new one. It sounded like the perfect ending. But the collection grew too large and too complicated. From January 2018 on the library takes only selected tweets, and at that time the collection remained **closed** until access could be solved ([● Library of Congress](https://blogs.loc.gov/loc/2017/12/update-on-the-twitter-archive-at-the-library-of-congress-2/)). I couldn't find out how it stands today. The lesson: saving is not enough. Somebody must also be able to look.
 
 **A warning, 2015.** Vint Cerf, one of the inventors of the internet, said that our time could become a "digital dark age", of which later historians find little, because old files can no longer be opened ([○ NPR](https://www.npr.org/sections/thetwo-way/2015/02/13/386000092/internet-pioneer-warns-our-era-could-become-the-digital-dark-ages)).
 
@@ -48,25 +48,25 @@ And now there is a second loss on top. Even where the words remain, we are less 
 
 **What it adds up to.** In 2024 the Pew Research Center counted: of the web pages that existed in 2013, **38% were gone** ten years later. Even of pages from 2021 about one in five was gone after two years ([● Pew](https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/)).
 
-So far this was mostly carelessness. The words had no value to the companies any more. In the next part they suddenly have a great deal of value, and that turned out to be worse.
+So far this was mostly carelessness, which almost makes it sadder. The words had no value to the companies any more. In the next part they suddenly have a great deal of value, and that turned out to be worse.
 
 ---
 
 ## Part 3: The machines learn to talk (2018 to 2025)
 
-**2018: people as bots.** Reddit published 944 accounts tied to a Russian influence operation. They were not programs. They were workers pretending to be ordinary people (docs/11, section 5). It is why our definition of a bot includes a faked presence (docs/10).
+**2018: people as bots.** Reddit published 944 accounts tied to a Russian influence operation. They were not programs. They were workers pretending to be ordinary people (docs/11, section 5). It is why my definition of a bot includes a faked presence (docs/10).
 
-**2020: a week in r/AskReddit.** An account called itself thegentlemetre and answered hundreds of questions, at times one a minute. Its words came from GPT-3. Many people took it for a person, and some answers got hundreds of votes. A software engineer, Philip Winston, became suspicious. How did he find out? In his words to The Register: **"I looked at the history and saw they were posting once per minute"** ([● The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/)). Not the words gave the bot away, but its history. That is the idea of this whole project, in one sentence, six years earlier.
+**2020: a week in r/AskReddit.** An account called itself thegentlemetre and answered hundreds of questions, at times one a minute. Its words came from GPT-3. Many people took it for a person, and some answers got hundreds of votes. A software engineer, Philip Winston, became suspicious. How did he find out? In his words to The Register: **"I looked at the history and saw they were posting once per minute"** ([● The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/)). Not the words gave the bot away, but its history. That is my whole project in one sentence, six years earlier. Amazing.
 
 **2021: the theory gets a name.** In a small forum somebody wrote that most of the internet is fake, that it had "died" around 2016. The Atlantic carried the "dead internet theory" to a wide public ([○ Wikipedia](https://en.wikipedia.org/wiki/Dead_Internet_theory)). Much of it was, and is, a conspiracy theory. But the simple question inside it is a fair one: how much is still people? Nobody had measured it.
 
 **November 2022: ChatGPT.** From now on anybody could make fluent text in any amount, for nearly nothing.
 
-**2023: we cannot tell.** In experiments with 4,600 people, nobody could reliably say which self-descriptions were written by a machine. People trusted the wrong signs, such as the word "I" or stories about family ([● Jakesch et al., abstract](https://arxiv.org/abs/2206.07271)). In July OpenAI, the maker of ChatGPT, **shut down its own detector** because it was not accurate enough ([● TechCrunch](https://techcrunch.com/2023/07/25/openai-scuttles-ai-written-text-detector-over-low-rate-of-accuracy/)).
+**2023: nobody can tell.** In experiments with 4,600 people, nobody could reliably say which self-descriptions were written by a machine. People trusted the wrong signs, such as the word "I" or stories about family ([● Jakesch et al., abstract](https://arxiv.org/abs/2206.07271)). In July OpenAI, the maker of ChatGPT, **shut down its own detector** because it was not accurate enough ([● TechCrunch](https://techcrunch.com/2023/07/25/openai-scuttles-ai-written-text-detector-over-low-rate-of-accuracy/)).
 
 **2025: more human than the humans.** In talks of five minutes GPT-4.5, told to play a person, was taken for the human 73% of the time, more often than the real people it was compared with ([● Jones and Bergen, abstract](https://arxiv.org/abs/2503.23674)). That spring it became known that researchers had secretly let AI accounts argue with people in r/changemyview (docs/11, section 5).
 
-**2026: suspicion.** People now accuse each other. A study of 25 million comments finds that calling others "AI slop" grows fast, but that the accused texts are not the ones with signs of AI ([● abstract](https://arxiv.org/abs/2606.12073)). This is a loss too. A person who writes carefully is told that they are a machine. It is also why our detector must be careful with real people, and why "not sure" is an honest answer.
+**2026: suspicion.** People now accuse each other. A study of 25 million comments finds that calling others "AI slop" grows fast, but that the accused texts are not the ones with signs of AI ([● abstract](https://arxiv.org/abs/2606.12073)). This is a loss too. A person who writes carefully is told that they are a machine. It is also why my detector must be careful with real people, and why "not sure" is an honest answer.
 
 ---
 
@@ -94,30 +94,30 @@ The language models had learned from public conversation. So this conversation, 
 
 **Newspapers follow, 2026.** By May more than 340 local news sites in the USA limited the Archive's access ([● Nieman Lab](https://www.niemanlab.org/2026/05/more-than-340-local-news-outlets-are-limiting-the-internet-archives-access-to-their-journalism/)). An expert of the Electronic Frontier Foundation said that this "won't stop AI", but could erase important history ([● Internet Archive, FAQ](https://help.archive.org/help/faq-publishers-blocking-the-wayback-machine/)).
 
-**The last months.** In September 2026 Reddit announced that its public interface ends in March 2027. In October it changed the numbering of comments, so that an archive can no longer simply count through them. On 17 December Arctic Shift stopped receiving new data. "Reddit started blocking something. Not sure yet what it is", its maintainer wrote, and a few days later, travelling and with the server broken: "we can all use this opportunity to touch some grass" ([● issue 99](https://github.com/ArthurHeitmann/arctic_shift/issues/99), [● issue 53](https://github.com/ArthurHeitmann/arctic_shift/issues/53)). We began reading the modern months of this study in the same December.
+**The last months.** In September 2026 Reddit announced that its public interface ends in March 2027. In October it changed the numbering of comments, so that an archive can no longer simply count through them. On 17 December Arctic Shift stopped receiving new data. "Reddit started blocking something. Not sure yet what it is", its maintainer wrote, and a few days later, travelling and with the server broken: "we can all use this opportunity to touch some grass" ([● issue 99](https://github.com/ArthurHeitmann/arctic_shift/issues/99), [● issue 53](https://github.com/ArthurHeitmann/arctic_shift/issues/53)). I began reading the modern months for this study in that same December. Talk about timing.
 
 ---
 
 ## Part 5: What the story teaches
 
-These are **our own conclusions**, not quotes and not measurements.
+These are **conclusions of this project**, not quotes and not measurements.
 
 1. **The record was rarely saved by the company that owned it.** It was saved by a few people who began in time: Kahle, Scott, Baumgartner, Heitmann, and hundreds of volunteers without a name here.
 2. **It hangs on very few hands.** One person travels, and the archive of one of the largest conversations in the world stands still.
 3. **Closing against AI companies hits the wrong ones.** Large companies can buy a licence. A student, a journalist or a volunteer cannot.
 4. **Nobody here is simply the villain.** People have a right to erase what they wrote. Authors and sites need money. Those who hide their history often have good reasons. An honest study says so.
-5. **Bots and the loss of history are one problem.** To know who is a person we need the past of an account. The bot of 2020 was found by its history. If only the platform can see history, only the platform can say how much of it is still human, and we have to believe it.
+5. **Bots and the loss of history are one problem.** To know who is a person you need the past of an account. The bot of 2020 was found by its history. If only the platform can see history, only the platform can say how much of it is still human, and everybody has to believe it.
 
-## What we can do
+## What can be done
 
-- **Measure it while it can still be measured.** An open number, month by month, of how much of Reddit is written by bots, with its uncertainty and its method. That is our second research question (docs/10).
-- **Keep copies** of what we read, and share what may be shared without names and texts (docs/13).
-- **Keep our own work open:** code, results and mistakes.
+- **Measure it while it can still be measured.** An open number, month by month, of how much of Reddit is written by bots, with its uncertainty and its method. That is my second research question (docs/10), and the thing I'd most love to leave behind.
+- **Keep copies** of what gets read, and share what may be shared without names and texts (docs/13).
+- **Keep my own work open:** code, results and mistakes.
 - **Say thank you by name**, cite the archives properly, and support them where one can: [Internet Archive](https://archive.org/donate), [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift), [Archive Team](https://wiki.archiveteam.org/), [Data Rescue Project](https://www.datarescueproject.org/).
 
 ## What this story does not show
 
-- That bots drive people away from the internet. It is likely, but we have not measured it.
-- That platforms close their data *in order to* hide bots. They give other reasons, and we have no evidence against them.
+- That bots drive people away from the internet. It feels likely, but it was not measured here.
+- That platforms close their data *in order to* hide bots. They give other reasons, and there is no evidence here against them.
 - It is told mostly from the USA and in English. Other countries have their own losses and their own rescuers.
 - It was written by Claude, made by Anthropic, which builds such language models and was sued by Reddit over its data in 2025. Readers should know that.

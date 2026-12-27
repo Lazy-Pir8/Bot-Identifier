@@ -1,19 +1,19 @@
 # Datasets and References
 
-Every dataset, archive and bot list this project uses or has checked, with its source, version, licence and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. Add each new source here before using it.
+Everything this project stands on was collected by somebody else first, and shared for free. That still amazes me. So here is every archive, dataset and bot list that was used or checked, with its source, version, licence and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. House rule: a new source goes in here *before* it gets used.
 
-Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" means the authors published none, so we link to the data and do not copy it.
+Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" means the authors published none, so I link to the data and don't copy it.
 
 ---
 
 ## 1. Comment archives
 
-| Source | What we use | Licence | Reference |
+| Source | What is used | Licence | Reference |
 |---|---|---|---|
 | Arctic on Hugging Face, version `da567f94` (seen 2026-12-23) | All 84 comment files of June 2014, 3.78 GB: 36,699,088 comments by 1,956,710 accounts that were not deleted | "other" | open-index. *arctic* [dataset]. Hugging Face. <https://huggingface.co/datasets/open-index/arctic> |
 | Arctic Shift | Live search, down when last tested. Monthly files up to November 2026, not downloaded yet | No licence | Heitmann, A. *arctic_shift* [software and data]. GitHub. <https://github.com/ArthurHeitmann/arctic_shift> |
 | Copy of the monthly Arctic Shift files on Hugging Face, version `11a8bff9` (seen 2026-12-26) | All comments of October (37.8 GB) and December 2025 (38.2 GB), read in pieces. November and September are next. Files run from 2005 to December 2025 | None given | Binxk. *pushshift-reddit* [dataset]. Hugging Face. <https://huggingface.co/datasets/Binxk/pushshift-reddit> |
-| Posts of r/BotBouncer, October to December 2025, from Arctic on Hugging Face, version `da567f94` | 180,842 reported accounts with outcome, 163,992 banned. Names stay on our computer | "other" | fsvreddit. *bot-bouncer* [software]. GitHub. <https://github.com/fsvreddit/bot-bouncer>. Posts read from open-index, *arctic* |
+| Posts of r/BotBouncer, October to December 2025, from Arctic on Hugging Face, version `da567f94` | 180,842 reported accounts with outcome, 163,992 banned. Names stay on my laptop | "other" | fsvreddit. *bot-bouncer* [software]. GitHub. <https://github.com/fsvreddit/bot-bouncer>. Posts read from open-index, *arctic* |
 | PullPush | Live search, down when last tested | Not stated | PullPush. <https://api.pullpush.io/reddit/search/> |
 | Pushshift | Background: the earlier public Reddit archive | | Baumgartner, J., Zannettou, S., Keegan, B., Squire, M., Blackburn, J. (2020). *The Pushshift Reddit Dataset*. <https://arxiv.org/abs/2001.08435> |
 
@@ -43,25 +43,25 @@ Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" mean
 
 ### What to be careful about
 
-- **How BotBouncer decides** (README and source code, version `10b56d778f`, read 2026-12-26): it is a program that moderators install in their subreddits, the follower of BotDefense. Accounts are reported by moderators, by users, or by the program itself. The README calls the decision "a mix of automated and human classification". In the code, some automatic checks may ban at once. Accounts that no such check bans stay pending. We cannot see in our data which bans were made by a person.
-- **Its scope:** any bot that comments without being asked, and some accounts with inauthentic promotion. Useful service bots are out, and so are people who promote something "in a human manner". Wrong bans can be appealed, and the account is then marked organic (human).
+- **How BotBouncer decides** (README and source code, version `10b56d778f`, read 2026-12-26). I wanted to know who is actually behind those bans. It's a program that moderators install in their subreddits, the follower of BotDefense. Accounts are reported by moderators, by users, or by the program itself. The README calls the decision "a mix of automated and human classification". In the code, some automatic checks may ban at once, and accounts that no such check bans stay pending. The data doesn't show which bans were made by a person.
+- **Its scope:** any bot that comments without being asked, and some accounts with fake promotion. Useful service bots are out, and so are people who promote something "in a human manner". Wrong bans can be appealed, and then the account is marked organic (human).
 - **The people of BotBouncer 2026 were not judged by BotBouncer.** They have a verified tag in subreddits such as r/science. Only the 134 "organic" accounts of the new list were judged human by it.
-- **A ban is not proof of a program.** The BotBouncer authors say so themselves. Their bots may include people who were banned for spam, who are HUMAN by our definition.
-- **BotBouncer 2026 is cut short.** Each bot's history stops when it was reported, and only 15 subreddits are kept. So sleep and speed cannot be measured well there.
+- **A ban is not proof of a program.** The BotBouncer authors say so themselves. Some of their bots may be people banned for spam, who are HUMAN by my definition.
+- **BotBouncer 2026 is cut short.** Each bot's history stops when it was reported, and only 15 subreddits are kept. So sleep and speed can't be measured well there.
 - **BotSim-24 bots are simulated,** and their posting times are made up.
-- **Labels contain mistakes.** BotSim-24 lists `PoliticsModeratorBot` as a person. Public bot lists contain ordinary people with "bot" in their name (docs/12, section 9).
-- Experts and verified professionals are not typical users.
+- **Labels contain mistakes.** BotSim-24 lists `PoliticsModeratorBot` as a person, which is kinda funny. Public bot lists contain ordinary people who just have "bot" in their name (docs/12, section 9).
+- Experts and verified professionals aren't typical users.
 
 ---
 
-### Made by ourselves: the bot lab
+### Homemade: the bot lab
 
 | Set | Size | Made by | Where |
 |---|---|---|---|
 | Lab bots, Claude | 64 accounts, 5,393 comments | Claude Opus 5.6 (Anthropic), 2026-12-26 | `data/external/bot_lab/`, not public, since it holds the real posts that are answered |
 | Lab bots, Gemini | 40 accounts, 3,072 comments | "Gemini Helium (High)", as it names itself, in Antigravity, 2026-12-26 | `data/external/other_ai/`, not public |
 
-Nothing was posted. Method and limits: docs/15. Prompts: docs/16. The places come from `open-index/arctic` and the BotBouncer list.
+Nothing was ever posted. Method and limits: docs/15. Prompts: docs/16. The places come from `open-index/arctic` and the BotBouncer list.
 
 ---
 
@@ -69,12 +69,12 @@ Nothing was posted. Method and limits: docs/15. Prompts: docs/16. The places com
 
 | Source | Why it matters | Reference |
 |---|---|---|
-| Botrank and Botranks | The largest lists of Reddit bots, from "good bot" and "bad bot" replies. 3,389 bots were studied with them in 2026. The paper gives no download link that we found | <https://botrank.pastimes.eu/>, <https://github.com/Brandawg93/Botranks> |
+| Botrank and Botranks | The largest lists of Reddit bots, from "good bot" and "bad bot" replies. 3,389 bots were studied with them in 2026. The paper gives no download link that I could find | <https://botrank.pastimes.eu/>, <https://github.com/Brandawg93/Botranks> |
 | Mapping the Reddit Bot Ecosystem | Describes 18 types of Reddit bots. Should be read in full, and the authors could be asked for their list | Sun, Q., Gaskin, T., Blagojevic, B., Tsvetkova, M. (2026). <https://arxiv.org/abs/2607.23941> |
-| Share of Reddit written by known bots | For our second question. October 2025 to September 2026: 4.5% of comments and 7.8% of posts come from known bots. 69% of those comments are AutoModerator. Hidden bots are not counted. From a company's study, not peer reviewed | Krutytskyi, D. (2026). CC BY 4.0. <https://doi.org/10.5281/zenodo.24141580> |
+| Share of Reddit written by known bots | For the dead internet question. October 2025 to September 2026: 4.5% of comments and 7.8% of posts come from known bots. 69% of those comments are AutoModerator. Hidden bots are not counted. From a company's study, not peer reviewed | Krutytskyi, D. (2026). CC BY 4.0. <https://doi.org/10.5281/zenodo.24141580> |
 | Comments that call someone a bot or AI, by month | Shows how suspicion changes over time | Krutytskyi, D. (2026). CC BY 4.0. <https://doi.org/10.5281/zenodo.24776206> |
 | Bot and human account details, English and German | Has no usernames or comment histories, so of little use here | <https://github.com/ulyavedenina/AI-Generated-German-Hate-Speech-Detector> |
-| Polish subreddits: 40,791 comments by 1,418 users, labelled by hand | Another language. We could not open the paper, and know it only from a search summary | EACL 2026 student workshop, paper 65 |
+| Polish subreddits: 40,791 comments by 1,418 users, labelled by hand | Another language. The paper would not open, so this is known only from a search summary | EACL 2026 student workshop, paper 65 |
 
 ---
 
@@ -86,11 +86,11 @@ python scripts/build_june.py FOLDER          # June 2014 (downloads 3.8 GB, keep
 python scripts/all_sets.py --june FOLDER     # runs the detector on all of them
 ```
 
-The data stays out of this repository, because it holds real people's names and comments.
+The data itself stays out of this repository, because it holds real people's names and comments.
 
-## Where our data is kept, and the plan for Kaggle
+## Where the data lives, and the plan for Kaggle
 
-**Decided 2026-12-26.** Until now months were read, analysed and mostly deleted, because the Linux disk is small. Now there is a separate folder on a second disk (40 GB free), called `reddit-bot-data`:
+**Decided 2026-12-26.** Until now each month was read, analysed and mostly deleted again, because my Linux disk is tiny. That always felt wrong for a project that worries about losing history! Now there's a separate folder on a second disk (40 GB free), called `reddit-bot-data`:
 
 | Folder | Content |
 |---|---|
@@ -100,12 +100,12 @@ The data stays out of this repository, because it holds real people's names and 
 
 The repository links to the months from `data/external`, so all scripts work as before: `BIG_DISK=<folder>/months sh scripts/read_months.sh MONTH ...`. October and December 2025 were read before this and hold only a fifth of the random accounts. They have to be read again to be complete.
 
-**Plan:** upload the collection to Kaggle, so that it is never lost and can be used at any time. Then the copy on the disk can be deleted. Nothing has been uploaded yet.
+**Plan:** upload the collection to Kaggle, so it never gets lost and can be used any time. Then the copy on the disk can go. Nothing has been uploaded yet.
 
 ### Before an upload
 
-1. **Private first.** The months hold real user names, their words, and the label "banned as a bot", which is not proof. In public that could harm people, and comments they have deleted since would stay online. A private Kaggle dataset does what we need: a backup we can use.
+1. **Private first.** The months hold real user names, their words, and the label "banned as a bot", which isn't proof. In public that could hurt people, and comments they deleted since would stay online. A private Kaggle dataset does what's needed: a backup.
 2. **A public version only without people:** the tables of measurements, no comments, no user names (random numbers instead, and the key is not published), no exact times.
-3. **Sets made by others are not ours to publish.** Several have no licence (see the tables above). We link to them.
+3. **Sets made by others are not mine to publish.** Several have no licence (see the tables above). I link to them.
 4. **Check** Kaggle's size limits and rules, and Reddit's terms for data, on the day of the upload.
-5. **Test the copy:** download it again and compare before anything is deleted here.
+5. **Test the copy:** download it again and compare, before anything gets deleted here.

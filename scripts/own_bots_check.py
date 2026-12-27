@@ -1,5 +1,5 @@
 """
-Do the differences seen in our own bots (own_bots.py) also separate really banned accounts from
+Do the differences seen in my own bots (own_bots.py) also separate really banned accounts from
 random ones? Results: docs/12, section 9.
 
 Usage: python scripts/own_bots_check.py FOLDER      stream_month.py folder with look.parquet or signals.parquet
@@ -48,22 +48,22 @@ def main(folder: Path) -> None:
     pick = lambda g, h=None: [a for a in rows if group[a] == g and (h is None or half(a) == h)]
     bots, rnd, people = "BotBouncer list, banned", "random", "BotBouncer 2026, HUMAN"
     print(f"{LEAST}+ comments: {len(pick(bots))} banned, {len(pick(rnd))} random, {len(pick(people))} verified people")
-    ours = {}
+    homemade = {}
     folder_own = ROOT / "data" / "external" / "own_bots"
     for f in sorted(folder_own.glob("bots_*.json")):
-        ours[f.stem] = [{n: g(list(t.values())) for n, g in FEATURES.items()} for t in json.loads(f.read_text(encoding="utf-8")).values()]
-    print(f"\n{'medians':30s} {'AUC A':>6s} {'AUC B':>6s} {'banned':>8s} {'random':>8s}" + "".join(f"{k[5:]:>12s}" for k in ours))
+        homemade[f.stem] = [{n: g(list(t.values())) for n, g in FEATURES.items()} for t in json.loads(f.read_text(encoding="utf-8")).values()]
+    print(f"\n{'medians':30s} {'AUC A':>6s} {'AUC B':>6s} {'banned':>8s} {'random':>8s}" + "".join(f"{k[5:]:>12s}" for k in homemade))
     for n in FEATURES:
         v = lambda g, h=None: [rows[a][n] for a in pick(g, h)]
         print(f"{n:30s} {auc(v(bots, 0), v(rnd, 0)):6.2f} {auc(v(bots, 1), v(rnd, 1)):6.2f} {st.median(v(bots)):8.2f} {st.median(v(rnd)):8.2f}"
-              + "".join(f"{st.median(r[n] for r in o):12.2f}" for o in ours.values()))
+              + "".join(f"{st.median(r[n] for r in o):12.2f}" for o in homemade.values()))
     print("\nShare of accounts under a limit of length spread, median length 60+")
     for limit in (0.35, 0.40, 0.45, 0.50, 0.55, 0.60):
         ok = lambda r, extra=True: r["length spread"] <= limit and r["median length"] >= 60 and extra
         s = lambda rs, test: sum(test(r) for r in rs) / max(len(rs), 1)
         sure = lambda r: ok(r, r["comments under 40 characters"] == 0)
         print(f"  {limit:.2f}  " + "  ".join(f"{name} {s(rs, ok):6.1%} / {s(rs, sure):6.1%}" for name, rs in
-              ((("banned", [rows[a] for a in pick(bots)]), ("random", [rows[a] for a in pick(rnd)]), ("people", [rows[a] for a in pick(people)])) + tuple((k[5:], o) for k, o in ours.items()))))
+              ((("banned", [rows[a] for a in pick(bots)]), ("random", [rows[a] for a in pick(rnd)]), ("people", [rows[a] for a in pick(people)])) + tuple((k[5:], o) for k, o in homemade.items()))))
     print("  (second number: also no comment under 40 characters)")
 
 
