@@ -16,7 +16,7 @@ It began as a small bot detector with a browser extension, and it has honestly g
 ## Where it stands
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
-- **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work it finds 49.4% of the banned accounts of December 2025, a month it had never seen, and wrongly flags 4.2% of random accounts. A newer version looks better still, but it needs one more proper test before I brag about it.
+- **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), section 23)
 - **The dead internet question:** no number yet. I need a detector I can trust first.
 
 Everything I try gets written down, including the stuff that failed. **Start with [Where It Stands](docs/STATUS.md)**, or if you just want a good read, take [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md).

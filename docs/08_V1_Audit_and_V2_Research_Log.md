@@ -715,3 +715,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **An idea from a new paper:** bots stay too much the same. True on Reddit too: 42% of neighbouring parts are nearly the same for banned accounts, 20% for random ones (docs/23, section 8).
 - **No gain over six runs** (55.7% without, 55.5% with it). The habits already know it, so it stays out.
 - **The direction from here:** not more counting on single accounts, but new kinds of information, like words, groups of accounts and new bots.
+
+### Entry 66: 2026-12-27, September, the honest test
+
+- **The frozen detector on a month nobody had looked at** (docs/18, section 23): 45.1% of 2,476 unseen banned accounts found, the old version 35.2%. Random accounts flagged: 6.9% with both.
+- **Half B:** 43.4% of the banned, 4.4% of the random ones. In December it was 68.4% and 4.1%. That's a big step down, and I'm glad I tested it before celebrating.
+- **Partly the bots are harder** (the old version drops too), partly the new version knows its training months.
+- **The freeze is over for September.** August stays untouched until the same frozen version has been tested on it.

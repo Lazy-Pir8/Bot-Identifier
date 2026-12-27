@@ -489,3 +489,43 @@ The model's own limit allows them 6%. November is right there and October well a
 **Frozen.** From here on nothing in the detector changes until September has been tested. No September result has been looked at, and round 3 of the bot lab had no result either when this was written. To check it later: `src` is tree `e46f3a3`, `data/learned_model.json` starts with sha256 `06ecd028d154`, `data/batches.json` with `cc92b3528426`.
 
 **What I expect for September:** somewhat less than the numbers above, because half B helped to choose the limits, September has no batch table made from it, and the real world likes to surprise me.
+
+## 23. September: the honest test (2026-12-27)
+
+The moment I was waiting for. The detector was frozen before anybody looked at September, and all three fingerprints from section 22 still matched before the test. 31,366 accounts were analysed.
+
+**Accounts of September that appear in no other month I have** ([output](results/2025-09/frozen_test.txt)):
+
+| | Accounts | Called BOT, old version | **Called BOT, frozen version** |
+|---|---|---|---|
+| Banned | 2,476 | 35.2% (33.4 to 37.2) | **45.1% (43.1 to 47.1)** |
+| Random | 720 | 6.9% (5.1 to 8.8) | **6.9% (5.3 to 9.0)** |
+
+Ten points more bots than the old version, for the same number of flagged random accounts. That's good. But 45% and 6.9% are clearly worse than I hoped, and I won't talk that away.
+
+**Half B, the same measure as in section 22** ([September](results/2025-09/half_b_frozen.txt)):
+
+| Month | Banned, old | Banned, frozen | Random, old | Random, frozen |
+|---|---|---|---|---|
+| **September (never seen)** | 36.0% | **43.4%** | 4.0% | **4.4%** |
+| October | 46.3% | 59.7% | 3.8% | 5.4% |
+| November | 50.0% | 59.1% | 2.7% | 3.4% |
+| December | 56.6% | 68.4% | 3.3% | 4.1% |
+
+**Why are the 6.9% higher than the 4.4%?** Accounts that appear in no other month are special: most of them are gone after September. In the frozen detector's labels for 2,943 fairly drawn random accounts, 3.1% of those seen again later are BOT, and 6.9% of those never seen again. Some may be bots that were removed, but I can't prove that. So 6.9% is the number for such accounts, and about 4% the number for everybody.
+
+**Why so many fewer bots than in December?**
+
+- **It's not only that the new version knows its training months.** The old one learned from October alone, and it still finds more in November and December than in October, and the least in September. So the banned accounts of September really are harder for my signals.
+- **But part of it is.** The gain over the old version is 7 points here, and 9 to 13 in the months it learned from.
+- **One place stands out.** In r/BossFights people invent names for funny pictures, in one or two words ("Gigglesnort"). 366 of the 2,476 banned accounts live there, with a median of 14 characters. The frozen version finds 135 of them, the old one 149. Two words are nearly nothing to judge by.
+- **Under 60 words in all it got worse:** 11.5% found instead of 24.1% (half B: 21.4% instead of 31.6%). It also flags fewer random accounts there, 4.1% instead of 14.3%, but that's only 49 accounts.
+- **An open question:** 3,110 of the 4,000 banned accounts of half B were still active in later months. Some of them may only have become bots, or been sold, after September. Then they're not really missed. I can't tell yet.
+
+**What's good:** in other languages it finds 72.4% instead of 48.6%, and flags 2 of 50 random accounts.
+
+**The usual studies of the month:** all signals together reach AUC 0.78 on half B ([banned signals](results/2025-09/banned_signals.txt), [sure humans](results/2025-09/sure_humans.txt), [human rules](results/2025-09/human_rules.txt)).
+
+**The number I now give when somebody asks how good it is:** on a month it has never seen, it finds 43 to 45% of the banned accounts and flags about 4% of random ones. The 68% of December is what it does on a month it partly learned from.
+
+**What it means for the next version:** train on September too, watch the very short writers, and always keep one month nobody has touched. That's August now.

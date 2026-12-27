@@ -1,0 +1,29 @@
+31366 accounts to analyse
+3000 done, 1 min
+6000 done, 1 min
+9000 done, 2 min
+12000 done, 3 min
+15000 done, 4 min
+18000 done, 4 min
+21000 done, 5 min
+24000 done, 6 min
+27000 done, 7 min
+30000 done, 7 min
+31366 done, 8 min
+BotBouncer 2026, BOT         {'UNSURE': 79, 'BOT': 33, 'HUMAN': 7, 'SUSPECT': 5}
+BotBouncer 2026, HUMAN       {'UNSURE': 231, 'HUMAN': 29, 'SUSPECT': 10, 'BOT': 4}
+BotBouncer list, banned      {'BOT': 4894, 'UNSURE': 5300, 'HUMAN': 411, 'SUSPECT': 772, 'UNKNOWN': 31}
+BotBouncer list, declined    {'BOT': 3, 'UNSURE': 12, 'SUSPECT': 2}
+BotBouncer list, no outcome  {'BOT': 2, 'UNSURE': 2}
+BotBouncer list, organic     {'UNSURE': 45, 'BOT': 2, 'SUSPECT': 3, 'HUMAN': 2}
+BotBouncer list, pending     {'BOT': 1202, 'UNSURE': 1663, 'HUMAN': 90, 'SUSPECT': 191, 'UNKNOWN': 2}
+BotBouncer list, pending/2   {'BOT': 1}
+BotBouncer list, pending/h   {'BOT': 45, 'SUSPECT': 10, 'UNSURE': 129, 'HUMAN': 10}
+BotBouncer list, purged      {'UNSURE': 11, 'BOT': 6}
+BotBouncer list, service     {'BOT': 3}
+BotSim-24, BOT               {'UNSURE': 7}
+BotSim-24, HUMAN             {'UNSURE': 921, 'BOT': 61, 'HUMAN': 66, 'SUSPECT': 35}
+Palmer 2020, BOT             {'BOT': 10, 'UNSURE': 1}
+Palmer 2020, HUMAN           {'BOT': 3, 'UNSURE': 14, 'HUMAN': 4, 'SUSPECT': 2}
+random                       {'UNSURE': 12407, 'HUMAN': 1585, 'BOT': 580, 'SUSPECT': 390, 'UNKNOWN': 38}
+everything kept

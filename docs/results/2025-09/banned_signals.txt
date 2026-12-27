@@ -1,0 +1,34 @@
+11377 banned, 14962 random
+detector score: AUC 0.75
+
+AUC on each half, median banned, median random
+  text: resemblance                                0.69 0.70       0.429     0.365
+  talk: answers that continue a conversation       0.33 0.34       0.139     0.303
+  text: final_score                                0.66 0.66       0.062     0.036
+  talk: answers those who reply to it              0.36 0.36       0.162     0.286
+  text: generic_score                              0.64 0.64       0.455     0.300
+  talk: replies received, per comment              0.35 0.36       0.280     0.412
+  text: length_spread                              0.37 0.36       0.758     0.908
+  text: human_words                                0.36 0.37       0.694     0.789
+  text: self_share                                 0.38 0.37       0.271     0.389
+  talk: next comment within 60 seconds             0.62 0.62       0.071     0.029
+  text: resemblance_score                          0.61 0.60       0.000     0.000
+  talk: answers when asked                         0.40 0.40       0.400     0.500
+  talk: shares words with what it answers          0.41 0.42       0.082     0.100
+  time: final_score                                0.58 0.58       0.000     0.000
+  talk: delay before answering, median minutes     0.57 0.57      69.592    47.750
+  text: never_done                                 0.57 0.58       0.000     0.000
+  talk: replies that ask something                 0.44 0.43       0.127     0.154
+  talk: different people it talks to               0.56 0.56       0.892     0.857
+  time: dispersion_score                           0.56 0.56       0.000     0.000
+  talk: length compared with what it answers       0.45 0.44      -0.313    -0.214
+  text: link_share                                 0.46 0.44       0.000     0.000
+  text: agreement                                  0.55 0.54       0.039     0.030
+  text: even_length                                0.55 0.54       0.000     0.000
+  talk: delay varies                               0.45 0.46       1.562     1.626
+
+All together, fitted on half A, tested on half B
+  all signals    AUC 0.78;  banned accounts found when 1%, 2%, 5% of random ones are flagged: 18%, 26%, 41%
+  text           AUC 0.74;  banned accounts found when 1%, 2%, 5% of random ones are flagged: 10%, 15%, 31%
+  times          AUC 0.62;  banned accounts found when 1%, 2%, 5% of random ones are flagged: 8%, 12%, 27%
+  conversations  AUC 0.75;  banned accounts found when 1%, 2%, 5% of random ones are flagged: 11%, 17%, 33%
