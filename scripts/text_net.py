@@ -6,6 +6,7 @@ the account together, with the pause before each and whether it answers a post. 
 It learns from half A and is asked about half B, like the trees. Names and links are masked, subreddits are not shown.
 
 Usage: python scripts/text_net.py prepare FOLDER             the comments as numbers (needs about 700 MB in FOLDER)
+       python scripts/text_net.py trees FOLDER               keeps the scores of the learned model for the same months
        python scripts/text_net.py train FOLDER [ROUNDS] [SEED]     needs PyTorch, and a graphics card to be quick
        python scripts/text_net.py show FOLDER [SEED]         alone and beside the learned model, on half B
 FOLDER holds text of real people and a network trained on it: never published.
@@ -152,19 +153,60 @@ def train(folder: Path, rounds: int = 5, seed: int = 1) -> None:
     np.save(folder / f"scores_{seed}.npy", ask(np.arange(len(a))))
 
 
+def trees(folder: Path) -> None:
+    """The learned model's scores: half A by trees that did not see the account, half B by the final trees"""
+    import train_months as t
+    if sorted(set(t.MONTH[:t.N])) != sorted(MONTHS):
+        sys.exit("the training script reads other months now: these scores would not be those of the frozen model")
+    inside, final = t.scores()
+    u = (t.A | t.B) & (t.BAN | t.RND)
+    np.savez(folder / "trees.npz", key=np.char.add(np.char.add(t.AUTHOR[u], " "), t.MONTH[u].astype(str)), score=np.where(t.A, inside, final)[u], short=t.SHORT[u])
+    print(u.sum(), "accounts kept")
+
+
 def show(folder: Path, seed: str = "1") -> None:
+    """Three columns: trees, network, both. How to add them up is learned from the watched tenth of half A, which neither was trained on"""
+    from sklearn.linear_model import LogisticRegression
     from word_analysis import auc
     _, _, author, random, month, a = load(folder)
-    s = np.load(folder / f"scores_{seed}.npy")
-    print("half B. AUC, and banned found when 1% / 3% / 5% of the random accounts of the month are flagged")
+    net = np.load(folder / f"scores_{seed}.npy")
+    kept = np.load(folder / "trees.npz")
+    place = {k: i for i, k in enumerate(kept["key"])}
+    at = np.array([place.get(f"{x} {m}", -1) for x, m in zip(author, month)])
+    tree, short = kept["score"][at], kept["short"][at]
+    ok = (at >= 0) & np.isfinite(tree)
+    print(f"{ok.sum()} of {len(ok)} accounts are in both")
+    watched = ok & a & np.array([int(hashlib.sha1(x.encode()).hexdigest(), 16) % 10 == 0 for x in author])
+    x = np.column_stack([tree, net])
+    weight = np.ones(len(a))
     for m in MONTHS:
-        b, r = s[~a & (month == m) & ~random], s[~a & (month == m) & random]
-        print(f"  {m}: {len(b)} banned, {len(r)} random   AUC {auc(b, r):.4f}   " + " / ".join(f"{(b > np.quantile(r, 1 - q)).mean():.1%}" for q in (.01, .03, .05)))
+        u = watched & (month == m)
+        weight[u & random] = (u & ~random).sum() / (u & random).sum()
+    add = LogisticRegression().fit(x[watched], ~random[watched], sample_weight=weight[watched])
+    print(f"learned from {watched.sum()} watched accounts: trees x {add.coef_[0][0]:.2f}, network x {add.coef_[0][1]:.2f}")
+    ways = {"trees": tree, "network": net, "both": add.decision_function(x)}
+    found = lambda s, b, r, q: float((s[b] > np.quantile(s[r], 1 - q)).mean())
+    test = ok & ~a
+    print("\nhalf B: AUC, and banned found when 1% / 3% / 5% of the random accounts of the group are flagged")
+    groups = {**{m: month == m for m in MONTHS}, "short comments": short, "longer comments": ~short}
+    for g, u in groups.items():
+        b, r = np.flatnonzero(test & u & ~random), np.flatnonzero(test & u & random)
+        print(f"{g} ({len(b)} banned, {len(r)} random)")
+        for n, s in ways.items():
+            print(f"  {n:8s} {auc(s[b], s[r]):.4f}   " + " / ".join(f"{found(s, b, r, q):.1%}" for q in (.01, .03, .05)))
+    rng = np.random.default_rng(1)
+    print("\nboth minus trees at 3%, 95% interval (1,000 draws of accounts)")
+    for m in MONTHS:
+        b, r = np.flatnonzero(test & (month == m) & ~random), np.flatnonzero(test & (month == m) & random)
+        d = [found(ways["both"], i, k, .03) - found(tree, i, k, .03) for i, k in ((rng.choice(b, len(b)), rng.choice(r, len(r))) for _ in range(1000))]
+        print(f"  {m}: {found(ways['both'], b, r, .03) - found(tree, b, r, .03):+.1%}   ({np.quantile(d, .025):+.1%} to {np.quantile(d, .975):+.1%})")
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["prepare"] and len(sys.argv) == 3:
         prepare(Path(sys.argv[2]))
+    elif sys.argv[1:2] == ["trees"] and len(sys.argv) == 3:
+        trees(Path(sys.argv[2]))
     elif sys.argv[1:2] == ["train"] and len(sys.argv) > 2:
         train(Path(sys.argv[2]), *map(int, sys.argv[3:]))
     elif sys.argv[1:2] == ["show"] and len(sys.argv) > 2:
