@@ -655,3 +655,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **5,000 pieces are nearly enough,** so it fits into the extension.
 - **Not in the detector yet.** It's first in line after the September test.
 - **All three together** find 66.0%, just as many as trees and phrase book without the network (docs/22, section 6). So the network stays out.
+
+### Entry 57: 2026-12-27, the phrase book and my own bots
+
+- **No gain on lab bots:** 72 of 120 in round 3 with the phrase book, 71 without (docs/22, section 7). It's good at bots that really get banned.
+- **It didn't know a single Claude bot** until it learned from round 1. Lab bots belong in its training, and that costs nothing on real accounts.
+- **Blind in other languages,** so there the trees decide alone.
+- **It sees bought accounts and very short writers better than the trees,** but a simple sum loses that again.

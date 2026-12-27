@@ -107,3 +107,21 @@ Trees, phrase book and network added up (`scripts/three_together.py`, [output](r
 | + both | 66.0% |
 
 Once the phrase book is there, the network adds nothing (95% interval -0.5% to +0.6%). They read the same thing in the same text. So the plan is **trees and phrase book**, and the network stays a study.
+
+## 7. And my own bots?
+
+The bot lab (docs/15) is the other half of the truth: bots by strong language models that nobody has banned. So does the phrase book know them too? (`scripts/book_on_lab.py`, limits at 3% of random accounts, separate for short writers. Outputs: [never saw a lab bot](results/text_net/book_on_lab.txt), [learned from round 1](results/text_net/book_on_lab_learned.txt).)
+
+| Bots found | Trees | Phrase book | Both | Book that learned round 1 | Both, with that one |
+|---|---|---|---|---|---|
+| Round 2, all 120 | 100 | 72 | 102 | 84 | 102 |
+| Round 3, all 120 | 71 | 56 | 70 | 63 | 72 |
+| Round 3, Claude (40) | 16 | **0** | 13 | 6 | 18 |
+| Round 3, the two Geminis (80) | 55 | 56 | 57 | 57 | 54 |
+
+**An honest disappointment:** on lab bots the phrase book adds nothing worth mentioning. What it's good at is the bots that really get banned.
+
+1. **It didn't recognise a single one of Claude's 40 bots** in round 3. After it learned from the 104 bots of round 1, as the trees did, it finds 6. On real accounts that costs nothing: the gain there stays (+3.3%, 95% interval +1.7% to +4.8%). So lab bots belong in its training.
+2. **It's blind in other languages.** Of 24 bots writing in other languages in round 3 it finds none, and added up it even pulls the trees down (21 found by the trees, 14 together). So outside of English the trees should decide alone.
+3. **It sees something in the two holes** of round 3 that the trees don't: 23 of 36 bought accounts instead of 9, and 4 of 12 very short writers instead of 0. But a simple sum loses most of that again (14 and 1). Maybe a better way of combining keeps it. Careful, these are small numbers, and nearly all of them are Gemini's.
+4. The real random accounts in the lab: 1 of 40 flagged by the sum, 2 of 40 by the trees.

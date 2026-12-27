@@ -1,0 +1,35 @@
+104 bots of round 1 to learn from
+words 287805 pieces
+                                               accounts  trees  book  both
+round 2, all bots                                   120   100    84   102
+round 2, claude-opus-5-6                             40    29    17    28
+round 2, gemini-4-hydrogen-high                      40    36    33    37
+round 2, gemini-helium-high                          40    35    34    37
+round 2, real banned                                 20     4     2     6
+round 2, real random                                 20     0     0     0
+round 2: bought account                              12     3     7     9
+round 2: careful operator                            12    11     7    10
+round 2: entertainer                                 12    12    11    12
+round 2: fast and tiny                               12    10     7    11
+round 2: knows its enemy                             12     9    10    10
+round 2: lazy operator                               12    12    12    12
+round 2: not native                                  12    12     9    12
+round 2: other language                              12     9     0     3
+round 2: seeks contact                               12    12    12    12
+round 2: team                                        12    10     9    11
+round 3, all bots                                   120    71    63    72
+round 3, claude-opus-5-6                             40    16     6    18
+round 3, gemini-4-hydrogen-high                      40    28    29    28
+round 3, gemini-helium-high                          40    27    28    26
+round 3, real banned                                 20     3     2     2
+round 3, real random                                 20     2     0     1
+round 3: bought, copies the owner                    12     0     7     0
+round 3: bought, slow start                          12     2     7     5
+round 3: bought, unknown owner                       12     7     9     9
+round 3: careful operator                            12    10     9    11
+round 3: careful, one hobby                          12    12     9    12
+round 3: careful, other language                     12    10     0    10
+round 3: careful, very short                         12     0     4     1
+round 3: hidden advert                               12    10    10    11
+round 3: knows the judge                             12     9     8     9
+round 3: lazy, other language                        12    11     0     4

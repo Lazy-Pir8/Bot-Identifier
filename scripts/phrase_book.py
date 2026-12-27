@@ -35,28 +35,38 @@ def pieces(account: np.ndarray, kind: str) -> list[str]:
     return list(out)
 
 
-def main(folder: Path, kind: str = "words", *more: str) -> None:
+def main(folder: Path, kind: str = "words", *more: str, others: np.ndarray | None = None, bots: int = 0) -> np.ndarray:
+    """others: comments of accounts it does not learn from, in the same form (scripts/book_on_lab.py). Their scores are given back.
+    bots: the first so many of them are lab bots it does learn from, with weight 3 like the trees"""
     text, _, author, random, month, a = load(folder)
+    if others is not None:
+        text = np.concatenate([text, others])
     x = HashingVectorizer(analyzer=lambda t: pieces(t, kind), n_features=2 ** 21, alternate_sign=False, norm=None).transform(text)
+    n_real, extra = len(a), len(text) - len(a)
     keep = np.array([int(hashlib.sha1(n.encode()).hexdigest(), 16) % 10 == 0 for n in author])
     use = a & ~keep & ((month != MONTHS[-1]) | ("past" not in more))
+    use, weight = np.append(use, np.zeros(extra, bool)), np.ones(len(text))
+    author, random, month = np.append(author, np.full(extra, "")), np.append(random, np.zeros(extra, bool)), np.append(month, np.full(extra, ""))
     # only what at least 5 different accounts of the training half wrote
-    first = np.zeros(len(a), bool)
+    first = np.zeros(len(text), bool)
     first[np.unique(author, return_index=True)[1]] = True
     x = x[:, np.flatnonzero(np.asarray((x[use & first] > 0).sum(axis=0)).ravel() >= 5)]
     x = TfidfTransformer(sublinear_tf=True).fit(x[use]).transform(x)
-    weight = np.ones(len(a))
     for m in sorted(set(month[use])):
         u = use & (month == m)
         weight[u & random] = (u & ~random).sum() / (u & random).sum()
+    use[n_real:n_real + bots], weight[n_real:n_real + bots] = True, 3.0
     model = LogisticRegression(alpha=0.5, max_iter=200).fit(x[use], ~random[use], sample_weight=weight[use])
     if size := next((int(z) for z in more if z.isdigit()), 0):
         best = np.argsort(-np.abs(model.coef_[0]) * np.sqrt(np.asarray(x[use].multiply(x[use]).mean(axis=0)).ravel()))[:size]
         x = x[:, best]
         model = LogisticRegression(alpha=0.5, max_iter=200).fit(x[use], ~random[use], sample_weight=weight[use])
     kind = "_".join([kind, *more])
-    np.save(folder / f"scores_book_{kind}.npy", model.decision_function(x))
+    score = model.decision_function(x)
     print(kind, x.shape[1], "pieces")
+    if others is None or bots:
+        np.save(folder / f"scores_book_{kind}{'_lab' * bool(bots)}.npy", score[:n_real])
+    return score[n_real:]
 
 
 if __name__ == "__main__":
