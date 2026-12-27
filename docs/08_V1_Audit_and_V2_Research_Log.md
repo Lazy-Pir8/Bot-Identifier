@@ -654,3 +654,4 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **It holds in a month it never saw:** trained without December, still +3.9% there.
 - **5,000 pieces are nearly enough,** so it fits into the extension.
 - **Not in the detector yet.** It's first in line after the September test.
+- **All three together** find 66.0%, just as many as trees and phrase book without the network (docs/22, section 6). So the network stays out.

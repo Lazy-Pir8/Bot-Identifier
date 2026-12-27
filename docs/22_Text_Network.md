@@ -94,3 +94,16 @@ I also tried several versions here on the same half B, so the best number is pro
 ## 5. What happens with it
 
 It's the best new signal since batches, so it goes first when the detector may change again, after the September test. Trained once more, small (5,000 to 20,000 pieces), as one more habit beside the others.
+
+## 6. All three together?
+
+Trees, phrase book and network added up (`scripts/three_together.py`, [output](results/text_net/three_together.txt)). Mean of the three months, half B, 3% of random accounts flagged:
+
+| | Found |
+|---|---|
+| Learned model (trees) | 62.8% |
+| + network | 64.5% |
+| **+ phrase book** | **66.0%** |
+| + both | 66.0% |
+
+Once the phrase book is there, the network adds nothing (95% interval -0.5% to +0.6%). They read the same thing in the same text. So the plan is **trees and phrase book**, and the network stays a study.
