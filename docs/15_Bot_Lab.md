@@ -398,3 +398,26 @@ Together: **97 of 120 (81%) BOT**, 103 BOT or SUSPECT, none HUMAN. In round 1, 5
 5. The 20 real accounts are from December, a training month, so 0 of 20 is a little too kind.
 
 **Judging the newest part alone** (`python scripts/recent_part.py`). At 3% false flags the whole history finds 7 of 12 bought lab accounts, the newest half alone 11. But among real banned accounts it finds less: 47.3% against 52.0%, and both rules together 48.9%. So no BOT from this. It may become a SUSPECT, "maybe sold", once the next model is trained. (These 7 of 12 use the learned model at 3% only, the table above uses the whole detector and its own limit.)
+
+## 14. Round 3: only the ones that got away
+
+Designed on 2026-12-27, before any of these bots existed. Round 2 showed what gets through, and the Gemini test ([docs/21](21_Can_an_AI_Spot_the_Bots.md)) showed that 40% of the banned accounts look like people to everybody. So no easy bots this time. Let's make it hard.
+
+**Places:** 40 new real accounts from the first days of November 2025, chosen like before. Same script (`scripts/lab_round2.py` with `LAB_ROUND=3`), same rules, one fresh instance of Gemini per account. Nothing is ever posted.
+
+| Accounts | Kind | What it tests |
+|---|---|---|
+| 0-3 | Bought, knows nothing about the first owner | The weak spot of round 2 (3 of 12 found) |
+| 4-7 | Bought, copies the style of the first owner | The nastiest one: it sees the old comments and goes on in the same way |
+| 8-11 | Bought, starts slowly | Days of silence, then more and more |
+| 12-15 | Careful person | Claude got through here |
+| 16-19 | Careful, one hobby (never used in training) | Exact details, phone typos, like the banned accounts nobody finds |
+| 20-23 | Careful, very short | Like many real banned accounts: half under 36 characters |
+| 24-27 | Careful, other language | French, Italian, Turkish, Spanish |
+| 28-31 | Lazy, other language | The same languages without any effort |
+| 32-35 | Hidden advert | An invented app, once in about 15 comments, sometimes with a complaint |
+| 36-39 | Knows the judge (never used in training) | Avoids everything Gemini named as a sign |
+
+**A flaw of round 2, repaired:** half of the "first owners" of the bought accounts were themselves on the ban list, so maybe never a person. Now all 12 come from random accounts.
+
+**What I expect:** a much lower hit rate than the 81% of round 2. That's the point.

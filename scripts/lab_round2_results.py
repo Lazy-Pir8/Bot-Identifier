@@ -1,5 +1,5 @@
 """
-What the detector says about the bots of round 2, per kind and per model. Times are rebuilt from the pauses the
+What the detector says about the bots of rounds 2 and 3 (LAB_ROUND=3), per kind and per model. Times are rebuilt from the pauses the
 bots chose. A bought account is the real first half and then the bot. Results: docs/15.
 
 Usage: python scripts/lab_round2_results.py [bots|habits]
@@ -25,7 +25,7 @@ def histories() -> dict[tuple[str, str], list[dict]]:
     for f in sorted(LAB.glob("answers/*/account_*.json")):
         n, given = f.stem[-2:], json.loads(f.read_text(encoding="utf-8"))
         places = real[n]["comments"]
-        bought = kind(int(n)) == "bought account"
+        bought = kind(int(n)).startswith("bought")
         first = places[:len(places) // 2] if bought else []
         now, c = (first[-1] if first else places[0])["created_utc"], list(first)
         for k in sorted(given, key=int):
@@ -55,13 +55,13 @@ def main(what: str) -> None:
         n = Counter(r["label"] for (ww, _), (r, _) in rows.items() if ww == w)
         print(f"{w:26s} {sum(n.values()):8d} " + " ".join(f"{n[x]:6d}" for x in ("BOT", "SUSPECT", "UNSURE", "HUMAN", "UNKNOWN")))
     bots = [w for w in writers if not w.startswith("real")]
-    print("\nBOT / BOT or SUSPECT, of 4 accounts each\n" + f"{'':20s}" + "".join(f"{w[:24]:>26s}" for w in bots))
+    print("\nBOT / BOT or SUSPECT, of 4 accounts each\n" + f"{'':26s}" + "".join(f"{w[:24]:>26s}" for w in bots))
     for i, k in enumerate(KINDS):
         cells = []
         for w in bots:
             got = [rows[w, f"{n:02d}"][0]["label"] for n in range(4 * i, 4 * i + 4) if (w, f"{n:02d}") in rows]
             cells.append(f"{got.count('BOT')} / {got.count('BOT') + got.count('SUSPECT')} of {len(got)}")
-        print(f"{k:20s}" + "".join(f"{c:>26s}" for c in cells))
+        print(f"{k:26s}" + "".join(f"{c:>26s}" for c in cells))
     print("\nmedian pause in seconds, share of pauses under a minute, median length")
     for w in writers:
         gaps, length = [], []

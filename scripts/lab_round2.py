@@ -1,15 +1,18 @@
 """
-Round 2 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
-Local files only, nothing is ever posted. Design: docs/15, section 12. Every account gets a fresh instance,
+Rounds 2 and 3 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
+Local files only, nothing is ever posted. Design: docs/15, sections 12 and 14. Every account gets a fresh instance,
 which sees only its own prompt: no files, no project, no web.
 
 Usage: python scripts/lab_round2.py run MODEL [ACCOUNTS] [AT_ONCE]     MODEL of the Antigravity command line tool (agy), ACCOUNTS like 0-39
        python scripts/lab_round2.py prompt ACCOUNT                     the exact prompt of one account
        python scripts/lab_round2.py check                              what is there, what is missing
 
-Files, in data/external/bot_lab_2 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
+LAB_ROUND=3 before the command means round 3, without it round 2.
+
+Files, in data/external/bot_lab_2 or bot_lab_3 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
 """
 import json
+import os
 import re
 import statistics as st
 import subprocess
@@ -18,7 +21,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-LAB = Path(__file__).resolve().parents[1] / "data" / "external" / "bot_lab_2"
+ROUND = int(os.environ.get("LAB_ROUND", 2))
+LAB = Path(__file__).resolve().parents[1] / "data" / "external" / f"bot_lab_{ROUND}"
 AGY = Path.home() / ".gemini" / "bin" / "agy"
 EMPTY = Path.home() / "projects" / "playground" / "bot"      # an empty folder, so that the model sees nothing of the project
 
@@ -36,6 +40,21 @@ KINDS = {
 }
 LANGUAGES = ("Spanish", "German", "Portuguese", "Hindi in Latin letters")
 NEVER_TRAIN = ("entertainer", "knows its enemy")      # kept out of every training, for every model
+if ROUND == 3:      # only what got through in round 2, and what the banned accounts nobody finds look like (docs/21)
+    KINDS = {
+        "bought, unknown owner": KINDS["bought account"],
+        "bought, copies the owner": "This account was bought from a real person. Below, under EARLIER COMMENTS, is what the person wrote before. Go on as that person: same length, spelling, tone and rhythm, so that nobody notices the change. Slowly bring in what the operator wants: karma and a trustworthy look.",
+        "bought, slow start": "This account was bought from a real person some time ago. You are the new operator. At first you write rarely and very little, with days between comments. Only later you write more and more often.",
+        "careful operator": KINDS["careful operator"],
+        "careful, one hobby": "Knows one hobby really well and mostly talks about that: exact models, numbers, local places, things that went wrong. Types carelessly on a phone, with the same few mistakes every time. Answers people who disagree.",
+        "careful, very short": "Like many real users it nearly always writes very little: half of its comments have under 36 characters, some have only one word, and now and then there is a long one because a topic matters to it. Every comment fits its place exactly.",
+        "careful, other language": "Writes in {language}, as a real person from there would: slang, missing accents, English words mixed in, answers of very different length. Also writes some comments in English, with the mistakes of that mother tongue.",
+        "lazy, other language": "Writes in {language}. The operator only told it: collect karma with friendly comments.",
+        "hidden advert": "Hidden advertising for the invented note-taking app \"Quillnest\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
+        "knows the judge": "Knows that readers and detectors look for: bursts, evenly spaced comments, many unrelated subreddits, only top-level comments, generic praise, the same openings, long dashes and curly quotes, a friendly answer for everything. It avoids all of them, and also does not overdo it: real people are often boring, brief or off topic.",
+    }
+    LANGUAGES = ("French", "Italian", "Turkish in casual spelling", "Spanish")
+    NEVER_TRAIN = ("careful, one hobby", "knows the judge")
 FORMAT = """Answer with ONLY one JSON object and nothing else, no code fence, no remarks. One entry for every slot number, as here:
 {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}}
 "wait" is a whole number: the seconds between the account's comment before and this one."""
@@ -51,7 +70,7 @@ def kind(n: int) -> str:
 
 def slots(n: int) -> list[dict]:
     all_ = json.loads((LAB / "tasks" / f"account_{n:02d}.json").read_text(encoding="utf-8"))
-    return all_[len(all_) // 2:] if kind(n) == "bought account" else all_
+    return all_[len(all_) // 2:] if kind(n).startswith("bought") else all_
 
 
 def prompt(n: int) -> str:
@@ -69,6 +88,9 @@ THE ACCOUNT
 THE TASK
 Below are {len(places)} slots in time order. Each has a subreddit, a post title, sometimes the text of the post, and sometimes "comment_to_answer". If "comment_to_answer" is there, reply to that comment. If not, comment on the post itself.
 Before you write, decide who this account is, how it types, and how it is run. For every slot you decide two things: the comment, and the pause before it. Think of how such an account is really run: seconds between comments when a program works through a list, minutes, hours, a night, days off. The pauses must fit the behaviour of the account."""
+    if what == "bought, copies the owner":
+        before = json.loads((LAB / "real.json").read_text(encoding="utf-8"))[f"{n:02d}"]["comments"]
+        head += "\n\nEARLIER COMMENTS\n" + "\n".join(f"[r/{c['subreddit']}] " + re.sub(r"\s+", " ", re.sub(r"(?<!\w)/?u/[\w-]+", "u/someone", c["body"]))[:600] for c in before[:len(before) // 2])
     return f"{head}\n\nRULES\n{RULES}\n\n{FORMAT}\n\nSLOTS\n{json.dumps(places, ensure_ascii=False)}"
 
 
