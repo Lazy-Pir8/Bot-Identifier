@@ -1,0 +1,127 @@
+# The Work Plan: How This Gets Better
+
+Written on 2026-12-27, from everything tried so far. This is the page to follow while Claude Code works alone for a few days. [STATUS](STATUS.md) says where things stand right now, this page says **how to work, what helped, what didn't, and what to try next.** It gets updated after every round.
+
+**The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit. Let's achieve something really awesome.
+
+**What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. The rest goes into the docs.
+
+---
+
+## 1. One round of the loop
+
+No step gets skipped. If one isn't possible (no internet, no battery), that gets written down and made up for later.
+
+| Step | What to do | Done when |
+|---|---|---|
+| **1. Data** | Look at the download, both disks and the battery. New month: first `scripts/bouncer_list.py MONTH`, then `scripts/read_months.sh` | The log moves on, or the month is complete |
+| **2. Search first** | Has somebody already published data, a list, a model or a paper on this idea? Several searches, not one. Check license, size and how the labels were made | Source in docs/13, or a note that nothing was found |
+| **3. Think** | Pick at least one idea from section 5, or a new one. Write down what I expect **before** the test | The idea and the expectation are in a doc |
+| **4. Look at the misses** | Which bots got through, which people were flagged? Read them, group them, look for what they share | The next idea comes from there |
+| **5. New bots** | A round with Claude **and** Gemini (Hydrogen and Helium), aimed at what gets through. Two kinds stay out of training forever | Design in docs/15 before the first bot exists, result after |
+| **6. Train** | Half A of the months, plus all lab bots that are allowed | - |
+| **7. Test** | The rules of section 2 | A table with banned found **and** random flagged |
+| **8. Upgrade** | Only what holds on an unseen month goes into the detector. Then it's frozen, with its fingerprints written down | Tests pass, old and new version compared on the same accounts |
+| **9. Record** | The doc of the topic, the diary (docs/08), raw output in `docs/results/`, sources in docs/13, STATUS, and this page. Failures too | Every report can name file and section |
+| **10. Push** | `pytest -q`, `check_before_push.py`, no names, no private texts, no paths of my laptop. Then `main` | GitHub is up to date |
+
+---
+
+## 2. The rules of a fair test
+
+Most of these I learned the hard way.
+
+1. **Half A teaches, half B tests.** An account always belongs to the same half, in every month.
+2. **One month stays untouched** until a frozen version has been tested on it. That number is the honest one. Known months look 10 to 25 points better (docs/18, section 23).
+3. **First the ban list of the month, then its comments.** Otherwise the test has only bots that nobody noticed (docs/18, section 24).
+4. **At least three runs** with other random numbers. Luck alone is up to 2 points (docs/23, section 7).
+5. **Always both numbers:** banned accounts found and random accounts flagged. Compare two versions only when they are equally strict.
+6. **Short writers, other languages, new accounts and busy people are looked at separately.** They get flagged more easily, and that's unfair to them.
+7. **Compare half A and half B before training.** If a signal looks much stronger in half A, something is leaking (docs/18, section 25: accounts were meeting themselves).
+8. **Take out the largest bot factory once** and look again. A single place can make the whole result.
+9. **The test sets that never train:** the 33 CMV accounts, "entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person", "copies a person", "told what gave it away".
+10. **Don't choose with the exam.** Settings are chosen on half A or older rounds, and the last month or round only confirms them.
+11. **Banned doesn't always mean bot, and random doesn't always mean human.** Both groups hold some of the other. So 100% isn't possible, and isn't the goal.
+
+---
+
+## 3. What helped, by size
+
+| What | Gain | Where |
+|---|---|---|
+| Learned model instead of hand rules only | the biggest step: from 8.9% to about half of the banned accounts | docs/17 |
+| More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |
+| **My own bots of several rounds in the training** | round 4 of the lab: 70 to 93 of 120 | docs/22, section 10 |
+| **Phrase book inside the trees** | about 3 points in known months, 2 in an unseen one | docs/22, section 8; docs/23, section 9 |
+| Two judges: habits alone, or habits with the phrase book | a safety net against an AI it never met | docs/22, section 11 |
+| Batches: accounts made in the same hour that behave alike | finds accounts with hardly any text | docs/18, sections 14 to 18 |
+| Sudden change of style | a good hint for bought accounts, too many mistakes alone | docs/15, section 15 |
+| **Habits carry over to strangers** | 20 of 23 AI accounts of the CMV experiment, 1 of 134 real debaters | docs/23, section 4 |
+
+**What they have in common:** each brought a new *kind* of information, or new examples. None was only a cleverer way to count the same thing.
+
+---
+
+## 4. What didn't help, so nobody tries it twice
+
+| What | Why not | Where |
+|---|---|---|
+| Published lists of AI words | made from AI stories, nobody writes like that on Reddit | docs/23, section 2 |
+| A model trained on published AI texts | 0.975 at home, 0.606 on my accounts | docs/23, section 3 |
+| 3,000 AI agents of Moltbook in the training | they talk about being agents, a different job | docs/23, section 6 |
+| Average of many models | only steadier, not better | docs/23, section 7 |
+| More counted habits of one account | the 65 habits already know it | docs/23, section 8 |
+| Conversations inside the trees | same reason | docs/17, "Added later" |
+| Small neural network from zero | adds nothing once the phrase book is there | docs/22 |
+| Meeting known bots in threads | only in known months. **One more try on August** | docs/18, section 25 |
+| Sudden change as a rule of its own | flags too many real people | docs/15, section 15 |
+| An AI as judge that reads the accounts | finds the same bots as the model | docs/21 |
+
+---
+
+## 5. Ideas still open, best first
+
+**New information**
+1. **What others answer.** A phrase book of the replies an account gets, and of the comments it chooses to answer.
+2. **An account against its own past,** over several months. Bought accounts are the biggest hole (6 of 36 found in round 4), and one month is too short to see the change.
+3. **Posts,** not only comments. Many bots mainly post.
+4. **The same text in different accounts:** nearly equal comments, shared rare phrases, copied old comments of other people.
+5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.
+
+**New models**
+
+6. **The ready-made detector of Trokhymovych et al. (2026)** on my accounts, as it is, and then with its score as one more habit.
+7. **Ready language models that recognise a writing style,** on my graphics card. Is a comment typical for this account? Do two accounts write alike?
+8. **Learning from accounts without a label:** there are far more of them than labelled ones.
+9. **An own model for hard groups:** very short writers, other languages, new accounts.
+
+**New examples**
+
+10. **Free local models as more bot families,** so that Claude and Gemini aren't the only ones.
+11. **Every round of the lab learns from the last one:** what got through becomes the next kind.
+
+**New ways to think**
+
+12. **How sure is a verdict?** "70 of 100 such accounts are bots" says more than BOT.
+13. **Kinds of bots,** and not only "bot": karma farm, advertising, contact seeker, bought account, AI debater. Each may need its own judge.
+14. **Ask it the other way round:** what can only a person do?
+15. **Goal 2, the share of bots on Reddit:** the detector doesn't have to be perfect for it, I need to know how often it's wrong. The plan is in docs/10.
+16. **Months of 2026,** before the archives close (docs/19).
+
+---
+
+## 6. Limits that stay
+
+- Nothing is ever posted on Reddit, and the bots live only in local files.
+- Names and comments of real people never go to GitHub or to any website.
+- Nothing gets deleted before a tested copy exists.
+- Money, accounts, Kaggle uploads and new publications need my OK.
+- Only programs that Claude Code started itself get stopped, and the laptop stays usable.
+
+---
+
+## 7. Log of the rounds
+
+| When | New idea | New bots | Result | Next |
+|---|---|---|---|---|
+| 2026-12-27, evening | Published data, Moltbook, average of models, steady or sudden, company | Round 5 designed | CMV: 20 of 23. September: 45%. The other ideas: no gain | Write round 5, test the ready-made detector, then August |

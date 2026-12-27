@@ -19,7 +19,7 @@ A research study that may one day become a paper, on two questions:
 - Every signal was measured on its own ([docs/12](12_Signals_and_Weights.md), section 2).
 - Datasets, earlier studies and news are collected for a paper ([docs/11](11_Research_Evidence.md)).
 
-## How far it has come (2026-12-26)
+## How far it has come (2026-12-27)
 
 This is the table I like to look at when things feel slow. The first three rows compare exactly the same accounts.
 
@@ -33,10 +33,12 @@ This is the table I like to look at when things feel slow. The first three rows 
 | **Banned accounts of December 2025, unseen month and accounts** | | **49.4%** of 19,601 |
 | **Random accounts of December 2025, unseen** | | **4.2%** of 9,066 |
 | **November 2025 (11.6 days), unseen, both versions on the same accounts** | 56.4% banned, 6.0% random | 47.8% banned, 6.3% random. Without one factory of 561 accounts: 47.7% before, 57.4% now |
+| **September 2025, unseen, both versions on the same accounts** (docs/18, sections 23 and 24) | 35.2% banned, 6.9% random | **45.1% banned, 6.9% random.** All accounts of half B: 43.4% and 4.4% |
+| **AI accounts of the CMV experiment, made by strangers** (docs/23, section 4) | | 20 of 23, and 1 of 134 real debaters (habits without times, not the whole detector) |
 
 | Goal | State |
 |---|---|
-| 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: about half, on an unseen month (docs/17) |
+| 1. Tell bots from humans, and how accurately | Well on the way. Old bots: most are found. Modern banned bots: a bit under half, on an unseen month (docs/18, section 23) |
 | 2. How much of Reddit is human with human | I have the definition and a plan (docs/10), but no measurement yet. For that I need to know how often the detector is wrong, and correct for it |
 
 ## What I want, always
@@ -58,8 +60,8 @@ This is the table I like to look at when things feel slow. The first three rows 
 | Agreeing, rarely saying "I" | Weak signal, in the code. Only supports fairly even length |
 | Human words (I, was, would, you, numbers, swearing ...) | In the code. Only protect people, in the agreeing rule. Never label a bot |
 | Plain style: never does what people do now and then | Medium signal, in the code. Can decide alone (docs/15, section 8) |
-| Learned model | In the code, decides alone. Trained on half A of October 2025 and the bot lab. Limits: 3% of random accounts for BOT, 5% for SUSPECT (question 31, docs/17) |
-| Where an account writes | Only support, never BOT alone (question 30). Tested, goes in after the December test (docs/17) |
+| Learned model | In the code, decides alone. Trained on half A of October to December 2025 and the bot lab (docs/18, sections 21 and 22). Limits: 3% of random accounts for BOT, 5% for SUSPECT (question 31, docs/17) |
+| Where an account writes | Only support, never BOT alone (question 30, docs/17) |
 | Build order | Automated single accounts first, groups working together later |
 | Data | Use every useful source and year. I will free up storage |
 | Live collection | Paused |
@@ -75,34 +77,31 @@ This is the table I like to look at when things feel slow. The first three rows 
 | Erased comments | Ignored. Use the conversation around them |
 | Scoring weights | The four layer weights are **not changed yet**. Single signals have changed, see docs/12, section 10 |
 
+## How this work goes on by itself
+
+I decided on 2026-12-27 that this runs for a few days without me stepping in. Claude Code does everything without being told again, and only reports **major news**. The full plan, with the rules of a fair test, what helped, what didn't, and the open ideas, is in **[docs/24](24_Work_Plan.md)**. In short, every round: data, search for published work, something new, look at the misses, new bots with Claude and Gemini, train, test fairly, upgrade, write everything down, push.
+
 ## Start here next time
 
-**Running again since 2026-12-27, 17:08.** September is complete and tested, the download is reading August, since 2026-12-27, 22:40, again from the start with the complete ban list (docs/18, section 24). For every new month: first `scripts/bouncer_list.py MONTH`, then the comments. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
+**Right now (2026-12-27, 23:40):**
 
-**Round 4 of the bot lab is done** (docs/15, section 16). The plan for the next detector: **two judges** (habits alone, or habits with the phrase book inside; one is enough, stricter limits), trained with the bots of all rounds (docs/22, sections 10 and 11). The lab needs more AI families than Claude and Gemini. Moltbook doesn't help with that (docs/23, section 6). Compare versions over several runs, luck alone is up to 2 points (docs/23, section 7). More counted habits of a single account bring nothing (docs/23, section 8): look for new kinds of information, such as groups of accounts. Meeting known bots in threads (docs/18, section 25) helps only in known months. Try it once more on August, after the frozen test. The 33 CMV accounts are a test for every version, never training.
+- **Download:** September is complete and tested. August is being read, since 22:40 again from the start with the complete ban list (docs/18, section 24).
+- **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.
+- **Bot lab:** round 5 is designed (docs/15, section 17), its bots get written next.
+- **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
 
-**State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November and September are complete, August is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
-
-**Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.
-
-**When it starts again, in this order:**
+**In this order:**
 
 1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
-3. **Gemini as a blind judge: done** (docs/21). Almost a tie with the learned model, and they catch the same bots. Next: who are the 57 banned accounts that neither finds? Look at their age, batch and posts.
-4. **The new detector is built, compared and frozen** (docs/18, section 22). September is tested with it (docs/18, section 23): 45% of unseen banned accounts found, about 4% of random ones flagged. **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested too.** Studies beside it may use September, never August.
-5. **Test the frozen detector on August** as soon as it is read, the same way as September: `scripts/compare_versions.py` with unseen accounts, then with `half`. Round 3 of the bot lab is done (docs/15, section 14).
-   **Then make it better, everything is allowed** (models, libraries, signals, weights, new rules), as long as the test stays fair. In this order:
-   - the signal for accounts that suddenly change into the model (bought accounts, tested in docs/15, section 15)
-   - **first the phrase book inside the trees** (docs/22, section 8, `scripts/stack_book.py`): +4.1% banned accounts found, hard lab bots 89 instead of 71 of 120. Train it with lab bots too, plain trees outside of English, small version (5,000 to 20,000 pieces) for the extension
-   - the small neural network (docs/22): only half of that gain, probably not worth it
-   - short writers: better signals for them, so that they need no loose limit
-   - **bots of rounds 2 to 4 in the training,** except the kinds kept out. That was the biggest step of all against new bots (docs/22, section 10). Then make a round 5 as the next unseen test
-   - the banned accounts nobody recognises (docs/21): what else gives them away?
-6. **For each finished month:** `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet`, `scripts/human_rules.py FOLDER`. The output goes to `docs/results/MONTH`.
-   **Months of 2026:** the Hugging Face copy I use ends with December 2025. I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
-7. **Still to decide:** when to stop improving the detector and begin goal 2 (docs/18, section 15), and how strict to be with new accounts.
+3. **Go on with the bot lab and the open ideas** of docs/24, section 5, while the download runs. First: round 5, and the ready-made detector.
+4. **When August is complete: test the frozen detector on it before anything else.** `scripts/compare_versions.py` with unseen accounts, then with `half`, and `scripts/report_dates.py`. Then `scripts/banned_signals.py FOLDER/signals.parquet`, `scripts/sure_humans.py FOLDER/signals.parquet` and `scripts/human_rules.py FOLDER`. The output goes to `docs/results/2025-08`.
+5. **Then build the next detector:** two judges (habits alone, or habits with the phrase book inside, docs/22, sections 8 and 11), taught by half A of all months and the lab bots of all rounds except the kinds kept out, plain trees outside of English, a small phrase book (5,000 to 20,000 pieces) for the extension, sudden change as a hint. Freeze it, and test it on a month it hasn't seen.
+6. **Then a new untouched month.** The Hugging Face copy I use ends with December 2025. July 2025 is there, and for 2026 I need a source that can be read in pieces (the download links of Arctic Shift), and soon, because the doors are closing (docs/19).
+7. **Still to decide:** when to stop improving the detector and begin goal 2 (docs/18, section 15).
 8. **Later:** the label check by hand (docs/14), `scripts/platform_messages.py`, October and December read again with account numbers, and the dead internet measurement.
+
+PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the data of the text network and the phrase book is in `pytorch/net`.
 
 **Before every push:** `.venv/bin/python data/external/check_before_push.py` looks for private data and names of real accounts. "users" and "00468" are harmless. The working files of 2026-12-26 are in `data/external/work_2026-12-26`.
 
@@ -131,9 +130,10 @@ The older plan, and how much of it is done:
 
 ## What still bugs me
 
-- **The detector still misses about half of the modern bots.** In December 2025, on accounts it never saw, it finds 49.4% of the banned ones and flags 4.2% of the random ones (the first look in October gave 8.9% and 1.8%). Before the learned model it found 39% of accounts banned in 2025 and 2026, and 78% of simulated GPT-4o-mini bots (docs/12, section 9). This is the main problem.
-- **A language model that plays a person well gets away.** The rules find 3 of 56 such Claude bots. The learned model finds about half of the kinds it never saw (docs/17, section 5), but none of 4 with very short comments.
-- **People writing in other languages are flagged about three times as often** as English writers (10 of 106 against 3.3%, December). That's not fair to them, and it has to get better.
+- **The detector still misses more than half of the modern bots.** On unseen accounts of September 2025 it finds 45.1% of the banned ones and flags 6.9% of the random ones (half B: 43.4% and 4.4%). The very first look, in October, gave 8.9% and 1.8%. This is the main problem.
+- **Bought accounts get through:** 6 of 36 found in round 4 of the bot lab (docs/15, section 16).
+- **A language model that plays a person well gets away.** If a whole family of AIs is missing from the training, the habits find 17 of 40 and the phrase book only 5 (docs/22, section 11).
+- **People writing in other languages:** in December they were flagged about three times as often as English writers (10 of 106 against 3.3%). In September, with the newer version, it was 2 of 50 and 0 of 97. That looks repaired, but these are few accounts, so I keep watching it.
 - No person has done the label check yet (docs/14).
 - Reading full histories page by page is untested on live sources, because all of them were down on 2026-12-24.
 - Accounts that erased most of their comments can't be judged by the replies they got yet. That needs whole threads.

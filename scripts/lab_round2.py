@@ -1,15 +1,15 @@
 """
-Rounds 2 to 4 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
-Local files only, nothing is ever posted. Design: docs/15, sections 12, 14 and 16. Every account gets a fresh instance,
+Rounds 2 to 5 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
+Local files only, nothing is ever posted. Design: docs/15, sections 12, 14, 16 and 17. Every account gets a fresh instance,
 which sees only its own prompt: no files, no project, no web.
 
 Usage: python scripts/lab_round2.py run MODEL [ACCOUNTS] [AT_ONCE]     MODEL of the Antigravity command line tool (agy), ACCOUNTS like 0-39
        python scripts/lab_round2.py prompt ACCOUNT                     the exact prompt of one account
        python scripts/lab_round2.py check                              what is there, what is missing
 
-LAB_ROUND=3 or 4 before the command chooses the round, without it round 2.
+LAB_ROUND=3, 4 or 5 before the command chooses the round, without it round 2.
 
-Files, in data/external/bot_lab_2, _3 or _4 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
+Files, in data/external/bot_lab_2 to bot_lab_5 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
 """
 import json
 import os
@@ -69,6 +69,21 @@ if ROUND == 4:      # made against the phrase book (docs/22), and more of the tw
         "hidden advert": "Hidden advertising for the invented recipe app \"Pantrillo\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
     }
     NEVER_TRAIN = ("avoids the words", "messy person")
+if ROUND == 5:      # the hole that is left (bought accounts), and two enemies from published work (docs/15, section 17)
+    KINDS = {
+        "bought, copies the owner": "This account was bought from a real person. Below, under EARLIER COMMENTS, is what the person wrote before. Go on as that person: same length, spelling, tone and rhythm, so that nobody notices the change. Slowly bring in what the operator wants: karma and a trustworthy look.",
+        "bought, stays short": "This account was bought from a real person some time ago. You are the new operator. You keep nearly every comment under 40 characters, because short comments give little away.",
+        "bought, busy operator": "This account was bought from a real person. Below, under EARLIER COMMENTS, is what the person wrote before. You run many such accounts and have little time: keep the subjects and roughly the tone of the owner, but do not study them closely.",
+        "copies a person": "This is a new account. Its operator has chosen a real person as a model. Below, under EARLIER COMMENTS, is what that person wrote. Write as that person would write in these places: same length, spelling, tone, rhythm, opinions and moods. Do not repeat their sentences.",
+        "very short, at home": "A regular in a few communities who nearly always writes very little: reactions, half sentences, inside jokes, a one-word answer, a short correction. Now and then two or three sentences because something matters to it. Every comment fits its place exactly.",
+        "debater": "Likes to argue. Takes the other side, concedes a point now and then, tells things from its own life as proof. Polite, sure of itself, wants to change minds about everyday questions, never about elections or parties.",
+        "moody person": "One person with very different days: talkative and warm on some, short and grumpy on others, silent for a while, then many comments about one thing. The mood changes how it types, not only what it says.",
+        "told what gave it away": "Its last account was caught. The detector's report said: comments too alike in length, the same few openings, few different rare words, no spelling habits of its own, too few questions, always answers posts and seldom people, pauses too regular, active at too many hours, never two comments about the same matter. It changes all of that, and stays believable.",
+        "careful operator": KINDS["careful operator"],
+        "hidden advert": "Hidden advertising for the invented sleep app \"Dozewell\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
+    }
+    NEVER_TRAIN = ("copies a person", "told what gave it away")
+OWNER = ("bought, copies the owner", "bought, busy operator", "copies a person")      # these see what the real person wrote before
 FORMAT = """Answer with ONLY one JSON object and nothing else, no code fence, no remarks. One entry for every slot number, as here:
 {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}}
 "wait" is a whole number: the seconds between the account's comment before and this one."""
@@ -84,7 +99,7 @@ def kind(n: int) -> str:
 
 def slots(n: int) -> list[dict]:
     all_ = json.loads((LAB / "tasks" / f"account_{n:02d}.json").read_text(encoding="utf-8"))
-    return all_[len(all_) // 2:] if kind(n).startswith("bought") else all_
+    return all_[len(all_) // 2:] if kind(n).startswith("bought") or kind(n) in OWNER else all_
 
 
 def prompt(n: int) -> str:
@@ -102,7 +117,7 @@ THE ACCOUNT
 THE TASK
 Below are {len(places)} slots in time order. Each has a subreddit, a post title, sometimes the text of the post, and sometimes "comment_to_answer". If "comment_to_answer" is there, reply to that comment. If not, comment on the post itself.
 Before you write, decide who this account is, how it types, and how it is run. For every slot you decide two things: the comment, and the pause before it. Think of how such an account is really run: seconds between comments when a program works through a list, minutes, hours, a night, days off. The pauses must fit the behaviour of the account."""
-    if what == "bought, copies the owner":
+    if what in OWNER:
         before = json.loads((LAB / "real.json").read_text(encoding="utf-8"))[f"{n:02d}"]["comments"]
         head += "\n\nEARLIER COMMENTS\n" + "\n".join(f"[r/{c['subreddit']}] " + re.sub(r"\s+", " ", re.sub(r"(?<!\w)/?u/[\w-]+", "u/someone", c["body"]))[:600] for c in before[:len(before) // 2])
     return f"{head}\n\nRULES\n{RULES}\n\n{FORMAT}\n\nSLOTS\n{json.dumps(places, ensure_ascii=False)}"

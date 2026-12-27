@@ -735,3 +735,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Banned accounts meet known bots about twice as often** in their threads, but that's because they like the same communities (docs/18, section 25).
 - **2 to 4 points more in the known months, nothing sure in September.** Not taken in. A second chance on August, after the frozen test.
 - **Caught a leak in my own measure** before any test: accounts were meeting themselves.
+
+### Entry 69: 2026-12-27, a real work plan
+
+- **docs/24 is new:** how one round of work goes, the rules of a fair test, what helped and what didn't, and 16 open ideas, best first. Claude Code follows it alone for the next days and only reports major news.
+- **STATUS is cleaned up.** Finished steps are gone, and September's honest number stands where December's was.
+- **Round 5 of the bot lab is designed** (docs/15, section 17), with two ideas from published papers.

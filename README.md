@@ -54,6 +54,7 @@ The research, where most of the interesting stuff is:
 - [Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md): Gemini against my detector, on the same accounts.
 - [Reading Instead of Counting](docs/22_Text_Network.md): a neural network and a simple phrase book against my detector's learned model.
 - [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
+- [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
 
 How the program itself is built (mostly from V1):
 

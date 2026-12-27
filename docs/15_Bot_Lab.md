@@ -556,3 +556,30 @@ Designed on 2026-12-27, before any of these bots existed. The phrase book inside
 What the new version with the phrase book makes of these bots is in docs/22, section 10. In short: only after it had learned from more of my own bots did it become clearly better.
 
 **Not perfect:** ten Claude instances wrote four accounts each. One of them read three prompts together and wrote those accounts (14, 24, 34) in one go.
+
+## 17. Round 5: copies of real people, and bots that got caught before
+
+Designed on 2026-12-27, before any of these bots existed. Bought accounts are the hole that's left (6 of 36 found in round 4). And this time I looked at published work first:
+
+- **Bots built from the history of real people** (Trokhymovych et al. 2026, arXiv 2606.07219). They write with the conversation in front of them, and that makes them harder to spot. My lab has always shown the conversation, so that fits. Text that is only rephrased teaches a detector little, so I don't use it.
+- **Bots that learn from being caught** (Kong et al. 2025, arXiv 2508.17711): a bot and a detector improve against each other, round by round. That's what my rounds do too, only slower and by hand.
+
+- **Places:** 40 accounts from 17 to 22 December 2025, none used in an earlier round. The first 20 are random accounts, because they're the first owners and the models to copy.
+- **Players:** Gemini 4 Hydrogen, Gemini Helium and Claude. Same rules as always: a fresh instance per account that sees only its own prompt, local files only, nothing is ever posted.
+
+| Accounts | Kind | Why |
+|---|---|---|
+| 0-3 | bought, copies the owner | the hole of rounds 3 and 4 |
+| 4-7 | bought, stays short | 0 of 12 in round 4 |
+| 8-11 | bought, busy operator | sees the owner's comments, but doesn't care much. Probably what really happens |
+| 12-15 | **copies a person** | a new account that imitates one real person |
+| 16-19 | very short, at home | all four by Claude got through in round 4 |
+| 20-23 | debater | like the AI accounts on r/changemyview (docs/23, section 4) |
+| 24-27 | moody person | changes how it types, by itself |
+| 28-31 | **told what gave it away** | gets a detector's report about its last account |
+| 32-35 | careful operator | the same as in rounds 2 to 4, to compare |
+| 36-39 | hidden advert | an invented sleep app |
+
+**"Copies a person" and "told what gave it away" will never be used for training.** The other kinds go into the training of the next detector.
+
+**What I expect:** the bought accounts get through again. "Copies a person" will be harder than the careful operator. And "told what gave it away" gets caught anyway, like "avoids the words" in round 4.
