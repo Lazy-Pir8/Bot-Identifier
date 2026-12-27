@@ -1,0 +1,22 @@
+304 of 304 accounts found again
+                                                      missed       found      random
+accounts                                                   1           1           1
+  how many                                                57          87         160
+age known                                                67%         67%         91%
+  median age in days                                    1908          92        1632
+  under 180 days, of those known                         18%         74%         10%
+wrote in October too                                     63%         48%         81%
+wrote in November too                                    67%         68%         91%
+comments in December, median                              30          24          26
+answers a post, not a person                             53%         61%         47%
+subreddits, median                                         8           8           7
+share in its main subreddit                              46%         35%         52%
+median length                                             73         119          83
+comments with a link                                   10.3%        3.6%        5.5%
+reported in October or November                          46%         43%           -
+reported after its newest comment here                   11%          9%           -
+  days from last comment to report, median             -23.4       -19.5           -
+comments written before the report                       28%         29%           -
+a third of the comments or more have a link               9%          2%          4%
+the same website 3 times or more, not Reddit              9%          0%          6%
+score of the model, median (0 is the limit)            -2.07        1.82       -2.49

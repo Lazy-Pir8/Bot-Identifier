@@ -62,4 +62,33 @@ Counting the words in its reasons for the banned accounts it caught: bursts, eve
 
 - **Gemini doesn't go into the detector.** The gain isn't proven, it's slow, and it would send people's comments to a company each time. The detector should run at home.
 - **It's a good second opinion,** though. Useful for picking which accounts to look at by hand.
-- **Next:** find out who the 57 are. Their age, batch and posts could tell the three possibilities apart.
+- **Next:** find out who the 57 are. Their age, batch and posts could tell the three possibilities apart. (Done, section 7.)
+
+## 7. Who are the 57? (added later the same day)
+
+I couldn't let this one go. `scripts/who_is_missed.py`, [output](results/2025-12/who_is_missed.txt).
+
+| | Missed by both (57) | Found by one or both (87) | Random (160) |
+|---|---|---|---|
+| Median age of the account | **1,908 days** | **92 days** | 1,632 days |
+| Under 180 days old | 18% | 74% | 10% |
+| Comments with a link | 10.3% | 3.6% | 5.5% |
+| Score of the learned model (0 is the limit) | -2.07 | 1.82 | -2.49 |
+
+(Age is known for 67% of the banned accounts and 91% of the random ones.)
+
+**The missed ones are old accounts, about 5 years in the median. The found ones are 3 months old.** In nearly every number the missed ones look like random people, not like the other banned accounts.
+
+**Then the comments were read**, five from each account, by Claude Code. That's one reader and few comments, so take it as an impression:
+
+- **Around 10 do something odd:** swapping TikTok referral links, referral codes, only pictures without a word, "PM" again and again in trading subreddits, the same congratulation many times, or helping people in a way that smells like advertising a job service.
+- **The rest look like ordinary people,** with hobbies, bad jokes, typos, arguments, and in Arabic, German, Spanish or Filipino too.
+
+**What this means**
+
+- "Brilliant bots that write like people" is the least likely answer. If they were mostly new AI accounts, they wouldn't be 5 years old.
+- What's left: **old accounts that were sold or hacked** and did their bot work somewhere else (posts, or another month), **people who spam by hand**, and **wrong bans**. By my own definition a human spammer is HUMAN (docs/10), but every banned account counts as BOT in this study (question 25). Here the two rules collide.
+- So the labels aren't clean. If many of the 57 are people, a perfect detector could find only somewhere between 60% and 100% of the banned accounts, and nobody knows where exactly. The 59 to 68% in docs/18 would then be much better than it sounds.
+- **That's a guess with a number in it, not a result.** To really know it, the posts of these accounts have to be looked at, and some accounts have to be judged by a human without knowing the label.
+
+**Next:** look at their posts (not only comments), and add some of them to the label check by hand (docs/14).
