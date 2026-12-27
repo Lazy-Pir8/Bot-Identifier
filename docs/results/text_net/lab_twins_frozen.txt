@@ -1,0 +1,5 @@
+the learned model of the detector on 874 twins of half B: 10.0% over its BOT limit; each of the 336 people counted once: 7.4%
+  0 to 12 comments a day: 0.0% of 0
+  12 to 25 comments a day: 8.0% of 461
+  25 to 50 comments a day: 11.4% of 297
+  50 to 1000000000 comments a day: 13.8% of 116

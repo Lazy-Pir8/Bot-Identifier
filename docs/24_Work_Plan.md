@@ -55,6 +55,7 @@ Most of these I learned the hard way.
 | More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |
 | **My own bots of several rounds in the training** | round 4 of the lab: 70 to 93 of 120 | docs/22, section 10 |
 | **Phrase book inside the trees** | about 3 points in known months, 2 in an unseen one | docs/22, section 8; docs/23, section 9 |
+| **Real people cut like my lab bots, as counterexamples** | busy real people flagged three times less (20.9 to 6.6%), nearly no bots lost | docs/22, section 13 |
 | Two judges: habits alone, or habits with the phrase book | a safety net against an AI it never met | docs/22, section 11 |
 | Batches: accounts made in the same hour that behave alike | finds accounts with hardly any text | docs/18, sections 14 to 18 |
 | Sudden change of style | a good hint for bought accounts, too many mistakes alone | docs/15, section 15 |
@@ -129,4 +130,5 @@ Most of these I learned the hard way.
 
 | When | New idea | New bots | Result | Next |
 |---|---|---|---|---|
+| 2026-12-28, night | A detector by others, own past, writing style, same hand, twins | Round 5: Claude done, Gemini waits for its limit | **Same hand: 35.7 to 41.9% on unseen September.** Twins: fewer busy people flagged. The higher weight of my bots was mostly false | Style of all accounts, together with the phrase book; round 5; August |
 | 2026-12-27, evening | Published data, Moltbook, average of models, steady or sudden, company | Round 5 designed | CMV: 20 of 23. September: 45%. The other ideas: no gain | Write round 5, test the ready-made detector, then August |

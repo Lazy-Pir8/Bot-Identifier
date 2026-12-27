@@ -764,3 +764,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The best idea in a long time:** a published model that recognises people by their writing style (LUAR) tells how close an account is to known bots (docs/23, section 12).
 - **On unseen September the trees find 41.9% instead of 35.7%** of the banned accounts, equally strict. It survives without the ten biggest bot places (35.8 against 29.1%), and forward in time (57.2 against 54.4% in December).
 - **A mistake of mine, found the same hour:** the higher weight of my own bots (entry 71) also flags real people whose history was cut like my lab bots. The gain was partly false. Corrected in docs/22, section 12, and I'm testing a fix.
+
+### Entry 74: 2026-12-28, real people cut like my bots
+
+- **1,732 real histories cut exactly like my lab bots** (docs/22, section 13). As counterexamples in the training they bring the wrongly flagged ones from 20.9 to 6.6%.
+- **The gain of the higher weight (entry 71) mostly disappears with them.** It was false.
+- **The frozen detector flags 10.0% of them,** because it has a stricter limit for busy accounts. Too many, and a clear job for the next version.

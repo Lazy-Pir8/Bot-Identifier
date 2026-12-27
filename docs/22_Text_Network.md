@@ -255,3 +255,26 @@ I found this by accident. In another test (docs/23, section 10) the trees learne
 **Correction, an hour later: part of this gain isn't real.** I looked at the 60 real random accounts that sat in the places of my lab in rounds 2 to 4. In a smaller training set, where the lab bots count for even more, **15 of these 60 real people were flagged** (docs/23, section 11, first output). The trees partly learned what a history from my lab looks like (very busy accounts, 60 to 100 comments cut out of a few days), and a bought account is made from exactly such a history. So the higher weight must not go into the detector like this. The fix is in section 13.
 
 **My choice: 6.** This was written down and pushed before round 5 was looked at. Round 5 (docs/15, section 17) is the confirmation: with 6, the trees should find more of its bought accounts and Claude bots than with 3, without flagging more of its real people.
+
+## 13. Real people, cut like my lab bots
+
+Section 12 showed that the trees can learn what my lab looks like. So they need counterexamples: **real people whose history is cut exactly like that of a lab bot** (`scripts/lab_twins.py`). I call them twins. A twin is a random account with 90 to 600 comments in 6 days, of which only the first 60 to 100 are read. That gives 1,732 twins of 678 people. Those of half A teach as people, those of half B test. None was a place of my lab.
+
+Three runs each ([output](results/text_net/lab_twins.txt)):
+
+| Weight of a lab bot | Twins to learn from | **Twins of half B flagged** | Bought (36) | Claude (40) | Gemini (80) | Banned, known months | Banned / random, September |
+|---|---|---|---|---|---|---|---|
+| 3 (until now) | no | **20.9%** | 14.0 | 25.3 | 65.0 | 55.3% | 39.5 / 3.5% |
+| 6 | no | 22.9% | 20.3 | 29.0 | 69.0 | 55.8% | 39.5 / 3.7% |
+| 3 | yes | 10.3% | 11.3 | 22.3 | 63.3 | 55.8% | 39.9 / 4.1% |
+| 6 | yes | 8.1% | 11.0 | 25.0 | 63.0 | 55.7% | 39.4 / 4.2% |
+| **12** | **yes** | **6.6%** | 11.7 | 25.7 | 63.3 | 55.5% | 39.8 / 3.9% |
+| 25 | yes | 4.9% | 13.0 | 26.0 | 65.0 | 54.9% | 38.8 / 3.8% |
+
+- **So the gain of section 12 was mostly false.** With twins, the higher weight finds hardly more bought accounts than before (12 to 13 instead of 14). It hurts a bit to write that, but better now than in the detector.
+- **The twins themselves are the real gain:** busy real people get flagged three times less, and nearly nothing is lost.
+- **All my numbers on lab bots were a bit too good,** in every round, because I had too few real people cut the same way to compare them with (20 per round).
+
+**And the detector as it is now?** ([output](results/text_net/lab_twins_frozen.txt)) It has its own stricter limit for busy accounts, which the trees above don't have. It flags **10.0% of the twins, or 7.4% if every person counts once.** That's half of 20.9%, but still far more than the 3 to 4% of ordinary accounts. It matters in real life, because an account that gets looked at live often has only its newest comments read.
+
+**My new choice, before round 5 is looked at:** weight 12, with twins. Round 5 should show about as many bots found as with weight 3 without twins, and fewer real people flagged.

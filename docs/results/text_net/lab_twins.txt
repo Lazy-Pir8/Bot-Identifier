@@ -1,0 +1,13 @@
+858 twins of half A to learn from, 874 of half B to test. Limits: 3% of the random accounts of half B, short writers apart; mean of 3 runs
+weight 3   no twins    known 55.3% (55.1% to 55.7%); 2025-09 banned 39.5% (39.4% to 39.8%), random 3.5% (3.3% to 3.6%); twins of half B flagged 20.9% (19.6% to 22.3%)
+      round 4 bought 14.0 of 36, Claude 4 25.3 of 40, Gemini 4 65.0 of 80, real random 4 1.0 of 20, real random, all rounds 5.0 of 60
+weight 3   with twins  known 55.8% (55.3% to 56.2%); 2025-09 banned 39.9% (39.1% to 40.6%), random 4.1% (3.6% to 4.4%); twins of half B flagged 10.3% (9.8% to 10.6%)
+      round 4 bought 11.3 of 36, Claude 4 22.3 of 40, Gemini 4 63.3 of 80, real random 4 1.3 of 20, real random, all rounds 2.7 of 60
+weight 6   no twins    known 55.8% (54.9% to 56.3%); 2025-09 banned 39.5% (38.5% to 40.0%), random 3.7% (3.5% to 3.9%); twins of half B flagged 22.9% (22.2% to 24.1%)
+      round 4 bought 20.3 of 36, Claude 4 29.0 of 40, Gemini 4 69.0 of 80, real random 4 1.3 of 20, real random, all rounds 6.3 of 60
+weight 6   with twins  known 55.7% (55.5% to 55.9%); 2025-09 banned 39.4% (39.1% to 40.0%), random 4.2% (4.0% to 4.3%); twins of half B flagged 8.1% (7.8% to 8.2%)
+      round 4 bought 11.0 of 36, Claude 4 25.0 of 40, Gemini 4 63.0 of 80, real random 4 1.3 of 20, real random, all rounds 2.7 of 60
+weight 12  with twins  known 55.5% (55.2% to 56.0%); 2025-09 banned 39.8% (39.5% to 39.9%), random 3.9% (3.8% to 4.2%); twins of half B flagged 6.6% (6.5% to 6.8%)
+      round 4 bought 11.7 of 36, Claude 4 25.7 of 40, Gemini 4 63.3 of 80, real random 4 0.7 of 20, real random, all rounds 2.3 of 60
+weight 25  with twins  known 54.9% (54.5% to 55.1%); 2025-09 banned 38.8% (38.4% to 39.3%), random 3.8% (3.6% to 3.9%); twins of half B flagged 4.9% (4.5% to 5.5%)
+      round 4 bought 13.0 of 36, Claude 4 26.0 of 40, Gemini 4 65.0 of 80, real random 4 0.0 of 20, real random, all rounds 2.0 of 60
