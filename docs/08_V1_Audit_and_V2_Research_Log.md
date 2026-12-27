@@ -623,3 +623,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Limits:** 57 accounts, five comments each, one reader (Claude Code). Age is known for two thirds of them.
 - **The label rule stays** (question 25: banned means BOT) until the posts were looked at.
 - **New freedom for the next days:** any model, library, signal or weight may be tried, as long as the test stays fair (docs/STATUS.md).
+
+### Entry 53: 2026-12-27, suddenly somebody else
+
+- **New signal:** does an account suddenly write like another person (docs/15, section 15)?
+- **Lab:** 11 of 12 bought accounts of round 2 at 3% of random accounts, where the detector found 3. It still works without the pauses.
+- **Real accounts:** nothing in one month. Over three months, 8.9% of the old banned accounts that the detector misses change strongly, against 4.1% of random old accounts.
+- **Not in the detector yet,** it's frozen until September is tested.

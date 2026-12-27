@@ -421,3 +421,41 @@ Designed on 2026-12-27, before any of these bots existed. Round 2 showed what ge
 **A flaw of round 2, repaired:** half of the "first owners" of the bought accounts were themselves on the ban list, so maybe never a person. Now all 12 come from random accounts.
 
 **What I expect:** a much lower hit rate than the 81% of round 2. That's the point.
+
+## 15. A new signal: suddenly somebody else (2026-12-27)
+
+Bought accounts are the best escape there is, because half of the history really is a person. So here's the idea: don't ask "does this account write like a bot", ask **"does it suddenly write like somebody else?"**
+
+**How it works** (`scripts/sudden_change.py`, [output](results/2025-12/sudden_change.txt)). Every comment becomes 16 simple numbers: length, commas, starts with a small letter, emoji, says "I", pause before it, and so on. Then every possible moment in the middle half of the history is tried: how different are the comments before and after? The largest difference is compared with the same comments in shuffled order. It needs at least 24 comments.
+
+**In the lab, wow:**
+
+| | Accounts | Over the limit that flags 3% of random accounts |
+|---|---|---|
+| Bought, round 2 | 12 | **11** |
+| Bought, slow start | 8 | **8** |
+| Bought, unknown owner | 8 | **6** |
+| Bought, copies the owner | 8 | 1 |
+| The same real accounts without a bot, all bought kinds | 16 | 0 |
+| All other lab bots | 159 | 4 |
+
+(Bots by Claude and Gemini together. In round 2 the detector called only 3 of these 12 BOT.)
+
+- It finds the right moment by itself: in the median at 50% of the history, exactly where the owner changed.
+- **I tried to break it.** Without the pauses and without post-or-reply it still finds 12 of 12, 8 of 8, 6 of 8 and 2 of 8. So it reads the writing, not the clock.
+- An operator who copies the old owner's style still gets through. Of course.
+
+**On real accounts it's a lot more modest.** Accounts of half B in December, and what the frozen detector says about them:
+
+| Strong change (over 5) | Banned | Random |
+|---|---|---|
+| December alone, detector doesn't say BOT | 2.6% of 114 | 1.7% of 415 |
+| October to December together, all | 26.2% of 1,948 | 5.2% of 1,001 |
+| October to December, detector doesn't say BOT | 10.9% of 741 | 4.6% of 966 |
+| October to December, not BOT and over 1 year old | **8.9% of 460** | **4.1% of 837** |
+
+- One month is too short. An account that was sold in November looks the same all through December.
+- Over three months it says something about the very accounts nobody recognises (docs/21, section 7): twice as many old banned accounts change suddenly as random ones. That's a hint that some of them were sold or taken over. It's no proof, and it explains only a small part of them.
+- **It can't decide alone.** People change too: a new phone, a new hobby, a bad month. 4 to 5% of random accounts are over that line.
+
+**Next:** it becomes one more habit for the learned model, once September is tested and the detector may change again. It needs several months of an account, so it will help most where history is long.
