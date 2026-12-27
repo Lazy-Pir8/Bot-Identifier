@@ -722,3 +722,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Half B:** 43.4% of the banned, 4.4% of the random ones. In December it was 68.4% and 4.1%. That's a big step down, and I'm glad I tested it before celebrating.
 - **Partly the bots are harder** (the old version drops too), partly the new version knows its training months.
 - **The freeze is over for September.** August stays untouched until the same frozen version has been tested on it.
+
+### Entry 67: 2026-12-27, my mistake in the September test
+
+- **The ban list had no reports from September,** only from October to December. So the test held only bots that got through September unnoticed (docs/18, section 24).
+- **A hint of the fair number:** of 33 random accounts that turned out to be banned in August or September, the frozen detector had called 18 BOT (55%).
+- **Repaired for August:** its reports and those of September are in the list now (229,599 banned accounts), and August is read again from the start. No August result has been looked at.
+- **The phrase book holds on the unseen month,** but brings about 2 points instead of 3 (docs/23, section 9).

@@ -77,7 +77,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 ## Start here next time
 
-**Running again since 2026-12-27, 17:08.** September is complete and tested, the download is reading August. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
+**Running again since 2026-12-27, 17:08.** September is complete and tested, the download is reading August, since 2026-12-27, 22:40, again from the start with the complete ban list (docs/18, section 24). For every new month: first `scripts/bouncer_list.py MONTH`, then the comments. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
 
 **Round 4 of the bot lab is done** (docs/15, section 16). The plan for the next detector: **two judges** (habits alone, or habits with the phrase book inside; one is enough, stricter limits), trained with the bots of all rounds (docs/22, sections 10 and 11). The lab needs more AI families than Claude and Gemini. Moltbook doesn't help with that (docs/23, section 6). Compare versions over several runs, luck alone is up to 2 points (docs/23, section 7). More counted habits of a single account bring nothing (docs/23, section 8): look for new kinds of information, such as groups of accounts. The 33 CMV accounts are a test for every version, never training.
 
@@ -87,7 +87,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 **When it starts again, in this order:**
 
-1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-11 2025-09 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
+1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
 3. **Gemini as a blind judge: done** (docs/21). Almost a tie with the learned model, and they catch the same bots. Next: who are the 57 banned accounts that neither finds? Look at their age, batch and posts.
 4. **The new detector is built, compared and frozen** (docs/18, section 22). September is tested with it (docs/18, section 23): 45% of unseen banned accounts found, about 4% of random ones flagged. **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested too.** Studies beside it may use September, never August.

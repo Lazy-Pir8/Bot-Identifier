@@ -492,6 +492,8 @@ The model's own limit allows them 6%. November is right there and October well a
 
 ## 23. September: the honest test (2026-12-27)
 
+**Read section 24 with this one:** nearly all banned accounts in this test were only reported later, from October on, so it's harder than it should be.
+
 The moment I was waiting for. The detector was frozen before anybody looked at September, and all three fingerprints from section 22 still matched before the test. 31,366 accounts were analysed.
 
 **Accounts of September that appear in no other month I have** ([output](results/2025-09/frozen_test.txt)):
@@ -520,12 +522,36 @@ Ten points more bots than the old version, for the same number of flagged random
 - **But part of it is.** The gain over the old version is 7 points here, and 9 to 13 in the months it learned from.
 - **One place stands out.** In r/BossFights people invent names for funny pictures, in one or two words ("Gigglesnort"). 366 of the 2,476 banned accounts live there, with a median of 14 characters. The frozen version finds 135 of them, the old one 149. Two words are nearly nothing to judge by.
 - **Under 60 words in all it got worse:** 11.5% found instead of 24.1% (half B: 21.4% instead of 31.6%). It also flags fewer random accounts there, 4.1% instead of 14.3%, but that's only 49 accounts.
-- **An open question:** 3,110 of the 4,000 banned accounts of half B were still active in later months. Some of them may only have become bots, or been sold, after September. Then they're not really missed. I can't tell yet.
+- **An open question:** 3,110 of the 4,000 banned accounts of half B were still active in later months. Some of them may only have become bots, or been sold, after September. Then they're not really missed. Section 24 looks into it.
 
 **What's good:** in other languages it finds 72.4% instead of 48.6%, and flags 2 of 50 random accounts.
 
 **The usual studies of the month:** all signals together reach AUC 0.78 on half B ([banned signals](results/2025-09/banned_signals.txt), [sure humans](results/2025-09/sure_humans.txt), [human rules](results/2025-09/human_rules.txt)).
 
-**The number I now give when somebody asks how good it is:** on a month it has never seen, it finds 43 to 45% of the banned accounts and flags about 4% of random ones. The 68% of December is what it does on a month it partly learned from.
+**The number I now give when somebody asks how good it is:** on a month it has never seen, it finds 43 to 45% of the accounts that were banned later on, and flags about 4% of random ones. The 68% of December is what it does on a month it partly learned from.
 
 **What it means for the next version:** train on September too, watch the very short writers, and always keep one month nobody has touched. That's August now.
+
+## 24. A mistake in my September test (2026-12-27)
+
+I wanted to know whether the banned accounts of September were already bots in September. So I looked up when each one was first reported to BotBouncer (`scripts/report_dates.py`, [output](results/2025-09/report_dates.txt)). And there it was: **my list only had reports from October to December.** Not one from September.
+
+That means every bot that was reported and banned in September itself was missing from the test. What was left are the ones that went on for weeks or months without being noticed, so probably the harder ones, and maybe some that weren't bots yet. In October to December the list covers the same months as the comments. So the drop from December to September is partly my own doing.
+
+| First reported in | Accounts (half B) | Called BOT in September |
+|---|---|---|
+| October | 1,609 | 45.3% (±2.4) |
+| November | 1,378 | 44.8% (±2.6) |
+| December | 1,010 | 38.1% (±3.0) |
+
+So the ones reported last are found least. (Among the accounts seen in no other month, it isn't that orderly: 52%, 36%, 45%.)
+
+**How would it look with the missing ones?** I fetched the reports of August and September, and the list grew from 163,992 banned accounts to 229,599. By luck, 33 of my 15,000 random accounts of September are among them, reported in August or September and banned. The frozen detector had called **18 of those 33 BOT (55%)**, without anybody knowing. The 95% interval goes from 38% to 70%, so this is a hint and no result.
+
+It also means there are a few real bots among the "random" accounts that count as wrongly flagged. Not many: 3 of the 63 flagged ones in half B are on the list now, one of them still pending.
+
+**What I did about it:**
+
+- **August starts again from zero with the complete list.** Only 18 minutes of reading were lost. Nobody has looked at an August result, so it's still a clean test, and this time a fair one.
+- **September keeps its number.** I won't replace it, but it always comes with this explanation. To repair it I'd have to read the whole month again, which I'll decide after August.
+- **For every new month:** first the list of that month, then the comments.

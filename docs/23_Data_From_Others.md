@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
 Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
 
@@ -130,3 +130,18 @@ So I built it for Reddit (`scripts/steady_or_sudden.py`, [output](results/text_n
 The habits I have already measure how much an account varies, in length, hours, gaps and so on. This is the same thing in other clothes, so it stays out.
 
 **What I take from sections 6 to 8:** three different ideas, and none moves the trees. It looks like they've squeezed out nearly everything that the counted habits of one single account can tell. What did help was information of a new kind: words (docs/22), accounts together (batches, docs/18) and new bots in the training. That's where I should dig.
+
+## 9. Do the ideas for the next detector hold on an unseen month?
+
+The phrase book and the two judges (docs/22) were only tested on half B of the months they learned from. September is a month they've never seen. Everything learned from October to December and rounds 1 to 3 of the bot lab, and the limits come from there too (`scripts/unseen_month.py`, [output](results/2025-09/unseen_month.txt)). Three runs each, without account age. Banned found, and random flagged after the slash:
+
+| | October | November | December | **September, unseen** | Runs, September |
+|---|---|---|---|---|---|
+| Habits alone | 50.8 / 3.5% | 54.7 / 2.9% | 59.5 / 3.2% | **39.5 / 3.4%** | 39.4 to 39.6% |
+| Phrase book inside | 54.1 / 3.2% | 57.8 / 3.0% | 62.8 / 3.0% | **41.4 / 3.6%** | 40.9 to 42.3% |
+| Two judges | 53.0 / 3.3% | 57.1 / 2.9% | 62.5 / 2.9% | **40.4 / 3.3%** | 40.0 to 41.0% |
+
+- **The limits carry over.** 3% were planned, 3.3 to 3.6% came out. Good, because that's what decides how many real people get flagged.
+- **The phrase book still helps, but less:** about 2 points instead of 3. With limits from September itself it's 2.4.
+- **The two judges cost a point here** against the phrase book alone. Their strength is the unknown AI (docs/22, section 11), and banned accounts can't show that.
+- **September is harder than it should be** (docs/18, section 24), for all three alike. August will be the fair comparison.
