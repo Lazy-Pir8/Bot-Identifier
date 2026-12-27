@@ -670,3 +670,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Outside of English** the plain trees still decide alone.
 - **Still open:** Claude's bots (18 of 40) and very short comments (4 of 12).
 - **Not in the detector yet,** frozen until September is tested.
+
+### Entry 59: 2026-12-27, no rule for sudden changes
+
+- **"Model or sudden change"** finds 83% of the bought lab accounts instead of 61%, but flags 5.3% instead of 3.4% of random people (docs/22, section 9). Not worth it as a rule, maybe as a hint.
+- **Round 4 of the bot lab** got fresh accounts and its own days, after I noticed that my first choice had been used in round 2.

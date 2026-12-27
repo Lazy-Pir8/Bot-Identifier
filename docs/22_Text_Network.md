@@ -159,3 +159,16 @@ The biggest hole, bought accounts, is more than half closed, and not one more re
 **What's left:** Claude. 18 of 40 is hardly more than the trees alone. And very short comments, 8 of 12 still get through.
 
 **Careful:** this is the model alone, not yet the whole detector. I looked at half B several times today while choosing between versions, so expect a bit less on new data. September and August will tell.
+
+## 9. A sudden change as an extra rule? Better not
+
+The signal for bought accounts (docs/15, section 15) beside the new model: BOT if the model says so **or** if the writing changes suddenly (`scripts/change_beside_model.py`, [output](results/text_net/change_beside_model.txt)). December, half B, accounts with 40 to 300 comments:
+
+| | Bought lab bots, round 3 | Banned | Random flagged |
+|---|---|---|---|
+| Model at 3% | 61% | 63.7% | 3.4% |
+| Model at 3%, or change over 5 | **83%** | 66.1% | 5.3% |
+| Model at 2%, or change over 5 | 83% | 60.3% | 4.1% |
+| Model at 2.5%, or change over 7 | 58% | 61.7% | 3.4% |
+
+It's great against bought accounts from my lab, but it costs too many real people. At the same share of flagged people (3.4%) the model alone finds more banned accounts. So it doesn't become a rule. It may still be a good **hint** in the extension: "the way of writing changed in the middle of the history".

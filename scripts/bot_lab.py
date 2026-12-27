@@ -71,6 +71,9 @@ def prepare(folder: Path) -> None:
     fair = "WHERE labelled OR hash(author || 'y') % 5 = 0" if done else ""
     con.execute(f"CREATE TEMP TABLE own AS SELECT DISTINCT ON (id) * FROM read_parquet(?) {fair}", [files("own")])
     first = con.execute("SELECT min(created_utc) FROM own").fetchone()[0]
+    if LAB.name == "bot_lab_4":      # round 2 had the first days of the same month
+        first += 10 * 86400
+        con.execute("DELETE FROM own WHERE created_utc < ?", [first])
     end = first + DAYS * 86400
     outcome = bouncer_list.names()
     counts = con.execute("SELECT author, bool_or(labelled) FROM own WHERE created_utc < ? GROUP BY 1 HAVING count(*) BETWEEN 90 AND 600", [end]).fetchall()
@@ -105,8 +108,12 @@ def prepare(folder: Path) -> None:
         by.setdefault(a, []).append(({"subreddit": sub, "post_title": post[0], **({"post_text": text} if text else {}), **({"comment_to_answer": other[1][:900]} if other[1] else {})},
                                      {"body": body, "subreddit": sub, "created_utc": float(created), "id": id_, "parent_id": parent, "submission_id": link}))
     enough = {k: [a for a in some[k] if len(by.get(a, ())) >= LEAST and adult.get(a, 0) <= 2 and st.median(len(r["body"]) for _, r in by[a]) < 600] for k in some}
+    used = {c["id"] for f in LAB.parent.glob("bot_lab*/real.json") if f.parent != LAB for v in json.loads(f.read_text(encoding="utf-8")).values() for c in v["comments"]}
+    enough = {k: [a for a in v if not any(r["id"] in used for _, r in by[a])] for k, v in enough.items()}      # never the same places in two rounds
     print({k: len(v) for k, v in enough.items()}, "accounts with", LEAST, "usable places")
     chosen = [x for pair in zip(enough["random"][:EACH], enough["banned"][:EACH]) for x in pair]
+    if len(chosen) < 2 * EACH:
+        sys.exit("too few accounts")
     if LAB.name in ("bot_lab_3", "bot_lab_4"):      # the bought accounts (0 to 11) need a first owner who is a person, so no banned ones there
         chosen = enough["random"][:12] + [a for a in chosen if a not in enough["random"][:12]]
     (LAB / "tasks").mkdir(parents=True, exist_ok=True)

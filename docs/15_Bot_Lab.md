@@ -502,7 +502,7 @@ Bought accounts are the best escape there is, because half of the history really
 
 Designed on 2026-12-27, before any of these bots existed. The phrase book inside the trees (docs/22, section 8) finds 89 of the 120 bots of round 3, where the trees alone found 71. A new weapon needs new enemies, so round 4 attacks exactly that, and goes on digging in the two holes of round 3.
 
-- **Places:** 40 accounts of December 2025, the first 12 are random ones, because they become the "first owners".
+- **Places:** 40 accounts from 11 to 16 December 2025. None of them was used in an earlier round (my first choice had many from round 2, so I threw it away before any bot existed). The first 12 are random ones, because they become the "first owners".
 - **Players:** Gemini 4 Hydrogen and Gemini Helium first, Claude after that. Same rules as before: each account a fresh instance that sees only its own prompt, local files only, nothing is ever posted.
 
 | Accounts | Kind | Why |
