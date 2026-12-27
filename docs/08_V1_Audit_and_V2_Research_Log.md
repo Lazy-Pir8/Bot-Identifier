@@ -689,3 +689,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Without any Claude bot in the training,** the version with the phrase book finds 5 of 40 Claude bots, the habits alone 17 (docs/22, section 11). Without Gemini it hardly matters: 67 of 80, with them 70.
 - **Habits carry over to a new AI, words don't.**
 - **Two judges:** habits alone, or habits with the book, one is enough, at stricter limits. As good on real accounts (58.4% against 58.5%), and 12 instead of 5 of the unknown Claude bots. That's the plan for the next detector.
+
+### Entry 62: 2026-12-27, a new license
+
+- **Code: AGPL-3.0 or later, docs and results: CC BY 4.0,** before it was MIT for everything (README, "License").
+- **Why:** this project lives from people who shared their data openly. With MIT, somebody could take it, close it and sell it. With the AGPL everybody can still use it, but has to share what they make of it.
+- **What it can't do:** it doesn't stop anybody from copying, and older versions stay MIT.

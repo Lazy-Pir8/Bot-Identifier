@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "reddit-bot-identifier"
 version = "1.0.0"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 description = "Real-time Reddit bot detection engine with multi-factor scoring"
 requires-python = ">=3.11"
 dependencies = [

@@ -1,7 +1,7 @@
 # Reddit Bot Identifier
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](docs/LICENSE)
 [![Tests: Pytest](https://img.shields.io/badge/tests-pytest-green.svg)](tests/)
 
 You know that feeling when you're reading a Reddit thread and suddenly wonder: is there even a person behind this comment? I kept having it, so I started this project to find out.
@@ -155,7 +155,7 @@ reddit-bot-identifier/
 ├── .gitignore                   # Ignored files and local databases
 ├── pyproject.toml               # Package build configuration
 ├── requirements.txt             # Project dependencies
-├── LICENSE                      # MIT License
+├── LICENSE                      # AGPL-3.0, for the code (docs/LICENSE: CC BY 4.0)
 └── README.md
 ```
 
@@ -401,4 +401,10 @@ None of this would exist without the people who keep the open record alive: Arct
 
 ## License
 
-MIT. Take it, use it, make it better. See [LICENSE](LICENSE).
+Copyright (C) 2026 Lazy-Pir8
+
+- **Code, model and everything else that isn't listed below:** [GNU AGPL, version 3](LICENSE) or later. Take it, use it, make it better. But if you change it and share it, or let others use it over the internet, share your version too, under the same license. This project stands on open data, so it should stay open.
+- **Everything in `docs/`, results included:** [CC BY 4.0](docs/LICENSE). Use it for anything, just say where it's from.
+- **Data made by others** stays under the terms of the people who made it (see [docs/13](docs/13_Datasets_and_References.md)). I don't publish Reddit comments or names of people here.
+
+Versions from before 27 December 2026 came out under the MIT license, and those copies stay MIT.
