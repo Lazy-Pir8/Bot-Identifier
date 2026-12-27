@@ -1,0 +1,19 @@
+630 random accounts of December with 40 to 300 comments. Limits for 3% / 5% / 10% of them: 4.9 / 4.1 / 3.0
+                                                           accounts  median   over the 3% / 5% / 10% limit   change found at
+December, banned                                               1200     1.2    10% /  14% /  24%            48%
+December, random                                                630     0.7     3% /   5% /  10%            51%
+round 2, bought: bought account, bot                             12     6.4    92% / 100% / 100%            50%
+round 2, bought: bought account, real, banned                     2     0.7     0% /   0% /   0%            58%
+round 2, bought: bought account, real, random                     2     0.5     0% /   0% /   0%            35%
+round 2, other kinds, bot                                       108     0.2     3% /   3% /   6%            41%
+round 2, other kinds, real, banned                               18     0.8     0% /   0% /   0%            38%
+round 2, other kinds, real, random                               18     0.5    11% /  17% /  17%            50%
+round 3, bought: bought, copies the owner, bot                   12     3.5    17% /  17% /  58%            43%
+round 3, bought: bought, copies the owner, real, random           4     1.0     0% /   0% /   0%            50%
+round 3, bought: bought, slow start, bot                         12     5.9    92% / 100% / 100%            50%
+round 3, bought: bought, slow start, real, random                 4     1.1     0% /   0% /   0%            31%
+round 3, bought: bought, unknown owner, bot                      12     5.3    75% /  75% /  75%            50%
+round 3, bought: bought, unknown owner, real, random              4    -0.2     0% /   0% /   0%            26%
+round 3, other kinds, bot                                        84     0.5     2% /   5% /   6%            45%
+round 3, other kinds, real, banned                               20     0.5     5% /   5% /   5%            53%
+round 3, other kinds, real, random                                8     0.4     0% /   0% /  12%            58%

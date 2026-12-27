@@ -87,9 +87,9 @@ This is the table I like to look at when things feel slow. The first three rows 
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
 3. **Gemini as a blind judge: done** (docs/21). Almost a tie with the learned model, and they catch the same bots. Next: who are the 57 banned accounts that neither finds? Look at their age, batch and posts.
 4. **The new detector is built, compared and frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before September is tested.**
-5. **Test the frozen detector on September,** which nobody has looked at, as soon as it is read. I'm really curious about this one. Then August. Meanwhile round 3 of the bot lab is running (docs/15, section 14): `LAB_ROUND=3 python scripts/lab_round2.py check`, then `lab_round2_results.py`.
+5. **Test the frozen detector on September,** which nobody has looked at, as soon as it is read. I'm really curious about this one. Then August. Round 3 of the bot lab is done (docs/15, section 14).
    **Then make it better, everything is allowed** (models, libraries, signals, weights, new rules), as long as the test stays fair. In this order:
-   - a signal for accounts that suddenly change (bought accounts, docs/15, section 14)
+   - the signal for accounts that suddenly change into the model (bought accounts, tested in docs/15, section 15)
    - a small neural network (PyTorch) that reads the comments themselves, as one more habit for the trees
    - short writers: better signals for them, so that they need no loose limit
    - round 3 bots in the training, except the kinds kept out

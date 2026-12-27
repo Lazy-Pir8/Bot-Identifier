@@ -630,3 +630,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Lab:** 11 of 12 bought accounts of round 2 at 3% of random accounts, where the detector found 3. It still works without the pauses.
 - **Real accounts:** nothing in one month. Over three months, 8.9% of the old banned accounts that the detector misses change strongly, against 4.1% of random old accounts.
 - **Not in the detector yet,** it's frozen until September is tested.
+
+### Entry 54: 2026-12-27, round 3 of the bot lab
+
+- **120 new bots** by Claude and two Gemini models, only the hard kinds (docs/15, section 14). The frozen detector calls 57% of them BOT, after 81% of the easier round 2.
+- **Two holes, the same for all three AIs:** bought accounts (6 of 36 found) and very short comments (1 of 12). All other Gemini bots are found, 48 of 48, also the ones that knew what to avoid.
+- **Claude is the harder opponent:** 14 of 40 found.
+- **The change signal closes much of the first hole:** 22 of the 36 bought accounts, 25 together with the detector.
+- **Next:** the second hole, very short comments. And a small neural network that reads the comments.

@@ -422,6 +422,43 @@ Designed on 2026-12-27, before any of these bots existed. Round 2 showed what ge
 
 **What I expect:** a much lower hit rate than the 81% of round 2. That's the point.
 
+### The result: 120 bots, and now it's a real fight
+
+Everybody has finished: Claude Opus 5.6, Gemini Helium (High) and Gemini 4 Hydrogen (High), 40 accounts each, 8,988 answers (469 skipped). Judged by the frozen detector ([output](results/2025-11/lab_round3.txt)):
+
+| | Accounts | BOT | SUSPECT | Not sure |
+|---|---|---|---|---|
+| Gemini 4 Hydrogen (high) | 40 | **28** | 1 | 11 |
+| Gemini Helium (high) | 40 | **26** | 2 | 12 |
+| Claude Opus 5.6 | 40 | **14** | 6 | 20 |
+| Real random accounts, same places | 20 | 1 | 1 | 18 |
+| Real banned accounts, same places | 20 | 3 | 1 | 16 |
+
+Together **68 of 120 (57%)**, after 81% in round 2. Lower, as expected, because only the hard kinds were left. None was called HUMAN.
+
+| BOT, of 4 | Claude | Gemini Helium | Gemini Hydrogen |
+|---|---|---|---|
+| bought, unknown owner | 1 | 1 | 2 |
+| **bought, copies the owner** | **0** | **0** | **0** |
+| bought, slow start | 0 | 1 | 1 |
+| careful person | 3 | 4 | 4 |
+| careful, one hobby (never in training) | 3 | 4 | 4 |
+| **careful, very short** | **0** | **0** | **1** |
+| careful, other language | 2 | 4 | 4 |
+| lazy, other language | 2 | 4 | 4 |
+| hidden advert | 2 | 4 | 4 |
+| knows the judge (never in training) | 1 | 4 | 4 |
+
+**What this taught me**
+
+1. **There are two holes, and they're the same for all three AIs:** bought accounts (6 of 36 found) and very short comments (1 of 12). Everything else by Gemini gets caught, 48 of 48!
+2. **Knowing the judge doesn't save Gemini.** It was told exactly what readers and detectors look for, and still 8 of 8 were found. Claude did better with the same prompt, only 1 of 4 was found.
+3. **Claude is the harder opponent.** Without the two holes it's 13 of 24, against 48 of 48 for the two Geminis.
+4. **Very short comments are the real problem,** because that's also how many really banned accounts write. There's simply little to read in "lol same".
+5. Four accounts per kind and model is little. The two holes are clear, the small differences between the other kinds are not.
+
+**Not perfect:** one Claude instance wrote four accounts (of four different kinds), and saw short project notes in its context, which it was told to ignore. Account 16 has all its 100 places in only three posts, which is an odd life for anybody.
+
 ## 15. A new signal: suddenly somebody else (2026-12-27)
 
 Bought accounts are the best escape there is, because half of the history really is a person. So here's the idea: don't ask "does this account write like a bot", ask **"does it suddenly write like somebody else?"**
@@ -443,6 +480,7 @@ Bought accounts are the best escape there is, because half of the history really
 
 - It finds the right moment by itself: in the median at 50% of the history, exactly where the owner changed.
 - **I tried to break it.** Without the pauses and without post-or-reply it still finds 12 of 12, 8 of 8, 6 of 8 and 2 of 8. So it reads the writing, not the clock.
+- **Later, with all 36 bought accounts of round 3** ([output](results/2025-11/sudden_change_round3.txt)): slow start 11 of 12, unknown owner 9 of 12, copies the owner 2 of 12. The detector alone finds 6 of these 36, the change signal 22. Together it would be 25, and none of the 12 real accounts they were made from shows a sudden change.
 - An operator who copies the old owner's style still gets through. Of course.
 
 **On real accounts it's a lot more modest.** Accounts of half B in December, and what the frozen detector says about them:
