@@ -695,3 +695,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Code: AGPL-3.0 or later, docs and results: CC BY 4.0,** before it was MIT for everything (README, "License").
 - **Why:** this project lives from people who shared their data openly. With MIT, somebody could take it, close it and sell it. With the AGPL everybody can still use it, but has to share what they make of it.
 - **What it can't do:** it doesn't stop anybody from copying, and older versions stay MIT.
+
+### Entry 63: 2026-12-27, real AI accounts made by strangers
+
+- **I searched for published data** instead of making everything myself (docs/23, sources in docs/13).
+- **The best result so far:** of 23 AI accounts that the University of Zurich secretly ran on r/changemyview, the habits catch 20, without knowing their times. Of 134 real people who debate in the same kind of places, 1 is flagged.
+- **The phrase book finds only 2 of them.** Habits carry over to unknown bots, words don't.
+- **Published lists of AI words are useless here** (AUC 0.48), and a model trained on 53,949 AI Reddit texts by others drops from 0.975 at home to 0.606 on my accounts.
+- **The CMV accounts stay a test forever,** never training.

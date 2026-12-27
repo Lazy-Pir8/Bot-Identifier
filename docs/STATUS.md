@@ -79,7 +79,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 **Running again since 2026-12-27, 17:08.** The download is reading September. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
 
-**Round 4 of the bot lab is done** (docs/15, section 16). The plan for the next detector: **two judges** (habits alone, or habits with the phrase book inside; one is enough, stricter limits), trained with the bots of all rounds (docs/22, sections 10 and 11). The lab needs more AI families than Claude and Gemini.
+**Round 4 of the bot lab is done** (docs/15, section 16). The plan for the next detector: **two judges** (habits alone, or habits with the phrase book inside; one is enough, stricter limits), trained with the bots of all rounds (docs/22, sections 10 and 11). The lab needs more AI families than Claude and Gemini. Moltbook (docs/23) could bring many of them. The 33 CMV accounts are a test for every version, never training.
 
 **State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 

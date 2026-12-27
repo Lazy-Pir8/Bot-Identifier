@@ -32,6 +32,18 @@ Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" mean
 | **June 2014 listed bots** | 106 bots | On the lists below, with six accounts left out that read like people or are unclear | From the archive above | This project, `scripts/outside_labels.py` |
 | **Suspected influence accounts, 2018** | 940 accounts, 6,711 comments | Published by Reddit as *suspected* links to the Internet Research Agency. Not proof of automation | CC0 "where applicable", `2bd20e438e` | ALCC01 (2018). *reddit-suspicious-accounts*. GitHub. <https://github.com/ALCC01/reddit-suspicious-accounts> |
 
+### AI writing published by others (added 2026-12-27, tested in docs/23)
+
+| Set | What is used | Licence, version | Reference |
+|---|---|---|---|
+| **CMV experiment** | 1,532 comments by 33 AI accounts of the University of Zurich on r/changemyview, November 2024 to March 2025. 23 accounts have enough comments. Only a test, never training | No licence, seen 2026-12-27 | Jaidka, K., Ahmed, S. (2026). *How Far Did They Go? The Persuasive Tactics of Covert LLM Agents in a Discontinued Field Experiment*. <https://arxiv.org/abs/2606.05256>. Data: <https://github.com/kokiljaidka/UnauthorizedRedditCMVPosts> |
+| **MoltNet** (Moltbook) | 3,161,324 comments by 22,915 AI agents, without the details about their owners | CC BY 4.0, `fbb34f7eda` | Feng et al. (2026). *MoltNet: Understanding Social Behavior of AI Agents in the Agent-Native MoltBook*. <https://arxiv.org/abs/2602.13458>. Data: <https://huggingface.co/datasets/iNLP-Lab/Moltbook-MoltNet> |
+| **AIGTBench**, the Reddit part | 255,725 texts by five AIs, 265,091 by people | Apache 2.0, `6f1557d800` | Sun, Z. et al. (2025). *Are We in the AI-Generated Text World Already?* ACL 2025. <https://arxiv.org/abs/2412.18148>. Data: <https://huggingface.co/datasets/tarryzhang/AIGTBench> |
+| slop-score | List of 1,632 words AIs use too often | MIT, `289264ab2a` | Paech, S. (2025). <https://github.com/sam-paech/slop-score> |
+| antislop-sampler | List of 2,000 words | Apache 2.0, `0ae330e98f` | Paech, S. (2025). <https://github.com/sam-paech/antislop-sampler> |
+
+Worth reading: Li, Kang, De Bie (2026). *Current Data and Evaluation Practice Fail to Show Whether Content-Based Detection of LLM-Era Bots Works*. <https://arxiv.org/html/2612.16595>. It names BotSim-24 as one of the sets where the way of collecting already gives the label away, so my numbers on that set prove little.
+
 ### Lists of names
 
 | List | Names used | Licence, version | Reference |

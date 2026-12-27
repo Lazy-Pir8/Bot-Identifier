@@ -53,6 +53,7 @@ The research, where most of the interesting stuff is:
 - [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md): the history of saving the internet, from 1980 to now.
 - [Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md): Gemini against my detector, on the same accounts.
 - [Reading Instead of Counting](docs/22_Text_Network.md): a neural network and a simple phrase book against my detector's learned model.
+- [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
 
 How the program itself is built (mostly from V1):
 
