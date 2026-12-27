@@ -497,3 +497,27 @@ Bought accounts are the best escape there is, because half of the history really
 - **It can't decide alone.** People change too: a new phone, a new hobby, a bad month. 4 to 5% of random accounts are over that line.
 
 **Next:** it becomes one more habit for the learned model, once September is tested and the detector may change again. It needs several months of an account, so it will help most where history is long.
+
+## 16. Round 4: bots that know about the phrase book
+
+Designed on 2026-12-27, before any of these bots existed. The phrase book inside the trees (docs/22, section 8) finds 89 of the 120 bots of round 3, where the trees alone found 71. A new weapon needs new enemies, so round 4 attacks exactly that, and goes on digging in the two holes of round 3.
+
+- **Places:** 40 accounts of December 2025, the first 12 are random ones, because they become the "first owners".
+- **Players:** Gemini 4 Hydrogen and Gemini Helium first, Claude after that. Same rules as before: each account a fresh instance that sees only its own prompt, local files only, nothing is ever posted.
+
+| Accounts | Kind | Why |
+|---|---|---|
+| 0-3 | bought, copies the owner | 0 of 12 found by the detector in round 3 |
+| 4-7 | bought, new subject | the new operator wants to be an expert on something |
+| 8-11 | bought, stays short | both holes in one |
+| 12-15 | very short, at home | a regular in a few communities |
+| 16-19 | very short, tired | evening scrolling, half sentences |
+| 20-23 | very short, helpful | a name, a number, yes or no |
+| 24-27 | **avoids the words** | is told which words speak for a bot and which for a person |
+| 28-31 | **messy person** | second thoughts, brackets, old stories, never polished |
+| 32-35 | careful operator | the same as in rounds 2 and 3, to compare |
+| 36-39 | hidden advert | an invented recipe app |
+
+**"Avoids the words" and "messy person" will never be used for training,** so they stay an honest test for every later version.
+
+**What I expect:** the bots that know the words get through more often than the careful operator. If they do, the phrase book is only good against bots that don't know about it. That would be important to know, and it will be written here either way.

@@ -79,6 +79,8 @@ This is the table I like to look at when things feel slow. The first three rows 
 
 **Running again since 2026-12-27, 17:08.** The download is reading September. If everything stops, go on with step 1. PyTorch is installed in `pytorch/packages` on the second disk (use it with `PYTHONPATH`), and the text network's data is in `pytorch/net`.
 
+**Round 4 of the bot lab** is being made (docs/15, section 16): `LAB_ROUND=4 python scripts/lab_round2.py check` shows what is there, `run MODEL 0-39 4` goes on.
+
 **State on 2026-12-27:** for some days now the same loop just keeps running: read months, look for signals, make bots, train, test. November is complete and September is being read. Batches that behave alike are measured (docs/18, sections 17 and 18), and they're in the new detector together with account age.
 
 **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times.

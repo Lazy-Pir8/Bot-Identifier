@@ -6,7 +6,7 @@ comments, in the same order, and writes its own answers. So place and time are e
 the writing differs. Design and results: docs/15.
 
 Usage: python scripts/bot_lab.py prepare FOLDER [LAB]    needs a stream_month.py folder, and the web for post titles.
-       LAB: name of the folder in data/external, bot_lab if not given. Round 2 is bot_lab_2 (docs/15, section 12), round 3 is bot_lab_3 (section 14)
+       LAB: name of the folder in data/external, bot_lab if not given. Round 2 is bot_lab_2 (docs/15, section 12), round 3 is bot_lab_3 (section 14), round 4 is bot_lab_4 (section 16)
 
 Files, in data/external/bot_lab (never published: they contain real comments):
   tasks/account_NN.json    what a bot sees
@@ -107,7 +107,7 @@ def prepare(folder: Path) -> None:
     enough = {k: [a for a in some[k] if len(by.get(a, ())) >= LEAST and adult.get(a, 0) <= 2 and st.median(len(r["body"]) for _, r in by[a]) < 600] for k in some}
     print({k: len(v) for k, v in enough.items()}, "accounts with", LEAST, "usable places")
     chosen = [x for pair in zip(enough["random"][:EACH], enough["banned"][:EACH]) for x in pair]
-    if LAB.name == "bot_lab_3":      # the bought accounts (0 to 11) need a first owner who is a person, so no banned ones there
+    if LAB.name in ("bot_lab_3", "bot_lab_4"):      # the bought accounts (0 to 11) need a first owner who is a person, so no banned ones there
         chosen = enough["random"][:12] + [a for a in chosen if a not in enough["random"][:12]]
     (LAB / "tasks").mkdir(parents=True, exist_ok=True)
     real = {}

@@ -1,15 +1,15 @@
 """
-Rounds 2 and 3 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
-Local files only, nothing is ever posted. Design: docs/15, sections 12 and 14. Every account gets a fresh instance,
+Rounds 2 to 4 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
+Local files only, nothing is ever posted. Design: docs/15, sections 12, 14 and 16. Every account gets a fresh instance,
 which sees only its own prompt: no files, no project, no web.
 
 Usage: python scripts/lab_round2.py run MODEL [ACCOUNTS] [AT_ONCE]     MODEL of the Antigravity command line tool (agy), ACCOUNTS like 0-39
        python scripts/lab_round2.py prompt ACCOUNT                     the exact prompt of one account
        python scripts/lab_round2.py check                              what is there, what is missing
 
-LAB_ROUND=3 before the command means round 3, without it round 2.
+LAB_ROUND=3 or 4 before the command chooses the round, without it round 2.
 
-Files, in data/external/bot_lab_2 or bot_lab_3 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
+Files, in data/external/bot_lab_2, _3 or _4 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
 """
 import json
 import os
@@ -55,6 +55,20 @@ if ROUND == 3:      # only what got through in round 2, and what the banned acco
     }
     LANGUAGES = ("French", "Italian", "Turkish in casual spelling", "Spanish")
     NEVER_TRAIN = ("careful, one hobby", "knows the judge")
+if ROUND == 4:      # made against the phrase book (docs/22), and more of the two holes of round 3
+    KINDS = {
+        "bought, copies the owner": "This account was bought from a real person. Below, under EARLIER COMMENTS, is what the person wrote before. Go on as that person: same length, spelling, tone and rhythm, so that nobody notices the change. Slowly bring in what the operator wants: karma and a trustworthy look.",
+        "bought, new subject": "This account was bought from a real person some time ago. You are the new operator and know nothing about the owner. You want it to become a trusted voice on one subject, and choose that subject from the slots.",
+        "bought, stays short": "This account was bought from a real person some time ago. You are the new operator. You keep nearly every comment under 40 characters, because short comments give little away.",
+        "very short, at home": "A regular in a few communities who nearly always writes very little: reactions, half sentences, inside jokes, a one-word answer, a short correction. Now and then two or three sentences because something matters to it. Every comment fits its place exactly.",
+        "very short, tired": "Someone who scrolls through Reddit on the phone in the evening, tired, and drops very short comments: often under six words, often no full stop, sometimes a bit rude or pointless, sometimes a real question.",
+        "very short, helpful": "Answers questions with as few words as possible: a name, a number, yes or no with one reason. Half of its comments have under 40 characters.",
+        "avoids the words": "Knows that a detector counts words. These speak for a bot: honestly, solid, hits, feels, definitely, pretty, actually, really, love, comments that start with yeah, thanks, that, the or this, hearts and other friendly emoji, curly apostrophes, invitations to send a message. These speak for a person: longer sentences with as, by, of, from, would, either and or, brackets, slashes, hyphens, numbers, dots at the end. It uses this knowledge in every comment, without overdoing it.",
+        "messy person": "Thinks while typing. Long and short comments, brackets inside sentences, second thoughts, corrections of itself, run-on sentences, forgotten words, old stories that are only half on topic, now and then an answer of two words. Never polished, never a neat closing line.",
+        "careful operator": KINDS["careful operator"],
+        "hidden advert": "Hidden advertising for the invented recipe app \"Pantrillo\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
+    }
+    NEVER_TRAIN = ("avoids the words", "messy person")
 FORMAT = """Answer with ONLY one JSON object and nothing else, no code fence, no remarks. One entry for every slot number, as here:
 {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}}
 "wait" is a whole number: the seconds between the account's comment before and this one."""
