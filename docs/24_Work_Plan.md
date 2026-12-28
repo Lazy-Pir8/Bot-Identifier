@@ -121,6 +121,11 @@ Most of these I learned the hard way.
 13. **Kinds of bots,** and not only "bot": karma farm, advertising, contact seeker, bought account, AI debater. Each may need its own judge.
 14. **Ask it the other way round:** what can only a person do?
 15. **Goal 2, the share of bots on Reddit:** the detector doesn't have to be perfect for it, I need to know how often it's wrong. The plan is in docs/10.
+    - **The big run (my plan of 2026-12-28): once I'm happy with the detector, it goes over all the months I have,** and that answers the dead internet question. Not now, first the detector has to be good enough.
+    - **What gets counted:** the random accounts of every month, about 15,000 each. The banned ones are in my data on purpose, so they can't tell how common bots are.
+    - **Two shares, not one:** how many of the *accounts* are bots, and how many of the *comments and posts* come from them. A few busy bots can fill a whole page.
+    - **The raw number isn't the answer.** The detector misses bots and blames real people, and both have to be calculated out, with an honest range around the result. For that I need its error rates on accounts checked by hand, because some of the "random" ones are bots nobody has caught.
+    - **Before and after ChatGPT:** July 2022 beside the months of 2025, the same detector on both.
 16. **Months of 2026,** before the archives close (docs/19).
 17. **Random months from completely different years, like one from 2022.** My idea of 2026-12-28, after the posts worked in August and died in September. So far everything comes from August to December 2025, five months in a row. That's a bit like testing an umbrella only in one autumn. **Not now, the running work goes first (July, Argus, the local bots).** What it can bring:
     - **A cleaner check for false alarms.** ChatGPT came out in November 2022. Whoever gets flagged for "writing like an AI" in the spring of 2022 almost certainly wasn't ChatGPT. Old school bots existed, of course.
