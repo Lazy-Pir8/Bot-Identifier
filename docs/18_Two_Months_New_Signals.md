@@ -624,3 +624,11 @@ Section 26 showed that old bots are the blind spot. So what if every age gets it
 - **But now question 32 has a price.** New accounts get flagged by mistake about three times as often as everybody (8.8 against 3%). Holding that near twice costs 1.5 points of bots, and treating every age exactly the same costs 10. (In September it comes out a bit above twice, because the shares were chosen in other months.)
 
 **A mistake on the way:** my first run showed a gain of up to 1 point. It was false. The stored table of ages was made while September was only partly read, so 70% of its accounts had no age. The large group "age unknown" gave it away. Now the ages of September come from the complete month. Any other script that takes September ages from `account_extra.parquet` has the same hole.
+
+## 28. August: the second honest test (2026-12-28)
+
+**Written while the last hours of August are still being read. No August result exists yet.** The frozen detector is the one of section 22: `src` is tree `e46f3a3`, `data/learned_model.json` starts with `06ecd028d154`, `data/batches.json` with `cc92b3528426`. This time the ban list was complete before the first comment was read (section 24), so the bots reported in August itself are in it.
+
+**In this order:** the frozen detector on accounts seen in no other month, then on half B, both against the old version. Then the candidate (docs/22, section 14) on half B. Then the partner rule (docs/23, section 13).
+
+**What I expect:** a bit more than in September, because the bots that get noticed quickly are in the list now. About 48% of the banned accounts seen in no other month, about 47% in half B, and about 4% of the random accounts of half B flagged. The candidate finds about 4 points more than the trees now have, equally strict.
