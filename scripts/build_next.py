@@ -7,6 +7,7 @@ The partner rule comes beside it (scripts/style_partner.py). The exam learns not
 
 Usage: STUDY_MONTHS=2025-08,2025-09,2025-10,2025-11,2025-12 python scripts/build_next.py build FOLDER NAME     writes FOLDER/NAME.joblib
        python scripts/build_next.py exam FOLDER NAME MONTH                    after scripts/writing_style.py all, with that month in STUDY_MONTHS
+       python scripts/build_next.py lab FOLDER NAME ROUND                    a round of the bot lab it did not learn from
 The file holds writing styles of real accounts: never published.
 """
 import hashlib
@@ -151,7 +152,8 @@ def exam(folder: Path, name: str, month: str) -> None:
         sys.exit("it has learned from this month")
     e = np.load(folder / f"styleall_{month}.npz")
     hand = dict(zip(e["key"], e["four"][:, :512]))
-    seen = [r for r in month_accounts(month) if r[1] in hand]
+    # a month that kept all random accounts gives up to 4,000 instead of one in five, for a steadier limit (decided before July)
+    seen = [r for r in month_accounts(month, (ROOT / "data" / "external" / f"stream_{month}" / "everything").exists()) if r[1] in hand]
     names = d["names"]
     m = np.array([[np.nan if (v := h.get(c)) is None else float(v) for c in names] for _, _, h, _ in seen])
     m[:, names.index("account age")] = np.nan
@@ -186,10 +188,43 @@ def exam(folder: Path, name: str, month: str) -> None:
              short=group % 2 == 1, other=group >= 2)
 
 
+def lab(folder: Path, name: str, no: int) -> None:
+    """a round of the lab that it did not learn from, with its frozen limits"""
+    from collections import defaultdict
+    from book_on_lab import numbers
+    from src.features.habits import habits
+    file = folder / f"{name}.joblib"
+    print(f"\n{name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}, lab round {no}")
+    d, e = joblib.load(file), np.load(folder / "style_labs.npz")
+    of_lab = dict(zip(e["key"], e["four"][:, :512]))
+    code = lambda no, k, w, c: hashlib.sha1(json.dumps([no, k, w, [x["body"] for x in c]]).encode()).hexdigest()
+    rows = [(*r, h) for r in lab_accounts() if r[0] == no and code(*r) in of_lab and (h := habits(r[3]))]
+    m = np.array([[np.nan if (v := r[4].get(c)) is None else float(v) for c in d["names"]] for r in rows])
+    m[:, d["names"].index("account age")] = np.nan
+    group, said = groups(m, d["names"]), ask_book(d["book"], words(np.stack([numbers(r[3]) for r in rows])))
+    said[group >= 2] = np.nan
+    who = np.array([f"asked {i}" for i in range(len(rows))])
+    full = np.column_stack([m, closeness(np.array([of_lab[code(*r[:4])] for r in rows]), who, d["known"]), said])
+    s = {k: np.mean([q.decision_function(full if k == "book" else m) for q in ms], axis=0) for k, ms in d["models"].items()}
+    f = {k: v > np.array(d["limits"][k][.03])[group] for k, v in s.items()}
+    bot, suspect = f["book"], ~f["book"] & (f["habits"] | (s["book"] > np.array(d["limits"]["book"][.05])[group]))
+    part = defaultdict(list)
+    for i, (_, kind, w, *_) in enumerate(rows):
+        part[w].append(i)
+        if not w.startswith("real"):
+            part["kind: " + kind].append(i)
+    print(f"{'':42s} accounts  trees now  BOT  SUSPECT")
+    for k in sorted(part):
+        i = part[k]
+        print(f"{k:42s} {len(i):8d} {f['now'][i].sum():10d} {bot[i].sum():4d} {suspect[i].sum():8d}")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["build"] and len(sys.argv) == 4:
         build(Path(sys.argv[2]), sys.argv[3])
     elif sys.argv[1:2] == ["exam"] and len(sys.argv) == 5:
         exam(Path(sys.argv[2]), sys.argv[3], sys.argv[4])
+    elif sys.argv[1:2] == ["lab"] and len(sys.argv) == 5:
+        lab(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]))
     else:
         sys.exit(__doc__)

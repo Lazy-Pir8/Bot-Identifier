@@ -411,3 +411,20 @@ Everything else is the same: lab weight 12, twins, no account age, four groups w
 **First a rehearsal.** Before July counts, I run the whole way once without August: it learns from September to December, and the exam is August. August isn't untouched any more, so this proves nothing new. It shows whether the program works, and whether more months and more lab bots help. The candidate had 44.2% there, equally strict.
 
 **What I expect, written before:** 45 to 46% on August. More months should help a little, because bots change from month to month.
+
+### The rehearsal
+
+It learned from 39,406 banned and 18,250 random accounts, 488 lab bots and 859 twins, September to December. Exam on August, 3,996 banned and 1,435 random accounts ([output](results/2025-08/rehearsal.txt)):
+
+| | Equally strict | With its own frozen limits: banned / random |
+|---|---|---|
+| Trees now (October to December) | 38.4% | 40.1% / 3.1% |
+| Habits, more months, twins, more lab bots | 39.5% | 39.3% / 3.2% |
+| **With the same hand and the phrase book** | **46.4%** | **42.7% / 2.7%** |
+
+- **The program works,** and it's a bit better than I expected (45 to 46%). The candidate, with fewer months, had 44.2%.
+- **8 points more than the trees now,** but the 95% interval goes from +0.1 to +12.1. That's wide, because only 1,435 random accounts set four limits.
+- **More months hardly help the habits** (+1.1, interval -3.6 to +2.7). The gain is in the words and the style.
+- August isn't untouched any more, so this isn't the proof yet.
+
+**Decided before July:** the exam takes up to 4,000 random accounts of half B instead of one in five, because July keeps all of them too. That makes the limits steadier. Nothing else changes. The goal stays: at least 3 points more than the trees now.

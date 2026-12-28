@@ -27,14 +27,14 @@ def one(job):
     return a, habits(comments), numbers(comments)
 
 
-def month_accounts(month: str) -> list:
-    """(banned, author, habits, text), the same accounts as compare_versions.py takes with "half" """
+def month_accounts(month: str, all_random: bool = False) -> list:
+    """(banned, author, habits, text), the same accounts as compare_versions.py takes with "half". all_random: not only one in five of the random ones"""
     import duckdb
     d = ROOT / "data" / "external" / f"stream_{month}"
     con = duckdb.connect()
     con.execute("SET threads = 3; SET memory_limit = '2500MB'")
     con.create_function("half", lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2, ["VARCHAR"], "INTEGER")
-    who = dict(con.execute(f"""SELECT author, "group" <> 'random' FROM read_parquet(?) WHERE half(author) = 1 AND ("group" = 'random' AND hash(author || 'y') % 5 = 0 OR "group" = 'BotBouncer list, banned')
+    who = dict(con.execute(f"""SELECT author, "group" <> 'random' FROM read_parquet(?) WHERE half(author) = 1 AND ("group" = 'random' AND ({all_random} OR hash(author || 'y') % 5 = 0) OR "group" = 'BotBouncer list, banned')
         QUALIFY row_number() OVER (PARTITION BY "group" ORDER BY hash(author || 'c')) <= {MOST}""", [str(d / "signals.parquet")]).fetchall())
     hist = {}
     for a, *c in con.execute("""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter FROM read_parquet(?)
