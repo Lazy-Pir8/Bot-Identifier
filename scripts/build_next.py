@@ -143,12 +143,12 @@ def build(folder: Path, name: str) -> None:
     print(f"frozen: {name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}")
 
 
-def exam(folder: Path, name: str, month: str) -> None:
+def exam(folder: Path, name: str, month: str, anyway: bool = False) -> None:
     from unseen_month import month_accounts
     file = folder / f"{name}.joblib"
     print(f"{name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}, exam: {month}")
     d = joblib.load(file)
-    if month in d["months"]:
+    if month in d["months"] and not anyway:      # "anyway": only half B is asked, which taught nothing, but it is no exam
         sys.exit("it has learned from this month")
     e = np.load(folder / f"styleall_{month}.npz")
     hand = dict(zip(e["key"], e["four"][:, :512]))
@@ -222,8 +222,8 @@ def lab(folder: Path, name: str, no: int) -> None:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["build"] and len(sys.argv) == 4:
         build(Path(sys.argv[2]), sys.argv[3])
-    elif sys.argv[1:2] == ["exam"] and len(sys.argv) == 5:
-        exam(Path(sys.argv[2]), sys.argv[3], sys.argv[4])
+    elif sys.argv[1:2] == ["exam"] and len(sys.argv) in (5, 6):
+        exam(Path(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5:] == ["anyway"])
     elif sys.argv[1:2] == ["lab"] and len(sys.argv) == 5:
         lab(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]))
     else:

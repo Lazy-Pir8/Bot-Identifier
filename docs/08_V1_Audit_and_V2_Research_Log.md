@@ -855,3 +855,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **New idea: an account's posts,** not only its comments (docs/22, section 20). Expectation written first. From a paper about Russian trolls comes the idea to look for the same post titles as known bots.
 - **docs/26 named the wrong source for the comments.** Fixed there, and it says so.
 - A download of the next local model broke off. The checksum caught it, and it goes on where it stopped.
+
+### Entry 89: 2026-12-28, the posts work
+
+- **Posts give bots away:** 46.8% instead of 43.1% found on August, with fair limits (docs/22, section 20). Without fair limits it looked like 6 points, but then a third of all heavy posters would have been called bots.
+- **The detector had that problem before the posts too:** the rehearsal version flags 17% of the random accounts with 20 or more posts. So the next version needs a limit for them.
+- The judge of the posts is frozen, with its fingerprint, before July.

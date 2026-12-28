@@ -509,3 +509,52 @@ I can't believe I never used this. A Reddit account doesn't only comment, it als
 - **Katyal (2026)** measured on Twitter how well quiet accounts can be judged, and they're the hardest for every method there too. Kinda comforting that it isn't just me! What still works for them there is the account itself, like its age and followers, and not the text.
 
 **Expected from the titles alone:** little, maybe half a point. I only have the titles of a few thousand known accounts, not all of Reddit's.
+
+### They do give bots away!
+
+3,996 banned and 3,992 random accounts of August, half B, mean of three runs ([output](results/2025-08/post_habits.txt)). The first numbers made me jump:
+
+| 3% of the random accounts flagged | Banned found | The quietest fifth |
+|---|---|---|
+| The detector itself | 45.3% | |
+| Small trees with only its score | 44.4% | 22% |
+| + how many posts | 47.2% | 28% |
+| **+ all post habits** | **51.4%** (50.8 to 51.8) | **30%** |
+| + all, but without the titles of known accounts | 50.0% | 29% |
+| Posts alone, without any comment | 35.3% | 25% |
+
+35% from the posts alone, and I had been ignoring them for the whole project! What gives them away: many posts (chance 0.67 that a banned account has more), short pauses between posts (0.74), nearly everything in one subreddit (0.72), few answers (0.65), 18+ content (0.71). And **the identical titles bring 1.4 points,** more than the half point I had guessed. Thank you, TrollMagnifier.
+
+**Then I looked at who pays for it, and that was ugly.**
+
+| Random accounts flagged | Only the score | With all post habits |
+|---|---|---|
+| No posts | 1.7% | 0.7% |
+| 1 to 4 posts | 2.5% | 1.7% |
+| 5 to 19 posts | 4.6% | 6.6% |
+| **20 or more posts** | **17.0%** | **32.6%** |
+| Mostly 18+ | 12.2% | 18.7% |
+
+A third of everybody who posts a lot called a bot? No way. Some of them may really be bots that nobody has reported, but I can't just assume that. And look at the left side: the detector had this problem already, only nobody had asked. (All of this is the rehearsal version, Deckard's little brother without August. Deckard itself comes in the exams.) So heavy posters and 18+ posters get their own limits now, at most twice as often as everybody, the same rule as for all other groups (question 32):
+
+| With fair limits | Banned found | Random flagged: all, heavy, 18+ |
+|---|---|---|
+| The detector itself | 43.1% | 3.0% |
+| Only its score | 41.8% (41.5 to 42.2) | 3.0%, 5.8%, 7.5% |
+| **+ all post habits** | **46.8%** (46.0 to 47.6) | 3.0%, 6.0%, 7.6% |
+
+(The 18+ column is a bit over 6%, because heavy posters among them count in their own group.)
+
+**So the honest gain is 3.7 points over the detector itself.** Less than what made me jump, but still right inside the 3 to 5 I had expected, and this time nobody pays for it. My worry stays, though: BotBouncer often finds accounts because of their posts, so part of this could be how they got noticed.
+
+### Frozen before July: the judge of the posts
+
+| | |
+|---|---|
+| Learned from | the 7,988 accounts of half B in August, with the score of Deckard and the post habits. Deckard itself learned nothing from half B |
+| Kind | the mean of 3 small groups of trees: 150 trees, 8 leaves, learning rate 0.05, at least 40 accounts per leaf, L2 10, random states 0, 1, 2 |
+| Input | the score, the group (short, other language), and all habits listed in the output |
+| Fingerprint (SHA-256) | `d91d0e1b524c152db247d783661185c8a20e07d9deabb2cd1747f00047843a4c` |
+| Exams | first September, only accounts that didn't teach it. That's another month, but Deckard's limits and trees know September's half A. **Then July, which nobody knows** |
+| Goal, fixed now | at least 2 points more than Deckard alone in July, with the fair limits |
+
