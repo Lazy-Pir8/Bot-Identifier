@@ -871,3 +871,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **No gain on September:** 45.3% with the posts, 46.5% without (docs/22, section 21). In August the posts were great, in September they bring nearly nothing, even when they learn from September itself.
 - **Bots come in waves.** New rule: a new kind of clue has to help in at least two months before it gets frozen.
 - The three runs inside the frozen judge of the posts are three times the same model. No result changes.
+
+### Entry 92: 2026-12-28, months from other years
+
+- **My idea:** don't only test on months right next to each other, take random ones from other years too, like one from 2022. It's in the plan for later (docs/24, section 5, point 17). What runs now goes on.

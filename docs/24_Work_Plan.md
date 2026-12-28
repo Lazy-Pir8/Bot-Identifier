@@ -122,6 +122,13 @@ Most of these I learned the hard way.
 14. **Ask it the other way round:** what can only a person do?
 15. **Goal 2, the share of bots on Reddit:** the detector doesn't have to be perfect for it, I need to know how often it's wrong. The plan is in docs/10.
 16. **Months of 2026,** before the archives close (docs/19).
+17. **Random months from completely different years, like one from 2022.** My idea of 2026-12-28, after the posts worked in August and died in September. So far everything comes from August to December 2025, five months in a row. That's a bit like testing an umbrella only in one autumn. **Not now, the running work goes first (July, Argus, the local bots).** What it can bring:
+    - **A cleaner check for false alarms.** ChatGPT came out in November 2022. Whoever gets flagged for "writing like an AI" in the spring of 2022 almost certainly wasn't ChatGPT. Old school bots existed, of course.
+    - **Before and after,** for the dead internet question: the same detector on 2022 and on 2025. How much did the share of flagged accounts really change?
+    - **Bought and sleeping accounts:** some accounts banned in 2025 were already around in 2022. Did a different person write there?
+    - **Other waves,** so a clue has to survive more than one season.
+    - **The hard part is the labels.** The ban list I use is from 2025. For an old month I'd have random accounts, but no fresh list of banned ones, so I can measure false alarms and changes there, not how many bots are found. How far back the list goes still has to be checked. And people wrote differently in 2022, so the limits may not fit.
+    - **The files are there** (checked today): comments from all of 2022 (23 to 33 GB a month) in the same archive that I already read. A good plan: draw the months by chance, for example one from 2022, one from early 2024 and one from 2026, and fix them before looking at anything.
 
 ---
 
