@@ -918,3 +918,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **The same eight words in different accounts:** 4.7% of the banned accounts share them with a partner in two or more comments, 0.7% of the random ones. Adds nothing on top of the posts, because Deckard finds 91% of them already (docs/22, section 24).
 - Next: the posts and the earlier life of an account, not more of the comments.
+
+### Entry 101: 2026-12-28, the posts reach the old accounts
+
+- **Argus finds 6 points more of the banned accounts over two years old,** without flagging more old random ones (docs/22, section 25). In September it's still only 12 of 100.
+- Random accounts under one month get flagged 5 to 8% of the time. Known before, still unsolved.

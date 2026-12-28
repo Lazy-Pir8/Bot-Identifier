@@ -687,3 +687,28 @@ Something like it exists. Pacheco et al. (2021) find coordinated accounts by ove
 - **Who are those 92?** Real people who quote the same song or copy the same joke? Or bots that nobody has reported yet? That matters for my second question, how much of Reddit is bots. They go on the list for the check by hand.
 
 So that's two failed ideas in one evening. The comments seem to be squeezed dry, nearly everything new I find in them is something Deckard knows already. New information has to come from somewhere else: the posts (they work!), and the earlier life of an account. That's what July 2022 is for.
+
+## 25. Do the posts help with the old accounts? (2026-12-28)
+
+Accounts over two years old are my biggest hole: 39% of all banned ones, and Deckard finds only 15 to 21% of them (docs/18, section 29). Argus found 5 points more in all, but where? If it's only more of the easy young ones, the hole stays open.
+
+The same way as section 22 (`scripts/posts_by_age.py`): learned from four months, asked about the fifth, three runs, fair limits. Only August, September and November, because October and December don't store the age.
+
+**What I expect, written before:** the posts help the old accounts more than the young ones, about 7 points against 3. A bought account gets used for posting, and its old comments hide that from Deckard.
+
+**The result** ([output](results/posts_by_age.txt)), banned accounts found, Deckard → with the posts:
+
+| Age of the account | August | September | November | Mean gain |
+|---|---|---|---|---|
+| Under 1 month | 67.5 → 71.7% | 72.1 → 75.1% | 70.9 → 76.1% | +4.1 |
+| 1 month to 1 year | 49.6 → 56.2% | 58.2 → 64.0% | 67.7 → 73.8% | +6.2 |
+| 1 to 2 years | 34.9 → 46.7% | 20.4 → 26.5% | 53.1 → 59.7% | **+8.2** |
+| Over 2 years | 25.6 → 33.4% | 9.4 → 11.8% | 49.4 → 58.3% | **+6.4** |
+
+**Yes! The posts help most where Deckard is weakest.** And the best part: the random accounts over two years old don't pay for it, 1.3 to 2.2% of them get flagged, not more than before (1.5 to 2.6%). My guess was 7 against 3 points, it's 6.4 against 4.1. This is the first clue that gets into the hole of the old accounts at all.
+
+But let me stay honest:
+
+- **September stays dark.** Of its old banned accounts even with posts only 12 of 100 are found. Whoever got banned there is of another kind, and I still don't know which.
+- **New accounts pay the price:** 5 to 8% of the random accounts under one month get flagged, against 1 to 2% of the old ones. It was like that before the posts too. A new account of a real person has it hard with my detector, and that isn't fair. Limits by age were tried once and cost too many bots (docs/18, section 27), so this stays open.
+- The groups are small: 81 banned accounts in the smallest one, and 93 to 797 random ones.
