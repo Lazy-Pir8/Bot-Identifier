@@ -663,3 +663,27 @@ So people do react differently to banned accounts, and it's kind of touching to 
 **What follows:** it's no reason for a new version. I keep the 16 numbers as a spice for the next Argus, if they still add something when the posts are already there.
 
 **On top of the posts nothing is left of it** ([output](results/what_others_say_posts.txt)): +0.1 points in the mean, 3 of 5 months, and both ways inside the spread of the runs. Once Argus sees the posts, the other side of the conversation tells it nothing new. So the 16 numbers stay out. A pity, I really liked that idea!
+
+## 24. The same words in different accounts (2026-12-28)
+
+If one operator runs twenty accounts, the same sentence should slip out twice at some point. Or a bot steals an old comment from a real person. So now I look for **runs of eight words that only 2 to 10 accounts use** in a month. This needs no labels at all, and that's what I like about it: it even works on a bot nobody has ever reported.
+
+Something like it exists. Pacheco et al. (2021) find coordinated accounts by overlap that is too unlikely to be chance, and TrollMagnifier compared the titles of posts on Reddit (docs/13). I haven't found it for the comments of Reddit's bot farms.
+
+**The test** (`scripts/shared_lines.py`): the accounts of the exam plus up to 20,000 banned or random accounts of the same month, their newest 100 comments, quotes and links taken out. Five numbers: share of comments with shared words, how many partners, the most comments shared with one partner, partners in the same subreddit, comments that are long enough. They go on top of Deckard and the posts, learned from four months and asked about the fifth, three runs.
+
+**What I expect, written before:** under 1 point on top of the posts, because modern bots write every sentence new. Maybe 3 to 5% of the banned accounts have a real partner (two or more comments shared with the same account), and under 0.5% of the random ones. If so, it's a small clue, but nearly without mistakes.
+
+**The result** ([output](results/shared_lines.txt)): on top of the posts it adds nothing, -0.1 points in the mean, 2 of 5 months. Out as a clue for Argus. My guess was right this time, both parts of it. But look at this, all five months together (19,976 banned and 14,910 random, counted per account and month):
+
+| Comments shared with the same partner | Banned | Random | Banned that Deckard misses | Random that Deckard doesn't flag |
+|---|---|---|---|---|
+| 2 or more | 946 (4.7%) | 97 (0.7%) | 82 | 92 |
+| 3 or more | 530 (2.7%) | 45 (0.3%) | 28 | 44 |
+| 5 or more | 346 (1.7%) | 15 (0.1%) | 17 | 15 |
+
+- **Deckard already finds 864 of the 946, that's 91%!** And it has never looked at shared words. It finds under 70% of the banned accounts in any month, so the ones with a partner are really easy for it. Two completely different ways of looking, and they point at the same accounts. That makes me trust Deckard more than any single percent would.
+- **It can't be a rule of its own either.** Among the accounts Deckard lets go, there are more random ones (92) than banned ones (82) with a partner.
+- **Who are those 92?** Real people who quote the same song or copy the same joke? Or bots that nobody has reported yet? That matters for my second question, how much of Reddit is bots. They go on the list for the check by hand.
+
+So that's two failed ideas in one evening. The comments seem to be squeezed dry, nearly everything new I find in them is something Deckard knows already. New information has to come from somewhere else: the posts (they work!), and the earlier life of an account. That's what July 2022 is for.

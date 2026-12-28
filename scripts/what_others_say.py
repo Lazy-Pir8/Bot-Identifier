@@ -4,7 +4,7 @@ Phrase books of both learn from half A of four months; trees with Deckard's scor
 
 Usage: python scripts/what_others_say.py read FOLDER NAME MONTH      (one month, about a minute)
        python scripts/what_others_say.py test FOLDER NAME            (after all months)
-       python scripts/what_others_say.py posts FOLDER NAME           (on top of the posts)
+       python scripts/what_others_say.py posts FOLDER NAME [shared]  (on top of the posts)
 """
 import os
 import re
@@ -127,14 +127,14 @@ def test(folder: Path, name: str) -> None:
     print(f"all, only the oldest 30% of the banned: mean gain {np.mean(old):+.1%} ({len(old)} months)")
 
 
-def posts(folder: Path, name: str) -> None:
+def posts(folder: Path, name: str, kind: str = "others") -> None:
     """do the numbers still add something when the posts are there already? The same way, with fair limits for heavy and over 18 posters"""
     A = {m: P.asked(folder, name, m) for m in MONTHS}
     common = [n for n in A[MONTHS[0]][5] if all(n in a[5] for a in A.values())]
     one = {m: np.column_stack([a[2], a[3], a[4][:, [a[5].index(n) for n in common]]]) for m, a in A.items()}
     two = {}
     for m in MONTHS:
-        d = joblib.load(folder / f"others_{m}.joblib")
+        d = joblib.load(folder / f"{kind}_{m}.joblib")
         assert list(d["who"][~d["teach"]]) == list(A[m][0])
         two[m] = np.column_stack([one[m], d["numbers"][~d["teach"]]])
     gain = []
@@ -151,7 +151,7 @@ def posts(folder: Path, name: str) -> None:
                 v = P.trees(r).fit(x[u], t[u]).decision_function(table[m])[new]
                 out[-1].append(P.fair_share(v, y[new], g[new], crowd[new])[y[new]].mean())
         gain.append(np.mean(out[1]) - np.mean(out[0]))
-        print(f"{m}: with posts {np.mean(out[0]):.1%} ({min(out[0]):.1%} to {max(out[0]):.1%}), with posts and the 16 numbers {np.mean(out[1]):.1%} ({min(out[1]):.1%} to {max(out[1]):.1%})", flush=True)
+        print(f"{m}: with posts {np.mean(out[0]):.1%} ({min(out[0]):.1%} to {max(out[0]):.1%}), with posts and the new numbers {np.mean(out[1]):.1%} ({min(out[1]):.1%} to {max(out[1]):.1%})", flush=True)
     print(f"mean gain {np.mean(gain):+.1%}, months with a gain {sum(x > 0 for x in gain)} of {len(gain)}")
 
 
@@ -160,7 +160,7 @@ if __name__ == "__main__":
         read(Path(sys.argv[2]), *sys.argv[3:])
     elif sys.argv[1:2] == ["test"] and len(sys.argv) == 4:
         test(Path(sys.argv[2]), sys.argv[3])
-    elif sys.argv[1:2] == ["posts"] and len(sys.argv) == 4:
-        posts(Path(sys.argv[2]), sys.argv[3])
+    elif sys.argv[1:2] == ["posts"] and len(sys.argv) in (4, 5):
+        posts(Path(sys.argv[2]), *sys.argv[3:])
     else:
         sys.exit(__doc__)

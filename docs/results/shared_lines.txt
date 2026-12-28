@@ -1,0 +1,31 @@
+2025-08: 22984 accounts, 926308 comments
+  at least one shared run                  banned  21.8%   random  17.5%
+  two or more comments with one partner    banned   5.2%   random   0.7%
+  three or more partners                   banned  11.0%   random   5.3%
+  a partner in the same subreddit          banned   6.3%   random   0.9%
+2025-09: 21995 accounts, 896776 comments
+  at least one shared run                  banned  18.6%   random  17.1%
+  two or more comments with one partner    banned   3.4%   random   0.7%
+  three or more partners                   banned   6.6%   random   5.2%
+  a partner in the same subreddit          banned   3.0%   random   0.9%
+2025-10: 22278 accounts, 657977 comments
+  at least one shared run                  banned  21.8%   random  11.2%
+  two or more comments with one partner    banned   4.6%   random   1.0%
+  three or more partners                   banned  10.6%   random   3.1%
+  a partner in the same subreddit          banned   7.1%   random   1.0%
+2025-11: 23802 accounts, 976706 comments
+  at least one shared run                  banned  24.2%   random  15.6%
+  two or more comments with one partner    banned   5.4%   random   0.6%
+  three or more partners                   banned  11.4%   random   4.7%
+  a partner in the same subreddit          banned   7.5%   random   0.9%
+2025-12: 22744 accounts, 735142 comments
+  at least one shared run                  banned  23.6%   random   9.9%
+  two or more comments with one partner    banned   5.0%   random   0.5%
+  three or more partners                   banned  10.7%   random   2.3%
+  a partner in the same subreddit          banned   7.8%   random   1.0%
+2025-08: with posts 54.0% (52.4% to 55.7%), with posts and the new numbers 53.6% (51.9% to 54.4%)
+2025-09: with posts 46.2% (45.1% to 47.5%), with posts and the new numbers 45.7% (45.4% to 46.1%)
+2025-10: with posts 59.8% (59.5% to 60.2%), with posts and the new numbers 60.3% (59.7% to 60.7%)
+2025-11: with posts 71.0% (70.6% to 71.6%), with posts and the new numbers 70.3% (69.7% to 71.3%)
+2025-12: with posts 74.4% (73.8% to 74.7%), with posts and the new numbers 74.8% (73.9% to 75.3%)
+mean gain -0.1%, months with a gain 2 of 5

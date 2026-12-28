@@ -913,3 +913,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **What others answer to an account:** bots get fewer and shorter answers, but it adds 1 point to Deckard and nothing (0.1) once the posts are there (docs/22, section 23). Out.
 - **"Even length" is a coin toss in 2025:** alone it brings 12 bots and 14 random accounts (docs/23, section 15). New plan: rules about the text only for accounts from before ChatGPT, rules about facts always. Fixed before July.
 - **My mistake:** a results file with error messages went to GitHub although the check had found my folder path in it. No names, no address. It's removed, and the new push script stops when the check finds something.
+
+### Entry 100: 2026-12-28, the hundredth entry, and the comments are squeezed dry
+
+- **The same eight words in different accounts:** 4.7% of the banned accounts share them with a partner in two or more comments, 0.7% of the random ones. Adds nothing on top of the posts, because Deckard finds 91% of them already (docs/22, section 24).
+- Next: the posts and the earlier life of an account, not more of the comments.
