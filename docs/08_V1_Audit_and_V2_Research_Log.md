@@ -1009,3 +1009,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 118: 2026-12-29, the scary part
 
 - **I knew there were bots in the pile, had nine comments of each, and still caught none of the five by Claude and Qwen 3.5.** Which ones exactly: docs/14. People can't measure how many good bots there are, and neither can lists made from reports.
+
+### Entry 119: 2026-12-29, good night
+
+- **The direction is clear:** the best detector I can get, a survey with my friends, and then I count the bots. Measure instead of accuse (docs/24, section 5, points 18 to 21).
+- June 2025 is stopped in the middle and goes on tomorrow. Nobody has looked at it.
