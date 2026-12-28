@@ -1,0 +1,58 @@
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+banned found, mean of 3 runs (lowest to highest) | by comments a day, quietest to busiest fifth | with and without posts
+  score alone                  43.0% (42.8% to 43.1%) | 20% 39% 48% 48% 59% | 42% 46%
+  + how many posts             47.4% (46.8% to 47.7%) | 27% 44% 53% 51% 62% | 49% 43%
+  + all post habits            52.1% (51.7% to 52.6%) | 30% 50% 57% 56% 67% | 56% 43%
+  + without score and answers  51.6% (51.3% to 52.2%) | 30% 49% 57% 56% 67% | 55% 43%
+  + all but known titles       50.7% (50.5% to 50.9%) | 30% 48% 56% 55% 65% | 54% 43%
+  + all but over 18            51.8% (51.3% to 52.2%) | 30% 49% 57% 56% 67% | 55% 43%
+  post habits alone            35.6% (35.2% to 36.1%) | 25% 38% 43% 43% 30% | 50% 0%
+  the detector itself          44.6%
+gain, 95% interval (banned accounts drawn again): +8.2% to +10.1%
+
+who is flagged: score alone, then with all post habits (random accounts flagged | banned accounts found)
+  no posts              1801 random  1.9%  0.9% |  1160 banned 46.1% 43.4%
+  1 to 4 posts          1452 random  2.6%  2.0% |   879 banned 29.7% 30.8%
+  5 to 19 posts          606 random  4.6%  5.6% |   875 banned 40.0% 53.1%
+  20 or more posts       133 random 14.3% 31.3% |  1082 banned 52.9% 77.9%
+  mostly over 18         276 random 12.2% 17.9% |  1445 banned 45.7% 70.3%
+  posts, not over 18    1915 random  2.6%  2.9% |  1391 banned 37.5% 40.5%
+
+heavy posters (20 or more) and over 18 posters flagged at most twice as often as everybody: banned found | random flagged, heavy, over 18
+  score alone                  41.1% (40.9% to 41.2%) | 3.0%, 6.0%, 7.6%
+  + how many posts             43.9% (42.6% to 45.6%) | 3.1%, 6.0%, 7.6%
+  + all post habits            46.3% (45.6% to 47.5%) | 3.0%, 6.0%, 7.6%
+  + without score and answers  47.1% (46.4% to 47.6%) | 3.0%, 6.0%, 7.6%
+  + all but known titles       45.4% (45.1% to 45.7%) | 3.0%, 6.0%, 7.6%
+  + all but over 18            46.6% (45.9% to 47.8%) | 3.0%, 6.0%, 7.6%
+  post habits alone            27.6% (25.3% to 29.1%) | 3.1%, 6.0%, 7.6%
+  the detector itself          42.1%
+
+single habits, accounts with posts: chance that a banned one has more of it than a random one
+  posts                        0.67
+  subreddits per post          0.37
+  share of the main subreddit  0.28
+  different titles             0.37
+  title length                 0.50
+  spread of title length       0.65
+  text or gallery              0.36
+  picture or video             0.65
+  outside links                0.50
+  share of one website         0.50
+  median score                 0.52
+  score of 1 or less           0.52
+  median answers               0.35
+  no answer                    0.63
+  over 18                      0.71
+  flair                        0.38
+  question marks               0.51
+  exclamation marks            0.55
+  letters outside ASCII        0.63
+  capital letters              0.43
+  days with posts              0.67
+  median pause                 0.26
+  pauses under 5 minutes       0.68
+  spread of pauses             0.71
+  posts per comment            0.67
+  title of a known banned account 0.65
+  title of a known random account 0.54

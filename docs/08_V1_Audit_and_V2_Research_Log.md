@@ -865,3 +865,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 90: 2026-12-28, Argus
 
 - **The version with comments and posts is called Argus,** after the giant with a hundred eyes. All names and their meanings are in docs/STATUS.md now, and the story is in docs/22, section 20.
+
+### Entry 91: 2026-12-28, Argus fails on September
+
+- **No gain on September:** 45.3% with the posts, 46.5% without (docs/22, section 21). In August the posts were great, in September they bring nearly nothing, even when they learn from September itself.
+- **Bots come in waves.** New rule: a new kind of clue has to help in at least two months before it gets frozen.
+- The three runs inside the frozen judge of the posts are three times the same model. No result changes.

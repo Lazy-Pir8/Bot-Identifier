@@ -553,7 +553,7 @@ Deckard only reads what an account comments. The version that sees **comments an
 
 In the Greek myths, Argus Panoptes ("the all-seeing") is a giant with a hundred eyes. When he sleeps, only some of them close, so there's always somebody awake and watching. That's exactly the idea here: a bot that keeps quiet in one place still gets seen in another. The story even has a warning in it: Hermes got him in the end, by telling stories until every single eye had fallen asleep. A smooth talker beating the perfect watchman, that's basically an AI bot. Hera then put his eyes on the tail of the peacock, and they're still there.
 
-Claude Code brought a few ideas and I picked this one. The others were Rachael (from *Blade Runner*, she doesn't know that she's artificial) and Magpie (the bird that collects every shiny little clue). All names and meanings are in [STATUS](STATUS.md).
+Claude Code came up with it and I picked it. All names and meanings are in [STATUS](STATUS.md).
 
 Right now Argus is Deckard plus the judge of the posts below. It has to pass July before it really earns the name.
 
@@ -562,9 +562,37 @@ Right now Argus is Deckard plus the judge of the posts below. It has to pass Jul
 | | |
 |---|---|
 | Learned from | the 7,988 accounts of half B in August, with the score of Deckard and the post habits. Deckard itself learned nothing from half B |
-| Kind | the mean of 3 small groups of trees: 150 trees, 8 leaves, learning rate 0.05, at least 40 accounts per leaf, L2 10, random states 0, 1, 2 |
+| Kind | the mean of 3 small groups of trees (all three turned out to be the same, see section 21): 150 trees, 8 leaves, learning rate 0.05, at least 40 accounts per leaf, L2 10, random states 0, 1, 2 |
 | Input | the score, the group (short, other language), and all habits listed in the output |
 | Fingerprint (SHA-256) | `d91d0e1b524c152db247d783661185c8a20e07d9deabb2cd1747f00047843a4c` |
 | Exams | first September, only accounts that didn't teach it. That's another month, but Deckard's limits and trees know September's half A. **Then July, which nobody knows** |
 | Goal, fixed now | at least 2 points more than Deckard alone in July, with the fair limits |
 
+## 21. Argus falls asleep in September (2026-12-28)
+
+Well, that hurt. Argus learned from August, got frozen, and then met September ([output](results/2025-09/posts_exam.txt)). Only accounts that didn't teach it, 2,568 banned and 1,396 random:
+
+| | Deckard alone | Argus (with posts) | 95% interval of the gain |
+|---|---|---|---|
+| Fair limits for heavy and 18+ posters | 46.5% / 3.2% | **45.3% / 2.9%** | -4.7 to +3.4 |
+| Without them | 49.7% / 3.1% | 48.3% / 3.1% | -5.4 to +2.0 |
+
+**No gain at all.** So was it the other month, or the other accounts? I checked both (`scripts/posts_across_months.py`, [output](results/2025-09/posts_across_months.txt)), and also let the posts learn from September itself, five folds, as in section 20 ([August](results/2025-08/post_habits_deckard.txt), [September](results/2025-09/post_habits.txt)). Here everything uses Deckard's score, 3% of the random accounts flagged:
+
+| Banned found | Deckard alone | With posts, learned in the same month | With posts, learned in the other month |
+|---|---|---|---|
+| August | 44.6% | **52.1%** | 48.2% |
+| September | 46.1% | **46.3%** | 46.4% |
+| August, fair limits | 42.1% | 46.3% | 44.5% |
+| September, fair limits | 41.8% | 42.1% | 42.6% |
+
+**Even when it learns from September itself, the posts bring next to nothing there.** So nothing is wrong with the learning. August is special. Look at the quietest fifth of the banned accounts: in August Deckard finds only 20% of them, and the posts lift that to 30%. In September Deckard finds 42% of them without any help. My best guess is that a wave of quiet accounts that mostly posted went through in August, and was gone a month later. That's a guess, I haven't proven it.
+
+**What I take from it**
+
+- **Bots come in waves.** Something that works brilliantly in one month can be worthless in the next one. I find that kind of fascinating, and really annoying.
+- **One month is never enough to believe in a new clue.** From now on a new kind of clue has to help in at least two months before I freeze anything on it.
+- The posts aren't dead: they never cost much, and when such a wave comes back, they'd see it. But a judge of the posts has to learn from several months. I'm reading the posts of the other months now.
+- **Argus still takes its July exam,** exactly as frozen. I promised that before I knew this, so I don't get to back out now.
+
+**And a mistake:** the frozen judge is "the mean of 3 groups of trees", but nothing in these settings is random, so all three are exactly the same. The exam shows it: single runs 45.3% to 45.3%. It doesn't change any result, it just isn't three runs. In section 20 the runs do differ, because there the accounts are split differently each time.
