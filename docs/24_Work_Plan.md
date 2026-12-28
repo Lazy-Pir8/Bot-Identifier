@@ -45,7 +45,7 @@ Most of these I learned the hard way.
 6. **Short writers, other languages, new accounts and busy people are looked at separately.** They get flagged more easily, and that's unfair to them.
 7. **Compare half A and half B before training.** If a signal looks much stronger in half A, something is leaking (docs/18, section 25: accounts were meeting themselves).
 8. **Take out the largest bot factory once** and look again. A single place can make the whole result.
-9. **The test sets that never train:** the 33 CMV accounts, "entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person", "copies a person", "told what gave it away".
+9. **The test sets that never train:** the 33 CMV accounts, "entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person", "copies a person", "told what gave it away", "bought, slowly somebody else", "grumpy expert".
 10. **Don't choose with the exam.** Settings are chosen on half A or older rounds, and the last month or round only confirms them.
 11. **Banned doesn't always mean bot, and random doesn't always mean human.** Both groups hold some of the other. So 100% isn't possible, and isn't the goal.
 12. **Test lab bots only next to real people cut the same way** (docs/22, section 13). A lab history looks special by itself.

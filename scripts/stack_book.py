@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 ROUNDS = (2, 3, 4)       # rounds of the bot lab to ask about. It learns from round 1, and with "learn" from 2 and 3
-NEVER_TRAIN = ("entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person")
+NEVER_TRAIN = ("entertainer", "knows its enemy", "careful, one hobby", "knows the judge", "avoids the words", "messy person", "copies a person", "told what gave it away",
+               "bought, slowly somebody else", "grumpy expert")
 
 
 def words(text):

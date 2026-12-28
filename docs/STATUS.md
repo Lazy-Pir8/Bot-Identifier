@@ -86,7 +86,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 ## Start here next time
 
-**Stopped for the night on 2026-12-28, about 02:00. Nothing is running.**
+**Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`).
 
 - **Download:** September is complete and tested. August is read up to the 19th, with the complete ban list (docs/18, section 24). Start it again with step 1.
 - **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.

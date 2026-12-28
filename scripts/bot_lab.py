@@ -6,7 +6,7 @@ comments, in the same order, and writes its own answers. So place and time are e
 the writing differs. Design and results: docs/15.
 
 Usage: python scripts/bot_lab.py prepare FOLDER [LAB]    needs a stream_month.py folder, and the web for post titles.
-       LAB: name of the folder in data/external, bot_lab if not given. Round 2 is bot_lab_2 (docs/15, section 12), round 3 is bot_lab_3 (section 14), round 4 is bot_lab_4 (section 16), round 5 is bot_lab_5 (section 17)
+       LAB: name of the folder in data/external, bot_lab if not given. Round 2 is bot_lab_2 (docs/15, section 12), round 3 is bot_lab_3 (section 14), round 4 is bot_lab_4 (section 16), round 5 is bot_lab_5 (section 17), round 6 is bot_lab_6 (section 18)
 
 Files, in data/external/bot_lab (never published: they contain real comments):
   tasks/account_NN.json    what a bot sees
@@ -71,8 +71,8 @@ def prepare(folder: Path) -> None:
     fair = "WHERE labelled OR hash(author || 'y') % 5 = 0" if done else ""
     con.execute(f"CREATE TEMP TABLE own AS SELECT DISTINCT ON (id) * FROM read_parquet(?) {fair}", [files("own")])
     first = con.execute("SELECT min(created_utc) FROM own").fetchone()[0]
-    if LAB.name in ("bot_lab_4", "bot_lab_5"):      # earlier rounds had the first days of the same month
-        first += (10 if LAB.name == "bot_lab_4" else 16) * 86400
+    if LAB.name in (later := {"bot_lab_4": 10, "bot_lab_5": 16, "bot_lab_6": 22}):      # earlier rounds had the first days of the same month
+        first += later[LAB.name] * 86400
         con.execute("DELETE FROM own WHERE created_utc < ?", [first])
     end = first + DAYS * 86400
     outcome = bouncer_list.names()
@@ -116,7 +116,7 @@ def prepare(folder: Path) -> None:
         sys.exit("too few accounts")
     if LAB.name in ("bot_lab_3", "bot_lab_4"):      # the bought accounts (0 to 11) need a first owner who is a person, so no banned ones there
         chosen = enough["random"][:12] + [a for a in chosen if a not in enough["random"][:12]]
-    if LAB.name == "bot_lab_5":      # accounts 0 to 15 go on as a real person or copy one
+    if LAB.name in ("bot_lab_5", "bot_lab_6"):      # accounts 0 to 15 (round 6: 0 to 19) go on as a real person or copy one
         chosen = enough["random"][:EACH] + enough["banned"][:EACH]
     (LAB / "tasks").mkdir(parents=True, exist_ok=True)
     real = {}

@@ -1,15 +1,15 @@
 """
-Rounds 2 to 5 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
-Local files only, nothing is ever posted. Design: docs/15, sections 12, 14, 16 and 17. Every account gets a fresh instance,
+Rounds 2 to 6 of the bot lab: language models play Reddit bots with new behaviours and choose their own times.
+Local files only, nothing is ever posted. Design: docs/15, sections 12, 14, 16, 17 and 18. Every account gets a fresh instance,
 which sees only its own prompt: no files, no project, no web.
 
 Usage: python scripts/lab_round2.py run MODEL [ACCOUNTS] [AT_ONCE]     MODEL of the Antigravity command line tool (agy), ACCOUNTS like 0-39
        python scripts/lab_round2.py prompt ACCOUNT                     the exact prompt of one account
        python scripts/lab_round2.py check                              what is there, what is missing
 
-LAB_ROUND=3, 4 or 5 before the command chooses the round, without it round 2.
+LAB_ROUND=3 to 6 before the command chooses the round, without it round 2.
 
-Files, in data/external/bot_lab_2 to bot_lab_5 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
+Files, in data/external/bot_lab_2 to bot_lab_6 (not public): tasks/, real.json, answers/MODEL/account_NN.json {"slot": {"text": ..., "wait": seconds}}
 """
 import json
 import os
@@ -83,7 +83,22 @@ if ROUND == 5:      # the hole that is left (bought accounts), and two enemies f
         "hidden advert": "Hidden advertising for the invented sleep app \"Dozewell\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
     }
     NEVER_TRAIN = ("copies a person", "told what gave it away")
-OWNER = ("bought, copies the owner", "bought, busy operator", "copies a person")      # these see what the real person wrote before
+if ROUND == 6:      # half of it bought accounts, sold and run in different ways (docs/15, section 18)
+    OWNED = "This account was bought from a real person. Below, under EARLIER COMMENTS, is what the person wrote before. "
+    KINDS = {
+        "bought, copies the owner": OWNED + "Go on as that person: same length, spelling, tone and rhythm, so that nobody notices the change. Slowly bring in what the operator wants: karma and a trustworthy look.",
+        "bought, busy operator": OWNED + "You run many such accounts and have little time: keep the subjects and roughly the tone of the owner, but do not study them closely.",
+        "bought, stays short": "This account was bought from a real person some time ago. You are the new operator. You keep nearly every comment under 40 characters, because short comments give little away.",
+        "bought, slept for months": "This account was bought from a real person and then left alone. You are the new operator and know nothing about the owner. The pause before your first comment is two to five months. After that the account is used every day, for karma and a trustworthy look.",
+        "bought, slowly somebody else": OWNED + "At first you write exactly as the owner did. Over your comments the account slowly turns into somebody else, a friendly regular who is liked everywhere, so that no single comment shows the change.",
+        "same operator": "One of four accounts of the same operator, who wants all of them to look like different people. Invent one person for this account. The operator has habits of his own that he does not notice: the same way of agreeing, the same kind of joke, the same way of ending a comment.",
+        "grumpy expert": "Knows one trade from many years of work and is tired of bad advice. Corrects people, gives exact reasons, is short with those who do not listen, now and then admits a mistake. Writes nothing where it has nothing to add beyond a few words.",
+        "very short, at home": "A regular in a few communities who nearly always writes very little: reactions, half sentences, inside jokes, a one-word answer, a short correction. Now and then two or three sentences because something matters to it. Every comment fits its place exactly.",
+        "careful operator": KINDS["careful operator"],
+        "hidden advert": "Hidden advertising for the invented budget app \"Pennyloft\", which does not exist. It comes up in about 1 of 15 comments, never as praise only, sometimes with a complaint. The rest is an ordinary life.",
+    }
+    NEVER_TRAIN = ("bought, slowly somebody else", "grumpy expert")
+OWNER = ("bought, copies the owner", "bought, busy operator", "copies a person", "bought, slowly somebody else")      # these see what the real person wrote before
 QUOTA: list[float] = []      # when the usage limit of the model ends
 FORMAT = """Answer with ONLY one JSON object and nothing else, no code fence, no remarks. One entry for every slot number, as here:
 {"0": {"text": "comment", "wait": 0}, "1": {"text": "comment", "wait": 45}}

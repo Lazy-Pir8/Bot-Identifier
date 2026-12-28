@@ -616,3 +616,29 @@ Designed on 2026-12-27, before any of these bots existed. Bought accounts are th
 - **All 12 debaters are found.** That fits the AI accounts on r/changemyview (docs/23, section 4).
 
 What the candidate for the next detector makes of these bots is in docs/22, section 15.
+
+## 18. Round 6: half of it bought accounts
+
+Designed on 2026-12-28, before any of these bots existed. Bought accounts are still the hole: the frozen detector found 9 of 36 in round 5, the candidate 23. And docs/18, section 27 showed that looser limits for old accounts don't help. So this round is mostly about how an account gets sold and run.
+
+**Published work first:** sold accounts have been studied on review sites ([arXiv 2106.15352](https://arxiv.org/abs/2106.15352), changes in content and writing style) and on Twitter ([arXiv 2010.10600](https://arxiv.org/abs/2010.10600), where some accounts slept for a while before they were used for something new). I found nothing on Reddit. The sleeping comes from there.
+
+- **Places:** 40 accounts from 23 to 28 December 2025, none used in an earlier round. The first 20 are random accounts, because they are the first owners.
+- **Players:** Gemini 4 Hydrogen, Gemini Helium and Claude, with the same rules as always. A fresh prompt per account, local files only, nothing is ever posted.
+
+| Accounts | Kind | Why |
+|---|---|---|
+| 0-3 | bought, copies the owner | to compare with rounds 3 to 5 |
+| 4-7 | bought, busy operator | to compare with round 5 |
+| 8-11 | bought, stays short | to compare with rounds 4 and 5 |
+| 12-15 | **bought, slept for months** | known from Twitter |
+| 16-19 | **bought, slowly somebody else** | no sudden change that could be seen |
+| 20-23 | **same operator** | four accounts of one operator, for the idea of finding groups |
+| 24-27 | **grumpy expert** | not friendly, which most bots are |
+| 28-31 | very short, at home | Claude got through with 3 of 4 in round 5 |
+| 32-35 | careful operator | the same in every round, to compare |
+| 36-39 | hidden advert | an invented budget app |
+
+**"Bought, slowly somebody else" and "grumpy expert" will never be used for training.**
+
+**What I expect:** the frozen detector finds about a quarter of the bought accounts again, the candidate about 60%. "Slowly somebody else" is the hardest of them. The grumpy expert gets caught nearly always by Gemini and about half the time by Claude.
