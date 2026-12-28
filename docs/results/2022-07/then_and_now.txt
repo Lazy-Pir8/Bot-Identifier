@@ -1,0 +1,6 @@
+10 or more comments in 2022-07 and in a month of 2025: 2044 banned, 3983 random accounts
+likeness, median: random with themselves 0.885, banned with themselves 0.879, two different accounts 0.665
+  all banned                           2044: strangers to themselves 6.2% (95% interval 5.1% to 7.6%)
+  banned, half B, found by Deckard      101: strangers to themselves 17.8% (95% interval 9.9% to 25.3%)
+  banned, half B, missed by Deckard     792: strangers to themselves 2.4% (95% interval 1.4% to 3.7%)
+  random (3% by definition)            3983: strangers to themselves 3.0% (95% interval 2.3% to 3.8%)

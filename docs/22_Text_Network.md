@@ -1096,3 +1096,45 @@ The subreddits of the *posts* helped a lot (section 33). But a quarter of the ba
 **Not worth it, so it's out.** I had expected 2 points. Five small steps up and one bigger one down, in September. And I'm a bit relieved: judging people by where they hang out never felt fair. Where somebody *posts* says something about bots, where he *comments* hardly does.
 
 (The Argus that reads was run again from the start here and gives the same as in section 33, within half a point. Good, that means the test can be repeated.)
+
+## 38. July 2022 opens its box (2026-12-28)
+
+15,000 random accounts from four months before ChatGPT, plus 2025's banned accounts that were already around. The plan was fixed in section 27. I couldn't wait for this one!
+
+### First: does Deckard blame people who had no AI?
+
+[Output](results/2022-07/deckard.txt), frozen limits, random accounts of half B:
+
+| | July 2022 | July 2025 | August 2025 | September 2025 | November 2025 |
+|---|---|---|---|---|---|
+| Random accounts flagged | **1.7%** of 7,524 | 2.7% | 2.7% | 3.2% | 2.8% |
+
+I had expected 1 to 2%, and it's 1.7%. So Deckard is gentler with 2022 than with 2025. **A first tiny hint for my second question:** the same detector finds about one point more bot-like accounts in 2025. It's only a hint, because Deckard learned from 2025, and people write differently now.
+
+**The text rules passed as well** ([output](results/2022-07/hand_rules.txt)): all hand rules together flag 1.0% of the random people of 2022, my limit was 2%. With that the calendar of docs/23, section 15 has passed both halves of its exam.
+
+### Second: the detective work. Who wrote there three years ago?
+
+2,044 banned and 3,983 random accounts have 10 or more comments in July 2022 and in a month of 2025. "Stranger to himself" means: less alike than 97% of the random people are to themselves ([output](results/2022-07/then_and_now.txt)):
+
+| | Accounts | Strangers to themselves | 95% interval |
+|---|---|---|---|
+| Random (3% by definition) | 3,983 | 3.0% | 2.3 to 3.8% |
+| All banned | 2,044 | 6.2% | 5.1 to 7.6% |
+| Banned, found by Deckard (half B) | 101 | **17.8%** | 9.9 to 25.3% |
+| **Banned, missed by Deckard (half B)** | 792 | **2.4%** | 1.4 to 3.7% |
+
+**Would the test notice another writer at all?** Yes, mostly ([output](results/2022-07/then_check.txt)): two different accounts are told apart in 71.5% of the cases, a real person of 2022 followed by a bot that Deckard finds in 70.5%, and two accounts with the same favourite subreddit in 42.4%.
+
+**And now the part that keeps me awake.** I was sure the old accounts I miss were sold ones. 10% strangers I had written down. It's 2.4%, *not more than among normal people*. **The old banned accounts that Deckard misses write in 2025 just like they did in 2022.** Nobody took them over. And in 2022, before ChatGPT, Deckard flagged only 4.5% of the banned ones.
+
+So who are they? The simplest answer: **the same people as back then.** Real humans who got banned for something else, for advertising, for spam, or by mistake. That would mean a good part of my "biggest hole" isn't a hole in the detector at all. It's in the labels!
+
+Where I have to be careful:
+
+- "The same writer" could also be the same *bot* since 2022. But those would be old school bots, and hardly any of them got flagged back then.
+- An operator who lets an AI imitate the old owner perfectly wouldn't be noticed. My lab says that's hard (docs/15), but not impossible.
+- Only accounts that wrote enough in both years are in here.
+- My rule still says that all accounts banned by BotBouncer count as BOT (docs/10). I don't change that quietly. But from now on it belongs beside every number for old accounts.
+
+**The next step:** look at a small number of them by hand. No program can tell me as much as reading 30 of these accounts.

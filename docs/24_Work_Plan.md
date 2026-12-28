@@ -98,7 +98,7 @@ Most of these I learned the hard way.
 
 **New information**
 1. ~~What others answer.~~ Tested on 2026-12-28: one point beside Deckard, nothing on top of the posts (docs/22, section 23).
-2. **Something new about old accounts. The biggest hole there is:** accounts over two years old are 39% of all banned ones, and Deckard finds only 15 to 21% of them (docs/18, section 29). Their life in 2022 could show it (point 17). Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
+2. **Something new about old accounts. The biggest hole there is:** accounts over two years old are 39% of all banned ones, and Deckard finds only 15 to 21% of them (docs/18, section 29). Their life in 2022 could show it (point 17). **It did (docs/22, section 38): the ones I miss write like the same person as in 2022. Next: read about 30 of them by hand, are they bots at all?** Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
 3. **Posts,** not only comments. Many bots mainly post. Learned from several months it helps in 5 of 5, 5 points in the mean (docs/22, section 22). July decides.
 4. ~~The same text in different accounts.~~ Tested on 2026-12-28: nothing on top of the posts, Deckard finds 91% of those accounts already (docs/22, section 24). Left over: 92 random accounts with a partner, to be checked by hand.
 5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.

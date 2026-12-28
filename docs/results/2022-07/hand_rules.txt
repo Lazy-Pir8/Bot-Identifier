@@ -1,0 +1,17 @@
+2022-07, banned                 1500 | hand rules   1.7% | new detector   3.4% | one of them   4.2%
+   with the calendar            1500 | hand rules   1.7% | new detector   3.4% | one of them   4.2%
+      even length                       6    5    4
+      only the sum of weaker signs      6    6    2
+      bot place                         5    4    1
+      same comment everywhere           5    4    2
+      plain and even                    3    3    2
+      never answers anyone              2    1    0
+      agreeable and even                1    1    1
+2022-07, random                 1500 | hand rules   1.0% | new detector   1.9% | one of them   2.5%
+   with the calendar            1500 | hand rules   1.0% | new detector   1.9% | one of them   2.5%
+      even length                       6    6    3
+      plain and even                    3    3    2
+      same comment everywhere           2    2    2
+      never answers anyone              2    2    1
+      only the sum of weaker signs      1    1    0
+      bot place                         1    1    0

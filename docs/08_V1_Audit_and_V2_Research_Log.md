@@ -978,3 +978,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 112: 2026-12-28, where they comment says little
 
 - **A book of the subreddits an account comments in brings 0.2 points on top of the Argus that reads,** and September loses 2 (docs/22, section 37). Out.
+
+### Entry 113: 2026-12-28, the old accounts were never sold
+
+- **The old banned accounts that Deckard misses write like the same person as three years ago:** 2.4% strangers to themselves, random people 3.0% (docs/22, section 38). Those that Deckard finds: 17.8%. The test notices another writer in about 7 of 10 cases.
+- So many of my "misses" may be real people who got banned for something else. That has to be checked by hand.
+- **Random people of July 2022 get flagged 1.7% of the time, those of 2025 2.7 to 3.2%.** The text rules flag 1.0% in 2022 and pass.
