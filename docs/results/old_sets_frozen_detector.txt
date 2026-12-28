@@ -1,0 +1,16 @@
+June 2014, BOT (106), names visible: {'BOT': 91, 'SUSPECT': 6, 'UNSURE': 9}, BOT 85.8% (95% CI 78.0% to 91.2%), never sleeps 34
+June 2014, BOT (106), names hidden: {'SUSPECT': 10, 'BOT': 81, 'UNSURE': 11, 'UNKNOWN': 4}, BOT 76.4% (95% CI 67.5% to 83.5%), never sleeps 33
+June 2014, HUMAN (120), names visible: {'UNSURE': 120}, BOT 0.0% (95% CI 0.0% to 3.1%), never sleeps 0
+June 2014, HUMAN (120), names hidden: {'UNSURE': 120}, BOT 0.0% (95% CI 0.0% to 3.1%), never sleeps 0
+Palmer 2020, BOT (315), names visible: {'BOT': 235, 'UNSURE': 52, 'SUSPECT': 28}, BOT 74.6% (95% CI 69.5% to 79.1%), never sleeps 3
+Palmer 2020, BOT (315), names hidden: {'BOT': 212, 'UNSURE': 65, 'UNKNOWN': 11, 'SUSPECT': 27}, BOT 67.3% (95% CI 61.9% to 72.2%), never sleeps 3
+Palmer 2020, HUMAN (109), names visible: {'UNSURE': 104, 'SUSPECT': 2, 'BOT': 3}, BOT 2.8% (95% CI 0.9% to 7.8%), never sleeps 0
+Palmer 2020, HUMAN (109), names hidden: {'UNSURE': 104, 'SUSPECT': 2, 'BOT': 3}, BOT 2.8% (95% CI 0.9% to 7.8%), never sleeps 0
+BotSim-24, BOT (426), names visible: {'BOT': 367, 'UNSURE': 58, 'SUSPECT': 1}, BOT 86.2% (95% CI 82.5% to 89.1%), never sleeps 0
+BotSim-24, BOT (426), names hidden: {'BOT': 367, 'UNSURE': 58, 'SUSPECT': 1}, BOT 86.2% (95% CI 82.5% to 89.1%), never sleeps 0
+BotSim-24, HUMAN (600), names visible: {'BOT': 25, 'UNSURE': 573, 'SUSPECT': 2}, BOT 4.2% (95% CI 2.8% to 6.1%), never sleeps 0
+BotSim-24, HUMAN (600), names hidden: {'UNSURE': 574, 'BOT': 24, 'SUSPECT': 2}, BOT 4.0% (95% CI 2.7% to 5.9%), never sleeps 0
+BotBouncer 2026, BOT (202), names visible: {'UNSURE': 118, 'BOT': 82, 'SUSPECT': 2}, BOT 40.6% (95% CI 34.1% to 47.5%), never sleeps 0
+BotBouncer 2026, BOT (202), names hidden: {'UNSURE': 117, 'BOT': 83, 'SUSPECT': 2}, BOT 41.1% (95% CI 34.5% to 48.0%), never sleeps 0
+BotBouncer 2026, HUMAN (290), names visible: {'UNSURE': 289, 'SUSPECT': 1}, BOT 0.0% (95% CI 0.0% to 1.3%), never sleeps 0
+BotBouncer 2026, HUMAN (290), names hidden: {'UNSURE': 289, 'SUSPECT': 1}, BOT 0.0% (95% CI 0.0% to 1.3%), never sleeps 0

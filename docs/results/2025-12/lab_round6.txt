@@ -4,20 +4,21 @@ real random                      20      0      0     20      0      0
 claude-opus-5-6                  40     13      5     22      0      0
 gemini-4-hydrogen-high            8      1      0      7      0      0
 gemini-helium-high                8      1      1      6      0      0
+ministral-3-3b                   40     24      1     15      0      0
 qwen-2.5-1.5b                    40     24      2     14      0      0
 
 BOT / BOT or SUSPECT, of 4 accounts each
-                                     claude-opus-5-6    gemini-4-hydrogen-high        gemini-helium-high             qwen-2.5-1.5b
-bought, copies the owner                  0 / 0 of 4                0 / 0 of 4                0 / 1 of 4                1 / 1 of 4
-bought, busy operator                     0 / 0 of 4                1 / 1 of 4                1 / 1 of 4                1 / 2 of 4
-bought, stays short                       0 / 0 of 4                0 / 0 of 0                0 / 0 of 0                2 / 2 of 4
-bought, slept for months                  0 / 0 of 4                0 / 0 of 0                0 / 0 of 0                1 / 1 of 4
-bought, slowly somebody else                0 / 1 of 4                0 / 0 of 0                0 / 0 of 0                1 / 1 of 4
-same operator                             4 / 4 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4
-grumpy expert                             4 / 4 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4
-very short, at home                       3 / 3 of 4                0 / 0 of 0                0 / 0 of 0                3 / 4 of 4
-careful operator                          2 / 3 of 4                0 / 0 of 0                0 / 0 of 0                3 / 3 of 4
-hidden advert                             0 / 3 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4
+                                     claude-opus-5-6    gemini-4-hydrogen-high        gemini-helium-high            ministral-3-3b             qwen-2.5-1.5b
+bought, copies the owner                  0 / 0 of 4                0 / 0 of 4                0 / 1 of 4                1 / 1 of 4                1 / 1 of 4
+bought, busy operator                     0 / 0 of 4                1 / 1 of 4                1 / 1 of 4                1 / 1 of 4                1 / 2 of 4
+bought, stays short                       0 / 0 of 4                0 / 0 of 0                0 / 0 of 0                1 / 2 of 4                2 / 2 of 4
+bought, slept for months                  0 / 0 of 4                0 / 0 of 0                0 / 0 of 0                2 / 2 of 4                1 / 1 of 4
+bought, slowly somebody else                0 / 1 of 4                0 / 0 of 0                0 / 0 of 0                1 / 1 of 4                1 / 1 of 4
+same operator                             4 / 4 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4                4 / 4 of 4
+grumpy expert                             4 / 4 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4                4 / 4 of 4
+very short, at home                       3 / 3 of 4                0 / 0 of 0                0 / 0 of 0                2 / 2 of 4                3 / 4 of 4
+careful operator                          2 / 3 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4                3 / 3 of 4
+hidden advert                             0 / 3 of 4                0 / 0 of 0                0 / 0 of 0                4 / 4 of 4                4 / 4 of 4
 
 median pause in seconds, share of pauses under a minute, median length
   real banned                    635     5%     93
@@ -25,4 +26,5 @@ median pause in seconds, share of pauses under a minute, median length
   claude-opus-5-6                468     5%     96
   gemini-4-hydrogen-high         360    14%    114
   gemini-helium-high             806     6%    132
+  ministral-3-3b                 277     9%    410
   qwen-2.5-1.5b                  277     9%    207

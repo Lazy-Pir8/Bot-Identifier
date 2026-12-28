@@ -300,3 +300,39 @@ I was wondering: bots from before November 2022 had no ChatGPT, so they should b
 **How:** Deckard's frozen file and frozen limits, nothing is set again. Accounts that may have taught it are left out. Writing styles are computed on the processor this time, because the graphics card is busy with Ministral. Argus stays out: the 2014 and Palmer sets have no posts.
 
 **What I expect, written before:** the old bots repeat themselves so much that Deckard finds 70 to 85% of them, a bit less than the older detector with its hand rules (88% on the 2014 benchmark). BotSim stays bad, under 30%, because nothing has ever caught those. BotBouncer 2026 around 50%. And of the random people of 2014, 3 to 6% get flagged: people wrote differently back then, so the limits may not fit.
+
+### Oh no, Deckard has forgotten the old bots
+
+[Deckard](results/old_bots_deckard.txt) and [the detector as it is now](results/old_sets_frozen_detector.txt), which still has all its hand rules (names visible). BOT, frozen limits. Deckard's sets are a little smaller, because accounts that may have taught it are left out:
+
+| | The detector as it is now | **Deckard** |
+|---|---|---|
+| Bots of June 2014, before ChatGPT | **85.8%** of 106 | 17.8% of 101 |
+| Bots of Palmer 2020, before ChatGPT | **74.6%** of 315 | 14.4% of 306 |
+| BotSim-24, simulated with AI | 86.2% of 426 | 78.7% of 423 |
+| BotBouncer 2026, really banned | 40.6% of 202 | **58.9%** of 185 |
+| People: experts of 2014 | 0 of 120 | 0 of 119 |
+| People: Palmer | 3 of 109 | 1 of 94 |
+| People: BotSim-24 | 4.2% of 600 | 0.7% of 402 |
+| People: BotBouncer 2026 | 0 of 290 | 1 of 229 |
+| **Random accounts of June 2014** | not run | **0.9%** of 1,496 |
+
+- **18 of 101. Ouch!** So my question was a really good one. Old bots *are* easy, my simple hand rules catch most of them. But Deckard learned only from 2025, where hardly anybody runs a bot that says the same sentence all day, so it has no idea what that is. If I had just swapped the old detector for Deckard, I'd have lost them all without noticing.
+- **On real modern accounts Deckard is far ahead:** 58.9 against 40.6%. That's the best number I've ever seen on BotBouncer 2026. (These accounts are from the same ban list that Deckard learned from, only different accounts.)
+- **And it's really gentle with people from before ChatGPT.** Of 1,496 random accounts of 2014 it flags 13, that's 0.9%. I had expected 3 to 6%. That's the first taste of the 2022 idea, and it tastes good.
+- My other guesses: old bots 70 to 85%, totally wrong. BotSim under 30%, wrong too, both detectors catch those now. BotBouncer around 50%, close.
+
+### So let them work together
+
+One remembers the past, the other one knows the present. If either of them says BOT (`scripts/together.py`, [output](results/2025-08/together.txt)), half B, banned found / random flagged:
+
+| | August | September |
+|---|---|---|
+| The detector as it is now | 40.0% / 3.4% | 43.5% / 3.9% |
+| Deckard | 43.6% / 2.7% | 45.8% / 3.2% |
+| **One of them is enough** | **50.3% / 4.7%** | **52.1% / 5.8%** |
+| Both have to agree | 33.4% / 1.4% | 37.1% / 1.3% |
+
+(Both months taught Deckard with half A, so this is no exam. And the pair flags more people, so it isn't a fair win over Deckard alone yet.)
+
+**What follows:** Deckard goes in *beside* the hand rules, not instead of them. The learned trees of the old detector can go, Deckard has better ones. What the hand rules alone add in old bots, and what they cost in people, is the next thing to measure. And from now on every new version has to pass the old sets as well.

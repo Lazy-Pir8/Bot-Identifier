@@ -1,0 +1,3 @@
+2025-08, banned found / random flagged: present detector 40.0% / 3.4%, Deckard 43.6% / 2.7%, one of them 50.3% / 4.7%, both 33.4% / 1.4%
+  columns with rules: ['score', 'text: phrase_score', 'text: llm_tone_score', 'text: readability_score', 'text: generic_score', 'text: resemblance_score', 'text: final_score', 'time: circadian_score', 'time: iat_score', 'time: burst_score', 'time: dispersion_score', 'time: randomness_score']
+2025-09, banned found / random flagged: present detector 43.5% / 3.9%, Deckard 45.8% / 3.2%, one of them 52.1% / 5.8%, both 37.1% / 1.3%

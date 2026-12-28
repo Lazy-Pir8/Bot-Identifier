@@ -1,0 +1,9 @@
+next_1, round 6, BOT with its frozen limits
+                                    everything   no time and place      no phrase book    no writing style
+claude-opus-5-6                       32 of 40            29 of 40            26 of 40            27 of 40   phrase book, median 1.8
+gemini-4-hydrogen-high                  8 of 8              8 of 8              5 of 8              8 of 8   phrase book, median 3.4
+gemini-helium-high                      7 of 8              7 of 8              5 of 8              7 of 8   phrase book, median 3.3
+ministral-3-3b                        40 of 40            39 of 40            37 of 40            39 of 40   phrase book, median 2.6
+qwen-2.5-1.5b                         36 of 40            36 of 40            36 of 40            31 of 40   phrase book, median 1.6
+real banned                            7 of 20             6 of 20             6 of 20             4 of 20   phrase book, median 0.2
+real random                            0 of 20             0 of 20             0 of 20             0 of 20   phrase book, median -0.5

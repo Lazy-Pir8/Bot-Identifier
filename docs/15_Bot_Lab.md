@@ -731,3 +731,32 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 | What it sees, and the pauses | exactly as in section 19, with the same random start per account, so the pauses are nearly the same too |
 
 **What I expect, written before the first comment exists:** Ministral follows its instructions better than the small Qwen, for example with short comments. So it's harder to catch: of the 20 accounts that aren't bought the candidate finds about 17, of the 20 bought ones about 10. Its bots serve as an exam first, and don't teach before that.
+
+### Ministral: Deckard gets every single one
+
+40 accounts, 2,602 comments, written in about two and a half hours. 138 comments (5%) hit the limit of 300 tokens.
+
+It's a much better actor than the little Qwen. "Stays short" really is short (median 92 characters, Qwen had 134), nothing is ever repeated word for word, and it loves long comments (median 547). So I expected that it would be harder to catch: about 17 of the 20 normal ones and 10 of the 20 bought ones. And then this:
+
+| BOT, round 6 | The detector as it is now | Trees now | **Deckard** |
+|---|---|---|---|
+| Ministral 3 3B, 40 accounts | 24 | 25 | **40** |
+| of them in 20 bought accounts | 6 | | **20** |
+| Real random accounts, 20 | 0 | 0 | 0 |
+
+**40 of 40, by an AI that Deckard has never met.** Woah. That's so good that I got suspicious. The pauses of my local bots come from my own program, not from the model, so maybe Deckard only recognises those? I hid one thing after the other (`scripts/lab_without_time.py`, [output](results/2025-12/next_1_round6_without_time.txt)):
+
+| Deckard, BOT | Everything | No time and place | No phrase book | No writing style |
+|---|---|---|---|---|
+| Ministral (40) | 40 | 39 | 37 | 39 |
+| Qwen 2.5 1.5B (40) | 36 | 36 | 36 | 31 |
+| Claude (40) | 32 | 29 | 26 | 27 |
+| Gemini, both (16) | 15 | 15 | 10 | 15 |
+| Real banned accounts (20) | 7 | 6 | 6 | 4 |
+
+No trick. Whatever I take away, the rest still catches nearly all of them. That's what I love about Deckard: it doesn't hang on one single clue. **Claude stays the hardest AI in my lab.** And real banned accounts stay the hardest of all.
+
+**Two bumps on the way:**
+
+- **Qwen 3.5 4B wrote about one word per second.** The Vulkan version of llama.cpp left the graphics card idle for this model, so it computed on the processor. It runs with the CUDA version of the same build now (b13743, `cuda-12.8`), without `--device`. Its first few comments were thrown away.
+- Deckard's table first came without Ministral, because the card was full and the writing styles couldn't be computed. My own filter had hidden the error. Fixed and run again.

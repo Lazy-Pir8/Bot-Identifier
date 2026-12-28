@@ -886,3 +886,14 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **The present stays the main focus,** but every new version also gets tested on the old sets. Deckard is taking that test now (docs/23, section 14).
 - **The month from 2022 is drawn: 2022-07.** By lot, from January to October 2022, before ChatGPT. It's read after July.
+
+### Entry 95: 2026-12-28, 40 of 40
+
+- **Deckard catches all 40 bots of Ministral 3 3B,** an AI it has never met. The detector as it is now gets 24 (docs/15, section 20). It isn't the made-up pauses: without time and place it's still 39.
+- Qwen 3.5 needed another version of the runner, it was crawling at one word per second.
+
+### Entry 96: 2026-12-28, Deckard forgot the old bots
+
+- **Bots from before ChatGPT: Deckard finds 14 to 18%, the detector with my hand rules 75 to 86%** (docs/23, section 14). So Deckard goes beside the hand rules, not in their place.
+- On real accounts of BotBouncer 2026 it's the other way round: 58.9 against 40.6%.
+- Of 1,496 random people of 2014, Deckard flags only 0.9%.
