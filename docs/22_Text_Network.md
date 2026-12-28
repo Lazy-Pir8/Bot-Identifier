@@ -547,6 +547,16 @@ A third of everybody who posts a lot called a bot? No way. Some of them may real
 
 **So the honest gain is 3.7 points over the detector itself.** Less than what made me jump, but still right inside the 3 to 5 I had expected, and this time nobody pays for it. My worry stays, though: BotBouncer often finds accounts because of their posts, so part of this could be how they got noticed.
 
+### Its name is Argus
+
+Deckard only reads what an account comments. The version that sees **comments and posts** gets a name of its own: **Argus**.
+
+In the Greek myths, Argus Panoptes ("the all-seeing") is a giant with a hundred eyes. When he sleeps, only some of them close, so there's always somebody awake and watching. That's exactly the idea here: a bot that keeps quiet in one place still gets seen in another. The story even has a warning in it: Hermes got him in the end, by telling stories until every single eye had fallen asleep. A smooth talker beating the perfect watchman, that's basically an AI bot. Hera then put his eyes on the tail of the peacock, and they're still there.
+
+Claude Code brought a few ideas and I picked this one. The others were Rachael (from *Blade Runner*, she doesn't know that she's artificial) and Magpie (the bird that collects every shiny little clue). All names and meanings are in [STATUS](STATUS.md).
+
+Right now Argus is Deckard plus the judge of the posts below. It has to pass July before it really earns the name.
+
 ### Frozen before July: the judge of the posts
 
 | | |

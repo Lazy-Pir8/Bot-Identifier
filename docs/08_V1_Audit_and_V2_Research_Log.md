@@ -861,3 +861,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Posts give bots away:** 46.8% instead of 43.1% found on August, with fair limits (docs/22, section 20). Without fair limits it looked like 6 points, but then a third of all heavy posters would have been called bots.
 - **The detector had that problem before the posts too:** the rehearsal version flags 17% of the random accounts with 20 or more posts. So the next version needs a limit for them.
 - The judge of the posts is frozen, with its fingerprint, before July.
+
+### Entry 90: 2026-12-28, Argus
+
+- **The version with comments and posts is called Argus,** after the giant with a hundred eyes. All names and their meanings are in docs/STATUS.md now, and the story is in docs/22, section 20.
