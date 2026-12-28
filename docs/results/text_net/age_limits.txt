@@ -1,0 +1,23 @@
+half B     under 3 months: 10938 + 721, September 1495 + 121; 3 to 12 months: 6099 + 1105, September 602 + 168; 1 to 5 years: 5610 + 4040, September 1028 + 589; over 5 years: 4017 + 4118, September 866 + 559; age unknown: 6798 + 341, September 0 + 0   (banned + random)
+
+now, mean of 3 runs, 3% of random accounts flagged in total
+best shares: under 3 months 6.0%, 3 to 12 months 5.9%, 1 to 5 years 3.1%, over 5 years 0.9%, age unknown 6.0%
+  known    one limit    banned 55.5%, random 3.0% | under 3 months 68% / 9.1%; 3 to 12 months 63% / 5.3%; 1 to 5 years 36% / 2.4%; over 5 years 21% / 1.5%; age unknown 66% / 8.8%
+  known    same share   banned 44.0%, random 3.0% | under 3 months 48% / 3.1%; 3 to 12 months 52% / 3.0%; 1 to 5 years 38% / 3.0%; over 5 years 26% / 3.0%; age unknown 46% / 3.2%
+  known    best shares  banned 52.6%, random 3.0% | under 3 months 60% / 6.4%; 3 to 12 months 67% / 6.3%; 1 to 5 years 39% / 3.3%; over 5 years 19% / 0.9%; age unknown 60% / 6.4%
+  2025-09  one limit    banned 36.3%, random 3.1% | under 3 months 56% / 7.7%; 3 to 12 months 45% / 5.6%; 1 to 5 years 24% / 2.4%; over 5 years 10% / 2.0%
+  2025-09  same share   banned 28.1%, random 3.0% | under 3 months 37% / 3.3%; 3 to 12 months 34% / 3.0%; 1 to 5 years 25% / 2.9%; over 5 years 12% / 3.0%
+  2025-09  best shares  banned 34.2%, random 3.0% | under 3 months 50% / 6.3%; 3 to 12 months 47% / 6.3%; 1 to 5 years 26% / 3.3%; over 5 years 8% / 1.0%
+  2025-09 same share against one limit: -8.2% (-9.1% to -7.4%)
+  2025-09 best shares against one limit: -2.1% (-2.5% to -1.7%)
+
++ phrase book, mean of 3 runs, 3% of random accounts flagged in total
+best shares: under 3 months 6.0%, 3 to 12 months 6.0%, 1 to 5 years 3.2%, over 5 years 0.4%, age unknown 6.0%
+  known    one limit    banned 58.4%, random 3.0% | under 3 months 72% / 8.7%; 3 to 12 months 66% / 5.4%; 1 to 5 years 36% / 2.8%; over 5 years 21% / 1.2%; age unknown 70% / 7.9%
+  known    same share   banned 49.4%, random 3.0% | under 3 months 55% / 3.1%; 3 to 12 months 58% / 3.0%; 1 to 5 years 37% / 3.0%; over 5 years 26% / 3.0%; age unknown 57% / 3.2%
+  known    best shares  banned 57.5%, random 3.0% | under 3 months 68% / 6.8%; 3 to 12 months 70% / 6.8%; 1 to 5 years 39% / 3.6%; over 5 years 18% / 0.4%; age unknown 68% / 6.8%
+  2025-09  one limit    banned 41.3%, random 3.1% | under 3 months 65% / 8.8%; 3 to 12 months 53% / 4.2%; 1 to 5 years 26% / 2.8%; over 5 years 11% / 1.7%
+  2025-09  same share   banned 31.5%, random 3.0% | under 3 months 39% / 3.3%; 3 to 12 months 49% / 3.0%; 1 to 5 years 27% / 2.9%; over 5 years 13% / 3.0%
+  2025-09  best shares  banned 39.8%, random 3.0% | under 3 months 61% / 6.9%; 3 to 12 months 59% / 6.7%; 1 to 5 years 28% / 3.5%; over 5 years 5% / 0.5%
+  2025-09 same share against one limit: -9.8% (-10.7% to -8.9%)
+  2025-09 best shares against one limit: -1.5% (-1.9% to -1.0%)

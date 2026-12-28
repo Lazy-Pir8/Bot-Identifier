@@ -596,3 +596,31 @@ Accounts of November and December that were also there in an earlier month from 
 Banned accounts do move a bit more (1.88 usual steps against 1.62, AUC 0.60). But the habits of this month already tell the rest. **No gain, so it stays out.**
 
 **Something else stands out here:** of the bots that are over a year old only 23% get found, and old real accounts get flagged only 1.1% of the time. For all accounts together it's 51% and 3%. So the trees trust old accounts a lot. That's kind to real people, but exactly where bought accounts hide. Own limits by account age could be worth a test, together with question 32.
+
+## 27. Own limits by account age (2026-12-28)
+
+Section 26 showed that old bots are the blind spot. So what if every age gets its own limit? I use the stored scores of the candidate (docs/22, section 14), so nothing is trained again (`scripts/age_limits.py`).
+
+**Published work first:** I found nobody who did exactly this for bots. The closest is FairOPT ([arXiv 2502.04528](https://arxiv.org/abs/2502.04528)): own limits by group for detectors of AI text, because one limit for all is unfair to some groups. For sold accounts there's work on Twitter ([arXiv 2010.10600](https://arxiv.org/abs/2010.10600)) and on review sites ([arXiv 2106.15352](https://arxiv.org/abs/2106.15352)), nothing on Reddit.
+
+**The three ways,** all with 3% of random accounts flagged in total:
+
+1. One limit for every age, as now.
+2. Every age gets the same 3%.
+3. The shares that find the most banned accounts in October to December, with at most 6% for any age (the "up to 2 times" of question 32).
+
+**What I expect, written before the test:** way 2 finds more old bots, but fewer in all, because it takes flags away from new accounts, where most bots are. Way 3 wins about a point at most, because the trees know the age of an account already.
+
+**The result** ([output](results/text_net/age_limits.txt)), candidate with phrase book, three runs, 3% of random accounts flagged in total. Every cell is banned found / random flagged, on unseen September:
+
+| | All banned | Under 3 months | 3 to 12 months | 1 to 5 years | Over 5 years |
+|---|---|---|---|---|---|
+| **One limit** | **41.3%** | 65% / 8.8% | 53% / 4.2% | 26% / 2.8% | 11% / 1.7% |
+| Same share for every age | 31.5% | 39% / 3.3% | 49% / 3.0% | 27% / 2.9% | 13% / 3.0% |
+| Best shares, at most twice the total | 39.8% | 61% / 6.9% | 59% / 6.7% | 28% / 3.5% | 5% / 0.5% |
+
+- **No way to find more bots.** One limit for all finds the most. I expected up to a point of gain from way 3, and it costs 1.5 points (1.0 to 1.9).
+- **Looser limits don't uncover old bots.** Even with 3% of the accounts over 5 years flagged, only 13% of the banned ones are found. The limit isn't the problem, the trees simply don't see anything in them. Old bots need new information, not a new limit.
+- **But now question 32 has a price.** New accounts get flagged by mistake about three times as often as everybody (8.8 against 3%). Holding that near twice costs 1.5 points of bots, and treating every age exactly the same costs 10. (In September it comes out a bit above twice, because the shares were chosen in other months.)
+
+**A mistake on the way:** my first run showed a gain of up to 1 point. It was false. The stored table of ages was made while September was only partly read, so 70% of its accounts had no age. The large group "age unknown" gave it away. Now the ages of September come from the complete month. Any other script that takes September ages from `account_extra.parquet` has the same hole.

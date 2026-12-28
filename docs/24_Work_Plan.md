@@ -88,6 +88,7 @@ Most of these I learned the hard way.
 | An account's habits against its own earlier months | the habits of this month already tell it | docs/18, section 26 |
 | My own bots counting much more in the training | finds more of them, but partly because it learns what my lab looks like: real people cut the same way get flagged too | docs/22, section 12 |
 | Sudden change as a rule of its own | flags too many real people | docs/15, section 15 |
+| Own limits by account age | one limit finds the most: 41.3%, the best shares 39.8%, the same share for every age 31.5%. Only a question of fairness | docs/18, section 27 |
 | An AI as judge that reads the accounts | finds the same bots as the model | docs/21 |
 
 ---
@@ -96,7 +97,7 @@ Most of these I learned the hard way.
 
 **New information**
 1. **What others answer.** A phrase book of the replies an account gets, and of the comments it chooses to answer.
-2. **Own limits by account age.** Bots over a year old are found only 23% of the time, and old real accounts flagged only 1.1% (docs/18, section 26). That's where bought accounts hide.
+2. **Something new about old accounts.** Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
 3. **Posts,** not only comments. Many bots mainly post.
 4. **The same text in different accounts:** nearly equal comments, shared rare phrases, copied old comments of other people.
 5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.

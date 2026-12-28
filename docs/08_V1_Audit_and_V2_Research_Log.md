@@ -786,3 +786,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Round 5, never learned from:** the candidate finds 104 of 120 bots, the trees as they are now 92 (docs/22, section 15). Bought accounts: 23 instead of 13 of 36. Real people flagged: 0 instead of 1 of 20.
 - **Stopped for the night** in the middle of August, at the 19th. It goes on from its last saved state.
+
+### Entry 78: 2026-12-28, own limits by account age
+
+- **A new session, and everything goes on:** the August download continues from its saved state, all 169 tests pass, and the fingerprints of the frozen detector are unchanged.
+- **Own limits by account age don't find more bots** (docs/18, section 27): 39.8% instead of 41.3% on unseen September. Bots in old accounts aren't hidden by the limit, the trees see nothing in them.
+- **Question 32 has a price now:** flagging new accounts at most about twice as often costs 1.5 points of bots.
+- **A mistake caught in time:** the first run used an incomplete table of ages and showed a gain that wasn't there.
