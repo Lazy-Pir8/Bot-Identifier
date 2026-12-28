@@ -6,6 +6,7 @@ Their account age is not used, for all ways alike. This is a study beside the fr
 
 Usage: python scripts/unseen_month.py FOLDER MONTH [RUNS]        FOLDER: from scripts/text_net.py prepare; MONTH: such as 2025-09
 """
+import os
 import hashlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -15,7 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-MOST = 4000
+MOST = int(os.environ.get("MOST", "4000"))          # accounts of each kind
 WAYS = ("habits alone", "book inside", "two judges")
 
 

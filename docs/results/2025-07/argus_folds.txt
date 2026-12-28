@@ -1,0 +1,11 @@
+  2025-08, accounts it has not seen, the same limits: Argus 43.7% / 2.5%, next_1 43.6% / 2.7%
+  2025-09, accounts it has not seen, the same limits: Argus 43.3% / 3.2%, next_1 45.8% / 3.2%
+  2025-10, accounts it has not seen, the same limits: Argus 54.6% / 3.1%, next_1 54.8% / 3.6%
+  2025-11, accounts it has not seen, the same limits: Argus 60.4% / 3.2%, next_1 58.7% / 2.8%
+  2025-12, accounts it has not seen, the same limits: Argus 63.6% / 3.3%, next_1 62.8% / 2.6%
+2025-07, fixed limits, all: 7686 / 7340 | next_1 33.7% / 2.7% | Argus 35.1% / 2.5%
+2025-07, fixed limits, everybody else: 4358 / 6699 | next_1 28.0% / 1.9% | Argus 33.3% / 2.4%
+2025-07, fixed limits, 20 or more posts: 2146 / 293 | next_1 49.9% / 14.3% | Argus 35.6% / 4.8%
+2025-07, fixed limits, mostly over 18: 1182 / 348 | next_1 25.2% / 8.0% | Argus 40.4% / 3.2%
+more banned accounts than next_1: 95% interval +0.6% to +2.1% (limits fixed)
+equally strict, 3% in each group: next_1 37.1%, Argus 42.8%

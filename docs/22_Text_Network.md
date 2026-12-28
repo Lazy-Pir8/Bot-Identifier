@@ -761,6 +761,8 @@ Others have looked at accounts that change hands: reviewers' accounts that got s
 
 ## 28. JULY! The big exam (2026-12-28)
 
+**Correction, the same evening: Deckard's result stands, the 59.8% of Argus doesn't.** I had measured Argus only on accounts seen in a single month, and those are the easier bots. Measured cleanly it's 42.8 instead of 37.1% at equal strictness, 6 points and not 13. How I found that out: sections 29 to 31. The text below stays as I wrote it, with all my excitement.
+
 July 2025 was the month nobody had looked at. Everything was frozen before it was complete, the goals were written down, and then the exams ran by themselves.
 
 **Deckard: passed.** 3,998 banned and 3,999 random accounts of half B ([output](results/2025-07/exam_next_1.txt)):
@@ -838,3 +840,88 @@ Think of it as good eyes with the glasses not adjusted yet. **The eyes are fine,
 3. The goal, fixed now: between 2 and 4% of the random accounts flagged with the fixed limits, and at least 5 points more banned accounts than Deckard with its own.
 
 Until then Argus isn't built into the real detector. Deckard may go in, it has passed with its frozen limits.
+
+## 30. Why was Argus too strict? (2026-12-28)
+
+From 60 to 43.7%, that one hurt. But a wrong limit can be repaired, so I'm looking for the reason. July has been seen, so it's only a patient here and not an exam any more.
+
+Three suspects (`scripts/why_too_strict.py`): **the months differ** (then every month misses the 3% when its limits come from the others), **the judges differ** (then July is fine with the judges that learned from four months, like the ones that set the limits), or **the known titles** (that clue depends on how long the ban list of a month is).
+
+**What I expect, written before:** the judges. The one with five months has seen more and is surer of itself, so its numbers for real people are lower.
+
+**The result** ([output](results/2025-07/why_too_strict.txt)). The same 3% wanted in each of the six groups, no fair limits, found / random flagged with limits from the *other* months:
+
+| Asked month | Deckard | Argus | Gain |
+|---|---|---|---|
+| August | 43.3% / 3.1% | 48.6% / 3.6% | +5.3 |
+| September | 42.5% / 4.0% | 44.3% / 3.6% | +1.8 |
+| October | 55.8% / 4.1% | 59.8% / 2.8% | +4.0 |
+| November | 59.7% / 2.0% | 65.0% / 2.6% | +5.3 |
+| December | 61.3% / 3.3% | 65.0% / 3.1% | +3.7 |
+
+- **It isn't the judges, my guess was wrong.** The five judges with four months flag 1.7 to 2.5% in July, the one with five months 2.0%. No difference worth talking about.
+- **It isn't the known titles either.** Without them it's 35.8% and 2.4%.
+- **And limits fixed beforehand do work:** 2.6 to 3.6% flagged where I wanted 3. Argus is ahead of Deckard in five of five months, **4 points in the mean.**
+- **What's left is July itself, and a good part of that is luck.** 985 random accounts, so 3% are only 30 people. By pure chance that number jumps between about 19 and 41. And a limit that sits on 30 people moves the share of found bots a lot.
+
+So the honest size of Argus is **about 4 points with fixed limits**, and not 13. The 13 were real for July, but lucky. I got carried away there. The most important lesson: **the next exam needs many more random accounts that nobody learned from.**
+
+### The same July with four times as many random accounts
+
+My exam took at most 4,000 random accounts and only then sorted out those that had taught Argus. 985 were left. But July has 7,342 random accounts in half B, and 3,922 of them taught nobody! So I measure once more with all of them: `MOST=20000`, the same frozen files, the same fixed limits, nothing gets adjusted. It's no new exam, only a steadier ruler.
+
+**What I expect, written before:** about 2.5% flagged by Argus with the fixed limits, and at equal strictness a gain of 6 to 8 points over Deckard instead of 13.
+
+**What the steadier ruler says** ([output](results/2025-07/all_random_accounts.txt)), 5,245 banned and 3,920 random accounts of July that taught nobody:
+
+| | Deckard | Argus |
+|---|---|---|
+| Limits fixed beforehand | 37.3% / 3.1% | 36.8% / **1.4%** |
+| Equally strict, 3% | 38.8% | 48.8% (gain +7.2 to +12.1) |
+| Equally strict, without the known titles | 38.8% | 44.7% (gain +2.8 to +8.3) |
+
+And Deckard's own exam on nearly twice as many accounts: 37.1 instead of 32.4%, interval +2.2 to +6.4. That one stands like a rock.
+
+So Argus's gain is real, about 10 points here. But the limit is still too strict, 1.4% with four times the accounts. **I had called that luck, and that was wrong.** 118 people expected, 55 flagged, that's no luck any more.
+
+### Found it: I had sorted out the wrong people
+
+To be fair I always threw out the accounts that had taught Argus, and those are the ones that turn up in several months. What stays are accounts seen in only one month. And they are different ([output](results/2025-07/sorting_bias.txt))! Random accounts of half B, flagged by Deckard, which learned from none of them:
+
+| Month | Only in this month | In other months too | Banned found: all / only in this month |
+|---|---|---|---|
+| August | 4.2% | 2.1% | 43.6 / 52.3% |
+| September | 5.9% | 2.4% | 45.8 / 51.1% |
+| October | 6.6% | 2.5% | 54.8 / 65.1% |
+| November | 4.0% | 2.2% | 58.7 / 68.4% |
+| December | 4.3% | 1.8% | 62.8 / 72.1% |
+| July, all | 3.1% | 2.3% | 33.7 / 37.3% |
+
+Makes sense, once you see it: whoever appears for one month and then never again looks more like a bot, and maybe some of them are. **I had set Argus's limits on the most suspicious real people of all.** No wonder they were too strict. And there's a second consequence: all the "found" numbers of sections 22 to 29 are too high, for Deckard and Argus alike, because the leftover banned accounts are the easier ones. The *gains* are less affected, both were measured on the same people.
+
+So the bug was in my ruler, not in Argus. I'm really happy that this one is found.
+
+## 31. Argus, measured the clean way (2026-12-28)
+
+Nobody gets thrown out any more. The accounts of half B are split into five parts by their name (`scripts/argus_folds.py`). Each part is judged by an Argus that learned from the other four parts, in August to December. All those scores together set the limits. Then July: every account is judged by the one Argus that has never seen it, with exactly these limits. That way all 7,340 random accounts of July count.
+
+(July has been looked at a lot by now, so this shows whether the way of measuring works. The real exam stays June 2025.)
+
+**What I expect, written before:** 2.5 to 3.3% flagged, and Argus 5 points ahead of Deckard's 33.7%.
+
+**The result** ([output](results/2025-07/argus_folds.txt)): all 7,686 banned and 7,340 random accounts of half B in July, limits fixed on the five other months, found / random flagged:
+
+| | Accounts | Deckard | **Argus** |
+|---|---|---|---|
+| All | 7,686 / 7,340 | 33.7% / 2.7% | **35.1% / 2.5%** |
+| 20 or more posts | 2,146 / 293 | 49.9% / **14.3%** | 35.6% / **4.8%** |
+| Mostly over 18 | 1,182 / 348 | 25.2% / 8.0% | **40.4% / 3.2%** |
+| Everybody else | 4,358 / 6,699 | 28.0% / 1.9% | **33.3% / 2.4%** |
+| *Equally strict in all groups, no fair limits* | | 37.1% | **42.8%** |
+
+- **The limits work now.** 2.5% flagged where I wanted 3, and 2.5 to 3.3% in the other five months.
+- **Argus's gain is 6 points at equal strictness.** That's my real number. Not 13, and I'm fine with it, because this one I can trust.
+- **With the fair limits only 1.4 points are left** (+0.6 to +2.1). Where does the rest go? Into fairness! Deckard flags **14 of 100** real people who post a lot, and 8 of 100 in the over 18 corner. That's awful for them. Argus gets that down to 5 and 3, and still finds a bit more bots in total. So I'm not paying with bots for being fair, and that's the part I like best.
+- My guess was 2.5 to 3.3% (right) and 5 points ahead (only right at equal strictness).
+
+**For June 2025, fixed now:** this way of measuring, learned from all six months (August to December and July), every random account counted. The goals of section 29 were made with the wrong ruler, so here are the new ones, before anything of June is read: 2 to 4% of all random accounts flagged, at most 6% of the heavy and of the over 18 posters, and more banned accounts found than Deckard with an interval that stays above zero.

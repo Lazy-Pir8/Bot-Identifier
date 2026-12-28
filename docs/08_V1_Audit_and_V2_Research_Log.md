@@ -943,3 +943,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Argus with limits fixed beforehand: 43.7% found, 1.8% flagged in July** (Deckard 42.9% and 3.7%). The 59.8% of entry 104 need limits that fit the month (docs/22, section 29). At equal strictness Argus is ahead everywhere, by 10 to 16 points.
 - **The next exam month is June 2025,** untouched, with goals fixed now.
 - **The hand rules with the calendar passed July:** 1.0 point more bots for 0.1 points more random accounts (docs/23, section 15).
+
+### Entry 106: 2026-12-28, the bug was in my ruler
+
+- **Argus's 59.8% of entry 104 are too high.** I had thrown out all accounts that turn up in several months, and what's left are easier bots and more suspicious people. That also made the fixed limits too strict (entry 105). First I had called that luck, which was wrong too (docs/22, sections 30 and 31).
+- **Measured cleanly, July:** at equal strictness Argus 42.8%, Deckard 37.1%. With fair limits fixed beforehand 35.1% / 2.5% against 33.7% / 2.7%, and real people who post a lot get flagged 5 instead of 14 times in 100.
+- **Deckard's own exam is untouched by this** and holds on 15,000 accounts: 37.1 instead of 32.4%.
+- The new goals for June 2025 are fixed.

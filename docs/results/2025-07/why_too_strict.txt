@@ -1,0 +1,21 @@
+1. Months differ: each month with limits from the other four (3% wanted)
+  2025-08, Argus                                       found 48.6%, flagged 3.6%
+  2025-08, next_1                                      found 43.3%, flagged 3.1%
+  2025-09, Argus                                       found 44.3%, flagged 3.6%
+  2025-09, next_1                                      found 42.5%, flagged 4.0%
+  2025-10, Argus                                       found 59.8%, flagged 2.8%
+  2025-10, next_1                                      found 55.8%, flagged 4.1%
+  2025-11, Argus                                       found 65.0%, flagged 2.6%
+  2025-11, next_1                                      found 59.7%, flagged 2.0%
+  2025-12, Argus                                       found 65.0%, flagged 3.1%
+  2025-12, next_1                                      found 61.3%, flagged 3.3%
+2. Other judges: July with the same limits (from all five months)
+  the judge that learned from five months              found 39.2%, flagged 2.0%
+  the judge without 2025-08                            found 39.0%, flagged 2.5%
+  the judge without 2025-09                            found 40.3%, flagged 2.2%
+  the judge without 2025-10                            found 36.6%, flagged 1.7%
+  the judge without 2025-11                            found 38.4%, flagged 2.3%
+  the judge without 2025-12                            found 36.8%, flagged 1.7%
+  the mean of these five judges                        found 38.0%, flagged 1.9%
+3. Without the titles of known accounts (the clue is emptied)
+  July, learned from five months without this clue     found 35.8%, flagged 2.4%
