@@ -149,7 +149,8 @@ Most of these I learned the hard way.
     - Only sure bots from the lab count as bots. Several AIs, weak and good ones.
     - The detector judges exactly the same accounts and sees exactly the same comments, otherwise "better than a human" isn't fair.
     - At least 20 readers, and the rules for reading the result fixed before.
-    - Comments of real people can't simply be put on a website. Either only readers who sit in front of my laptop, or people who agreed to have their comments used. To be decided before the survey.
+    - Comments of real people can't simply be put on a website. My idea of 2026-12-29: every account gets only an ID that I make up, and readers see no name, no date and no time. What's still open: the words of a comment can be typed into a search engine and lead back to the person. So for an online survey the human side needs another way (people who agreed, or readers at my laptop).
+    - **TO DO at the next start: make the survey lists** (IDs only, sure bots of several AIs and people mixed), first for me, on my laptop.
 20. **Better bots of my own, built from what real bots do:** first how they act before ChatGPT, after it, and in different corners of Reddit, then bots made after those patterns, and the detector against them. First kind: the bought account that writes little, 0 of 4 caught with Qwen 3.5 (docs/15, section 20). Everything stays local, as always.
 21. **The extension never says "this is a bot".** It gives a careful hint like "similar to known bots".
 
