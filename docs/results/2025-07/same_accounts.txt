@@ -1,0 +1,10 @@
+2025-07: 3998 banned, 3999 random. With at least one post: 76.0% / 54.4%; median posts of those: 10 / 3
+2025-07, 1967 banned, 985 random that taught nobody. Found / flagged: present detector (own limit), next_1, argus_of_next_1.joblib, the same without titles of known accounts
+  all                  1967 /  985 | 45.5% / 4.8% | 46.9% / 3.1% | 59.8% / 3.1% | 53.8% / 3.1%
+  with a post          1682 /  563 | 46.8% / 4.1% | 46.6% / 2.8% | 62.4% / 3.7% | 55.5% / 3.7%
+  without a post        285 /  422 | 37.9% / 5.7% | 48.8% / 3.6% | 44.6% / 2.4% | 43.9% / 2.4%
+  20 or more posts      641 /   45 | 51.5% / 11.1% | 49.3% / 6.7% | 70.5% / 6.7% | 60.4% / 6.7%
+  mostly over 18        399 /   76 | 28.6% / 9.2% | 31.1% / 6.6% | 51.9% / 6.6% | 39.6% / 6.6%
+  under 1 month         601 /  118 | 55.9% / 5.9% | 64.4% / 5.1% | 74.7% / 5.1% | 70.5% / 5.1%
+  1 month to 2 years    817 /  329 | 49.4% / 6.7% | 47.6% / 4.6% | 62.7% / 4.9% | 55.0% / 5.2%
+  over 2 years          549 /  536 | 28.2% / 3.4% | 26.8% / 1.9% | 39.3% / 1.7% | 33.9% / 1.5%

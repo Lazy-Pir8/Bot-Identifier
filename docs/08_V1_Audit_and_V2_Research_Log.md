@@ -931,3 +931,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 103: 2026-12-28, how sure is sure?
 
 - **At the top of Deckard's score banned accounts are 50 times more common than random ones, just above the BOT limit only 4 times** (docs/22, section 26). The order holds in all five months. BOT should become more than one word.
+
+### Entry 104: 2026-12-28, JULY
+
+- **Deckard passed July: 40.3 instead of 35.5%, equally strict** (goal 3 points, it's 4.8). **Argus passed too: 59.8 instead of 46.9%** on the accounts that taught nobody (goal 2 points, it's 13, at least 7 without the clue of the known titles). docs/22, section 28.
+- Of the banned accounts over two years old Argus finds 39%, Deckard 27%.
+- `table.parquet` of July was missing and would have stopped the exam of Argus. Built in time, before any result was there.

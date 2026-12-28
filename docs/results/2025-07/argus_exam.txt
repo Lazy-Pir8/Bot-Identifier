@@ -1,0 +1,7 @@
+argus_of_next_1.joblib, sha256 f072e53c795ac018ef174f3b8c1b33039b1eaedfc308e427e4c5089b919cde00, exam: 2025-07
+2025-07: 3998 banned, 3999 random. With at least one post: 76.0% / 54.4%; median posts of those: 10 / 3
+without the accounts that taught it: 1967 banned, 985 random
+own limits for heavy and over 18 posters: the detector 46.9% / 3.1%, with posts 59.8% / 3.1% (single runs 58.6% to 60.6%)
+  gain, 95% interval (all accounts drawn again): +5.3% to +18.3%
+without them: the detector 47.9% / 3.1%, with posts 61.5% / 3.1% (single runs 60.6% to 61.5%)
+  gain, 95% interval (all accounts drawn again): +8.2% to +19.1%

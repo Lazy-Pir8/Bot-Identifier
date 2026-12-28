@@ -758,3 +758,47 @@ Others have looked at accounts that change hands: reviewers' accounts that got s
 **The traps:** people change in three years too, the subreddits change, and short comments say little about style. That's why the random accounts are the measure, and not a fixed number.
 
 **And the second use of that month:** Deckard and the text rules (docs/23, section 15) on the random accounts of 2022. For Deckard I expect 1 to 2% flagged.
+
+## 28. JULY! The big exam (2026-12-28)
+
+July 2025 was the month nobody had looked at. Everything was frozen before it was complete, the goals were written down, and then the exams ran by themselves.
+
+**Deckard: passed.** 3,998 banned and 3,999 random accounts of half B ([output](results/2025-07/exam_next_1.txt)):
+
+| | Equally strict (3% of random flagged) | With its frozen limits |
+|---|---|---|
+| Trees as they are now | 35.5% | 32.3% / 2.7% |
+| **Deckard** | **40.3%** | **34.5% / 2.6%** |
+
+That's 4.8 points more, the interval goes from +1.6 to +7.7, and my goal was 3. With its frozen limits the gain is smaller, 2.2 points. I mention that because the frozen limits are what a real user would get.
+
+**The partner rule** (same style, created within an hour): 0.9 points more banned accounts for 0.03 points more random ones ([output](results/2025-07/style_partner.txt)). Smaller than in August (1.4), but nearly free.
+
+**And Argus... wow.** Only accounts that taught neither Deckard nor Argus, 3% of random accounts flagged, fair limits:
+
+| | Accounts, banned / random | Deckard | **With the posts** | Gain, 95% interval |
+|---|---|---|---|---|
+| First Argus (learned from August) | 2,263 / 1,436 | 40.6% | 50.0% | +0.6 to +14.4 |
+| **New Argus (learned from five months)** | 1,967 / 985 | 46.9% | **59.8%** | **+5.3 to +18.3** |
+
+I expected 3 to 5 points. It's **nearly 13**! Even the lower end of the interval is above what I had hoped for. I sat there and couldn't believe it, so I tried to break it (`scripts/july_check.py`, [output](results/2025-07/same_accounts.txt)), all on exactly the same accounts:
+
+| Found / random flagged | Banned / random | The detector as it is now | Deckard | **Argus** | Argus without the title clue |
+|---|---|---|---|---|---|
+| All | 1,967 / 985 | 45.5% / 4.8% | 46.9% / 3.1% | **59.8% / 3.1%** | 53.8% / 3.1% |
+| With a post | 1,682 / 563 | 46.8% / 4.1% | 46.6% / 2.8% | 62.4% / 3.7% | 55.5% / 3.7% |
+| Without a post | 285 / 422 | 37.9% / 5.7% | 48.8% / 3.6% | 44.6% / 2.4% | 43.9% / 2.4% |
+| Under 1 month old | 601 / 118 | 55.9% / 5.9% | 64.4% / 5.1% | 74.7% / 5.1% | 70.5% / 5.1% |
+| 1 month to 2 years | 817 / 329 | 49.4% / 6.7% | 47.6% / 4.6% | 62.7% / 4.9% | 55.0% / 5.2% |
+| **Over 2 years old** | 549 / 536 | 28.2% / 3.4% | 26.8% / 1.9% | **39.3% / 1.7%** | 33.9% / 1.5% |
+| Mostly over 18 | 399 / 76 | 28.6% / 9.2% | 31.1% / 6.6% | 51.9% / 6.6% | 39.6% / 6.6% |
+
+- **The biggest hole gets smaller, finally:** 39 instead of 27% of the banned accounts over two years old, and fewer real old accounts flagged.
+- **Six of the 13 points come from one clue:** the same title as an account I already know, banned or random. In my test I know half of the ban list, also bans that came later. In real life nobody knows them that early. So the honest range is: **7 points for sure from the posts alone, up to 13 with a good list of known accounts.**
+- Accounts without a post lose a little (48.8 to 44.6%), because the limit is shared.
+- The limits were set on July's own random accounts, for Deckard and Argus alike. Before Argus goes into the real detector it needs limits that are fixed beforehand.
+- 985 random accounts mean that 3% are about 31 people. The interval says it honestly: something between 5 and 18 points.
+
+**How sure is a verdict, in July** (steps fixed on the other five months, [output](results/2025-07/how_sure.txt)): 62 times more common at the top, then 18, then 4 just above the BOT limit. Section 26 said 50, 11 and 4. It holds.
+
+**What follows:** both passed on a month that nobody had seen. That was the rule for an upgrade, so now I may build them into the real detector: Deckard and Argus with fixed limits, the hand rules with a calendar beside them, and then everything gets tested again.

@@ -1,0 +1,7 @@
+posts_of_next_1.joblib, sha256 d91d0e1b524c152db247d783661185c8a20e07d9deabb2cd1747f00047843a4c, exam: 2025-07
+2025-07: 3998 banned, 3999 random. With at least one post: 76.0% / 54.4%; median posts of those: 10 / 3
+without the accounts that taught it: 2263 banned, 1436 random
+own limits for heavy and over 18 posters: the detector 40.6% / 3.1%, with posts 50.0% / 3.1% (single runs 50.0% to 50.0%)
+  gain, 95% interval (all accounts drawn again): +0.6% to +14.4%
+without them: the detector 44.8% / 3.1%, with posts 54.8% / 3.1% (single runs 54.8% to 54.8%)
+  gain, 95% interval (all accounts drawn again): +6.4% to +16.3%
