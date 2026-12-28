@@ -137,6 +137,22 @@ Most of these I learned the hard way.
     - **The lot has decided: 2022-07** (2026-12-28, drawn by the computer from January to October 2022, once, before looking at anything). It gets read as soon as July and the posts are done.
     - **The files are there** (checked today): comments from all of 2022 (23 to 33 GB a month) in the same archive that I already read. A good plan: draw the months by chance, for example one from 2022, one from early 2024 and one from 2026, and fix them before looking at anything.
 
+**Decided on 2026-12-29, after I couldn't see the good bots myself (docs/14)**
+
+18. **Measure instead of accuse. This gets serious focus now.** The goal stays the same as always: a really good detector, and an honest number for how much of Reddit is bots. A perfect detector can't exist, I know that. But for a big crowd I don't need to be right about everybody, only to know how often I'm wrong. The way there:
+    1. The June exam, then the final detector gets frozen.
+    2. Its false alarms on people who are surely people: July 2022 and older months, plus random accounts checked by hand.
+    3. How many bots it finds, for each kind apart: noticed ones (ban list), old school ones, and my own good AI bots.
+    4. The big run over the random accounts of all months (point 15), with both errors calculated out.
+    5. The answer is a range and not one number, for accounts and for comments apart. Bots that no list and no lab knows can't be counted, so it's also said what is missing.
+19. **The survey: can other people see the bots? REALLY IMPORTANT, not to be forgotten.** I read more lists myself, and later other people do the same: sure bots of my lab and people, mixed, "bot or not?". It has to be ready before I ask anybody:
+    - Only sure bots from the lab count as bots. Several AIs, weak and good ones.
+    - The detector judges exactly the same accounts and sees exactly the same comments, otherwise "better than a human" isn't fair.
+    - At least 20 readers, and the rules for reading the result fixed before.
+    - Comments of real people can't simply be put on a website. Either only readers who sit in front of my laptop, or people who agreed to have their comments used. To be decided before the survey.
+20. **Better bots of my own, built from what real bots do:** first how they act before ChatGPT, after it, and in different corners of Reddit, then bots made after those patterns, and the detector against them. First kind: the bought account that writes little, 0 of 4 caught with Qwen 3.5 (docs/15, section 20). Everything stays local, as always.
+21. **The extension never says "this is a bot".** It gives a careful hint like "similar to known bots".
+
 ---
 
 ## 6. Limits that stay
