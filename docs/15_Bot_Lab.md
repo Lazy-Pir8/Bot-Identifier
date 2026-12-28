@@ -660,3 +660,13 @@ Gemini reached the usage limit of its account after 16 of its 80 bots, and this 
 - The hidden advert gets through as SUSPECT (3 of 4).
 
 What the candidate makes of them is in docs/22, section 16.
+
+## 19. A free model as a new bot family
+
+Gemini is out for a few days, and a real bot operator who wants to save money doesn't pay for the best AI anyway. So a free model writes round 6 too: **Qwen 2.5 1.5B Instruct** (Alibaba, Apache 2.0, [model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)). It runs on my own graphics card (`scripts/lab_local.py`).
+
+- **The same 40 places and kinds as in section 18,** so it can be compared directly.
+- **Run differently:** it's far too small to write a whole account in one go. A program asks for one comment at a time, shows it the last four, and chooses the pauses itself: minutes within a session, now and then 4 to 30 hours. That's probably closer to a cheap real bot than what Claude does.
+- **It never goes into a training** before it has served as an exam: no version of my detector has met this family. That's the test of "an AI nobody knows" that rounds 5 and 6 couldn't give (docs/22, section 15).
+
+**What I expect, written before the first comment exists:** nearly all of the 20 accounts that aren't bought are found, by the frozen detector and by the candidate, because a small model writes in a very regular way. Of the 20 bought ones the candidate finds more than half. If the second judge (habits alone) is worth anything against an unknown AI, it shows here: the two judges should find more than the phrase book alone.
