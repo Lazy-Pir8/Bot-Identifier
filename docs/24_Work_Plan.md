@@ -153,6 +153,15 @@ Most of these I learned the hard way.
     - **Decided on 2026-12-29:** I give the survey to my friends myself, in person. It doesn't go on a website or on GitHub.
     - **TO DO at the next start: make the survey lists** (IDs only, sure bots of several AIs and people mixed), first for me, on my laptop.
 20. **Better bots of my own, built from what real bots do:** first how they act before ChatGPT, after it, and in different corners of Reddit, then bots made after those patterns, and the detector against them. First kind: the bought account that writes little, 0 of 4 caught with Qwen 3.5 (docs/15, section 20). Everything stays local, as always.
+    - **Bots of all times, not only better ones (my addition of 2026-12-29).** The lab only has modern AI bots so far. But Reddit had bots long before ChatGPT, and Deckard forgot exactly those (docs/23, section 14). So the lab gets every era:
+        - **Before AI:** the same sentence everywhere, fill-in templates, answers to a keyword, copied old comments and reposted titles of other people, link spam, open helper bots.
+        - **The years in between, about 2019 to 2022:** Markov chains and small early language models like GPT-2, that sound nearly right and then lose the thread.
+        - **Since ChatGPT:** the kinds I have, weak and good AIs, lazy and careful operators, bought accounts.
+        - **Mixed ones:** half copied and half AI, or a person who lets an AI write now and then.
+    - **Different in behaviour too, not only in the text:** when they sleep, how fast they answer, where they write, posts or comments, alone or as a group.
+    - The old kinds need no AI, a small program makes them. Every era gets its own number, and two kinds per round are never used for training, as always.
+    - The bots of all eras also show how many of each kind I find, and I need exactly that for counting (point 18).
+
 21. **The extension never says "this is a bot".** It gives a careful hint like "similar to known bots".
 
 ---
