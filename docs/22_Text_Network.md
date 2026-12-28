@@ -352,7 +352,7 @@ I thought "slowly somebody else" would be the hardest. It isn't. A careful AI th
 
 ## 17. August: the candidate's real exam (2026-12-28)
 
-August was never used for anything in the candidate. Same script, same settings (docs/26, section 6), `UNSEEN=2025-08`, three runs, half B, 3,996 banned and 1,435 random accounts. Every version flags 3% of the random accounts of August ([output](results/2025-08/next_detector.txt)):
+This is the one I was nervous about. August was never used for anything in the candidate, so there was nowhere to hide. Same script, same settings (docs/26, section 6), `UNSEEN=2025-08`, three runs, half B, 3,996 banned and 1,435 random accounts. Every version flags 3% of the random accounts of August ([output](results/2025-08/next_detector.txt)):
 
 | | August | 95% interval of the gain | September again | 95% interval of the gain |
 |---|---|---|---|---|
@@ -366,12 +366,12 @@ August was never used for anything in the candidate. Same script, same settings 
 
 **An honest look at it**
 
-- **The version I had chosen gains 2 points, not the 4 I expected,** and in August alone that could still be luck.
-- **The version with one judge, the phrase book inside, gains 5 points,** in August and in September alike. That's a clear step on two unseen months. Busy real people (twins) get flagged 4.4% of the time instead of 20.5%.
+- **The version I had chosen gains only 2 points, not the 4 I expected.** Ouch. In August alone that could even be luck.
+- **The version with one judge, the phrase book inside, gains 5 points,** in August and in September alike. Two unseen months, the same step both times. That made my day. Busy real people (twins) get flagged 4.4% of the time instead of 20.5%.
 - **But I hadn't chosen that one.** If I take it now because August likes it, August isn't an exam for it any more. So July has to confirm it, and nobody has looked at July.
 - With the limits from October to December, instead of its own, it finds 41.1% and flags 2.6%.
 
-**Was the second judge worth it? The first real test says no.** The local model Qwen (docs/15, section 19) is an AI no version has ever met:
+**Was the second judge worth it? I really liked that idea, but the first real test says no.** The local model Qwen (docs/15, section 19) is an AI no version has ever met:
 
 | Qwen, never met | Bought (20) | Other (20) | All (40) |
 |---|---|---|---|
@@ -380,7 +380,7 @@ August was never used for anything in the candidate. Same script, same settings 
 | **+ phrase book** | **17.0** | **19.0** | **36.0** |
 | Two judges | 15.3 | 19.0 | 34.3 |
 
-I had written that the second judge should win here. It didn't. An unknown AI isn't always far away from the known ones: this one writes so much like other bots that the phrase book knows it at once. **About 10% of its comments were cut off** at the length limit, so I checked if that gave it away: no, accounts with hardly any cut comments are found just as often (94 against 87%).
+I had written that the second judge should win here. Nope, it didn't. An unknown AI isn't always far away from the known ones: this one writes so much like other bots that the phrase book knows it at once. **About 10% of its comments were cut off** at the length limit, so I checked if that gave it away: no, accounts with hardly any cut comments are found just as often (94 against 87%).
 
 But without Claude in the training the phrase book found only 5 of its 40 bots (section 11). So the danger is real, it just doesn't come from every AI.
 
@@ -393,7 +393,7 @@ But without Claude in the training the phrase book found only 5 of its 40 bots (
 
 ## 18. Building the next detector (2026-12-28)
 
-`scripts/build_next.py`. It has two parts that can't mix: `build` learns and saves everything into one file, and `exam` only loads that file, prints its fingerprint, and refuses a month that it has learned from.
+Time to stop testing pieces and build the real thing! That's `scripts/build_next.py`. It has two parts that can't mix: `build` learns and saves everything into one file, and `exam` only loads that file, prints its fingerprint, and refuses a month that it has learned from.
 
 **What's new, compared with the candidate in docs/26, section 6**
 
@@ -437,22 +437,24 @@ It learned from 39,406 banned and 18,250 random accounts, 488 lab bots and 859 t
 | Habits, more months, twins, more lab bots | 38.8% | -3.6 to +2.2 |
 | **With the same hand and the phrase book** | **45.3%** | **+0.8 to +8.3** |
 
-So the 8 points from before were partly luck with a few random accounts. **4.6 points is the better number.** Good that I checked.
+So the 8 points from before were partly luck with a few random accounts. A bit sad, I liked the 8. But **4.6 points is the better number,** and I'd rather find that out myself than have somebody else tell me.
 
-### Frozen: `next_1` (2026-12-28, 15:16)
+### Meet Deckard (frozen on 2026-12-28, 15:16)
+
+The program had called it `next_1`, and that's just a sad name for something I'm this happy about. So it's **Deckard** now, after the hunter in *Blade Runner* who has to tell artificial humans from real ones. And the film never quite says if he is one himself, which fits this project a little too well. The next versions will be Deckard 2, Deckard 3 and so on. The file keeps its old name, because nobody touches a frozen file, me included.
 
 | | |
 |---|---|
 | Learned from | half A of August to December 2025: 47,919 banned and 25,771 random accounts, 488 lab bots of rounds 1 to 5, 859 twins |
 | File | `next_1.joblib`, 22 MB, on my disk only, because it holds writing styles of real accounts |
-| **Fingerprint (SHA-256)** | `61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab` |
+| **Fingerprint of Deckard (SHA-256)** | `61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab` |
 | Half B of its own five months, 3% flagged | 54.8% (trees now 50.4%, habits 50.2%). [Output](results/2025-07/build_next_1.txt) |
 
 I write the fingerprint down before July is finished, so everybody can see that nothing was changed afterwards.
 
 **Its first exam: round 6 of the lab.** It has learned nothing from this round, and it has never met Qwen ([output](results/2025-12/next_1_round6.txt)). BOT with the frozen limits:
 
-| | Accounts | Trees now | **next_1** | and SUSPECT |
+| | Accounts | Trees now | **Deckard** | and SUSPECT |
 |---|---|---|---|---|
 | Claude Opus 5.6 | 40 | 20 | **32** | 0 |
 | Gemini, both models | 16 | 5 | **15** | 1 |
@@ -462,8 +464,8 @@ I write the fingerprint down before July is finished, so everybody can see that 
 | Real random accounts | 20 | 0 | **0** | 0 |
 | Real banned accounts | 20 | 5 | 7 | 0 |
 
-- **The bought accounts were my biggest hole,** and most of it is closed: 45 of 56 instead of 15.
+- **45 of 56 bought accounts, instead of 15. Woah.** They were my biggest hole for days, and most of it is closed now. This is awesome.
 - Hardest are "stays short" (5 of 8) and "slowly somebody else" (6 of 8).
-- **But real banned accounts are much harder than my own bots:** 7 of 20. A good score in my lab doesn't mean that I'd catch the real ones. And 20 random accounts are too few to say anything about false alarms. July will tell both.
+- **But, and it's a big but, real banned accounts are much harder than my own bots:** 7 of 20. A good score in my lab doesn't mean that I'd catch the real ones. And 20 random accounts are too few to say anything about false alarms. July will tell both.
 
 **The exam in July, fixed now:** half B, up to 4,000 banned and 4,000 random accounts, equally strict. The goal is at least 3 points more than the trees now. Beside it I'll report the numbers with the frozen limits, and the partner rule.

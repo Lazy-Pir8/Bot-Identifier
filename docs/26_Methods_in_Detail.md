@@ -1,6 +1,6 @@
 # Methods in Detail
 
-Written on 2026-12-28. The other pages tell what I tried and what came out. This one holds **the exact settings**, so that somebody else (or I, in a year) can do the same thing again. Until today many of them stood only in the code. From now on, every new experiment gets its table when it's done, and what's shared by many of them stands here.
+Written on 2026-12-28. Fair warning: this is the boring page, and it's boring on purpose. The other pages tell what I tried and what came out. This one holds **the exact settings**, so that somebody else (or I, in a year) can do the same thing again. Until today many of them stood only in the code. From now on, every new experiment gets its table when it's done, and what's shared by many of them stands here.
 
 Everything was read from the code, the files and the saved work sessions, not from memory. **What can't be recovered is listed in section 9.**
 
@@ -77,6 +77,8 @@ Batches: `data/batches.json` (`cc92b3528426`), 979 places, from one month. The h
 - **Account age is left out,** for all versions alike.
 - **Two judges:** the trees without and with the same hand and the phrase book. Either one can say BOT. Both get the same stricter limit, found by halving 20 times, until together they flag 3% of the random accounts.
 - **Runs:** random states 1, 2 and 3. The tables give the mean, and the lowest and highest run.
+
+**Deckard,** the detector that came out of it, has its own table in docs/22, section 18.
 
 ## 7. How a result is measured
 

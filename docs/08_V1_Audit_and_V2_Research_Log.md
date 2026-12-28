@@ -834,7 +834,13 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 ### Entry 85: 2026-12-28, the next detector is frozen
 
-- **`next_1`** learned from five months, 47,919 banned and 25,771 random accounts (docs/22, section 18). Its fingerprint is written down before July is read.
+- **`next_1`** (since entry 86: Deckard) learned from five months, 47,919 banned and 25,771 random accounts (docs/22, section 18). Its fingerprint is written down before July is read.
 - **Lab round 6, which it never saw: 83 of 96 bots,** and 0 of 20 real random accounts. In bought accounts 45 of 56, where the trees now find 15.
 - **A correction:** in the first rehearsal it gained 8 points on August. With more random accounts for the limits it's 4.6. I keep the smaller number.
 - **Real banned accounts stay harder than my own bots:** 7 of 20 in the same round.
+
+### Entry 86: 2026-12-28, it has a name
+
+- **`next_1` is called Deckard now,** after the hunter in *Blade Runner*. The old name was just sad. The frozen file keeps its name and its fingerprint.
+- **My newest pages had become dry,** so sections 17 and 18 of docs/22 got some life back. Only the wording changed, no number.
+- After all those small steps this is the first time I see a real jump, and I'm really happy about it. July can still ruin the mood, but that's what an exam is for.
