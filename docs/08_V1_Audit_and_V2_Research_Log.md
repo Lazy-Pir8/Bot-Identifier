@@ -1005,3 +1005,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Control with sure bots: 5 of 10 spotted.** All 5 of the weak AIs, none of the 5 by Claude and Qwen 3.5 (docs/14). Reading isn't enough for good modern bots.
 - **With the same eyes 5 of 10 young banned accounts look like bots, and 0 of 22 old ones.** The old ones are another kind, most of them probably people. They're "doubtful" now, and each result gets a second number without them, 2 to 4 points higher.
+
+### Entry 118: 2026-12-29, the scary part
+
+- **I knew there were bots in the pile, had nine comments of each, and still caught none of the five by Claude and Qwen 3.5.** Which ones exactly: docs/14. People can't measure how many good bots there are, and neither can lists made from reports.

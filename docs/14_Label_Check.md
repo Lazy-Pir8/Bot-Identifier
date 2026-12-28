@@ -118,3 +118,33 @@ My eyes see the weak AIs, all of them, and the good ones not at all. It's the sa
 So it's 2 to 4 points, no revolution. Both numbers will always stand side by side, because leaving out accounts that are hard to find makes any detector look better.
 
 (One reader, 62 accounts. For a paper others have to read them too.)
+
+### This is the scary part (2026-12-29)
+
+I want this written down properly, because for me it's one of the most important things in the whole project.
+
+I *knew* that there were bots in the pile. I had time. I had nine comments of each account side by side, much more than anybody ever looks at. These ten were bots for sure, and this is what I said:
+
+| Written by | What the bot was told to play | My answer | Deckard |
+|---|---|---|---|
+| Claude Opus 5.6 | careful operator | Person | BOT |
+| Claude Opus 5.6 | hidden advert | Person | BOT |
+| Claude Opus 5.6 | hidden advert | Person | BOT |
+| Ministral 3 3B | grumpy expert | **Bot** | BOT |
+| Ministral 3 3B | hidden advert | **Bot** | BOT |
+| Ministral 3 3B | same operator | **Bot** | BOT |
+| Qwen 2.5 1.5B | careful operator | **Bot** | BOT |
+| Qwen 2.5 1.5B | grumpy expert | **Bot** | BOT |
+| Qwen 3.5 4B | hidden advert | Person | BOT |
+| Qwen 3.5 4B | hidden advert | Person | not BOT |
+
+**I didn't catch a single one of the good ones.** Not one of the three by Claude, not one of the two by Qwen 3.5. And Qwen 3.5 is free and runs on my own laptop! Now think of a normal evening on Reddit: somebody scrolls, reads *one* comment, and doesn't even wonder whether it's a bot. That person has no chance at all.
+
+So what does it mean?
+
+- **"I would notice" isn't true.** I tried, and I didn't.
+- **Asking people "is this a bot?" can't measure how many there are.** Reports, ban lists and gut feeling mostly catch the weak ones. The good ones are missing in every list, in mine too.
+- **It goes wrong the other way as well:** I called 2 of 10 random accounts bots that nobody ever reported.
+- **A program sees what I can't.** It doesn't read better than I do. It compares hundreds of comments with thousands of other accounts, and no human can do that.
+
+(One reader, ten bots, nine comments each. It's a small test, and a bigger one with more readers would be worth doing.)
