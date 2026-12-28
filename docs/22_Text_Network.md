@@ -596,3 +596,11 @@ Well, that hurt. Argus learned from August, got frozen, and then met September (
 - **Argus still takes its July exam,** exactly as frozen. I promised that before I knew this, so I don't get to back out now.
 
 **And a mistake:** the frozen judge is "the mean of 3 groups of trees", but nothing in these settings is random, so all three are exactly the same. The exam shows it: single runs 45.3% to 45.3%. It doesn't change any result, it just isn't three runs. In section 20 the runs do differ, because there the accounts are split differently each time.
+
+## 22. Second chance for Argus: learning from several months (2026-12-28)
+
+Argus learned from August only, and August was special. So now the judge of the posts learns from four months and gets asked about the fifth, and every month from August to December is the asked one once (`scripts/posts_many_months.py`). Only accounts of half B that didn't teach it, with the score of Deckard, fair limits for heavy and 18+ posters, three runs that each learn from another four fifths of the accounts.
+
+**My rule from section 21 decides:** it has to help in at least two months. To be really worth it, I want a gain in at least 4 of 5, and at least 1.5 points in the mean.
+
+**What I expect, written before:** a small gain, 1 to 2 points in the mean, biggest in August, nearly nothing in September.

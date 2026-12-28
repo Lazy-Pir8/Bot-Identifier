@@ -1,0 +1,4 @@
+next_1, frozen limits
+                             accounts | trees now BOT |     BOT (95% interval)     | also SUSPECT | left out, because they may have taught it
+June 2014, BOT                    101 |    32  31.7% |    18  17.8% (11.6% to 26.4%) |     8   7.9% | 5
+June 2014, HUMAN                  119 |     0   0.0% |     0   0.0% (0.0% to 3.1%) |     0   0.0% | 1
