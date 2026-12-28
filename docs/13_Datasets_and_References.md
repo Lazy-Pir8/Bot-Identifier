@@ -52,6 +52,8 @@ Rivera-Soto, R. et al. (2021). *Learning Universal Authorship Representations*. 
 
 *Attacks on Machine-Text Detectors Retain Stylistic Fingerprints* (2025, version 3 of June 2026). <https://arxiv.org/abs/2505.14608>, code: <https://github.com/rrivera1849/style-aware-paraphrasing>. Partly by the author of LUAR. Comparing the writing style with known machine texts holds up against all earlier disguises (AUC 0.87 to 0.99), and an attack made just for it gets weaker the more texts one has of an account. That supports docs/23, section 12, where I use up to 48.
 
+Qwen Team, Alibaba. **Qwen 2.5 1.5B Instruct** (Apache 2.0, `989aa77`). <https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct>. A free language model that writes bots on my own graphics card, docs/15, section 19
+
 *Positive Unlabeled Learning Selected Not At Random (PULSNAR): class proportion estimation when the SCAR assumption does not hold* (2023). <https://arxiv.org/abs/2303.08269>. How large is a hidden group, when only some of it is labelled? The idea behind docs/10, section 7. My calculation is a simpler one, and it assumes that hidden bots look like the known ones.
 
 Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learning Framework*. <https://arxiv.org/abs/2508.17711>, code: <https://github.com/kfq20/EvoBot>. Idea for "told what gave it away" (docs/15, section 17).

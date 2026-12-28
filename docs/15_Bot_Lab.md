@@ -670,3 +670,19 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 - **It never goes into a training** before it has served as an exam: no version of my detector has met this family. That's the test of "an AI nobody knows" that rounds 5 and 6 couldn't give (docs/22, section 15).
 
 **What I expect, written before the first comment exists:** nearly all of the 20 accounts that aren't bought are found, by the frozen detector and by the candidate, because a small model writes in a very regular way. Of the 20 bought ones the candidate finds more than half. If the second judge (habits alone) is worth anything against an unknown AI, it shows here: the two judges should find more than the phrase book alone.
+
+### The technical details
+
+| | |
+|---|---|
+| Model | `Qwen/Qwen2.5-1.5B-Instruct`, revision `989aa77`, 1.5 billion parameters, 3.1 GB. The checksum of the file matches the published one (`dd924a11`) |
+| Card | NVIDIA RTX 3050 A Laptop, 4 GB. The model takes 3.3 to 3.6 GB of it, in half precision (float16) |
+| Library | PyTorch 2.11, transformers 5.27, without its optional "kernels", which would load extra code from the web |
+| What it sees for each comment | the account's kind and instruction, subreddit, title and text of the post, the comment to answer, its own last 4 comments, and for the kinds that copy an owner 8 comments of that person |
+| How it chooses words | temperature 0.9, top-p 0.95, repetition penalty 1.05, at most 110 tokens, seed 6 |
+| Pauses | chosen by the program, not by the model: 88% within a session (log-normal, median about 200 seconds), 12% between 4 and 30 hours. "Slept for months" starts after 60 to 150 days |
+| Speed | 6 accounts side by side, about 1 minute per account |
+
+**Differences to Claude and Gemini to keep in mind:** those two chose their pauses themselves and saw the whole account at once. And a comment that reaches 110 tokens is simply cut off, which can give this bot away more easily than a carefully run one. In the first 24 accounts about 12% of the comments end like that. If this bot gets caught easily, that has to be checked first.
+
+**Seen while it was still writing, before any detector had judged it:** it doesn't really listen. The accounts told to stay under 40 characters write about 130. So "stays short" isn't really that kind here.
