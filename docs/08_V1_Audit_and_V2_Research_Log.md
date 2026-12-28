@@ -966,3 +966,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Banned accounts reported in the same month are found 58.9% of the time, those reported three months later 30.0%.** For accounts over two years old it's 41.5 against 9.9% (docs/22, section 34).
 - **But they mostly weren't different people before.** The same accounts go only from 16 to 22%. They get reported late because they look human. My first idea, that they weren't bots yet, is only true for a small part.
 - September is harder because the reports of September itself are missing in its list.
+
+### Entry 110: 2026-12-28, one month is enough
+
+- **The mean of several months instead of one brings 0 to 2 points, not certain** (docs/22, section 35). Not used. Deckard is steady from month to month.

@@ -1036,3 +1036,19 @@ What stays:
 - **People and Deckard find the same accounts easy.** What gets reported at once, Deckard finds too. The late ones are hard for both.
 - **September explained once more:** it has no accounts reported in the same month at all, so it only has harder ones left. That's a gap in my data and no strange kind of bot, as I had written in section 25.
 - For the finished detector this means: the share of found bots depends a lot on *which* bots the list has. I'll always give the number for "reported in the same month" beside it: **58.9%** with Deckard, over these months.
+
+## 35. More than one month of an account (2026-12-28)
+
+So far every account is judged by a single month. In real life the detector sees much more of its history. What if Deckard asks each month apart and takes the mean? A person has good and bad days, a program is always a program. No learning needed, only the scores I already have (`scripts/more_months.py`): accounts of half B with at least one earlier month, the last month alone against the mean of all months up to it, at equal strictness.
+
+**What I expect, written before:** 3 points more, for old accounts too.
+
+**The result** ([output](results/more_months.txt)), banned accounts found at equal strictness, 95% interval of the gain:
+
+| Months I have of the account | Banned / random | Last month alone | Mean of all months | Highest month |
+|---|---|---|---|---|
+| 2 or more | 5,103 / 4,765 | 47.6% | 49.4% (-1.2 to +3.5) | 48.7% (-1.4 to +4.0) |
+| 3 or more | 2,237 / 3,004 | 47.0% | 49.3% (-0.1 to +4.4) | 50.4% (+0.6 to +5.9) |
+| 4 or more | 1,270 / 1,757 | 43.1% | 43.2% (-3.4 to +3.9) | 45.1% (-2.1 to +5.5) |
+
+About 1 to 3 points, and nearly every interval touches zero. **So more history helps only a little, if at all.** Deckard says pretty much the same about an account every month. In a way that's reassuring: he's steady, and one month is enough to judge somebody. It doesn't go into the detector. (I didn't look at old accounts apart, the gain is too small for that.)
