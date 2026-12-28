@@ -150,4 +150,4 @@ The repository links to the months from `data/external`, so all scripts work as 
 - **Detecting Changed-Hands Online Review Accounts** ([arXiv 2106.15352](https://arxiv.org/pdf/2106.15352)): accounts of reviewers that got sold, found by one point in time where the behaviour changes. The closest thing to bought Reddit accounts that I know of.
 - **Compromised account detection using authorship verification** ([arXiv 2206.03581](https://arxiv.org/pdf/2206.03581)): one account, two writers. It says itself that accounts with little text give many false alarms.
 - **Stylometric Detection of AI-Generated Text in Twitter Timelines** ([arXiv 2303.03697](https://arxiv.org/pdf/2303.03697)): looks for the point in a timeline where a person ends and an AI begins. A change counts when enough signs of style agree on the same point.
-  (All three found on 2026-12-28 and known to me from abstracts and excerpts so far.) Used for the plan in docs/22, section 27.
+  (These three were already used in docs/15, docs/18 and docs/22, section 18, and were only missing in this list. Added on 2026-12-28.) Now also for the plan in docs/22, section 27.
