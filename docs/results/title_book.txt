@@ -1,0 +1,9 @@
+2025-07: Argus 43.1% (42.6% to 43.7%) | titles 46.7% (46.5% to 46.9%) | subreddits 48.0% (47.8% to 48.2%) | both 48.8% (48.4% to 49.1%)
+2025-08: Argus 52.8% (51.9% to 53.5%) | titles 54.4% (53.8% to 54.8%) | subreddits 54.0% (53.8% to 54.4%) | both 54.7% (54.3% to 55.1%)
+2025-09: Argus 47.3% (46.8% to 47.6%) | titles 47.1% (46.5% to 47.6%) | subreddits 46.7% (45.1% to 47.8%) | both 48.3% (47.6% to 49.7%)
+2025-10: Argus 59.7% (59.0% to 60.3%) | titles 64.7% (64.5% to 65.0%) | subreddits 66.4% (66.1% to 66.5%) | both 68.1% (67.7% to 68.3%)
+2025-11: Argus 67.1% (66.1% to 67.6%) | titles 69.2% (69.0% to 69.7%) | subreddits 70.6% (70.3% to 71.1%) | both 71.5% (71.1% to 72.0%)
+2025-12: Argus 71.0% (70.4% to 72.1%) | titles 73.1% (72.7% to 73.8%) | subreddits 74.9% (74.3% to 75.8%) | both 75.8% (75.0% to 76.6%)
+titles: mean gain +2.4%, months with a gain 5 of 6, lowest -0.2%
+subreddits: mean gain +3.3%, months with a gain 5 of 6, lowest -0.6%
+both: mean gain +4.4%, months with a gain 6 of 6, lowest +1.0%

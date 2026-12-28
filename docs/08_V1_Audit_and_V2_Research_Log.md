@@ -956,3 +956,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Deckard is in `src/models/deckard.py`** and says exactly the same as in his exam (300 of 300 verdicts). His file stays private.
 - **In the complete detector he alone brings hardly anything:** 34.5% / 3.1% instead of 33.5% / 3.3%, with fair limits 28.7% / 2.7% (docs/22, section 32). So he waits for Argus and June.
 - **Found on the way:** the old detector calls 14 of 55 real heavy posters BOT. That's bad, and it's the best reason for Argus.
+
+### Entry 108: 2026-12-28, Argus learns to read
+
+- **Phrase books of the titles and subreddits bring 4.4 points on top of Argus, in 6 of 6 months** (docs/22, section 33). Frozen before June was downloaded, so June tests Argus with and without reading.

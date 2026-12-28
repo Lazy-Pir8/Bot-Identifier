@@ -957,3 +957,41 @@ Hmm. **That's not the jump I was hoping for.** Deckard beats the old *trees* cle
 And look at the old detector: **one in four real heavy posters gets called BOT!** (14 of 55, a small group, but still.) That has been like that all the time, and I never saw it, because I never had the posts.
 
 **So I don't switch Deckard on alone.** He's built in, tested, and waits (`DECKARD_FOLDER` isn't set, so everything runs as before). Argus is what this needs: with the posts it gets both at once, 35.1% found with 2.5% flagged, fair limits already included (section 31). If Argus passes June, both get switched on together, and then the complete detector has to beat "before" in this same table.
+
+## 33. What do they post about? A phrase book of the titles (2026-12-28)
+
+Argus looks at *how* somebody posts: how often, how long the titles are, which score they get. It never reads the titles! And the posts are the one place where I still find something new. So now it gets two books, made the same way as Deckard's: one of the **words of the titles** (single words and pairs) and one of the **subreddits** it posts in.
+
+I only know the general idea from published work: TrollMagnifier used equal titles on Reddit (docs/13). A book of titles against bots I haven't found so far.
+
+**The test** (`scripts/title_book.py`): the books learn from half A, never from the asked month. The trees learn from half B of the other months, five parts by name, so nobody is judged by trees that know the account. All six months get asked once, three runs, 3% of random accounts flagged in each group.
+
+**What I expect, written before:** the titles bring 2 to 3 points on top of Argus, in at least 5 of 6 months. The subreddits bring more, maybe 4, but I trust them less, because a ban list has its favourite places, and those change.
+
+(Argus for June is frozen. This would be for the version after it.)
+
+**The result** ([output](results/title_book.txt)), banned accounts found at equal strictness, mean of three runs, every month asked by books and trees that never learned from it:
+
+| Asked month | Argus | With titles | With subreddits | **With both** |
+|---|---|---|---|---|
+| July | 43.1% | 46.7% | 48.0% | **48.8%** |
+| August | 52.8% | 54.4% | 54.0% | **54.7%** |
+| September | 47.3% | 47.1% | 46.7% | **48.3%** |
+| October | 59.7% | 64.7% | 66.4% | **68.1%** |
+| November | 67.1% | 69.2% | 70.6% | **71.5%** |
+| December | 71.0% | 73.1% | 74.9% | **75.8%** |
+| **Mean gain** | | +2.4, 5 of 6 | +3.3, 5 of 6 | **+4.4, 6 of 6** |
+
+**Six out of six! Argus has learned to read.** And my guesses were 2 to 3 for the titles and 4 for the subreddits, so I'm getting better at this too. After two evenings of ideas that brought nothing, this feels great. The posts really are where the new information is.
+
+Where I'm careful:
+
+- **Subreddits are a favourite place, not a behaviour.** The ban list comes from people who report bots in certain corners of Reddit. A real person who loves the same corner looks a bit guilty for it. That's why the fair limits have to stay, and why I look at the titles alone too.
+- September hardly moves (+1.0), like always. It stays my difficult child.
+- Equal strictness in four groups, no fair limits yet. Those come with the exam.
+
+**It takes the June exam too.** June hasn't been read, so I freeze this version now (`scripts/argus_reads.py`): the same trees and fair limits as in section 31, plus the two books. While learning and for the limits, every month is read by books that don't know that month, just like June will be.
+
+**The goal, fixed now:** in June at least 2 points more banned accounts than Argus without books, both with their fixed limits, 2 to 4% of the random accounts flagged, and at most 6 to 7% of heavy and over 18 posters.
+
+**Frozen on 2026-12-28, before June was downloaded:** `argus_reads.joblib`, sha256 `0f2e27368fc3b51d7ace6e4b53c59cb7272d61f1048cac8365a64b0afba43133` ([output](results/argus_reads_frozen.txt)). With its fixed limits, on accounts its trees have not seen, it finds more than the Argus of section 31 in these months. The real answer comes in June.
