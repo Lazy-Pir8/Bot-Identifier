@@ -682,7 +682,7 @@ Something like it exists. Pacheco et al. (2021) find coordinated accounts by ove
 | 3 or more | 530 (2.7%) | 45 (0.3%) | 28 | 44 |
 | 5 or more | 346 (1.7%) | 15 (0.1%) | 17 | 15 |
 
-- **Deckard already finds 864 of the 946, that's 91%!** And it has never looked at shared words. It finds under 70% of the banned accounts in any month, so the ones with a partner are really easy for it. Two completely different ways of looking, and they point at the same accounts. That makes me trust Deckard more than any single percent would.
+- **Deckard already finds 864 of the 946, that's 91%!** And it has never looked at shared words. Of all banned accounts of these months it finds 53%, so the ones with a partner are really easy for it. Two completely different ways of looking, and they point at the same accounts. That makes me trust Deckard more than any single percent would.
 - **It can't be a rule of its own either.** Among the accounts Deckard lets go, there are more random ones (92) than banned ones (82) with a partner.
 - **Who are those 92?** Real people who quote the same song or copy the same joke? Or bots that nobody has reported yet? That matters for my second question, how much of Reddit is bots. They go on the list for the check by hand.
 
