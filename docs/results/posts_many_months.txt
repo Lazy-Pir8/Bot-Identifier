@@ -1,0 +1,12 @@
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+2025-09: 3991 banned, 3988 random. With at least one post: 61.6% / 53.3%; median posts of those: 11 / 3
+2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
+2025-08, 2370 banned, 1119 random | fair limits: 47.5% -> 54.0% (52.4% to 55.7%), gain of one run +0.2% to +10.2% | one limit: 49.3% -> 59.1% (58.6% to 59.5%), gain of one run +5.3% to +14.1%
+2025-09, 1832 banned, 901 random | fair limits: 42.1% -> 46.2% (45.1% to 47.5%), gain of one run -1.0% to +7.6% | one limit: 45.7% -> 45.3% (44.4% to 46.9%), gain of one run -6.6% to +5.2%
+2025-10, 1358 banned, 394 random | fair limits: 56.3% -> 59.8% (59.5% to 60.2%), gain of one run -0.6% to +7.3% | one limit: 59.6% -> 65.9% (63.9% to 68.0%), gain of one run -0.0% to +12.6%
+2025-11, 1321 banned, 1362 random | fair limits: 64.7% -> 71.0% (70.6% to 71.6%), gain of one run +2.7% to +10.3% | one limit: 68.1% -> 75.6% (74.4% to 76.3%), gain of one run +3.2% to +13.1%
+2025-12, 1892 banned, 487 random | fair limits: 69.8% -> 74.4% (73.8% to 74.7%), gain of one run -1.3% to +7.6% | one limit: 73.5% -> 78.0% (77.5% to 78.4%), gain of one run +0.3% to +9.5%
+fair limits: mean gain +5.0%, months with a gain: 5 of 5
+one limit: mean gain +5.5%, months with a gain: 4 of 5

@@ -604,3 +604,25 @@ Argus learned from August only, and August was special. So now the judge of the 
 **My rule from section 21 decides:** it has to help in at least two months. To be really worth it, I want a gain in at least 4 of 5, and at least 1.5 points in the mean.
 
 **What I expect, written before:** a small gain, 1 to 2 points in the mean, biggest in August, nearly nothing in September.
+
+**The result** ([output](results/posts_many_months.txt)), BOT at 3% random accounts, fair limits, mean of three runs:
+
+| Asked month | Banned / random accounts | Deckard | **With the posts** | Gain | 95% interval of one run |
+|---|---|---|---|---|---|
+| August | 2,370 / 1,119 | 47.5% | 54.0% | +6.5 | +0.2 to +10.2 |
+| September | 1,832 / 901 | 42.1% | 46.2% | +4.1 | -1.0 to +7.6 |
+| October | 1,358 / 394 | 56.3% | 59.8% | +3.5 | -0.6 to +7.3 |
+| November | 1,321 / 1,362 | 64.7% | 71.0% | +6.3 | +2.7 to +10.3 |
+| December | 1,892 / 487 | 69.8% | 74.4% | +4.6 | -1.3 to +7.6 |
+
+**Five months out of five, 5 points in the mean!** I had hoped for 1 to 2. Even September says yes now, the month that broke my heart in section 21. Argus just needed to see more than one month.
+
+Slowly though, before I get carried away:
+
+- In three of the five months the interval still touches zero, because there are few random accounts left. All five pointing up is the good sign, not one single month.
+- With one common limit for everybody, September has no gain (45.7 to 45.3%). So part of its gain comes from the fair limits.
+- Accounts that taught the judge are left out, so the accounts here are not the same mix as in the exams. The 47.5% can't be compared with the 43.6% from before.
+
+**So there is a new Argus, frozen on 2025's August to December** (19,976 banned and 14,910 random, counted per account and month, 20,844 accounts, three models, each from four fifths): `argus_of_next_1.joblib`, sha256 `f072e53c795ac018ef174f3b8c1b33039b1eaedfc308e427e4c5089b919cde00`. Frozen on 2026-12-28 at about 18:20, when July 2025 was still being downloaded. The first Argus takes the July exam too, for comparison.
+
+**What I expect in July, written before:** 3 to 5 points over Deckard. Under 2 points it doesn't go in.

@@ -2,7 +2,7 @@
 A judge of the posts that learns from four months and is asked about the fifth, each month once. Only accounts that did not teach it.
 Results: docs/22, section 22.
 
-Usage: python scripts/posts_many_months.py FOLDER NAME      after scripts/build_next.py exam FOLDER NAME MONTH anyway, for August to December
+Usage: python scripts/posts_many_months.py FOLDER NAME [freeze]      after scripts/build_next.py exam FOLDER NAME MONTH anyway, for August to December
 """
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import post_habits as P
 
-if len(sys.argv) != 3:
+if len(sys.argv) != 3 and sys.argv[3:] != ["freeze"]:
     sys.exit(__doc__)
 MONTHS = ("2025-08", "2025-09", "2025-10", "2025-11", "2025-12")
 D = {m: P.asked(Path(sys.argv[1]), sys.argv[2], m) for m in MONTHS}
@@ -24,6 +24,22 @@ table = {m: np.column_stack([d[2], d[3], d[4][:, [d[5].index(n) for n in names]]
 def plain(v, y, g, crowd):
     return v > np.array([np.quantile(v[~y & (g == k)], .97) if (~y & (g == k)).any() else np.inf for k in range(4)])[g]
 
+
+if sys.argv[3:] == ["freeze"]:                                  # learns from all five months, three times four fifths, and is never changed again
+    import hashlib
+
+    import joblib
+    file = Path(sys.argv[1]) / f"argus_of_{sys.argv[2]}.joblib"
+    if file.exists():
+        sys.exit("frozen already")
+    x, t = np.concatenate([table[m] for m in MONTHS]), np.concatenate([D[m][1] for m in MONTHS])
+    models = []
+    for r in range(3):
+        u = np.random.default_rng(r).random(len(x)) < .8
+        models.append(P.trees(r).fit(x[u], t[u]))
+    joblib.dump({"names": names, "taught": set(np.concatenate([D[m][0] for m in MONTHS])), "month": MONTHS, "models": models}, file, compress=3)
+    print(f"{t.sum()} banned, {(~t).sum()} random (account and month), {len(set(np.concatenate([D[m][0] for m in MONTHS])))} accounts; frozen: {file.name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}")
+    sys.exit()
 
 gains = {"fair limits": [], "one limit": []}
 for m in MONTHS:

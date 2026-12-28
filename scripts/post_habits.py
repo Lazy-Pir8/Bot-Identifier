@@ -4,7 +4,7 @@ Asks accounts that the frozen detector never learned from: small trees get its s
 account is judged by trees that saw it). 3% of the random accounts flagged, short writers and other languages apart.
 
 Usage: python scripts/post_habits.py freeze FOLDER NAME MONTH     learns from this month and freezes the judge of the posts
-       python scripts/post_habits.py exam FOLDER NAME MONTH       asks the frozen judge about another month, only accounts that did not teach it
+       python scripts/post_habits.py exam FOLDER NAME MONTH [FILE]       asks the frozen judge (or the one in FILE) about another month, only accounts that did not teach it
        python scripts/post_habits.py FOLDER NAME MONTH [RUNS]      the study. All after scripts/build_next.py exam and scripts/read_posts.py
 """
 import hashlib
@@ -119,8 +119,8 @@ def freeze(folder: Path, name: str, month: str) -> None:
     print(f"frozen: {file.name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}")
 
 
-def exam(folder: Path, name: str, month: str) -> None:
-    file = folder / f"posts_of_{name}.joblib"
+def exam(folder: Path, name: str, month: str, judge_file: str = "") -> None:
+    file = folder / (judge_file or f"posts_of_{name}.joblib")
     print(f"{file.name}, sha256 {hashlib.sha256(file.read_bytes()).hexdigest()}, exam: {month}")
     d = joblib.load(file)
     who, y, s, g, m, names, _ = asked(folder, name, month)
@@ -188,6 +188,9 @@ def main(folder: Path, name: str, month: str, runs: int = 3) -> None:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["exam"] and len(sys.argv) == 6:
+        exam(Path(sys.argv[2]), *sys.argv[3:])
+        sys.exit()
     if sys.argv[1:2] in (["freeze"], ["exam"]) and len(sys.argv) == 5:
         (freeze if sys.argv[1] == "freeze" else exam)(Path(sys.argv[2]), sys.argv[3], sys.argv[4])
         sys.exit()

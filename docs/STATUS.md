@@ -100,6 +100,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 **In this order:**
 
+0. **After a restart of the laptop:** connect New Volume first (click it in the file manager, or `udisksctl mount -b /dev/nvme0n1p4`). Without it nothing works.
 1. **Check the download:** `tail logs/read_months.log`. If it stopped: `BIG_DISK="<second disk>/reddit-bot-data/months" sh scripts/read_months.sh 2025-08`. The second disk has to be mounted. A month that got cut off goes on from its last saved state, a few minutes back.
 2. **Check that all is well** with the commands under "Setup" below. All 169 tests should pass.
 3. **Go on with the bot lab and the open ideas** of docs/24, section 5, while the download runs. First: round 6 against bought accounts, and groups of accounts by one operator. (Own limits by account age: tested on 2026-12-28, no gain, docs/18, section 27.)
@@ -171,6 +172,6 @@ I like my projects alive, so the detectors have real names, and I pick them.
 | Name | What it is | Where the name comes from |
 |---|---|---|
 | **Deckard** | The detector frozen on 2026-12-28. Reads comments: habits, writing style, phrase book. File `next_1.joblib` (docs/22, section 18) | Rick Deckard from *Blade Runner* (1982), who has to tell artificial humans from real ones. The film never quite says if he is one himself |
-| **Argus** | Deckard plus the posts. Frozen the same day. Good on August, no gain on September, so it still has to earn its name. File `posts_of_next_1.joblib` (docs/22, section 20) | Argus Panoptes, the giant with a hundred eyes from the Greek myths. Some of them are always awake |
+| **Argus** | Deckard plus the posts. Frozen the same day. The first version was good on August and useless on September (`posts_of_next_1.joblib`, docs/22, section 20). The second one learned from five months and helped in 5 of 5 (`argus_of_next_1.joblib`, docs/22, section 22). Both take the July exam | Argus Panoptes, the giant with a hundred eyes from the Greek myths. Some of them are always awake |
 
 The older versions never got a name. In the docs they're "the frozen detector" or "the trees now".

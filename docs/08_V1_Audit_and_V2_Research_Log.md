@@ -897,3 +897,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Bots from before ChatGPT: Deckard finds 14 to 18%, the detector with my hand rules 75 to 86%** (docs/23, section 14). So Deckard goes beside the hand rules, not in their place.
 - On real accounts of BotBouncer 2026 it's the other way round: 58.9 against 40.6%.
 - Of 1,496 random people of 2014, Deckard flags only 0.9%.
+
+### Entry 97: 2026-12-28, Argus gets up again
+
+- **A judge of the posts that learns from several months helps in 5 of 5 months,** 5 points in the mean (docs/22, section 22). In three months the interval still touches zero. Frozen before July was complete.
+- **The laptop went off in the middle of everything** (about 18:10). July 2025 went on from its last saved state (July 17, about 20 pieces read again), one half-written piece was damaged and gets written again. Qwen 3.5 goes on after its first 2 accounts. The test of the hand rules was cut off and starts again. Both frozen files still have the right checksums.

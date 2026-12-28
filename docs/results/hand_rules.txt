@@ -1,0 +1,7 @@
+June 2014, BOT                   101 | hand rules  86.1% | new detector  17.8% | one of them  87.1%
+June 2014, HUMAN                 119 | hand rules   0.0% | new detector   0.0% | one of them   0.0%
+Palmer 2020, BOT                 306 | hand rules  71.6% | new detector  14.4% | one of them  72.9%
+Palmer 2020, HUMAN                93 | hand rules   2.2% | new detector   1.1% | one of them   3.2%
+BotSim-24, BOT                   423 | hand rules  85.8% | new detector  78.7% | one of them  96.2%
+BotSim-24, HUMAN                 402 | hand rules   4.2% | new detector   0.7% | one of them   5.0%
+BotBouncer 2026, BOT             185 | hand rules  41.6% | new detector  58.9% | one of them  59.5%
