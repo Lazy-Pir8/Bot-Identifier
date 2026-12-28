@@ -640,3 +640,26 @@ I searched for published work first and found nobody who uses the replies to fin
 - Trees put that together with Deckard's score. Everything learns from four months and gets asked about the fifth, three runs, 3% of random accounts flagged.
 
 **What I expect, written before:** a small gain, 1 to 2 points with everything, in at least 4 of 5 months. Accusations alone hardly help, because they're rare. My secret hope is the old accounts, there I'd love to see 3 points.
+
+**The result** ([output](results/what_others_say.txt), [numbers per month](results/what_others_say_numbers.txt)), BOT at 3% random accounts, mean of three runs:
+
+| Asked month | Deckard | 16 numbers | Phrase books | All |
+|---|---|---|---|---|
+| August | 49.3% | 49.6% | 49.5% | 50.2% |
+| September | 45.7% | 47.3% | 45.5% | 46.7% |
+| October | 59.6% | 61.1% | 60.1% | 61.1% |
+| November | 68.1% | 69.1% | 67.9% | 69.8% |
+| December | 73.5% | 74.0% | 72.9% | 72.5% |
+| **Mean gain** | | **+1.0, 5 of 5** | -0.1, 2 of 5 | +0.8, 4 of 5 |
+
+So people do react differently to banned accounts, and it's kind of touching to see: a banned account gets an answer to 20% of its comments, a random one to 29%. And the answers are shorter, 36 to 48 characters instead of about 80. Nobody really talks *with* them. But Deckard seems to know most of that already from the account's own comments. **One point is a crumb, not a feast.**
+
+- **The phrase books of the others are useless.** What people write back looks the same for bots and for humans. Out.
+- **Accusations:** 0.8 to 1.7% of the answers to banned accounts talk about bots or AI, against 0.3 to 0.4% for random accounts. Two to six times as many! But so rare that it changes nothing: without them the gain is the same. That fits the warning of the paper.
+- **Old accounts:** 1.3 points in the three months where I know the age (August, September, November). I had hoped for 3.
+- **A trap that I nearly fell into:** in October and December 70% of the random accounts of half A have no replies in my data, an older reader didn't collect them. That touches only what the phrase books learned from. The trees and the asked accounts are complete (2% without any, as in the other months). To be safe I ran it with only the three complete months too: the numbers gain 0.4 points, 2 of 3 months ([output](results/what_others_say_three_months.txt)). They also learn from less there.
+- **Another weak spot:** comments that get removed also get fewer answers. A part of the clue may be the ban at work, and not the bot.
+
+**What follows:** it's no reason for a new version. I keep the 16 numbers as a spice for the next Argus, if they still add something when the posts are already there.
+
+**On top of the posts nothing is left of it** ([output](results/what_others_say_posts.txt)): +0.1 points in the mean, 3 of 5 months, and both ways inside the spread of the runs. Once Argus sees the posts, the other side of the conversation tells it nothing new. So the 16 numbers stay out. A pity, I really liked that idea!

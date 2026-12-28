@@ -907,3 +907,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **The hand rules alone** catch 86% of the bots of 2014, but only 17% of the banned accounts of 2025 (docs/23, section 15). Beside Deckard they bring 2 points in 2025, for 1.0 to 1.4 points more random accounts. Next: which rules are worth it.
 - **New idea in the test:** the replies an account gets and the comments it answers (docs/22, section 23).
+
+### Entry 99: 2026-12-28, an idea that failed, and a rule with a calendar
+
+- **What others answer to an account:** bots get fewer and shorter answers, but it adds 1 point to Deckard and nothing (0.1) once the posts are there (docs/22, section 23). Out.
+- **"Even length" is a coin toss in 2025:** alone it brings 12 bots and 14 random accounts (docs/23, section 15). New plan: rules about the text only for accounts from before ChatGPT, rules about facts always. Fixed before July.
+- **My mistake:** a results file with error messages went to GitHub although the check had found my folder path in it. No names, no address. It's removed, and the new push script stops when the check finds something.

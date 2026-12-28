@@ -364,3 +364,23 @@ That's the picture I was hoping for. **My simple old rules, no learning at all, 
 - **My guess was close:** 80 and 65% expected, 86 and 72% it was. On 2025 I expected 2 to 4 points more, it's 2. The price is 1.0 point more random accounts in August and 1.4 in September, a bit more than I wanted.
 - **For 2025 alone it's hardly a bargain.** 2 points more bots for 1 to 1.4 points more people. Before that goes in, I'll check which of the rules bring the bots and which only bring the people. A rule like "posts the same comment for a week" is probably worth keeping, others maybe not.
 - **For old bots there's no way around them.** So the plan stays: Deckard and the hand rules, side by side.
+
+### Which of my old rules still earn their place?
+
+I let the test note the reason behind every verdict ([output](results/hand_rules_why.txt)). August and September 2025 together, 3,000 banned and 3,000 random accounts. Counted is only what a rule brings **all alone**: no other rule fired, and Deckard says no.
+
+| Rule | New bots | New random accounts |
+|---|---|---|
+| **Bot place** (writes mostly where many banned accounts write) | **20** | 3 |
+| Even length | 12 | 14 |
+| Plain and even | 10 | 8 |
+| The sum of weaker signs | 8 | 4 |
+| Never answers anyone | 4 | 2 |
+| Same comment everywhere | 2 | 1 |
+| Says it is a bot, never sleeps, batch, agreeable and even | 0 | 0 |
+
+"Even length" was my star once! Alone it finds 71 of Palmer's 306 bots that Deckard misses. In 2025 it's a coin toss: 12 bots, 14 random accounts. **The world has moved on, and the rule hasn't.**
+
+**So here's my idea, simple as can be: look at the calendar.** The rules about the text (even length, plain and even, agreeable and even, never answers anyone, sum of weaker signs) were made for the time before ChatGPT. So they only count for accounts whose newest comment is older than 30 November 2022, the day ChatGPT came out. The rules about facts (says it is a bot, never sleeps, same comment everywhere, batch, bot place) always count.
+
+**This is fixed now, before July 2025 is complete,** because I chose it after seeing August and September, so those two can't be its exam. In July I want to see: at least 0.5 points more banned accounts than Deckard alone, for at most 0.3 points more random ones. And in July 2022 the text rules may flag at most 2% of the random accounts. One thing it can't do: a bot that runs today and writes like in 2014 gets past the text rules. For that one there's still "same comment everywhere".

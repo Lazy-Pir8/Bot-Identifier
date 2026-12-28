@@ -97,9 +97,9 @@ Most of these I learned the hard way.
 ## 5. Ideas still open, best first
 
 **New information**
-1. **What others answer.** A phrase book of the replies an account gets, and of the comments it chooses to answer.
+1. ~~What others answer.~~ Tested on 2026-12-28: one point beside Deckard, nothing on top of the posts (docs/22, section 23).
 2. **Something new about old accounts. The biggest hole there is:** accounts over two years old are 39% of all banned ones, and Deckard finds only 15 to 21% of them (docs/18, section 29). Their life in 2022 could show it (point 17). Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
-3. **Posts,** not only comments. Many bots mainly post. 3.7 points more on August, nothing on September: bots come in waves (docs/22, sections 20 and 21). Next: learn from the posts of several months.
+3. **Posts,** not only comments. Many bots mainly post. Learned from several months it helps in 5 of 5, 5 points in the mean (docs/22, section 22). July decides.
 4. **The same text in different accounts:** nearly equal comments, shared rare phrases, copied old comments of other people.
 5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.
 
@@ -148,6 +148,7 @@ Most of these I learned the hard way.
 
 | When | New idea | New bots | Result | Next |
 |---|---|---|---|---|
+| 2026-12-28, evening | Posts of several months; Deckard on old bots; hand rules beside it; what others answer | Ministral 3 3B, 40 accounts; Qwen 3.5 4B is writing | Posts: +5 points, 5 of 5 months. Ministral 40 of 40 caught. Deckard forgot the bots of 2014 (18%), the hand rules get 86%. Answers of others: nothing on top of the posts | The July exams; hand rules with a calendar; July 2022 |
 | 2026-12-28, afternoon | August: the frozen detector, the candidate, the partner rule | Qwen 2.5 1.5B on my own card, 40 accounts | Frozen 46.1%. Phrase book version 5 points better than the trees now, equally strict; two judges only 2. Partner rule passed | Build the next detector, freeze it, July. Ministral and Qwen 3.5 as bots |
 | 2026-12-28, midday | Own limits by account age (no gain), partners with the same style and hour of creation | Round 6: 40 by Claude, 16 of 80 by Gemini (usage limit) | Partner: 1.7 points more on unseen September. Bought accounts of round 6: candidate 23 of 36, trees now 6 | August, then the rest of Gemini. A free local model as a new bot family |
 | 2026-12-28, night | A detector by others, own past, writing style, same hand, twins | Round 5: the frozen detector finds 82, the candidate 104 of 120 | **Same hand: 35.7 to 41.9% on unseen September.** Twins: fewer busy people flagged. The higher weight of my bots was mostly false | August: first the frozen detector, then the candidate. Round 6 |

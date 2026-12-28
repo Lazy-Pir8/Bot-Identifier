@@ -3,8 +3,10 @@ Do the others give a bot away? The replies an account gets, and the comments it 
 Phrase books of both learn from half A of four months; trees with Deckard's score learn from half B of the same four months; the fifth month is asked.
 
 Usage: python scripts/what_others_say.py read FOLDER NAME MONTH      (one month, about a minute)
-       python scripts/what_others_say.py test FOLDER NAME            (after all five months)
+       python scripts/what_others_say.py test FOLDER NAME            (after all months)
+       python scripts/what_others_say.py posts FOLDER NAME           (on top of the posts)
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,8 +21,9 @@ from sklearn.linear_model import SGDClassifier
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import post_habits as P
+from src.features.account_number import created
 
-MONTHS = ("2025-08", "2025-09", "2025-10", "2025-11", "2025-12")
+MONTHS = tuple(os.environ.get("OTHERS_MONTHS", "2025-08,2025-09,2025-10,2025-11,2025-12").split(","))          # half A of October and December lacks the replies of most random accounts
 ACCUSED = re.compile(r"\b(bots?|chat ?gpt|ai slop|clankers?|ai[- ](generated|written)|written by ai)\b", re.I)
 THANKS = re.compile(r"\b(thanks|thank you|thx|ty)\b", re.I)
 WORD = re.compile(r"[a-z']{4,}")
@@ -64,10 +67,11 @@ def read(folder: Path, name: str, month: str) -> None:
     for n, *g in con.execute(f"""SELECT o.author, p.author, left(p.body, 400), (o.t - p.created_utc) / 60, o.body, p.author = o.author FROM o JOIN read_parquet('{d}/parents_kept.parquet') p ON o.parent_id = 't1_' || p.id
             WHERE p.body IS NOT NULL QUALIFY row_number() OVER (PARTITION BY o.author ORDER BY o.t DESC) <= {MANY}""").fetchall():
         to[n].append(g)
+    has_age = "author_fullname" in [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{d}/own_kept.parquet')").fetchall()]      # October and December do not have it
     m = np.array([numbers(max(count.get(n, 0), 1), got[n], to[n]) for n in who], float)
     joblib.dump({"who": np.array(who), "teach": np.arange(len(who)) < len(teach), "y": np.concatenate([[kind[n] for n in teach], e["y"]]).astype(bool), "numbers": m,
                  "replies": books.transform(" \n ".join(g[2] for g in got[n]) for n in who), "answered": books.transform(" \n ".join(g[1] for g in to[n]) for n in who),
-                 "age": dict(con.execute(f"SELECT author, \"account age\" FROM read_parquet('{d}/table.parquet') WHERE author IN (SELECT author FROM w)").fetchall())}, folder / f"others_{month}.joblib")
+                 "age": {a: (t - b) / 86400 for a, f, t in con.execute(f"SELECT author, any_value(author_fullname), max(created_utc) FROM read_parquet('{d}/own_kept.parquet') WHERE author IN (SELECT author FROM w) GROUP BY 1").fetchall() if (b := created(f))} if has_age else {}}, folder / f"others_{month}.joblib")
     y = np.concatenate([[kind[n] for n in teach], e["y"]]).astype(bool)
     print(month, len(teach), "teach,", len(e["who"]), "asked. Median (share for yes/no clues) of banned / random:")
     for i, n in enumerate(NAMES):
@@ -112,12 +116,43 @@ def test(folder: Path, name: str) -> None:
             gains[w].append(f - b[y].mean())
             text.append(f"{w} {f:.1%} ({min(q[y].mean() for q in runs):.1%} to {max(q[y].mean() for q in runs):.1%})")
         age = np.array([D[m]["age"].get(a) or np.nan for a in E[m]["who"][new]], float)
-        o = y & (age > np.nanquantile(age[y], .7))
-        old.append(np.mean([q[o].mean() for q in runs]) - b[o].mean())
-        print(f"{m}, {y.sum()} banned, {(~y).sum()} random | detector {b[y].mean():.1%} | " + " | ".join(text) + f" | oldest 30% of the banned: {b[o].mean():.1%} -> {np.mean([q[o].mean() for q in runs]):.1%}", flush=True)
+        aged = ""
+        if np.isfinite(age[y]).any():
+            o = y & (age > np.nanquantile(age[y], .7))
+            old.append(np.mean([q[o].mean() for q in runs]) - b[o].mean())
+            aged = f" | oldest 30% of the banned: {b[o].mean():.1%} -> {np.mean([q[o].mean() for q in runs]):.1%}"
+        print(f"{m}, {y.sum()} banned, {(~y).sum()} random | detector {b[y].mean():.1%} | " + " | ".join(text) + aged, flush=True)
     for w, v in gains.items():
-        print(f"{w}: mean gain {np.mean(v):+.1%}, months with a gain {sum(x > 0 for x in v)} of 5")
-    print(f"all, only the oldest 30% of the banned: mean gain {np.mean(old):+.1%}")
+        print(f"{w}: mean gain {np.mean(v):+.1%}, months with a gain {sum(x > 0 for x in v)} of {len(v)}")
+    print(f"all, only the oldest 30% of the banned: mean gain {np.mean(old):+.1%} ({len(old)} months)")
+
+
+def posts(folder: Path, name: str) -> None:
+    """do the numbers still add something when the posts are there already? The same way, with fair limits for heavy and over 18 posters"""
+    A = {m: P.asked(folder, name, m) for m in MONTHS}
+    common = [n for n in A[MONTHS[0]][5] if all(n in a[5] for a in A.values())]
+    one = {m: np.column_stack([a[2], a[3], a[4][:, [a[5].index(n) for n in common]]]) for m, a in A.items()}
+    two = {}
+    for m in MONTHS:
+        d = joblib.load(folder / f"others_{m}.joblib")
+        assert list(d["who"][~d["teach"]]) == list(A[m][0])
+        two[m] = np.column_stack([one[m], d["numbers"][~d["teach"]]])
+    gain = []
+    for m in MONTHS:
+        who, y, s, g, h, n, _ = A[m]
+        rest = [k for k in MONTHS if k != m]
+        new = ~np.isin(who, np.concatenate([A[k][0] for k in rest]))
+        t, crowd, out = np.concatenate([A[k][1] for k in rest]), P.crowds(h, n), []
+        for table in (one, two):
+            x = np.concatenate([table[k] for k in rest])
+            out.append([])
+            for r in range(3):
+                u = np.random.default_rng(r).random(len(x)) < .8
+                v = P.trees(r).fit(x[u], t[u]).decision_function(table[m])[new]
+                out[-1].append(P.fair_share(v, y[new], g[new], crowd[new])[y[new]].mean())
+        gain.append(np.mean(out[1]) - np.mean(out[0]))
+        print(f"{m}: with posts {np.mean(out[0]):.1%} ({min(out[0]):.1%} to {max(out[0]):.1%}), with posts and the 16 numbers {np.mean(out[1]):.1%} ({min(out[1]):.1%} to {max(out[1]):.1%})", flush=True)
+    print(f"mean gain {np.mean(gain):+.1%}, months with a gain {sum(x > 0 for x in gain)} of {len(gain)}")
 
 
 if __name__ == "__main__":
@@ -125,5 +160,7 @@ if __name__ == "__main__":
         read(Path(sys.argv[2]), *sys.argv[3:])
     elif sys.argv[1:2] == ["test"] and len(sys.argv) == 4:
         test(Path(sys.argv[2]), sys.argv[3])
+    elif sys.argv[1:2] == ["posts"] and len(sys.argv) == 4:
+        posts(Path(sys.argv[2]), sys.argv[3])
     else:
         sys.exit(__doc__)
