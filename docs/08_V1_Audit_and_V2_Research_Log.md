@@ -995,3 +995,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Taught only with the sure bots, Argus finds just as many** (0.0 points, docs/22, section 39). So wrong names on the ban list hurt my numbers, but not the detector.
 - **Of the bots reported in the same month Argus finds 68 to 78%.**
+
+### Entry 116: 2026-12-29, 32 accounts and not one bot
+
+- **I read 32 old accounts and called none of them a bot,** not the 14 that Deckard misses, and not the 8 that he finds either (docs/14).
+- Either the ban list is wrong about old accounts, or I can't see modern bots by reading. **There was no sure bot in the pile, that was a mistake in the check.** A control page with 10 sure bots is ready.

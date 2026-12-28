@@ -46,3 +46,32 @@ All 32 were already writing in July 2022, and all are from half B. Each one show
 **What I expect, written before:** at least 9 of the 14 missed ones look like persons to me, spammers included, and at most 3 of the 8 found ones.
 
 **What I do with it:** 14 accounts can't clean a list. If most of them are people, the next step is a bigger sample, and every result gets a second number without this group. The labels for training only change after that, and only by a rule that's written down first.
+
+### I've read them all: not one looks like a bot to me (2026-12-29)
+
+| Group (I didn't know it while reading) | Accounts | Bot | Person | Person who advertises or spams | Cannot tell |
+|---|---|---|---|---|---|
+| Banned, missed by Deckard | 14 | **0** | 12 | 0 | 2 |
+| Banned, **found** by Deckard | 8 | **0** | 7 | 1 | 0 |
+| Random people | 10 | 0 | 9 | 0 | 1 |
+
+Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. That fits. But I also expected at most 3 persons among the 8 that Deckard *found*, and it's all 8! I called nobody a bot at all, in the whole pile of 32.
+
+**So two things are possible, and this check alone can't tell them apart:**
+
+1. **They really are people.** Then the ban list is wrong about many old accounts, and Deckard, who learned from that list, repeats some of its mistakes. With 0 of 22 banned accounts, chance alone would allow at most about 15% bots among accounts of this kind.
+2. **I can't see modern bots just by reading.** That wouldn't be a shame, studies say that people are bad at this (docs/11). Then "looks like a person" proves nothing.
+
+**The mistake was in the check, not in the reading:** there was no account in the pile that is *surely* a bot. Without that nobody knows how good my eyes are. I should have thought of it before.
+
+### The control (prepared 2026-12-29)
+
+`python scripts/control_page.py FOLDER next_1 2025-07` makes `data/external/control.html` with 30 accounts, 9 comments each, no names and no dates:
+
+- **10 lab bots,** written by Claude, Ministral and both Qwens. These are surely bots, and none of the "bought" ones, because those begin with a real person.
+- **10 banned accounts,** under a year old and reported in the same month. That's the kind which nearly everybody calls a bot.
+- **10 random people** who were never reported.
+
+**How it will be read, fixed before:** if I spot at least 7 of the 10 lab bots, my eyes are good enough and the first check counts: the old banned accounts are mostly people. If I spot 3 or fewer, reading can't decide it. In between it stays open. The 10 young banned ones then show how much of the ban list I believe.
+
+**What I expect, written before:** 4 or 5 of the 10 lab bots get spotted.
