@@ -881,3 +881,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Deckard finds 70 to 77% of the banned accounts under a month old, but only 15 to 21% of those over two years old,** and these are 39% of all (docs/18, section 29).
 - New bots are made in batches, old banned accounts weren't. They look like accounts that once belonged to normal people.
 - My guess of a "wave" in August was too simple, corrected in docs/22, section 21.
+
+### Entry 94: 2026-12-28, the old bots, and a month from 2022
+
+- **The present stays the main focus,** but every new version also gets tested on the old sets. Deckard is taking that test now (docs/23, section 14).
+- **The month from 2022 is drawn: 2022-07.** By lot, from January to October 2022, before ChatGPT. It's read after July.

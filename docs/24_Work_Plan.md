@@ -129,6 +129,7 @@ Most of these I learned the hard way.
     - **Are the old bots easier?** I'd bet yes, but it isn't measured. The bots in my tests from before ChatGPT are mostly *declared* ones from public lists. The ones that copied real people's old comments wrote like real people, because it *was* real people's text. A month from 2022 gets both. **Decided on 2026-12-28: the present stays the main focus,** no separate detector for old bots, but every new version also gets checked on the old benchmark sets, so it doesn't forget them.
     - **Other waves,** so a clue has to survive more than one season.
     - **The hard part is the labels.** The ban list I use is from 2025. For an old month I'd have random accounts, but no fresh list of banned ones, so I can measure false alarms and changes there, not how many bots are found. How far back the list goes still has to be checked. And people wrote differently in 2022, so the limits may not fit.
+    - **The lot has decided: 2022-07** (2026-12-28, drawn by the computer from January to October 2022, once, before looking at anything). It gets read as soon as July and the posts are done.
     - **The files are there** (checked today): comments from all of 2022 (23 to 33 GB a month) in the same archive that I already read. A good plan: draw the months by chance, for example one from 2022, one from early 2024 and one from 2026, and fix them before looking at anything.
 
 ---
