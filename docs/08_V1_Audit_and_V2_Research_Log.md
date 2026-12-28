@@ -950,3 +950,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Measured cleanly, July:** at equal strictness Argus 42.8%, Deckard 37.1%. With fair limits fixed beforehand 35.1% / 2.5% against 33.7% / 2.7%, and real people who post a lot get flagged 5 instead of 14 times in 100.
 - **Deckard's own exam is untouched by this** and holds on 15,000 accounts: 37.1 instead of 32.4%.
 - The new goals for June 2025 are fixed.
+
+### Entry 107: 2026-12-28, Deckard is built in, but not switched on
+
+- **Deckard is in `src/models/deckard.py`** and says exactly the same as in his exam (300 of 300 verdicts). His file stays private.
+- **In the complete detector he alone brings hardly anything:** 34.5% / 3.1% instead of 33.5% / 3.3%, with fair limits 28.7% / 2.7% (docs/22, section 32). So he waits for Argus and June.
+- **Found on the way:** the old detector calls 14 of 55 real heavy posters BOT. That's bad, and it's the best reason for Argus.

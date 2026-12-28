@@ -1,0 +1,7 @@
+limits: {'20 or more posts': 4.257140973375349, 'mostly over 18': 3.2468833007884053}
+August to December, all: 19976 / 14910 | before 53.1% / 3.0% | fair 46.1% / 2.2%
+August to December, 20 or more posts: 6470 / 551 | before 65.9% / 18.3% | fair 46.3% / 6.0%
+August to December, mostly over 18: 3141 / 838 | before 43.6% / 8.2% | fair 39.3% / 3.7%
+July, all: 7686 / 7340 | before 33.7% / 2.7% | fair 27.5% / 2.1%
+July, 20 or more posts: 2146 / 293 | before 49.9% / 14.3% | fair 29.3% / 6.5%
+July, mostly over 18: 1182 / 348 | before 25.2% / 8.0% | fair 22.8% / 2.3%

@@ -1,0 +1,6 @@
+2025-07, before                 banned 1500: BOT 33.5%, SUSPECT 8.3% | heavy posters 425: BOT 55.3%
+2025-07, before                 random 1500: BOT 3.3%, SUSPECT 2.9% | heavy posters 55: BOT 25.5%
+2025-07, Deckard, fair limits   banned 1500: BOT 28.7%, SUSPECT 18.3% | heavy posters 425: BOT 32.2%
+2025-07, Deckard, fair limits   random 1500: BOT 2.7%, SUSPECT 5.5% | heavy posters 55: BOT 12.7%
+2025-07, Deckard, one limit     banned 1500: BOT 34.5%, SUSPECT 12.5% | heavy posters 425: BOT 51.5%
+2025-07, Deckard, one limit     random 1500: BOT 3.1%, SUSPECT 5.1% | heavy posters 55: BOT 20.0%

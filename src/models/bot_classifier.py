@@ -14,7 +14,7 @@ Also:
 import hashlib
 import json
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Optional
 
 from config.settings import settings
@@ -33,9 +33,12 @@ from src.features.text_forensics import (
     self_identifies_as_bot,
     set_custom_phrases,
 )
+from src.models.deckard import deckard_score
 from src.models.learned import bot_place, learned_score
 from src.features.network_mapper import score_network, NetworkScoreDetail
 from src.db import database as db
+
+CHATGPT = 1669766400        # 30 November 2022, the day it came out
 
 
 @dataclass
@@ -659,7 +662,14 @@ async def analyze_user(
     # Weights learned from real banned and random accounts (docs/17). Only dated comments, no posts
     dated = [c for c in merged_comments if c["id"] not in post_ids and c.get("created_utc") and c.get("subreddit") != "current_page"]
     learned = learned_score(dated)
-    if learned.suspect:
+    # Deckard takes the place of the old trees where it is installed (docs/22, section 32)
+    deckard = deckard_score(username, dated, profile.recent_posts)
+    if deckard:
+        learned = replace(learned, bot=deckard.bot, suspect=deckard.bot or deckard.suspect)
+        if learned.suspect:
+            custom_notes.append(f"{'Writes and Behaves Like Banned Accounts' if learned.bot else 'Somewhat Like Banned Accounts'} (Deckard)."
+                                + (" Posts so much, or mostly over 18, that a stricter limit counts." if deckard.held_back else ""))
+    elif learned.suspect:
         custom_notes.append(f"{'Writes and Behaves Like Banned Accounts' if learned.bot else 'Somewhat Like Banned Accounts'}: mostly because of {'; '.join(learned.reasons)}.")
     # The text rules were made with English comments and are unfair to other languages and very few words (docs/18).
     # There they need the learned model to lean the same way.
@@ -707,6 +717,11 @@ async def analyze_user(
     if added:
         bot_score += added
         custom_notes.append(why)
+
+    # Rules about the text were made for the time before ChatGPT. Beside Deckard they alone no longer say BOT for newer accounts (docs/23, section 15)
+    facts = is_self_identified or temporal_detail.never_sleeps or same_comment or batch or place
+    if deckard and not deckard.bot and not facts and dated[0]["created_utc"] >= CHATGPT:
+        bot_score = min(bot_score, settings.BOT_THRESHOLD - 0.01)
 
     bot_score = round(min(max(bot_score, 0.0), 1.0), 4)
     human, seen = surely_human(profile.reply_habits, linguistic_detail.resemblance)

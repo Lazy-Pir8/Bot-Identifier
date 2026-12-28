@@ -169,6 +169,7 @@ async def fetch_redditor_profile(
                     "submission_id": f"t3_{sub.id}",
                     "parent_id": "",
                     "is_post": True,
+                    "over_18": getattr(sub, "over_18", None),
                 })
         except Exception:
             pass
@@ -301,6 +302,7 @@ def _to_post(p: dict) -> dict:
         "submission_id": f"t3_{p.get('id', '')}",
         "parent_id": "",
         "is_post": True,
+        "over_18": p.get("over_18"),
     }
 
 

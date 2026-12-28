@@ -1,0 +1,3 @@
+300 accounts in 87 s
+groups equal: True, largest difference of the score 0.0195, median 0.00000, BOT verdicts that differ: 0 of 300
+one account alone: True 1.51 s

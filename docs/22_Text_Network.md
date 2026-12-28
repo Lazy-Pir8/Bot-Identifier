@@ -927,3 +927,33 @@ Nobody gets thrown out any more. The accounts of half B are split into five part
 **For June 2025, fixed now:** this way of measuring, learned from all six months (August to December and July), every random account counted. The goals of section 29 were made with the wrong ruler, so here are the new ones, before anything of June is read: 2 to 4% of all random accounts flagged, at most 6% of the heavy and of the over 18 posters, and more banned accounts found than Deckard with an interval that stays above zero.
 
 **Frozen on 2026-12-28, before anything of June was read:** `argus_six.joblib`, learned from all six months, five times three judges and the limits in one file, sha256 `438d7de4945b09a9ce86087cbc1ff6f8c59a4bfdb252b2c43b9320b199a713f9` ([output](results/argus_six_frozen.txt); its July line is no exam, July helped to teach it).
+
+## 32. Deckard moves in (2026-12-28)
+
+Deckard passed July, so it may go into the real detector (`src/models/deckard.py`). How it moves in:
+
+- **It takes the place of the old learned trees.** The hand rules stay beside it, with the calendar of docs/23, section 15.
+- **Its file never goes to GitHub.** It holds the names and writing styles of the accounts it knows. On my laptop the detector finds it through `DECKARD_FOLDER`. Without it, everything works as before with the old trees. Accounts with fewer than 10 comments also stay with the old trees, because Deckard never learned from such accounts.
+- **Fair limits for heavy posters (20 or more posts in a month) and mostly over 18 posters,** because otherwise 14 and 8 of 100 real ones get flagged. The limits come from half B of August to December (at most 6% of the random ones) and get checked on July (`scripts/deckard_limits.py`).
+
+**What I expect, written before:** in July 5 to 7% of the random heavy posters get flagged instead of 14%, and Deckard loses about 4 points of banned accounts over all.
+
+**The fair limits cost more than I thought** ([output](results/deckard_fair_limits.txt)). July: heavy posters 6.5 instead of 14.3% flagged, over 18 posters 2.3 instead of 8.0%, but over all 27.5 instead of 33.7% of the banned accounts found. 6 points lost, I had expected 4. Whoever is between the two limits becomes SUSPECT.
+
+**The Deckard in the detector is the one that took the exam:** 300 accounts of July, not one verdict differs, the largest difference of a score is 0.02 ([output](results/2025-07/deckard_in_src.txt), `scripts/deckard_same.py`). One account takes 1.5 seconds on the processor.
+
+**Now the complete detector,** hand rules, batches and all, before and after, on 1,500 banned and 1,500 random accounts of July (`scripts/whole_detector.py`). **What I expect, written before:** before about 36% / 3.6%, after about 29% / 2.2% BOT. So fewer bots and fewer wrong people. Whether that's better, the numbers will tell.
+
+**The result** ([output](results/2025-07/whole_detector.txt)), the complete detector on 1,500 banned and 1,500 random accounts of July:
+
+| | Banned: BOT | Banned: SUSPECT | Random: BOT | Random: SUSPECT | Random heavy posters (55): BOT |
+|---|---|---|---|---|---|
+| Before | 33.5% | 8.3% | 3.3% | 2.9% | 25.5% |
+| Deckard, one limit for all | 34.5% | 12.5% | 3.1% | 5.1% | 20.0% |
+| Deckard, fair limits | 28.7% | 18.3% | 2.7% | 5.5% | 12.7% |
+
+Hmm. **That's not the jump I was hoping for.** Deckard beats the old *trees* clearly, 37.1 against 32.4% at equal strictness. But the complete detector is more than its trees: the hand rules and the batches had already filled some of the gap. With one limit for all it's 1 point more bots, and that's within chance. With the fair limits it's kinder, but finds fewer.
+
+And look at the old detector: **one in four real heavy posters gets called BOT!** (14 of 55, a small group, but still.) That has been like that all the time, and I never saw it, because I never had the posts.
+
+**So I don't switch Deckard on alone.** He's built in, tested, and waits (`DECKARD_FOLDER` isn't set, so everything runs as before). Argus is what this needs: with the posts it gets both at once, 35.1% found with 2.5% flagged, fair limits already included (section 31). If Argus passes June, both get switched on together, and then the complete detector has to beat "before" in this same table.
