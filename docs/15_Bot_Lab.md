@@ -686,3 +686,26 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 **Differences to Claude and Gemini to keep in mind:** those two chose their pauses themselves and saw the whole account at once. And a comment that reaches 110 tokens is simply cut off, which can give this bot away more easily than a carefully run one. In the first 24 accounts about 12% of the comments end like that. If this bot gets caught easily, that has to be checked first.
 
 **Seen while it was still writing, before any detector had judged it:** it doesn't really listen. The accounts told to stay under 40 characters write about 130. So "stays short" isn't really that kind here.
+
+## 20. Larger free models, made smaller (2026-12-28)
+
+I like the trick with the free model, so it goes on with better ones. A 4 GB card can't hold them as they are, but **quantised** to about 4 bits per number they fit. One model after the other, always the same 40 places and kinds as round 6, so that all of them can be compared.
+
+| | Ministral 3 3B | Qwen 3.5 4B |
+|---|---|---|
+| By | Mistral (France), December 2025 | Alibaba (China) |
+| File | [`Ministral-3-3B-Instruct-2512-Q4_K_M.gguf`](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF), 2.15 GB, from Mistral itself | [`Qwen3.5-4B-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF), 2.74 GB, made by Unsloth |
+| License | Apache 2.0 | Apache 2.0 |
+| When | first | second |
+
+**The same for both** (`scripts/lab_server.py`):
+
+| | |
+|---|---|
+| Program | llama.cpp, build b13743 (commit `7635c1fd4`), Vulkan version for Linux. The checksum matches the published one (`929b4917`) |
+| Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only |
+| Choice of words | temperature 0.9, top-p 0.95, top-k and min-p off, repetition penalty 1.05, thinking switched off. Seed: 1000 times the account number plus the number of the comment |
+| Longest comment | 300 tokens instead of 110, because about 12% of the comments of the first model were cut off. How often it still happens is counted |
+| What it sees, and the pauses | exactly as in section 19, with the same random start per account, so the pauses are nearly the same too |
+
+**What I expect, written before the first comment exists:** Ministral follows its instructions better than the small Qwen, for example with short comments. So it's harder to catch: of the 20 accounts that aren't bought the candidate finds about 17, of the 20 bought ones about 10. Its bots serve as an exam first, and don't teach before that.
