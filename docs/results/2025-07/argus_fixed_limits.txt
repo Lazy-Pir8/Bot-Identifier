@@ -1,0 +1,10 @@
+  2025-08: 1119 random accounts for the limits
+  2025-09: 901 random accounts for the limits
+  2025-10: 394 random accounts for the limits
+  2025-11: 1362 random accounts for the limits
+  2025-12: 487 random accounts for the limits
+fixed now: {'crowd 1': 3.9437181048037244, 'crowd 2': 2.3662795767274947, 'group 0': 0.6664422744692137, 'group 1': 2.2322357637652246, 'group 2': 0.5085396110552659, 'group 3': 1.1620770679821528} | on their own accounts 59.0% / 3.0%
+2025-07, fixed limits, all: 1967 / 985 | next_1 42.9% / 3.7% | Argus 43.7% / 1.8%
+2025-07, fixed limits, everybody but heavy and over 18 posters: 927 / 864 | next_1 47.6% / 3.0% | Argus 49.8% / 1.6%
+2025-07, fixed limits, 20 or more posts: 641 / 45 | next_1 47.1% / 8.9% | Argus 34.3% / 2.2%
+2025-07, fixed limits, mostly over 18: 399 / 76 | next_1 25.1% / 7.9% | Argus 44.6% / 3.9%

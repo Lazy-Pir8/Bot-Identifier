@@ -937,3 +937,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Deckard passed July: 40.3 instead of 35.5%, equally strict** (goal 3 points, it's 4.8). **Argus passed too: 59.8 instead of 46.9%** on the accounts that taught nobody (goal 2 points, it's 13, at least 7 without the clue of the known titles). docs/22, section 28.
 - Of the banned accounts over two years old Argus finds 39%, Deckard 27%.
 - `table.parquet` of July was missing and would have stopped the exam of Argus. Built in time, before any result was there.
+
+### Entry 105: 2026-12-28, good eyes, wrong glasses
+
+- **Argus with limits fixed beforehand: 43.7% found, 1.8% flagged in July** (Deckard 42.9% and 3.7%). The 59.8% of entry 104 need limits that fit the month (docs/22, section 29). At equal strictness Argus is ahead everywhere, by 10 to 16 points.
+- **The next exam month is June 2025,** untouched, with goals fixed now.
+- **The hand rules with the calendar passed July:** 1.0 point more bots for 0.1 points more random accounts (docs/23, section 15).

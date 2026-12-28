@@ -802,3 +802,39 @@ I expected 3 to 5 points. It's **nearly 13**! Even the lower end of the interval
 **How sure is a verdict, in July** (steps fixed on the other five months, [output](results/2025-07/how_sure.txt)): 62 times more common at the top, then 18, then 4 just above the BOT limit. Section 26 said 50, 11 and 4. It holds.
 
 **What follows:** both passed on a month that nobody had seen. That was the rule for an upgrade, so now I may build them into the real detector: Deckard and Argus with fixed limits, the hand rules with a calendar beside them, and then everything gets tested again.
+
+## 29. Argus with limits that are fixed beforehand (2026-12-28)
+
+In July the limits were set on July's own random accounts. A real detector can't do that, it doesn't know who is random. So the limits have to come from the five months before: each month gets judged by an Argus that learned from the other four, all these scores together give the limits (3% of random accounts, at most 6% of heavy and of over 18 posters), and then they're frozen and asked about July (`scripts/argus_limits.py`).
+
+**What I expect, written before:** about 57% found and 3 to 4% of the random accounts flagged. A bit worse than the 59.8% and 3.1%, because every month is a little different.
+
+**The result, a cold shower and good news at once** ([output](results/2025-07/argus_fixed_limits.txt), [strictness](results/2025-07/argus_curve.txt)), July, the same 1,967 banned and 985 random accounts:
+
+| Found / random flagged | Deckard | Argus |
+|---|---|---|
+| Limits fixed beforehand | 42.9% / 3.7% | **43.7% / 1.8%** |
+
+I expected 57%, it's 43.7%. **Argus is too strict in July:** I wanted 3% flagged and got 1.8%. So right out of the box it finds as many as Deckard and flags half as many real people. That's nice, but it's not the 60% of section 28. Those only come with limits that fit the month.
+
+Is Argus itself worse than I thought? No. At every level of strictness it's ahead (no fair limits here, only equally strict):
+
+| Random accounts flagged | Deckard | Argus | Gain, 95% interval | Argus without known titles |
+|---|---|---|---|---|
+| 1% | 32.5% | 47.9% | +3.3 to +18.4 | 38.2% |
+| 2% | 41.3% | 57.7% | +8.8 to +19.6 | 52.1% |
+| 3% | 47.9% | 61.5% | +8.2 to +19.1 | 56.0% |
+| 5% | 55.6% | 67.5% | +8.0 to +17.8 | 66.8% |
+| 10% | 63.9% | 74.3% | +8.2 to +13.8 | 73.0% |
+
+Think of it as good eyes with the glasses not adjusted yet. **The eyes are fine, the limit is the problem.** Heavy posters suffer most: Argus finds 34% of them with the fixed limit, Deckard 47%.
+
+**Why too strict?** Two guesses, neither tested yet: every month is a little different, and the limits come from judges that learned from four months, while the real one learned from five and gives other numbers.
+
+**I don't turn the limit now until July looks good.** That would be cheating, July has been seen. Instead:
+
+1. New limits come from all six months, July included.
+2. **The next untouched month is June 2025.** It gets read after July 2022, and nobody looks at it before the exam.
+3. The goal, fixed now: between 2 and 4% of the random accounts flagged with the fixed limits, and at least 5 points more banned accounts than Deckard with its own.
+
+Until then Argus isn't built into the real detector. Deckard may go in, it has passed with its frozen limits.

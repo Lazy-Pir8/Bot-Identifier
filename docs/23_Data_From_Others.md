@@ -384,3 +384,13 @@ I let the test note the reason behind every verdict ([output](results/hand_rules
 **So here's my idea, simple as can be: look at the calendar.** The rules about the text (even length, plain and even, agreeable and even, never answers anyone, sum of weaker signs) were made for the time before ChatGPT. So they only count for accounts whose newest comment is older than 30 November 2022, the day ChatGPT came out. The rules about facts (says it is a bot, never sleeps, same comment everywhere, batch, bot place) always count.
 
 **This is fixed now, before July 2025 is complete,** because I chose it after seeing August and September, so those two can't be its exam. In July I want to see: at least 0.5 points more banned accounts than Deckard alone, for at most 0.3 points more random ones. And in July 2022 the text rules may flag at most 2% of the random accounts. One thing it can't do: a bot that runs today and writes like in 2014 gets past the text rules. For that one there's still "same comment everywhere".
+
+**July has spoken: the calendar passed** ([output](results/2025-07/hand_rules.txt)). 1,500 banned and 1,500 random accounts of July 2025, beside Deckard:
+
+| | Banned accounts found | Random accounts flagged |
+|---|---|---|
+| Deckard alone | 34.7% | 2.0% |
+| With all the hand rules | 36.8% | 2.9% |
+| **With the hand rules and the calendar** | **35.7%** | **2.1%** |
+
+One point more bots for 0.1 points more random accounts. My goal was at least 0.5 for at most 0.3. The full set of rules finds one more point, but pays 0.9 for it, that's the bad bargain from before. Nearly all of the gain comes from "bot place". The second half of the exam, at most 2% of the random accounts of July 2022, comes when that month is read.

@@ -1,0 +1,62 @@
+June 2014, BOT                   101 | hand rules  86.1% | new detector  17.8% | one of them  87.1%
+      even length                      66   16    7
+      never sleeps                     33    9    8
+      says it is a bot                 25    4    4
+      never answers anyone             23    2    2
+      plain and even                   13    0    0
+      same comment everywhere           8    1    1
+      only the sum of weaker signs      4    4    3
+      bot place                         3    0    0
+      agreeable and even                3    0    0
+June 2014, HUMAN                 119 | hand rules   0.0% | new detector   0.0% | one of them   0.0%
+Palmer 2020, BOT                 306 | hand rules  71.6% | new detector  14.4% | one of them  72.9%
+      even length                     169   95   71
+      says it is a bot                 40   10    8
+      plain and even                   37    5    5
+      only the sum of weaker signs     24   24   22
+      bot place                        16    2    0
+      same comment everywhere          16    6    6
+      agreeable and even                4    1    1
+      never sleeps                      3    1    1
+Palmer 2020, HUMAN                93 | hand rules   2.2% | new detector   1.1% | one of them   3.2%
+      bot place                         1    1    1
+      even length                       1    1    1
+BotSim-24, BOT                   423 | hand rules  85.8% | new detector  78.7% | one of them  96.2%
+      agreeable and even              327  173   34
+      never answers anyone            183   33    9
+      plain and even                   10    1    0
+BotSim-24, HUMAN                 402 | hand rules   4.2% | new detector   0.7% | one of them   5.0%
+      even length                       8    4    4
+      agreeable and even                7    7    7
+      never answers anyone              5    1    1
+      plain and even                    1    1    1
+BotBouncer 2026, BOT             185 | hand rules  41.6% | new detector  58.9% | one of them  59.5%
+      even length                      65   33    0
+      agreeable and even               33    7    0
+      never answers anyone             14    0    0
+      plain and even                    9    2    1
+BotBouncer 2026, HUMAN           229 | hand rules   0.0% | new detector   0.4% | one of them   0.4%
+Random accounts, June 2014      1496 | hand rules   0.8% | new detector   0.9% | one of them   1.6%
+      even length                       7    5    5
+      bot place                         5    5    4
+      plain and even                    1    0    0
+      never sleeps                      1    0    0
+      never answers anyone              1    0    0
+2025-07, banned                 1500 | hand rules  14.7% | new detector  34.7% | one of them  36.8%
+   with the calendar            1500 | hand rules   6.8% | new detector  34.7% | one of them  35.7%
+      even length                      99   52    6
+      bot place                        96   73   12
+      plain and even                   38   15    4
+      never answers anyone             19    3    0
+      agreeable and even               16    9    0
+      only the sum of weaker signs     14   14    3
+      never sleeps                      3    2    1
+      same comment everywhere           3    2    1
+2025-07, random                 1500 | hand rules   1.1% | new detector   2.0% | one of them   2.9%
+   with the calendar            1500 | hand rules   0.1% | new detector   2.0% | one of them   2.1%
+      even length                       9    4    4
+      never answers anyone              5    2    2
+      agreeable and even                2    1    1
+      only the sum of weaker signs      2    2    1
+      plain and even                    2    1    1
+      bot place                         1    1    1

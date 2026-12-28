@@ -1,0 +1,6 @@
+2025-07, 1967 banned, 985 random. Area under the curve: next_1 0.857, Argus 0.890, Argus without known titles 0.887
+  1% of random accounts flagged: next_1 32.5% | Argus 47.9% (gain +3.3% to +18.4%) | Argus without known titles 38.2% (gain -0.5% to +12.5%)
+  2% of random accounts flagged: next_1 41.3% | Argus 57.7% (gain +8.8% to +19.6%) | Argus without known titles 52.1% (gain +2.8% to +13.5%)
+  3% of random accounts flagged: next_1 47.9% | Argus 61.5% (gain +8.2% to +19.1%) | Argus without known titles 56.0% (gain +3.9% to +14.4%)
+  5% of random accounts flagged: next_1 55.6% | Argus 67.5% (gain +8.0% to +17.8%) | Argus without known titles 66.8% (gain +3.3% to +15.6%)
+  10% of random accounts flagged: next_1 63.9% | Argus 74.3% (gain +8.2% to +13.8%) | Argus without known titles 73.0% (gain +6.2% to +12.0%)
