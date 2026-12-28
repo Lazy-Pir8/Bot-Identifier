@@ -1,0 +1,111 @@
+# Methods in Detail
+
+Written on 2026-12-28. The other pages tell what I tried and what came out. This one holds **the exact settings**, so that somebody else (or I, in a year) can do the same thing again. Until today many of them stood only in the code. From now on, every new experiment gets its table when it's done, and what's shared by many of them stands here.
+
+Everything was read from the code, the files and the saved work sessions, not from memory. **What can't be recovered is listed in section 9.**
+
+---
+
+## 1. The computer and the programs
+
+| | |
+|---|---|
+| Laptop | Intel Core i5-12450H, 15 GB of memory, NVIDIA RTX 3050 A Laptop with 4 GB (driver 580.178.04), Fedora 43 |
+| Python | 3.14.7 |
+| Trees, phrase book, data | scikit-learn 1.10.0, NumPy 2.5.5, SciPy 1.18.1, DuckDB 2.0.1 |
+| Neural networks (studies only) | PyTorch 2.11.0 (CUDA 12.8), transformers 5.27.1 |
+| Who did the work | Claude Opus 5.6 in Claude Code, version 2.1.357 (December 23 and 24) and 2.1.358 (since December 25) |
+
+These are the versions of 2026-12-28.
+
+## 2. The data
+
+- **Comments and posts:** `open-index/arctic` on Hugging Face, version `da567f94`. A month is read in pieces over the web (`scripts/stream_month.py`), and only the accounts of the study are kept.
+- **Labels:** the outcome that BotBouncer gave a reported account, from the posts of r/BotBouncer (`scripts/bouncer_list.py`). Only "banned" counts as banned. Accounts that are pending, organic or declined are in neither group.
+- **Random accounts:** picked by a hash of the name, not by hand. For a fair share, `hash(author || 'y') % 5 = 0`.
+- **Least number of comments:** 10 in the month.
+- **Halves:** MD5 of the name, even is half A (teaches), odd is half B (tests). So an account is in the same half in every month and every study.
+
+## 3. The learned model inside the frozen detector
+
+`scripts/train_months.py`, saved in `data/learned_model.json` (sha256 starts with `06ecd028d154`).
+
+| | |
+|---|---|
+| Kind | gradient boosted trees (`HistGradientBoostingClassifier`) |
+| Settings | 300 trees, at most 16 leaves, learning rate 0.05, at least 60 accounts per leaf, L2 10, half of the habits per split, no early stopping, random state 1 |
+| Input | 65 habits of the newest comments of an account (`src/features/habits.py`). The full list is in the model file |
+| Learns from | half A of October, November and December 2025, and the lab bots of round 1 |
+| Weights | in every month 2.7 banned to 1 random account by weight, a lab bot counts 3 |
+| Missing values | "in its own thread", "edited" and "account age" are hidden for 30% of the accounts, so that "missing" doesn't mean "bot" |
+| Limits | a base limit, one for short writers (median under 40 characters) and one for all others. On top come extras that are added up: busy (12 or more comments a day), young (under 180 days), other language (under 15% common English words), few words (under 60 in all). All chosen on random accounts, saved in the model file |
+| Verdict | over the 3% limit: BOT. Over the 5% limit: SUSPECT. Over the 8% limit, a text rule or a place with many bots is enough for BOT. No group may be flagged more than 2 times as often as everybody |
+
+Batches: `data/batches.json` (`cc92b3528426`), 979 places, from one month. The hand rules around the model are in docs/12 and docs/17.
+
+## 4. The phrase book
+
+`scripts/phrase_book.py`, and `one_book` in `scripts/stack_book.py`.
+
+| | |
+|---|---|
+| Reads | the newest 48 comments, the first 128 bytes of each, in small letters. Links and user names become one sign each |
+| Pieces | single words, punctuation marks, and pairs of neighbours (with start and end of a comment). Each counts once per account |
+| Kept | pieces that at least 5 accounts of the training wrote |
+| Numbers | hashed into 2^21 columns, TF-IDF with the logarithm of the count |
+| Model | logistic regression, `alpha=0.5`, at most 200 steps |
+| Inside the trees | an account of the training gets its score from a book that didn't learn from it (5 folds, by SHA-1 of the name). Outside of English the score is missing |
+
+## 5. The same hand
+
+`scripts/writing_style.py` and `near` in `scripts/same_hand.py`.
+
+| | |
+|---|---|
+| Model | LUAR-MUD, version `a811e5b7bc`, only its weights |
+| Reads | the newest 48 comments in parts of 8, 300 characters of each comment, at most 64 tokens |
+| Result | 512 numbers per account, the mean of the parts, brought to length 1 |
+| Known accounts | up to 5,000 banned and as many random ones of half A, random start 4. The account itself never counts, not in another month either |
+| Six habits | likeness to the nearest banned account, to the 10 nearest, the same two for random ones, and the two differences |
+
+## 6. The candidate for the next detector
+
+`scripts/next_detector.py`. Sections 3 to 5 together, with these differences:
+
+- **It learns from** 33,785 banned and 10,661 random accounts, 296 lab bots of rounds 1 to 3 (without the kinds that never train), and 859 twins (docs/22, section 13).
+- **A lab bot counts 12 times.** All twins together weigh as much as the lab bots, divided by 2.7.
+- **Account age is left out,** for all versions alike.
+- **Two judges:** the trees without and with the same hand and the phrase book. Either one can say BOT. Both get the same stricter limit, found by halving 20 times, until together they flag 3% of the random accounts.
+- **Runs:** random states 1, 2 and 3. The tables give the mean, and the lowest and highest run.
+
+## 7. How a result is measured
+
+- **Banned found / random flagged:** the share of each group that gets the verdict BOT.
+- **"Equally strict":** the limits are set again on the random accounts of the asked month, until 3% of them are flagged, separately for four groups (short or not, English or not).
+- **Intervals** in the comparison of two versions: 95%, by drawing the accounts again (`scripts/compare_versions.py`).
+- **At most 4,000 banned accounts** per month and test, picked by a hash.
+
+## 8. The bot lab: who wrote what, and how
+
+The prompts of round 1 are in docs/16. Those of rounds 2 to 6 are in `scripts/lab_round2.py`: `LAB_ROUND=5 python scripts/lab_round2.py prompt 7` shows the exact prompt of an account, with the private data of the lab at hand.
+
+| Round | Written on | Claude Opus 5.6 | Gemini | Accounts at once (Gemini) |
+|---|---|---|---|---|
+| 1 | December 25 and 26 | one instance per kind of 4 accounts | "Gemini Helium (High)", one long conversation in Antigravity | - |
+| 2 | December 26 | 10 instances, 4 accounts each | `gemini-helium-high`, `gemini-4-hydrogen-high` | 4 |
+| 3 and 4 | December 27 | 10 instances, 4 accounts each | the same two | 4 |
+| 5 | December 27 and 28 | 10 instances, accounts n, n+10, n+20, n+30 | the same two | 3, later 2 |
+| 6 | December 28 | as in round 5 | the same two, 16 of 80 so far | 3 |
+
+- **Gemini's command:** `agy --model MODEL --mode plan --sandbox --output-format json --print-timeout 20m -p PROMPT`, in an empty folder, a fresh start for every account, up to 3 tries. Version of `agy` on 2026-12-28: 1.6.4.
+- **"High"** is the reasoning effort of the model. Temperature and similar settings can't be seen or chosen there, and not with Claude either.
+- **Claude's instances** ran inside Claude Code as separate helpers. Each saw only its own prompt files, wrote one account completely before opening the next, and checked that no place was missing.
+- **The local model** has its own table in docs/15, section 19.
+
+## 9. What I can't recover
+
+- **The exact version of Antigravity** for rounds 1 to 5. Only the one of 2026-12-28 is known.
+- **What stands behind "Gemini Helium (High)" in round 1.** It's the name the model gave itself.
+- **The versions of the Python libraries on earlier days.** They weren't written down. The environment was made on December 25, and I know of no change to scikit-learn since, but I can't prove it.
+- **A third Gemini in round 2:** `gemini-helium-low` was in the queue too, and the run was stopped before it. No answers of it exist, and no result used it.
+- **The hidden settings of Claude and Gemini** (temperature, system prompts). The companies don't show them. So the bots can't be made again word for word, only in the same way. The answers themselves are kept on my disk.

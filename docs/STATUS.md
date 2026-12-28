@@ -50,11 +50,13 @@ All the big numbers of the project, from gigabytes to bots, are in [docs/25](25_
 - New signals and new weights from data, all the time.
 - New behaviours for my own lab bots, and then a good look at what they do. Plan: docs/15, section 12.
 - After every result, it should be clear where it's saved.
+- **Every exact detail goes into the records, at the same time as the work:** settings, versions, seeds, hardware, prompts, steps, sources, and mistakes. Whatever gets said or built is written down too. For research that's the important part (2026-12-28). The shared settings are in [docs/26](26_Methods_in_Detail.md).
 
 ## Decisions in force
 
 | Topic | Decision |
 |---|---|
+| Free local models as bots | **Yes, a good trick.** Try several, better ones too, made smaller (quantised) so that they run on my 4 GB card (2026-12-28, docs/15, section 19) |
 | Research or extension | **Research first.** The best detector may be large, as long as it runs on my laptop. A light version for the extension can follow (2026-12-28) |
 | Storage | Months are kept whole in a separate folder on a second disk. Plan: a private Kaggle dataset as backup, public only without names and text (docs/13, last section) |
 | Batches (same creation hour, same place) | **Goes into the detector.** Not by size alone: the accounts must also behave alike (docs/18, sections 14 and 16) |

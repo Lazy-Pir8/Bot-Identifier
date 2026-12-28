@@ -812,3 +812,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Of the bots reported in August itself it finds 56 to 57%.** The later an account was reported, the less there is to see in August.
 - **My expectation for half B was wrong:** 40% instead of 47%, because it has many accounts that were reported only months later.
 - **The candidate is next,** together with the partner rule and a free local model (Qwen) as an AI nobody has met.
+
+### Entry 82: 2026-12-28, every detail in the record
+
+- **A gap found and closed:** the exact settings of the learned model, the phrase book, the same hand and the candidate stood only in the code, and so did the versions of the libraries. Now they're all in docs/26, read from the code and the saved work sessions. What can't be recovered is listed there too.
+- **New rule for myself:** details go into the docs together with the result, not later.
+- **More local bots:** after Qwen 2.5 1.5B come larger models, quantised to 4 bits so that they fit on a 4 GB card.

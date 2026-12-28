@@ -28,7 +28,7 @@ No step gets skipped. If one isn't possible (no internet, no battery), that gets
 | **6. Train** | Half A of the months, plus all lab bots that are allowed | - |
 | **7. Test** | The rules of section 2 | A table with banned found **and** random flagged |
 | **8. Upgrade** | Only what holds on an unseen month goes into the detector. Then it's frozen, with its fingerprints written down | Tests pass, old and new version compared on the same accounts |
-| **9. Record** | The doc of the topic, the diary (docs/08), raw output in `docs/results/`, sources in docs/13, STATUS, and this page. Failures too | Every report can name file and section |
+| **9. Record** | The doc of the topic, the diary (docs/08), raw output in `docs/results/`, sources in docs/13, STATUS, and this page. Failures too. **Every new experiment gets a table with its exact settings,** in the same commit as its result; shared settings go to docs/26 | Every report can name file and section, and somebody else could repeat it |
 | **10. Push** | `pytest -q`, `check_before_push.py`, no names, no private texts, no paths of my laptop. Then `main` | GitHub is up to date |
 
 ---
@@ -112,7 +112,7 @@ Most of these I learned the hard way.
 
 **New examples**
 
-10. **Free local models as more bot families,** so that Claude and Gemini aren't the only ones.
+10. **Free local models as more bot families,** so that Claude and Gemini aren't the only ones. Begun on 2026-12-28 with Qwen 2.5 1.5B (docs/15, section 19). Next: Ministral 3 3B and Qwen 3.5 4B, quantised to 4 bits.
 11. **Every round of the lab learns from the last one:** what got through becomes the next kind.
 
 **New ways to think**

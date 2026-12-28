@@ -56,6 +56,7 @@ The research, where most of the interesting stuff is:
 - [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
 - [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
 - [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 1.4 billion comments read, 584 bots made, and more.
+- [Methods in Detail](docs/26_Methods_in_Detail.md): every exact setting, version and seed, and what can't be recovered.
 
 How the program itself is built (mostly from V1):
 
