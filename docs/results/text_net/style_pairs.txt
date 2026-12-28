@@ -1,0 +1,76 @@
+
+2025-09: 9963 banned and 11980 random accounts with a known date
+  banned, all pairs
+    any likeness    49,625,703 pairs, made within 1 hour 0.032% (15839, 1.0 times), 1 day 0.532% (264047, 1.0 times), 7 days 3.361% (1667750, 1.0 times)
+    over 0.5        47,927,784 pairs, made within 1 hour 0.032% (15542, 1.0 times), 1 day 0.537% (257240, 1.0 times), 7 days 3.381% (1620281, 1.0 times)
+    over 0.6        37,703,726 pairs, made within 1 hour 0.036% (13431, 1.1 times), 1 day 0.556% (209458, 1.0 times), 7 days 3.398% (1281332, 1.0 times)
+    over 0.7        17,090,584 pairs, made within 1 hour 0.052% (8962, 1.6 times), 1 day 0.657% (112307, 1.2 times), 7 days 3.657% (625071, 1.1 times)
+    over 0.8         3,652,720 pairs, made within 1 hour 0.144% (5266, 4.5 times), 1 day 1.309% (47798, 2.5 times), 7 days 5.504% (201030, 1.6 times)
+    over 0.85        1,039,118 pairs, made within 1 hour 0.336% (3489, 10.5 times), 1 day 2.726% (28322, 5.1 times), 7 days 8.349% (86760, 2.5 times)
+    over 0.9           194,226 pairs, made within 1 hour 1.085% (2108, 34.0 times), 1 day 8.379% (16274, 15.7 times), 7 days 17.997% (34954, 5.4 times)
+    over 0.95           33,966 pairs, made within 1 hour 3.012% (1023, 94.4 times), 1 day 22.885% (7773, 43.0 times), 7 days 36.863% (12521, 11.0 times)
+  banned, no shared subreddit
+    any likeness    46,689,198 pairs, made within 1 hour 0.027% (12381, 1.0 times), 1 day 0.487% (227498, 1.0 times), 7 days 3.245% (1514947, 1.0 times)
+    over 0.5        45,021,662 pairs, made within 1 hour 0.027% (12095, 1.0 times), 1 day 0.491% (220857, 1.0 times), 7 days 3.262% (1468582, 1.0 times); accounts with a partner of the same day 97.7%
+    over 0.6        35,070,970 pairs, made within 1 hour 0.029% (10066, 1.1 times), 1 day 0.498% (174620, 1.0 times), 7 days 3.253% (1140737, 1.0 times); accounts with a partner of the same day 95.4%
+    over 0.7        15,376,175 pairs, made within 1 hour 0.038% (5874, 1.4 times), 1 day 0.537% (82590, 1.1 times), 7 days 3.377% (519329, 1.0 times); accounts with a partner of the same day 81.9%
+    over 0.8         3,047,577 pairs, made within 1 hour 0.086% (2613, 3.2 times), 1 day 0.819% (24965, 1.7 times), 7 days 4.608% (140441, 1.4 times); accounts with a partner of the same day 48.8%
+    over 0.85          776,677 pairs, made within 1 hour 0.142% (1099, 5.3 times), 1 day 1.091% (8470, 2.2 times), 7 days 5.605% (43530, 1.7 times); accounts with a partner of the same day 29.6%
+    over 0.9            90,937 pairs, made within 1 hour 0.327% (297, 12.3 times), 1 day 1.629% (1481, 3.3 times), 7 days 6.203% (5641, 1.9 times); accounts with a partner of the same day 10.9%
+    over 0.95            3,716 pairs, made within 1 hour 4.386% (163, 165.4 times), 1 day 12.433% (462, 25.5 times), 7 days 25.457% (946, 7.8 times); accounts with a partner of the same day 3.6%
+  random, all pairs
+    any likeness    71,754,210 pairs, made within 1 hour 0.009% (6178, 1.0 times), 1 day 0.110% (79245, 1.0 times), 7 days 0.689% (494080, 1.0 times)
+    over 0.5        68,190,722 pairs, made within 1 hour 0.009% (5918, 1.0 times), 1 day 0.111% (75518, 1.0 times), 7 days 0.690% (470546, 1.0 times)
+    over 0.6        49,352,615 pairs, made within 1 hour 0.009% (4499, 1.1 times), 1 day 0.113% (55622, 1.0 times), 7 days 0.703% (346797, 1.0 times)
+    over 0.7        17,455,248 pairs, made within 1 hour 0.010% (1809, 1.2 times), 1 day 0.119% (20747, 1.1 times), 7 days 0.738% (128888, 1.1 times)
+    over 0.8         2,128,143 pairs, made within 1 hour 0.010% (222, 1.2 times), 1 day 0.128% (2734, 1.2 times), 7 days 0.795% (16926, 1.2 times)
+    over 0.85          356,781 pairs, made within 1 hour 0.009% (31, 1.0 times), 1 day 0.134% (477, 1.2 times), 7 days 0.857% (3057, 1.2 times)
+    over 0.9            19,214 pairs, made within 1 hour 0.010% (2, 1.2 times), 1 day 0.167% (32, 1.5 times), 7 days 1.286% (247, 1.9 times)
+    over 0.95              919 pairs, made within 1 hour 0.000% (0, 0.0 times), 1 day 0.544% (5, 4.9 times), 7 days 2.394% (22, 3.5 times)
+  random, no shared subreddit
+    any likeness    69,261,310 pairs, made within 1 hour 0.009% (5938, 1.0 times), 1 day 0.110% (76442, 1.0 times), 7 days 0.689% (476988, 1.0 times)
+    over 0.5        65,720,752 pairs, made within 1 hour 0.009% (5679, 1.0 times), 1 day 0.111% (72732, 1.0 times), 7 days 0.690% (453596, 1.0 times); accounts with a partner of the same day 99.8%
+    over 0.6        47,142,490 pairs, made within 1 hour 0.009% (4284, 1.1 times), 1 day 0.113% (53119, 1.0 times), 7 days 0.703% (331462, 1.0 times); accounts with a partner of the same day 97.8%
+    over 0.7        16,218,494 pairs, made within 1 hour 0.010% (1684, 1.2 times), 1 day 0.119% (19308, 1.1 times), 7 days 0.740% (119959, 1.1 times); accounts with a partner of the same day 73.1%
+    over 0.8         1,853,005 pairs, made within 1 hour 0.010% (194, 1.2 times), 1 day 0.129% (2383, 1.2 times), 7 days 0.800% (14833, 1.2 times); accounts with a partner of the same day 20.3%
+    over 0.85          284,447 pairs, made within 1 hour 0.009% (26, 1.1 times), 1 day 0.140% (397, 1.3 times), 7 days 0.879% (2500, 1.3 times); accounts with a partner of the same day 4.7%
+    over 0.9            12,861 pairs, made within 1 hour 0.008% (1, 0.9 times), 1 day 0.210% (27, 1.9 times), 7 days 1.462% (188, 2.1 times); accounts with a partner of the same day 0.4%
+    over 0.95              435 pairs, made within 1 hour 0.000% (0, 0.0 times), 1 day 0.920% (4, 8.3 times), 7 days 3.908% (17, 5.7 times); accounts with a partner of the same day 0.1%
+
+2025-11: 21656 banned and 12026 random accounts with a known date
+  banned, all pairs
+    any likeness   234,480,340 pairs, made within 1 hour 0.037% (87026, 1.0 times), 1 day 0.718% (1682512, 1.0 times), 7 days 4.574% (10724998, 1.0 times)
+    over 0.5       221,971,756 pairs, made within 1 hour 0.038% (84215, 1.0 times), 1 day 0.729% (1617675, 1.0 times), 7 days 4.630% (10276808, 1.0 times)
+    over 0.6       179,526,917 pairs, made within 1 hour 0.041% (73580, 1.1 times), 1 day 0.760% (1364535, 1.1 times), 7 days 4.731% (8493902, 1.0 times)
+    over 0.7        95,358,530 pairs, made within 1 hour 0.053% (50526, 1.4 times), 1 day 0.877% (835958, 1.2 times), 7 days 5.015% (4782084, 1.1 times)
+    over 0.8        21,993,538 pairs, made within 1 hour 0.127% (27884, 3.4 times), 1 day 1.463% (321772, 2.0 times), 7 days 6.272% (1379442, 1.4 times)
+    over 0.85        6,065,548 pairs, made within 1 hour 0.353% (21439, 9.5 times), 1 day 3.107% (188434, 4.3 times), 7 days 9.557% (579670, 2.1 times)
+    over 0.9           994,864 pairs, made within 1 hour 1.678% (16697, 45.2 times), 1 day 12.969% (129021, 18.1 times), 7 days 28.356% (282108, 6.2 times)
+    over 0.95          197,503 pairs, made within 1 hour 5.159% (10189, 139.0 times), 1 day 42.754% (84440, 59.6 times), 7 days 83.825% (165557, 18.3 times)
+  banned, no shared subreddit
+    any likeness   216,198,334 pairs, made within 1 hour 0.028% (59571, 1.0 times), 1 day 0.624% (1349001, 1.0 times), 7 days 4.315% (9330010, 1.0 times)
+    over 0.5       203,958,826 pairs, made within 1 hour 0.028% (56820, 1.0 times), 1 day 0.631% (1286085, 1.0 times), 7 days 4.361% (8895626, 1.0 times); accounts with a partner of the same day 99.3%
+    over 0.6       163,202,955 pairs, made within 1 hour 0.029% (46766, 1.0 times), 1 day 0.642% (1047166, 1.0 times), 7 days 4.416% (7207145, 1.0 times); accounts with a partner of the same day 97.8%
+    over 0.7        84,227,663 pairs, made within 1 hour 0.031% (25730, 1.1 times), 1 day 0.667% (562074, 1.1 times), 7 days 4.494% (3785182, 1.0 times); accounts with a partner of the same day 90.4%
+    over 0.8        18,025,824 pairs, made within 1 hour 0.038% (6869, 1.4 times), 1 day 0.713% (128531, 1.1 times), 7 days 4.629% (834411, 1.1 times); accounts with a partner of the same day 66.7%
+    over 0.85        4,527,687 pairs, made within 1 hour 0.066% (2982, 2.4 times), 1 day 0.793% (35890, 1.3 times), 7 days 4.848% (219482, 1.1 times); accounts with a partner of the same day 43.6%
+    over 0.9           536,155 pairs, made within 1 hour 0.269% (1444, 9.8 times), 1 day 1.321% (7083, 2.1 times), 7 days 5.847% (31351, 1.4 times); accounts with a partner of the same day 18.9%
+    over 0.95           21,839 pairs, made within 1 hour 2.550% (557, 92.6 times), 1 day 7.642% (1669, 12.2 times), 7 days 16.553% (3615, 3.8 times); accounts with a partner of the same day 5.7%
+  random, all pairs
+    any likeness    72,306,325 pairs, made within 1 hour 0.007% (5345, 1.0 times), 1 day 0.102% (73906, 1.0 times), 7 days 0.645% (466637, 1.0 times)
+    over 0.5        68,639,596 pairs, made within 1 hour 0.007% (5082, 1.0 times), 1 day 0.102% (70066, 1.0 times), 7 days 0.645% (442889, 1.0 times)
+    over 0.6        49,672,466 pairs, made within 1 hour 0.008% (3738, 1.0 times), 1 day 0.103% (51218, 1.0 times), 7 days 0.652% (323991, 1.0 times)
+    over 0.7        17,485,087 pairs, made within 1 hour 0.008% (1386, 1.1 times), 1 day 0.107% (18785, 1.1 times), 7 days 0.683% (119398, 1.1 times)
+    over 0.8         2,118,489 pairs, made within 1 hour 0.009% (182, 1.2 times), 1 day 0.115% (2434, 1.1 times), 7 days 0.755% (16004, 1.2 times)
+    over 0.85          356,711 pairs, made within 1 hour 0.010% (37, 1.4 times), 1 day 0.130% (465, 1.3 times), 7 days 0.872% (3109, 1.4 times)
+    over 0.9            20,156 pairs, made within 1 hour 0.005% (1, 0.7 times), 1 day 0.129% (26, 1.3 times), 7 days 1.166% (235, 1.8 times)
+    over 0.95              697 pairs, made within 1 hour 0.000% (0, 0.0 times), 1 day 0.143% (1, 1.4 times), 7 days 1.578% (11, 2.4 times)
+  random, no shared subreddit
+    any likeness    70,056,655 pairs, made within 1 hour 0.007% (5185, 1.0 times), 1 day 0.102% (71715, 1.0 times), 7 days 0.646% (452637, 1.0 times)
+    over 0.5        66,408,878 pairs, made within 1 hour 0.007% (4922, 1.0 times), 1 day 0.102% (67892, 1.0 times), 7 days 0.646% (429005, 1.0 times); accounts with a partner of the same day 99.8%
+    over 0.6        47,672,367 pairs, made within 1 hour 0.008% (3593, 1.0 times), 1 day 0.103% (49258, 1.0 times), 7 days 0.653% (311451, 1.0 times); accounts with a partner of the same day 97.6%
+    over 0.7        16,366,520 pairs, made within 1 hour 0.008% (1298, 1.1 times), 1 day 0.108% (17634, 1.1 times), 7 days 0.685% (112117, 1.1 times); accounts with a partner of the same day 72.7%
+    over 0.8         1,867,436 pairs, made within 1 hour 0.008% (157, 1.1 times), 1 day 0.114% (2135, 1.1 times), 7 days 0.759% (14177, 1.2 times); accounts with a partner of the same day 19.2%
+    over 0.85          290,821 pairs, made within 1 hour 0.009% (27, 1.3 times), 1 day 0.130% (378, 1.3 times), 7 days 0.885% (2574, 1.4 times); accounts with a partner of the same day 4.6%
+    over 0.9            14,400 pairs, made within 1 hour 0.000% (0, 0.0 times), 1 day 0.125% (18, 1.2 times), 7 days 1.312% (189, 2.0 times); accounts with a partner of the same day 0.3%
+    over 0.95              352 pairs, made within 1 hour 0.000% (0, 0.0 times), 1 day 0.284% (1, 2.8 times), 7 days 1.136% (4, 1.8 times); accounts with a partner of the same day 0.0%

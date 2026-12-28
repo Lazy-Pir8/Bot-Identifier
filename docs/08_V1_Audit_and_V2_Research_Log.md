@@ -793,3 +793,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Own limits by account age don't find more bots** (docs/18, section 27): 39.8% instead of 41.3% on unseen September. Bots in old accounts aren't hidden by the limit, the trees see nothing in them.
 - **Question 32 has a price now:** flagging new accounts at most about twice as often costs 1.5 points of bots.
 - **A mistake caught in time:** the first run used an incomplete table of ages and showed a gain that wasn't there.
+
+### Entry 79: 2026-12-28, it really is the same hand
+
+- **Banned accounts that write nearly alike were made in the same hour about 100 times as often as chance says,** even when they share no subreddit (docs/23, section 13). The style model knows no creation times, so this comes from outside.
+- **A new signal without labels:** a partner that writes alike and was made in the same hour. On unseen September it finds 1.7 points more than the candidate, for 0.17 points more random accounts flagged. The rule is fixed before August.
+- **Round 6 of the bot lab:** the 40 accounts by Claude are written, Gemini is at work.

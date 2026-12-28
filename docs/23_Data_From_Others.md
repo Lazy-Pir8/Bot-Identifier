@@ -233,3 +233,41 @@ If LUAR recognises a person again, it should also recognise a **bot operator** a
 - "The same hand" is my explanation. It could also be the same AI with the same kind of instruction. The model can't tell me which.
 - **Claude never met:** 16 instead of 28 of 40. An unknown AI is close to nobody known. So the habits alone have to stay as a second judge (docs/22, section 11).
 - It was trained on a sample of the accounts, not on all of them, and it isn't in the detector. That's frozen until August is tested. Then August can confirm this too.
+
+## 13. Is it really the same hand? (2026-12-28)
+
+Section 12 left a question open: "the same hand" is only my explanation. It could also be the same AI with the same kind of instruction. Here is a way to find out: **accounts of one operator are often made together** (docs/18, section 14), and the writing style model knows nothing about when an account was made. So if pairs that write alike were also made within a day of each other, far more often than other pairs, somebody made them together (`scripts/style_pairs.py`).
+
+**Published work first:** Khan et al. 2021 ([arXiv 2105.07263](https://arxiv.org/abs/2105.07263)) name finding several accounts of one person as a use for such style models, and another study looked for pairs of accounts with very similar style on r/wallstreetbets ([NSF archive 10377975](https://par.nsf.gov/servlets/purl/10377975)). In what I found, nobody checked style against the time of creation. Both warn about the subject: people with the same hobby write alike. So I also count only pairs that share **no** subreddit.
+
+**What I expect, written before the test:** among banned accounts, very similar pairs are made on the same day at least 5 times as often as all pairs, also without a shared subreddit. Among random accounts there is little or nothing. If banned pairs show nothing either, "same hand" is the wrong name, and it's the same AI.
+
+**The result** ([output](results/text_net/style_pairs.txt)). Only pairs without a shared subreddit. "Times" is against all pairs of the same kind:
+
+| Likeness of the style | September: same hour | same day | November: same hour | same day | Random accounts, same day (September / November) |
+|---|---|---|---|---|---|
+| over 0.8 | 3.2 times | 1.7 | 1.4 times | 1.1 | 1.2 / 1.1 times |
+| over 0.9 | **12 times** | 3.3 | **9.8 times** | 2.1 | 1.9 / 1.2 times |
+| **over 0.95** | **165 times** | **25** | **93 times** | **12** | 4 pairs / 1 pair |
+
+- **Yes, a good part of it really is the same hand.** Two banned accounts that write nearly alike and never meet in a subreddit were made in the same hour about 100 times as often as chance says. The style model has never seen a creation time. I love this one.
+- **My expectation was only half right.** Over 0.95 it's far more than 5 times, but over 0.9 only 2 to 3 times for the same day. So below about 0.9 it's mostly something else, such as the same AI or the same subject.
+- **It doesn't mean every close pair is one operator.** Even over 0.95, about 9 in 10 pairs without a shared subreddit were not made on the same day.
+
+**A partner as a signal** (`scripts/style_partner.py`, [output](results/text_net/style_partner.txt)): another account that writes alike and was made in the same hour. No label is needed to find one.
+
+| Same hour, likeness over | September: banned / random with a partner | Groups behind it | More banned found than the candidate alone | More random flagged |
+|---|---|---|---|---|
+| 0.85 | 21.8% / 1.24% | 601 | 5.3 points | 0.97 points |
+| **0.9** | **13.0% / 0.13%** | **354** | **1.7 points** | **0.17 points** |
+| 0.95 | 6.7% / 0.02% | 195 | 0.5 points | 0.00 points |
+
+November shows nearly the same (0.9: 21.3% / 0.22%, 1.6 points more found). There are hundreds of small groups, so it isn't one factory.
+
+**What to be careful about**
+
+- **My accounts aren't all of Reddit.** I have nearly all banned accounts, but only a sample of the random ones. A real person has fewer possible partners here than in real life, so the flags on random accounts are too low. With everybody in it, more chance partners appear. The same hour keeps them rare, the same day wouldn't.
+- An account needs a partner among the accounts I look at. It can't be used for one account alone, just like the batches.
+- The candidate already finds most of these accounts. The gain is small, but it's of a new kind.
+
+**Fixed now, before August is looked at:** the rule is "a partner made within one hour, likeness over 0.9". Its test on August comes after the frozen detector and the candidate. If it brings at least 1 point there for at most 0.3 points more random accounts flagged, it goes in as a rule beside the two judges.

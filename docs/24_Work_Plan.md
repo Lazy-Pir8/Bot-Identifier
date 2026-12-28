@@ -57,6 +57,7 @@ Most of these I learned the hard way.
 | What | Gain | Where |
 |---|---|---|
 | **Written by the same hand:** how close the style of an account is to known bots | **6 points on an unseen month** (35.7 to 41.9%), 3 in known ones. Not in the detector yet | docs/23, section 12 |
+| **A partner:** another account that writes alike and was made in the same hour | 1.7 points more on unseen September for 0.17 more random accounts flagged, no labels needed. To be confirmed on August | docs/23, section 13 |
 | **Everything that held up, together** (twins, same hand, phrase book, two judges) | unseen September 35.7 to about 40%, bought accounts 13 to 25 of 36, busy real people flagged 20.5 to about 6%. The candidate for the next detector | docs/22, section 14 |
 | Learned model instead of hand rules only | the biggest step: from 8.9% to about half of the banned accounts | docs/17 |
 | More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |

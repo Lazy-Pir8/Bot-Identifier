@@ -1,0 +1,16 @@
+
+2025-09: 9963 banned, 11980 random; the candidate was tested on 3505 and 1167 of them and finds 45.0% / 2.9%
+  within  1 h, over 0.85: partner for  21.8% of banned, 1.24% of random (149) | 601 groups, largest [121, 105, 56, 33, 28] | half B: the candidate misses 186 of 773 banned with a partner = +5.3% more found, +0.97% more random flagged
+  within  1 h, over 0.9: partner for  13.0% of banned, 0.13% of random (15) | 354 groups, largest [111, 105, 24, 23, 18] | half B: the candidate misses 59 of 470 banned with a partner = +1.7% more found, +0.17% more random flagged
+  within  1 h, over 0.95: partner for   6.7% of banned, 0.02% of random (2) | 195 groups, largest [105, 14, 12, 8, 8] | half B: the candidate misses 17 of 238 banned with a partner = +0.5% more found, +0.00% more random flagged
+  within 24 h, over 0.85: partner for  44.9% of banned, 9.52% of random (1141) | 587 groups, largest [1712, 488, 121, 117, 110] | half B: the candidate misses 541 of 1578 banned with a partner = +15.4% more found, +8.28% more random flagged
+  within 24 h, over 0.9: partner for  23.9% of banned, 1.30% of random (156) | 475 groups, largest [121, 105, 61, 44, 42] | half B: the candidate misses 160 of 837 banned with a partner = +4.6% more found, +1.14% more random flagged
+  within 24 h, over 0.95: partner for  10.4% of banned, 0.11% of random (13) | 205 groups, largest [105, 79, 36, 26, 25] | half B: the candidate misses 35 of 367 banned with a partner = +1.0% more found, +0.09% more random flagged
+
+2025-11: 21656 banned, 12026 random; the candidate was tested on 10729 and 5958 of them and finds 60.3% / 3.4%
+  within  1 h, over 0.85: partner for  31.3% of banned, 1.72% of random (207) | 1600 groups, largest [276, 252, 197, 77, 68] | half B: the candidate misses 457 of 3390 banned with a partner = +4.3% more found, +1.52% more random flagged
+  within  1 h, over 0.9: partner for  21.3% of banned, 0.22% of random (26) | 1148 groups, largest [271, 252, 138, 76, 58] | half B: the candidate misses 175 of 2299 banned with a partner = +1.6% more found, +0.12% more random flagged
+  within  1 h, over 0.95: partner for  11.9% of banned, 0.02% of random (3) | 613 groups, largest [264, 252, 121, 56, 45] | half B: the candidate misses 44 of 1282 banned with a partner = +0.4% more found, +0.00% more random flagged
+  within 24 h, over 0.85: partner for  57.6% of banned, 10.88% of random (1309) | 925 groups, largest [9073, 241, 140, 103, 77] | half B: the candidate misses 1577 of 6184 banned with a partner = +14.7% more found, +10.19% more random flagged
+  within 24 h, over 0.9: partner for  36.5% of banned, 1.89% of random (227) | 999 groups, largest [1340, 828, 427, 405, 254] | half B: the candidate misses 588 of 3920 banned with a partner = +5.5% more found, +1.60% more random flagged
+  within 24 h, over 0.95: partner for  17.0% of banned, 0.12% of random (15) | 709 groups, largest [311, 283, 253, 59, 48] | half B: the candidate misses 84 of 1833 banned with a partner = +0.8% more found, +0.05% more random flagged
