@@ -739,3 +739,22 @@ What that means for a normal person is the important part. Let's say 5 of 100 ac
 - **For the finished detector I want three words instead of one:** something like "almost surely", "likely" and "maybe". The word BOT belongs to the top.
 - The numbers are a little too strict with Deckard, because some of the random accounts are bots that nobody has caught yet.
 - The top steps rest on few random accounts, 0 to 17 per month. July gets counted with the same steps.
+
+## 27. The same account, three years earlier: the plan for July 2022 (2026-12-28)
+
+I love this one, it's a bit like detective work. An account from 2025 says it's five years old. So who wrote there in 2022? If it was sold in between, somebody else did.
+
+Others have looked at accounts that change hands: reviewers' accounts that got sold, hijacked accounts, and Twitter timelines where a person ends and an AI begins (docs/13). I found nothing for Reddit. They all look for a break *inside* one history. My try with an account against its own past (docs/18, section 26) was like that too, inside a single month. Now there are three years in between.
+
+**The test, fixed before July 2022 is read:**
+
+1. Take the accounts that are in July 2022 and in one of my months of 2025, with at least 10 comments in each: the banned ones and the random ones.
+2. Compare the writing style of both times with LUAR, the same model as for "same hand". Every account also gets compared with random *other* accounts, to see what "a stranger" looks like.
+3. Count how many banned and how many random accounts look like strangers to themselves. The limit is the one that 3% of the random accounts are over.
+4. Look at it once more only for the accounts that Deckard misses, because that's the hole.
+
+**What I expect, written before:** at that limit, about 15% of the old banned accounts look like somebody else, and 10% of those Deckard misses. There may be few of them, a few hundred banned accounts at most. Under 50 I won't draw any conclusion.
+
+**The traps:** people change in three years too, the subreddits change, and short comments say little about style. That's why the random accounts are the measure, and not a fixed number.
+
+**And the second use of that month:** Deckard and the text rules (docs/23, section 15) on the random accounts of 2022. For Deckard I expect 1 to 2% flagged.
