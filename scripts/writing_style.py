@@ -10,6 +10,7 @@ Usage: python scripts/writing_style.py score MODEL_FOLDER FOLDER     needs PyTor
        python scripts/writing_style.py all MODEL_FOLDER FOLDER       every account, not only the sample
        python scripts/writing_style.py test FOLDER [RUNS]            the style becomes one habit through a logistic regression that did not learn from the account
 """
+import os
 import hashlib
 import sys
 import time
@@ -25,6 +26,7 @@ MOST, PART, LETTERS = 48, 8, 300
 def styles(folder: str):
     """a function: accounts (lists of texts, newest first) -> 512 numbers and 3 distances each"""
     import torch
+    where = os.environ.get("STYLE_ON", "cuda")      # STYLE_ON=cpu leaves the graphics card alone
     from safetensors.torch import load_file
     from transformers import AutoTokenizer, RobertaConfig, RobertaModel
     words = AutoTokenizer.from_pretrained(folder, trust_remote_code=False)
@@ -34,8 +36,8 @@ def styles(folder: str):
     missing, _ = net.load_state_dict({k.removeprefix("transformer."): v for k, v in kept.items() if k.startswith("transformer.")}, strict=False)
     if [k for k in missing if "position_ids" not in k and "token_type_ids" not in k]:
         sys.exit(f"weights missing: {missing[:5]}")
-    net = net.half().to("cuda").eval()
-    last, plus = kept["linear.weight"].float().to("cuda"), kept["linear.bias"].float().to("cuda")
+    net = (net.half() if where == "cuda" else net.float()).to(where).eval()
+    last, plus = kept["linear.weight"].float().to(where), kept["linear.bias"].float().to(where)
 
     def ask(accounts):
         texts = [t[:LETTERS] for c in accounts for t in c]
@@ -44,12 +46,12 @@ def styles(folder: str):
         with torch.no_grad():
             for j in range(0, len(order), 256):
                 i = order[j:j + 256]
-                p = words.pad({"input_ids": [x[k] for k in i]}, return_tensors="pt").to("cuda")
+                p = words.pad({"input_ids": [x[k] for k in i]}, return_tensors="pt").to(where)
                 h, m = net(**p).last_hidden_state.float(), p["attention_mask"][..., None].float()
                 one[i] = ((h * m).sum(1) / m.sum(1)).cpu().numpy()
             out, j = [], 0
             for c in accounts:
-                e = torch.from_numpy(one[j:j + len(c)]).to("cuda")
+                e = torch.from_numpy(one[j:j + len(c)]).to(where)
                 j += len(c)
                 n = max(1, len(c) // PART)
                 e = e[:n * PART].view(n, -1, 768) if len(c) >= PART else e[None]

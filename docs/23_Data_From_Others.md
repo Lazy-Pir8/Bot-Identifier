@@ -282,3 +282,21 @@ November shows nearly the same (0.9: 21.3% / 0.22%, 1.6 points more found). Ther
 | More random accounts flagged | 0.17 points | **0.17 points** | at most 0.3 |
 
 **Passed.** It goes into the next detector. The warning from above stays: with all of Reddit in it, there would be more partners by chance.
+
+## 14. Does Deckard still know the old bots? (2026-12-28)
+
+I was wondering: bots from before November 2022 had no ChatGPT, so they should be much easier to catch, right? And are they already covered, or is that extra work? Deckard learned only from 2025, so maybe it has completely forgotten what an old school bot looks like. Time to find out, with everything I already have on my disk.
+
+**The accounts** (`scripts/old_bots.py`), all with 20 or more comments:
+
+| Set | Bots | People |
+|---|---|---|
+| June 2014, public bot lists and experts of two science subreddits | 106 | 120 |
+| Palmer 2020, a public bot list and people read by the author | 315 | 110 |
+| BotSim-24, bots simulated with GPT-4o-mini | 426 | 600 |
+| BotBouncer 2026, really banned accounts and people | 202 | 290 |
+| **1,500 random accounts of June 2014**, a small taste of my idea with the old months | - | nearly all |
+
+**How:** Deckard's frozen file and frozen limits, nothing is set again. Accounts that may have taught it are left out. Writing styles are computed on the processor this time, because the graphics card is busy with Ministral. Argus stays out: the 2014 and Palmer sets have no posts.
+
+**What I expect, written before:** the old bots repeat themselves so much that Deckard finds 70 to 85% of them, a bit less than the older detector with its hand rules (88% on the 2014 benchmark). BotSim stays bad, under 30%, because nothing has ever caught those. BotBouncer 2026 around 50%. And of the random people of 2014, 3 to 6% get flagged: people wrote differently back then, so the limits may not fit.
