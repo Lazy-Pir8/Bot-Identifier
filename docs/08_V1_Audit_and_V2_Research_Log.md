@@ -902,3 +902,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **A judge of the posts that learns from several months helps in 5 of 5 months,** 5 points in the mean (docs/22, section 22). In three months the interval still touches zero. Frozen before July was complete.
 - **The laptop went off in the middle of everything** (about 18:10). July 2025 went on from its last saved state (July 17, about 20 pieces read again), one half-written piece was damaged and gets written again. Qwen 3.5 goes on after its first 2 accounts. The test of the hand rules was cut off and starts again. Both frozen files still have the right checksums.
+
+### Entry 98: 2026-12-28, the old rules and the other side of the conversation
+
+- **The hand rules alone** catch 86% of the bots of 2014, but only 17% of the banned accounts of 2025 (docs/23, section 15). Beside Deckard they bring 2 points in 2025, for 1.0 to 1.4 points more random accounts. Next: which rules are worth it.
+- **New idea in the test:** the replies an account gets and the comments it answers (docs/22, section 23).

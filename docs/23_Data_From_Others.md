@@ -342,3 +342,25 @@ One remembers the past, the other one knows the present. If either of them says 
 The old detector is two things in one: my hand rules and its learned trees. I switch off the trees (they may not say BOT) and let the rules stand beside Deckard: `scripts/hand_rules.py`, the old sets, the random people of 2014, and per month 1,500 banned and 1,500 random accounts of half B.
 
 **What I expect, written before:** the rules alone still find about 80% of the 2014 bots and 65% of Palmer's. In 2025 they bring 2 to 4 points on top of Deckard, for less than 1 point more random accounts.
+
+**The result** ([output](results/hand_rules.txt)), share that gets BOT:
+
+| | Accounts | Hand rules alone | Deckard alone | **One of them** |
+|---|---|---|---|---|
+| Bots of June 2014 | 101 | 86.1% | 17.8% | **87.1%** |
+| Bots of Palmer 2020 | 306 | 71.6% | 14.4% | **72.9%** |
+| BotSim-24 bots | 423 | 85.8% | 78.7% | **96.2%** |
+| BotBouncer 2026, banned | 185 | 41.6% | 58.9% | 59.5% |
+| Banned, August 2025 | 1,500 | 17.0% | 44.3% | 46.3% |
+| Banned, September 2025 | 1,500 | 17.1% | 44.1% | 46.0% |
+| *Random people, June 2014* | 1,496 | 0.8% | 0.9% | 1.6% |
+| *Random accounts, August 2025* | 1,500 | 1.4% | 2.7% | 3.7% |
+| *Random accounts, September 2025* | 1,500 | 2.1% | 3.7% | 5.1% |
+| *People: experts 2014, Palmer, BotBouncer 2026* | 441 | 0.5% | 0.5% | 0.9% |
+| *People: BotSim-24* | 402 | 4.2% | 0.7% | 5.0% |
+
+That's the picture I was hoping for. **My simple old rules, no learning at all, still catch 86% of the bots of 2014, and only 0.8% of the random people of that time.** And you can watch the world change in one column: 86% in 2014, 72% up to 2020, 17% in 2025. That's the whole story of the bots in three numbers. (Careful, the old bots come from public lists, mostly declared ones, and the ones from 2025 are banned ones. It's not the same kind of list.)
+
+- **My guess was close:** 80 and 65% expected, 86 and 72% it was. On 2025 I expected 2 to 4 points more, it's 2. The price is 1.0 point more random accounts in August and 1.4 in September, a bit more than I wanted.
+- **For 2025 alone it's hardly a bargain.** 2 points more bots for 1 to 1.4 points more people. Before that goes in, I'll check which of the rules bring the bots and which only bring the people. A rule like "posts the same comment for a week" is probably worth keeping, others maybe not.
+- **For old bots there's no way around them.** So the plan stays: Deckard and the hand rules, side by side.

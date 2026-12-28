@@ -145,3 +145,5 @@ The repository links to the months from `data/external`, so all scripts work as 
 3. **Sets made by others are not mine to publish.** Several have no licence (see the tables above). I link to them.
 4. **Check** Kaggle's size limits and rules, and Reddit's terms for data, on the day of the upload.
 5. **Test the copy:** download it again and compare, before anything gets deleted here.
+
+- **"That's AI Slop, You Bot!"** (University of Oslo and American University of Sharjah, about 25 million comments of Hacker News and 18 subreddits, January 2023 to May 2026, data of Arctic Shift): accusations of being an AI rose tenfold, and work more as a way to keep people out than to recognise AI. Known to me only from a [report](https://www.unite.ai/the-rise-of-ai-slop-accusations-is-becoming-a-new-form-of-gatekeeping/), the paper itself is still to be read. Used as a warning in docs/22, section 23.

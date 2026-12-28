@@ -725,7 +725,7 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 | | |
 |---|---|
 | Program | llama.cpp, build b13743 (commit `7635c1fd4`), Vulkan version for Linux. The checksum matches the published one (`929b4917`) |
-| Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --cache-ram 0 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only |
+| Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --cache-ram 0 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only **Qwen 3.5 needed the CUDA version** of the same build (`cuda-12.8`, checksums `95aa2f07` and `6c9bdc8e` match), the same command without `--device Vulkan1`, because with Vulkan the card did nothing and it wrote about one word per second |
 | Choice of words | temperature 0.9, top-p 0.95, top-k and min-p off, repetition penalty 1.05, thinking switched off. Seed: 1000 times the account number plus the number of the comment |
 | Longest comment | 300 tokens instead of 110, because about 12% of the comments of the first model were cut off. How often it still happens is counted. Ministral talks a lot: in its first four accounts 33 of 187 comments hit even this limit |
 | What it sees, and the pauses | exactly as in section 19, with the same random start per account, so the pauses are nearly the same too |

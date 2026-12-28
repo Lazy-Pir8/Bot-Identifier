@@ -5,3 +5,9 @@ Palmer 2020, HUMAN                93 | hand rules   2.2% | new detector   1.1% |
 BotSim-24, BOT                   423 | hand rules  85.8% | new detector  78.7% | one of them  96.2%
 BotSim-24, HUMAN                 402 | hand rules   4.2% | new detector   0.7% | one of them   5.0%
 BotBouncer 2026, BOT             185 | hand rules  41.6% | new detector  58.9% | one of them  59.5%
+BotBouncer 2026, HUMAN           229 | hand rules   0.0% | new detector   0.4% | one of them   0.4%
+Random accounts, June 2014      1496 | hand rules   0.8% | new detector   0.9% | one of them   1.6%
+2025-08, banned                 1500 | hand rules  17.0% | new detector  44.3% | one of them  46.3%
+2025-08, random                 1500 | hand rules   1.4% | new detector   2.7% | one of them   3.7%
+2025-09, banned                 1500 | hand rules  17.1% | new detector  44.1% | one of them  46.0%
+2025-09, random                 1500 | hand rules   2.1% | new detector   3.7% | one of them   5.1%

@@ -626,3 +626,17 @@ Slowly though, before I get carried away:
 **So there is a new Argus, frozen on 2025's August to December** (19,976 banned and 14,910 random, counted per account and month, 20,844 accounts, three models, each from four fifths): `argus_of_next_1.joblib`, sha256 `f072e53c795ac018ef174f3b8c1b33039b1eaedfc308e427e4c5089b919cde00`. Frozen on 2026-12-28 at about 18:20, when July 2025 was still being downloaded. The first Argus takes the July exam too, for comparison.
 
 **What I expect in July, written before:** 3 to 5 points over Deckard. Under 2 points it doesn't go in.
+
+## 23. Do the others give a bot away? (2026-12-28)
+
+So far I only looked at what an account does itself. But a conversation has two sides! What do people *answer* to a bot? Do they answer at all? And whom does a bot choose to talk to? A bot can fake its own comments as much as it wants, but it can't write everybody else's. That idea fascinates me.
+
+I searched for published work first and found nobody who uses the replies to find bots on Reddit. There is a warning though: "That's AI Slop, You Bot!" looked at 25 million comments and says such accusations are more and more a way to keep people out, not a way to recognise AI ([report about it](https://www.unite.ai/the-rise-of-ai-slop-accusations-is-becoming-a-new-form-of-gatekeeping/), I haven't read the paper itself). So accusations get measured apart.
+
+**The test** (`scripts/what_others_say.py`), only with data I already have:
+
+- **16 numbers** from the newest 200 comments of an account and at most 40 replies and 40 answered comments: how many get a reply, how fast, by how many different people, thanks, questions, accusations, how much it borrows from the comment it answers, and so on. Replies by moderator bots, and all that name BotBouncer, are thrown out, otherwise the ban itself would give the answer away.
+- **Two phrase books** (single words and pairs, 262,144 hashed columns, logistic regression, alpha 1e-5), one of the replies and one of the answered comments. They learn from half A, up to 4,000 banned and 4,000 random accounts a month.
+- Trees put that together with Deckard's score. Everything learns from four months and gets asked about the fifth, three runs, 3% of random accounts flagged.
+
+**What I expect, written before:** a small gain, 1 to 2 points with everything, in at least 4 of 5 months. Accusations alone hardly help, because they're rare. My secret hope is the old accounts, there I'd love to see 3 points.
