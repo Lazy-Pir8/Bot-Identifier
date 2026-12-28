@@ -1,0 +1,7 @@
+2025-07: Argus that reads 49.3% (49.2% to 49.5%) | with places of comments 49.9% (49.7% to 50.2%)
+2025-08: Argus that reads 54.6% (54.5% to 54.7%) | with places of comments 55.3% (55.1% to 55.5%)
+2025-09: Argus that reads 48.4% (48.0% to 48.8%) | with places of comments 46.3% (45.2% to 47.4%)
+2025-10: Argus that reads 67.9% (67.6% to 68.3%) | with places of comments 69.0% (68.9% to 69.2%)
+2025-11: Argus that reads 71.7% (71.3% to 72.1%) | with places of comments 72.0% (71.6% to 72.9%)
+2025-12: Argus that reads 75.9% (75.6% to 76.2%) | with places of comments 76.4% (76.0% to 76.8%)
+with places of comments: mean gain +0.2%, months with a gain 5 of 6, lowest -2.1%

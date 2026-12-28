@@ -1074,3 +1074,25 @@ Every month gets asked, with several choices of months to learn from, five parts
 - More months are still needed for two other things: as untouched exams, and for the big run over the years.
 
 (On the way I searched for new datasets of 2026 once more. The one I found, by batrnak on GitHub, with 1,240 bots and 704 people, is the source of my "BotBouncer 2026" set, docs/13.)
+
+## 37. The places where an account comments (2026-12-28)
+
+The subreddits of the *posts* helped a lot (section 33). But a quarter of the banned accounts never posts, and all of them comment. So the same kind of book for the subreddits an account **comments** in (`scripts/place_book.py`), on top of the Argus that already reads titles and subreddits. The same test as in section 33: books from half A, never from the asked month, trees in five parts, six months, three runs.
+
+**What I expect, written before:** 2 points more, in at least 5 of 6 months, and mostly for accounts without posts. My worry is the same as before: a favourite place isn't a behaviour.
+
+**The result** ([output](results/place_book.txt)), banned accounts found at equal strictness, mean of three runs:
+
+| Asked month | Argus that reads | With the places of the comments |
+|---|---|---|
+| July | 49.3% | 49.9% |
+| August | 54.6% | 55.3% |
+| September | 48.4% | 46.3% |
+| October | 67.9% | 69.0% |
+| November | 71.7% | 72.0% |
+| December | 75.9% | 76.4% |
+| **Mean gain** | | **+0.2, 5 of 6** |
+
+**Not worth it, so it's out.** I had expected 2 points. Five small steps up and one bigger one down, in September. And I'm a bit relieved: judging people by where they hang out never felt fair. Where somebody *posts* says something about bots, where he *comments* hardly does.
+
+(The Argus that reads was run again from the start here and gives the same as in section 33, within half a point. Good, that means the test can be repeated.)
