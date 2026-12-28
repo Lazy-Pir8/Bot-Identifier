@@ -709,7 +709,7 @@ The same way as section 22 (`scripts/posts_by_age.py`): learned from four months
 
 But let me stay honest:
 
-- **September stays dark.** Of its old banned accounts even with posts only 12 of 100 are found. Whoever got banned there is of another kind, and I still don't know which.
+- **September stays dark.** Of its old banned accounts even with posts only 12 of 100 are found. Whoever got banned there is of another kind, and I still don't know which. (I do now: section 34.)
 - **New accounts pay the price:** 5 to 8% of the random accounts under one month get flagged, against 1 to 2% of the old ones. It was like that before the posts too. A new account of a real person has it hard with my detector, and that isn't fair. Limits by age were tried once and cost too many bots (docs/18, section 27), so this stays open.
 - The groups are small: 81 banned accounts in the smallest one, and 93 to 797 random ones.
 
@@ -995,3 +995,44 @@ Where I'm careful:
 **The goal, fixed now:** in June at least 2 points more banned accounts than Argus without books, both with their fixed limits, 2 to 4% of the random accounts flagged, and at most 6 to 7% of heavy and over 18 posters.
 
 **Frozen on 2026-12-28, before June was downloaded:** `argus_reads.joblib`, sha256 `0f2e27368fc3b51d7ace6e4b53c59cb7272d61f1048cac8365a64b0afba43133` ([output](results/argus_reads_frozen.txt)). With its fixed limits, on accounts its trees have not seen, it finds more than the Argus of section 31 in these months. The real answer comes in June.
+
+## 34. Do I miss bots that weren't bots yet? (2026-12-28)
+
+"Banned" in my data means: banned at some time between July and December 2025. An account that got reported in December also counts as a bot in July. But what if it was sold in October? Then in July a real person wrote there, Deckard says "no bot", and I count that as a miss! That would hit old accounts most, and old accounts are my biggest hole.
+
+For September I looked at this once, with the old detector (docs/18, section 24). Now with Deckard, all six months and the age of the account (`scripts/report_delay.py`): the date of the first report to BotBouncer against the month in which I read the comments. Only half B, frozen limits.
+
+**What I expect, written before:** accounts reported in the same month get found clearly more often than those reported three months later or more, by 10 points or more. For accounts over two years old the difference is even bigger.
+
+**The result** ([output](results/report_delay.txt)), all six months together, found by Deckard:
+
+| First reported | All banned | Over two years old | Under two years old |
+|---|---|---|---|
+| In the same month | 58.9% of 10,696 | **41.5%** of 1,374 | 60.5% of 4,997 |
+| 1 month later | 47.1% of 5,403 | 18.0% of 1,486 | 58.6% of 2,577 |
+| 2 months later | 39.2% of 3,328 | 13.9% of 1,156 | 58.3% of 1,486 |
+| 3 or more months later | 30.0% of 5,819 | **9.9%** of 3,096 | 52.7% of 2,722 |
+
+(The age is only known in four of the six months.) For young accounts the date hardly matters. For old ones it's everything: 41.5 against 9.9%!
+
+**Two stories fit this.** Either these old accounts were still real people and got sold later. Or they get reported late *because* they look so human. Only the same account at two different times can tell. So: accounts of half B that I have both in the month of their report and in an earlier month (`scripts/before_and_after_report.py`). **What I expect, written before:** the old ones jump, from about 15% found in the earlier month to 35% in the month of the report. The young ones hardly move. If the old ones don't jump, the second story is true.
+
+**The same accounts, before and after** ([output](results/before_and_after_report.txt)), found by Deckard:
+
+| | Accounts | Earlier month | Month of the report | Change, 95% interval |
+|---|---|---|---|---|
+| Banned, over two years old, 2 to 5 months before | 641 | 16.2% | 22.0% | +5.8 (+2.8 to +8.9) |
+| Banned, under two years old, 2 to 5 months before | 778 | 56.7% | 63.1% | +6.4 (+3.3 to +9.5) |
+| Banned, over two years old, 1 month before | 811 | 22.9% | 25.9% | +3.0 (+0.2 to +5.3) |
+| Banned, under two years old, 1 month before | 1,640 | 62.1% | 66.1% | +4.0 (+2.1 to +5.8) |
+| Random, over two years old, first and last month | 3,541 | 1.8% | 1.7% | -0.1 (-0.6 to +0.4) |
+
+When I saw the 41.5 against 9.9% I thought I had solved the riddle of the old accounts. I hadn't. **The second story is mostly true: they get reported late because they look so human.** I had expected a jump from 15 to 35%, it's 16 to 22%, and the young ones move just as much.
+
+What stays:
+
+- **A small part does change.** Banned accounts look 3 to 6 points more like bots when their report comes, random ones don't move at all. So a few of my "misses" really weren't bots yet.
+- **An account that slept before it was sold can't show up here,** because I need its comments in both months. For those, July 2022 is the better test.
+- **People and Deckard find the same accounts easy.** What gets reported at once, Deckard finds too. The late ones are hard for both.
+- **September explained once more:** it has no accounts reported in the same month at all, so it only has harder ones left. That's a gap in my data and no strange kind of bot, as I had written in section 25.
+- For the finished detector this means: the share of found bots depends a lot on *which* bots the list has. I'll always give the number for "reported in the same month" beside it: **58.9%** with Deckard, over these months.

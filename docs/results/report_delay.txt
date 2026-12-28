@@ -1,0 +1,12 @@
+months from reading to the first report: accounts, found by Deckard | the same for accounts over two years old, then under two years
+2025-07, flagged of the random ones 2.7% | +0: 2666, 48.9% | +1: 1011, 33.7% | +2: 639, 25.7% | +3: 1101, 16.1% | +4: 1249, 30.6% | +5: 1020, 21.5% | no date 0
+2025-08, flagged of the random ones 2.7% | +0: 1411, 54.9% | +1: 513, 41.3% | +2: 632, 24.4% | +3: 869, 50.1% | +4: 571, 29.2% | no date 0
+2025-09, flagged of the random ones 3.2% | +1: 1608, 46.8% | +2: 1371, 51.7% | +3: 1009, 36.0% | no date 0
+2025-10, flagged of the random ones 3.6% | +0: 1969, 57.9% | +1: 1340, 57.4% | +2: 686, 40.7% | no date 0
+2025-11, flagged of the random ones 2.8% | -1: 772, 46.6% | +0: 2293, 66.0% | +1: 931, 50.8% | no date 0
+2025-12, flagged of the random ones 2.6% | -2: 533, 47.1% | -1: 1107, 62.1% | +0: 2356, 66.7% | no date 0
+reported before   all 2416: 53.8% | over two years old 251: 18.7% | under two years old 524: 59.9% | share of old ones 32%
+the same month    all 10696: 58.9% | over two years old 1374: 41.5% | under two years old 4997: 60.5% | share of old ones 22%
+1 month later     all 5403: 47.1% | over two years old 1486: 18.0% | under two years old 2577: 58.6% | share of old ones 37%
+2 months later    all 3328: 39.2% | over two years old 1156: 13.9% | under two years old 1486: 58.3% | share of old ones 44%
+3 or more later   all 5819: 30.0% | over two years old 3096: 9.9% | under two years old 2722: 52.7% | share of old ones 53%

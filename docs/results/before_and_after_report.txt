@@ -1,0 +1,6 @@
+banned, over two years old, 1 to 1 months before the report -> month of the report: 811 accounts, found 22.9% -> 25.9%, change +3.0% (95% interval +0.2% to +5.3%), score +0.19
+banned, under two years old, 1 to 1 months before the report -> month of the report: 1640 accounts, found 62.1% -> 66.1%, change +4.0% (95% interval +2.1% to +5.8%), score +0.08
+banned, over two years old, 2 to 5 months before the report -> month of the report: 641 accounts, found 16.2% -> 22.0%, change +5.8% (95% interval +2.8% to +8.9%), score +0.32
+banned, under two years old, 2 to 5 months before the report -> month of the report: 778 accounts, found 56.7% -> 63.1%, change +6.4% (95% interval +3.3% to +9.5%), score +0.23
+random, over two years old, first month -> last month: 3541 accounts, found 1.8% -> 1.7%, change -0.1% (95% interval -0.6% to +0.4%), score -0.01
+random, under two years old, first month -> last month: 1223 accounts, found 4.7% -> 3.8%, change -0.9% (95% interval -2.1% to +0.3%), score -0.09

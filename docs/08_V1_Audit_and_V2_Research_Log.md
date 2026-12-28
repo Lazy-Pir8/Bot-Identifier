@@ -960,3 +960,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 108: 2026-12-28, Argus learns to read
 
 - **Phrase books of the titles and subreddits bring 4.4 points on top of Argus, in 6 of 6 months** (docs/22, section 33). Frozen before June was downloaded, so June tests Argus with and without reading.
+
+### Entry 109: 2026-12-28, an old riddle, half solved
+
+- **Banned accounts reported in the same month are found 58.9% of the time, those reported three months later 30.0%.** For accounts over two years old it's 41.5 against 9.9% (docs/22, section 34).
+- **But they mostly weren't different people before.** The same accounts go only from 16 to 22%. They get reported late because they look human. My first idea, that they weren't bots yet, is only true for a small part.
+- September is harder because the reports of September itself are missing in its list.
