@@ -56,6 +56,12 @@ Qwen Team, Alibaba. **Qwen 2.5 1.5B Instruct** (Apache 2.0, `989aa77`). <https:/
 
 Mistral AI. **Ministral 3 3B Instruct 2512**, quantised (Apache 2.0). <https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF>. And Qwen Team, **Qwen 3.5 4B**, quantised by Unsloth (Apache 2.0). <https://huggingface.co/unsloth/Qwen3.5-4B-GGUF>. Both run in **llama.cpp**, build b13743 (MIT). <https://github.com/ggml-org/llama.cpp>. docs/15, section 20
 
+Saeed, M. H., Ali, S., Blackburn, J., De Cristofaro, E., Zannettou, S. and Stringhini, G. (2021). **TrollMagnifier: Detecting State-Sponsored Troll Accounts on Reddit.** arXiv:2112.00443. <https://arxiv.org/abs/2112.00443>. 335 known troll accounts, 1,248 more found. Used for the idea of identical post titles (docs/22, section 20).
+
+Katyal, G. (2026). **Account-History Features for Social Bot Detection in the Era of Large Language Models.** arXiv:2606.26127. <https://arxiv.org/abs/2606.26127>. 2,432 old Twitter accounts; very quiet ones are the hardest for every classifier there.
+
+Floam, M. (2025). **Karma Chameleons: Data Collection Techniques and Account Characterization for Bot Detection on Reddit.** Master's thesis, University of Nevada, Reno. <https://scholarwolf.unr.edu/handle/11714/11368>. About building datasets of Reddit bots and people. Only the summary read so far.
+
 *Positive Unlabeled Learning Selected Not At Random (PULSNAR): class proportion estimation when the SCAR assumption does not hold* (2023). <https://arxiv.org/abs/2303.08269>. How large is a hidden group, when only some of it is labelled? The idea behind docs/10, section 7. My calculation is a simpler one, and it assumes that hidden bots look like the known ones.
 
 Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learning Framework*. <https://arxiv.org/abs/2508.17711>, code: <https://github.com/kfq20/EvoBot>. Idea for "told what gave it away" (docs/15, section 17).

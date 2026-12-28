@@ -502,3 +502,10 @@ I can't believe I never used this. A Reddit account doesn't only comment, it als
 **The test:** the 7,988 accounts of half B in August. The rehearsal version never learned from them. Small trees get its score, with and without the post habits, five folds, three runs, 3% of the random accounts flagged in every version.
 
 **What I expect, written before the first post was looked at:** 3 to 5 points more on August, most of it among the quiet ones. **And one worry:** BotBouncer finds many accounts through their posts, and the people who report them do too. So part of a gain could just be "how they got noticed" instead of "what bots do".
+
+**Then I looked up what others did,** and found two really nice things:
+
+- **TrollMagnifier** (Saeed and others, 2021) found Russian troll accounts on Reddit, and one of their signs is so simple that I'm a bit jealous: trolls make posts with **the same title** as other trolls. So that goes in too: how many of an account's titles were also used by a known banned account of half A, and by a known random one. Titles under 15 letters don't count, or "Help" would connect half of Reddit.
+- **Katyal (2026)** measured on Twitter how well quiet accounts can be judged, and they're the hardest for every method there too. Kinda comforting that it isn't just me! What still works for them there is the account itself, like its age and followers, and not the text.
+
+**Expected from the titles alone:** little, maybe half a point. I only have the titles of a few thousand known accounts, not all of Reddit's.

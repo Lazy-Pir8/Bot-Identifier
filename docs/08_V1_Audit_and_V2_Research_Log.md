@@ -849,3 +849,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - I looked at the banned accounts of August that the new detector misses (docs/22, section 19). **It's the quiet ones:** under one comment a day only 23% are found. Two fifths look human to my old rules as well.
 - Next idea: their posts, and what they did in earlier months.
+
+### Entry 88: 2026-12-28, posts, and a mistake on the boring page
+
+- **New idea: an account's posts,** not only its comments (docs/22, section 20). Expectation written first. From a paper about Russian trolls comes the idea to look for the same post titles as known bots.
+- **docs/26 named the wrong source for the comments.** Fixed there, and it says so.
+- A download of the next local model broke off. The checksum caught it, and it goes on where it stopped.
