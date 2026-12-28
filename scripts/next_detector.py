@@ -5,10 +5,10 @@ The candidate for the next detector, building block by building block, on all ac
   + same hand     closeness of the writing style to known banned and random accounts (docs/23, section 12)
   + phrase book   the score of the phrase book as a habit (docs/22, section 8)
   two judges      "+ twins" or "+ phrase book", with stricter limits for both (docs/22, section 11)
-Learns from half A of October to December. Tested on half B, on half B of September (unseen), twins of half B, and round 4 of the lab (with "round5" also round 5).
+Learns from half A of October to December. Tested on half B, on half B of September (unseen), twins of half B, and round 4 of the lab (with "round5" also round 5, with "round6" also 5 and 6).
 
 Usage: python scripts/next_detector.py style MODEL_FOLDER FOLDER      the writing style of lab bots and twins; needs PyTorch and transformers
-       python scripts/next_detector.py test FOLDER [RUNS] [round5]    after scripts/writing_style.py all and scripts/lab_twins.py make
+       python scripts/next_detector.py test FOLDER [RUNS] [round5|round6]    after scripts/writing_style.py all and scripts/lab_twins.py make
 """
 import hashlib
 import json
@@ -26,10 +26,10 @@ half = lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2
 
 
 def lab_accounts() -> list[tuple]:
-    """(round, kind, writer, comments newest first), rounds 1 to 5 as far as they exist"""
+    """(round, kind, writer, comments newest first), rounds 1 to 6 as far as they exist"""
     from book_on_lab import lab
     from lab_results import histories
-    rounds = [n for n in (2, 3, 4, 5) if (ROOT / "data" / "external" / f"bot_lab_{n}" / "answers").exists()]
+    rounds = [n for n in (2, 3, 4, 5, 6) if (ROOT / "data" / "external" / f"bot_lab_{n}" / "answers").exists()]
     return [(1, n, w, c) for (w, n), c in histories().items() if w.startswith(("claude", "gemini"))] + [(no, k, w, c) for no in rounds for k, w, c in lab(no)]
 
 
@@ -59,7 +59,7 @@ def fit(job):
     return m.decision_function(np.array(ask[:, cols])).astype(np.float32)
 
 
-def test(folder: Path, runs: int, last: bool) -> None:
+def test(folder: Path, runs: int, last: int) -> None:
     import train_months as T
     from book_on_lab import numbers
     from same_hand import near
@@ -82,7 +82,7 @@ def test(folder: Path, runs: int, last: bool) -> None:
     d = np.load(folder / "style_labs.npz")
     of_lab = dict(zip(d["key"], d["four"][:, :512]))
     name = lambda no, k, w, c: hashlib.sha1(json.dumps([no, k, w, [x["body"] for x in c]]).encode()).hexdigest()
-    lab = [(*r, h) for r in lab_accounts() if (r[0] < 5 or last) and name(*r) in of_lab and (h := habits(r[3]))]
+    lab = [(*r, h) for r in lab_accounts() if r[0] <= last and name(*r) in of_lab and (h := habits(r[3]))]
     twins, twin_text = json.loads(TWINS.read_text(encoding="utf-8")), json.loads(TWINS.with_name("twins_text.json").read_text(encoding="utf-8"))
     seen = [r for r in month_accounts(NEW) if (r[1], NEW) in hand]
     sizes = [len(real), len(lab), len(twins), len(seen)]
@@ -133,7 +133,7 @@ def test(folder: Path, runs: int, last: bool) -> None:
         jobs = [(file, *way, s) for way in ways.values() for s in range(1, runs + 1)]
         with ProcessPoolExecutor(2) as pool:
             scores = list(pool.map(fit, jobs))
-    np.savez(folder / "next_detector.npz", who=who, month=mon, y=y, scores=np.array(scores), ways=np.array(list(ways)), short=short, other=other)
+    np.savez(folder / ("next_detector_round6.npz" if last == 6 else "next_detector.npz"), who=who, month=mon, y=y, scores=np.array(scores), ways=np.array(list(ways)), short=short, other=other)
 
     def over(s, share, r):
         return s > np.array([np.quantile(s[r & (group == g)], 1 - share) for g in range(4)])[group]
@@ -148,7 +148,7 @@ def test(folder: Path, runs: int, last: bool) -> None:
     b = is_real & np.array([half(q) == 1 for q in who])
     known, new = b & ~y, is_new & ~y
     pick = {}
-    for no in (4, 5) if last else (4,):
+    for no in range(4, last + 1):
         for g, t in {"bought": lambda k, w: k.startswith("bought") and not w.startswith("real"), "Claude": lambda k, w: w.startswith("claude"), "Gemini": lambda k, w: w.startswith("gemini"), "real random": lambda k, w: w == "real random"}.items():
             pick[f"{g} {no}"] = np.zeros(len(at), bool)
             pick[f"{g} {no}"][is_lab] = [r[0] == no and t(r[1], r[2]) for r in lab]
@@ -166,6 +166,6 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["style"] and len(sys.argv) == 4:
         style(sys.argv[2], Path(sys.argv[3]))
     elif sys.argv[1:2] == ["test"] and len(sys.argv) >= 3:
-        test(Path(sys.argv[2]), int(next((q for q in sys.argv[3:] if q.isdigit()), 3)), "round5" in sys.argv)
+        test(Path(sys.argv[2]), int(next((q for q in sys.argv[3:] if q.isdigit()), 3)), 6 if "round6" in sys.argv else 5 if "round5" in sys.argv else 4)
     else:
         sys.exit(__doc__)

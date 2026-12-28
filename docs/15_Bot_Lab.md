@@ -642,3 +642,21 @@ Designed on 2026-12-28, before any of these bots existed. Bought accounts are st
 **"Bought, slowly somebody else" and "grumpy expert" will never be used for training.**
 
 **What I expect:** the frozen detector finds about a quarter of the bought accounts again, the candidate about 60%. "Slowly somebody else" is the hardest of them. The grumpy expert gets caught nearly always by Gemini and about half the time by Claude.
+
+### The first result, without most of Gemini
+
+Gemini reached the usage limit of its account after 16 of its 80 bots, and this time it's free again only in about four and a half days. So these are 56 bots: all 40 by Claude Opus 5.6, and accounts 0 to 7 by both Gemini models. The rest follows. The **frozen detector** ([output](results/2025-12/lab_round6.txt)):
+
+| | Accounts | BOT | SUSPECT | Not sure |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 40 | 13 | 5 | 22 |
+| Gemini 4 Hydrogen (only bought ones) | 8 | 1 | 0 | 7 |
+| Gemini Helium (only bought ones) | 8 | 1 | 1 | 6 |
+| Real random accounts, same places | 20 | 0 | 0 | 20 |
+| Real banned accounts, same places | 20 | 6 | 1 | 13 |
+
+- **2 of 36 bought accounts found, and none of Claude's 20.** I expected about a quarter. It's the worst result so far, and it shows how big this hole is.
+- **Claude's other 20 are mostly found** (13 BOT, 4 SUSPECT): "same operator" 4 of 4, and the grumpy expert 4 of 4. I expected only half of the experts. Being unfriendly doesn't help a bot.
+- The hidden advert gets through as SUSPECT (3 of 4).
+
+What the candidate makes of them is in docs/22, section 16.

@@ -799,3 +799,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Banned accounts that write nearly alike were made in the same hour about 100 times as often as chance says,** even when they share no subreddit (docs/23, section 13). The style model knows no creation times, so this comes from outside.
 - **A new signal without labels:** a partner that writes alike and was made in the same hour. On unseen September it finds 1.7 points more than the candidate, for 0.17 points more random accounts flagged. The rule is fixed before August.
 - **Round 6 of the bot lab:** the 40 accounts by Claude are written, Gemini is at work.
+
+### Entry 80: 2026-12-28, round 6, as far as Gemini got
+
+- **Gemini is out until about 2027-01-01** (usage limit), with 16 of its 80 bots written. Claude's 40 are complete.
+- **Bought accounts:** the frozen detector finds 2 of 36, the trees alone 6, the candidate 23. Not one of the 20 real people is flagged (docs/15, section 18; docs/22, section 16).
+- **What still gets through:** Claude copying the owner, and Claude writing very little. 0 of 8.

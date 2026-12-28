@@ -324,3 +324,28 @@ Round 5 (docs/15, section 17) was finished after I had chosen the version with t
 - The other numbers of this run (known months, September) are the same as in section 14, within luck.
 
 **Next:** August. First the frozen detector, then this candidate. If it holds there too, it goes into the detector.
+
+## 16. A second exam: round 6 (2026-12-28)
+
+Round 6 (docs/15, section 18) is half bought accounts. The candidate has learned from none of its bots, and nothing was changed for it. 56 bots so far, three runs, 3% of random accounts flagged ([output](results/text_net/next_detector_round6.txt)):
+
+| Round 6 | Bought (36) | Claude (40) | Gemini (16, all bought) | Real random accounts flagged (20) |
+|---|---|---|---|---|
+| Now | 6.0 | 19.7 | 5.0 | 0.0 |
+| + twins | 5.0 | 19.0 | 4.7 | 0.0 |
+| + same hand | 15.7 | 24.7 | 11.0 | 0.0 |
+| + phrase book | 23.0 | 28.0 | 15.0 | 0.0 |
+| **Two judges (the candidate)** | **23.0** | **27.7** | **15.0** | **0.0** |
+
+- **Passed again.** Nearly four times as many bought accounts as the trees have now. I had written down "about 60%", and it's 64%.
+- "Now" is only the trees. The whole frozen detector finds 2 of the 36 (docs/15, section 18).
+
+**Where the hole still is** (the version with the phrase book, Claude's bought accounts, 4 of each kind):
+
+| Slept for months | Slowly somebody else | Busy operator | **Copies the owner** | **Stays short** |
+|---|---|---|---|---|
+| 4 | 2 | 2 | **0** | **0** |
+
+I thought "slowly somebody else" would be the hardest. It isn't. A careful AI that copies the owner from the first comment on, or one that hardly writes anything, stays invisible. Gemini copying the owner is caught 8 of 8 times.
+
+**Published work on this, looked up for the next idea:** Kumarage et al. ([arXiv 2303.03697](https://arxiv.org/abs/2303.03697)) look for the point in a Twitter timeline where a person's writing turns into an AI's, and there's a method that checks if new posts still have the old author ([arXiv 2206.03581](https://arxiv.org/abs/2206.03581)). Both need a clear break between before and after, and an AI that copies the owner is made to avoid exactly that.

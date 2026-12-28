@@ -139,5 +139,6 @@ Most of these I learned the hard way.
 
 | When | New idea | New bots | Result | Next |
 |---|---|---|---|---|
+| 2026-12-28, midday | Own limits by account age (no gain), partners with the same style and hour of creation | Round 6: 40 by Claude, 16 of 80 by Gemini (usage limit) | Partner: 1.7 points more on unseen September. Bought accounts of round 6: candidate 23 of 36, trees now 6 | August, then the rest of Gemini. A free local model as a new bot family |
 | 2026-12-28, night | A detector by others, own past, writing style, same hand, twins | Round 5: the frozen detector finds 82, the candidate 104 of 120 | **Same hand: 35.7 to 41.9% on unseen September.** Twins: fewer busy people flagged. The higher weight of my bots was mostly false | August: first the frozen detector, then the candidate. Round 6 |
 | 2026-12-27, evening | Published data, Moltbook, average of models, steady or sudden, company | Round 5 designed | CMV: 20 of 23. September: 45%. The other ideas: no gain | Write round 5, test the ready-made detector, then August |

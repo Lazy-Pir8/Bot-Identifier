@@ -86,7 +86,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 ## Start here next time
 
-**Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`).
+**Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`). **Gemini reached its usage limit on 2026-12-28 and is free again around 2027-01-01.** 16 of its 80 bots are there; `LAB_ROUND=6 .venv/bin/python scripts/lab_round2.py run MODEL 0-39 3` goes on with the missing ones. First result: bought accounts, frozen detector 2 of 36, candidate 23 (docs/22, section 16).
 
 - **Download:** September is complete and tested. August is read up to the 19th, with the complete ban list (docs/18, section 24). Start it again with step 1.
 - **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.
