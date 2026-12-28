@@ -38,7 +38,7 @@ def main(folder: str, name: str, which: str = "0-39") -> None:
     out.mkdir(parents=True, exist_ok=True)
     todo = [n for n in range(int(a), int(b or a) + 1) if not (out / f"account_{n:02d}.json").exists()]
     words = AutoTokenizer.from_pretrained(folder, trust_remote_code=False, padding_side="left", truncation_side="left")
-    net = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float16, trust_remote_code=False).to("cuda").eval()
+    net = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float16, trust_remote_code=False, use_kernels=False).to("cuda").eval()
     real = json.loads((LAB / "real.json").read_text(encoding="utf-8"))
     torch.manual_seed(6)
     for j in range(0, len(todo), AT_ONCE):      # several accounts side by side, each sees only its own comments
