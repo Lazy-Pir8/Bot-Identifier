@@ -925,3 +925,5 @@ Nobody gets thrown out any more. The accounts of half B are split into five part
 - My guess was 2.5 to 3.3% (right) and 5 points ahead (only right at equal strictness).
 
 **For June 2025, fixed now:** this way of measuring, learned from all six months (August to December and July), every random account counted. The goals of section 29 were made with the wrong ruler, so here are the new ones, before anything of June is read: 2 to 4% of all random accounts flagged, at most 6% of the heavy and of the over 18 posters, and more banned accounts found than Deckard with an interval that stays above zero.
+
+**Frozen on 2026-12-28, before anything of June was read:** `argus_six.joblib`, learned from all six months, five times three judges and the limits in one file, sha256 `438d7de4945b09a9ce86087cbc1ff6f8c59a4bfdb252b2c43b9320b199a713f9` ([output](results/argus_six_frozen.txt); its July line is no exam, July helped to teach it).
