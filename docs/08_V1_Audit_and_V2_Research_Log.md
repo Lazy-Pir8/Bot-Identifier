@@ -990,3 +990,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **A page with 32 old accounts is ready to be read by hand** (docs/14, second check): 14 missed, 8 found, 10 random people, mixed.
 - The group in question is 4% of all banned accounts and 10% of the missed ones, so no reason to throw everything away.
 - BotBouncer's list gives no reasons for its bans.
+
+### Entry 115: 2026-12-28, doubtful labels don't spoil Argus
+
+- **Taught only with the sure bots, Argus finds just as many** (0.0 points, docs/22, section 39). So wrong names on the ban list hurt my numbers, but not the detector.
+- **Of the bots reported in the same month Argus finds 68 to 78%.**

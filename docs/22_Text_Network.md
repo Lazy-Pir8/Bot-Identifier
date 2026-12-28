@@ -1138,3 +1138,25 @@ Where I have to be careful:
 - My rule still says that all accounts banned by BotBouncer count as BOT (docs/10). I don't change that quietly. But from now on it belongs beside every number for old accounts.
 
 **The next step:** look at a small number of them by hand. No program can tell me as much as reading 30 of these accounts.
+
+## 39. Teach with the sure ones only? (2026-12-28)
+
+If some "bots" in my list are people (section 38), they also teach Argus something wrong. A simple cure without touching the list: teach only with banned accounts that were reported in the same month or the month next to it, because those look most like bots to everybody (section 34). Late ones stay out of the lessons, but stay in the test (`scripts/sure_ones.py`). Argus without the books, six months, five parts, three runs, 3% of random accounts flagged in each group.
+
+**What I expect, written before:** hardly any change, within one point. Trees are good at living with a few wrong labels.
+
+**The result** ([output](results/sure_ones.txt)), Argus without the books, 3% of random accounts flagged:
+
+| Asked month | All banned: taught by all / by the sure ones | Reported in the same month: taught by all / by the sure ones |
+|---|---|---|
+| July | 43.1 / 43.2% | 69.3 / 69.9% |
+| August | 52.8 / 52.4% | 73.8 / 73.6% |
+| September | 47.3 / 47.1% | (hardly any, see section 34) |
+| October | 59.7 / 59.9% | 67.6 / 68.3% |
+| November | 67.1 / 67.4% | 78.3 / 79.2% |
+| December | 71.0 / 71.2% | 77.2 / 77.6% |
+| **Mean gain** | **0.0** | +0.4 |
+
+**No change, as I expected.** The doubtful labels don't spoil the lessons: Argus learns the same with half of them left out. That's good news after the shock of section 38. **The problem is only in the counting, not in Argus itself.**
+
+And look at the right column: **of the bots that people noticed in the same month, Argus finds 68 to 78%.** That's a much friendlier picture than 43 to 71%. Both are true. The first asks "how many obvious bots do you catch?", the second "how many of everything that ever landed on the list?".
