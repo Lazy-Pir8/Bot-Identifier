@@ -490,3 +490,15 @@ The banned accounts in five equal parts, from low to high. Banned found / random
 - **But they aren't invisible:** 42% of the missed ones look more suspicious than 80% of the random accounts, where pure chance would give 20%. There's something there, just not enough of it.
 
 **So what next?** Their comments alone won't do it. What I haven't used well for quiet accounts is **their posts,** and what they did in the months before. That's my next idea to test, on August first, then on a new month.
+
+## 20. What about their posts? (2026-12-28)
+
+I can't believe I never used this. A Reddit account doesn't only comment, it also **posts**, and I had been ignoring that the whole time! For the quiet accounts from section 19 it could be exactly what's missing.
+
+(I first wanted to compare them with their own earlier months as well. Then I looked it up, and I had already tried that: docs/18, section 26, no gain. Good thing it's all written down.)
+
+**How:** the posts of August from `open-index/arctic`, only of my 31,998 accounts, and without the long texts (`scripts/read_posts.py`). Then simple habits: how many posts, how many per comment, in how many subreddits, how long the titles are, how often the same title comes back, how many are links and where they lead, how much they're upvoted and answered, how regular the pauses are.
+
+**The test:** the 7,988 accounts of half B in August. The rehearsal version never learned from them. Small trees get its score, with and without the post habits, five folds, three runs, 3% of the random accounts flagged in every version.
+
+**What I expect, written before the first post was looked at:** 3 to 5 points more on August, most of it among the quiet ones. **And one worry:** BotBouncer finds many accounts through their posts, and the people who report them do too. So part of a gain could just be "how they got noticed" instead of "what bots do".

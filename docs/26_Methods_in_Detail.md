@@ -20,9 +20,11 @@ These are the versions of 2026-12-28.
 
 ## 2. The data
 
-- **Comments and posts:** `open-index/arctic` on Hugging Face, version `da567f94`. A month is read in pieces over the web (`scripts/stream_month.py`), and only the accounts of the study are kept.
+- **Comments:** the monthly files of Arctic Shift, from a copy on Hugging Face, `Binxk/pushshift-reddit`, version `11a8bff9` as seen on 2026-12-26. The program always takes the newest version and doesn't write down which one, so for months read after that day I can't prove it was the same. A month is about 38 GB, and it's read in pieces over the web (`scripts/stream_month.py`).
+- **Posts,** also those of r/BotBouncer: `open-index/arctic` on Hugging Face, version `da567f94`.
+- **A mistake of mine:** until the afternoon of 2026-12-28 this page said that the comments come from `open-index/arctic` too. Only docs/13 had it right. On a page about exact details, of all places!
 - **Labels:** the outcome that BotBouncer gave a reported account, from the posts of r/BotBouncer (`scripts/bouncer_list.py`). Only "banned" counts as banned. Accounts that are pending, organic or declined are in neither group.
-- **Random accounts:** picked by a hash of the name, not by hand. For a fair share, `hash(author || 'y') % 5 = 0`.
+- **Random accounts:** `hash(author) % 100 = 0`, so one in a hundred of everybody who commented in the month, picked by a hash of the name and not by hand. At most 15,000 of them per month are studied. For a fair share, `hash(author || 'y') % 5 = 0`.
 - **Least number of comments:** 10 in the month.
 - **Halves:** MD5 of the name, even is half A (teaches), odd is half B (tests). So an account is in the same half in every month and every study.
 
@@ -72,7 +74,7 @@ Batches: `data/batches.json` (`cc92b3528426`), 979 places, from one month. The h
 
 `scripts/next_detector.py`. Sections 3 to 5 together, with these differences:
 
-- **It learns from** 33,785 banned and 10,661 random accounts, 296 lab bots of rounds 1 to 3 (without the kinds that never train), and 859 twins (docs/22, section 13).
+- **It learns from** 33,785 banned and 10,661 random accounts, 296 lab bots of rounds 1 to 3 (without the kinds that never teach: entertainer; knows its enemy; careful, one hobby; knows the judge; avoids the words; messy person; copies a person; told what gave it away; bought, slowly somebody else; grumpy expert), and 859 twins (docs/22, section 13).
 - **A lab bot counts 12 times.** All twins together weigh as much as the lab bots, divided by 2.7.
 - **Account age is left out,** for all versions alike.
 - **Two judges:** the trees without and with the same hand and the phrase book. Either one can say BOT. Both get the same stricter limit, found by halving 20 times, until together they flag 3% of the random accounts.
