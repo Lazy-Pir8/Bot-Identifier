@@ -441,7 +441,7 @@ So the 8 points from before were partly luck with a few random accounts. A bit s
 
 ### Meet Deckard (frozen on 2026-12-28, 15:16)
 
-The program had called it `next_1`, and that's just a sad name for something I'm this happy about. So it's **Deckard** now, after the hunter in *Blade Runner* who has to tell artificial humans from real ones. And the film never quite says if he is one himself, which fits this project a little too well. The next versions will be Deckard 2, Deckard 3 and so on. The file keeps its old name, because nobody touches a frozen file, me included.
+The program had called it `next_1`, and that's just a sad name for something I'm this happy about. So it's **Deckard** now, after the hunter in *Blade Runner* who has to tell artificial humans from real ones. And the film never quite says if he is one himself, which fits this project a little too well. The next versions won't be Deckard 2 and Deckard 3, that would be so monotonous. Every one gets a name of its own, and I pick it. I like my projects alive. The file keeps its old name, because nobody touches a frozen file, me included.
 
 | | |
 |---|---|

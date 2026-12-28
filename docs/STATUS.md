@@ -50,6 +50,7 @@ All the big numbers of the project, from gigabytes to bots, are in [docs/25](25_
 - New signals and new weights from data, all the time.
 - New behaviours for my own lab bots, and then a good look at what they do. Plan: docs/15, section 12.
 - After every result, it should be clear where it's saved.
+- **Every detector version gets its own cool name, and I choose it.** No numbers in a row, that's monotonous (2026-12-28).
 - **Every exact detail goes into the records, at the same time as the work:** settings, versions, seeds, hardware, prompts, steps, sources, and mistakes. Whatever gets said or built is written down too. For research that's the important part (2026-12-28). The shared settings are in [docs/26](26_Methods_in_Detail.md).
 
 ## Decisions in force
