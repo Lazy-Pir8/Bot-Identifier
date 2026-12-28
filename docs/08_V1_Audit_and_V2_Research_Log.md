@@ -923,3 +923,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Argus finds 6 points more of the banned accounts over two years old,** without flagging more old random ones (docs/22, section 25). In September it's still only 12 of 100.
 - Random accounts under one month get flagged 5 to 8% of the time. Known before, still unsolved.
+
+### Entry 102: 2026-12-28, a free model as good as Claude
+
+- **Qwen 3.5 4B, on my own laptop, hides as well as Claude:** Deckard finds 32 of 40 of both, the detector as it is now 13 of 40 of both (docs/15, section 20). Hardest kind: a bought account that writes little, 0 of 4.

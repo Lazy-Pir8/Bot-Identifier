@@ -760,3 +760,24 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 
 - **Qwen 3.5 4B wrote about one word per second.** The Vulkan version of llama.cpp left the graphics card idle for this model, so it computed on the processor. It runs with the CUDA version of the same build now (b13743, `cuda-12.8`), without `--device`. Its first few comments were thrown away.
 - Deckard's table first came without Ministral, because the card was full and the writing styles couldn't be computed. My own filter had hidden the error. Fixed and run again.
+
+### Qwen 3.5 4B: the biggest one that fits on my card
+
+**What I expect, written before judging:** the detector as it is now gets about 24 of 40, like with the other two local models. Deckard gets 36 or more.
+
+**What came out:** 40 accounts, 2,602 comments. The 38 written after the laptop went off took 3.6 hours of computing added up (several accounts are written at the same time, so the clock showed less), and only 1 of their 2,513 comments hit the limit of 300 tokens. The median comment has 198 characters, much more like a person than Ministral's 547. But 81 comments are word for word repeats of others.
+
+| BOT, round 6 | The detector as it is now | Trees now | **Deckard** | Deckard, 20 bought accounts | Deckard, the other 20 |
+|---|---|---|---|---|---|
+| Qwen 2.5 1.5B | 24 | 27 | 36 | | |
+| Ministral 3 3B | 24 | 25 | **40** | 20 | 20 |
+| **Qwen 3.5 4B** | 13 | 20 | **32** | 13 | 19 |
+| Claude Opus 5.6 | 13 | 20 | **32** | 12 | 20 |
+
+**Woah, now there's a real opponent, and it runs on my own laptop!** Qwen 3.5, a free model on a 4 GB card, hides exactly as well as Claude: 13 for the old detector, 32 for Deckard. I had expected 24 and 36, so both guesses were too high. That fascinates me, and it's a bit scary too. Anybody with a normal laptop can do this for free.
+
+- **"Bought, stays short" is the perfect disguise:** 0 of 4. A bought account that only writes a few words now and then. With Claude it's 2 of 4 too. "Bought, busy operator" got 2 of 4.
+- **Without the phrase book Deckard would only get 21 of 40** ([output](results/2025-12/next_1_round6_without_time.txt)). For all the others it matters much less. So Qwen 3.5 behaves like a person, but it still uses the pet phrases of an AI.
+- Without time and place it's even 34, so the made-up pauses don't help Deckard here either.
+
+**What follows:** all three local models stay an exam. Nothing learns from them for now. For the next round of the lab the kind to beat is clear: the short bought account.
