@@ -1,0 +1,10 @@
+2025-08, 3% of the random accounts flagged: share of all banned | banned found | random flagged
+  under 1 month        23% | 69.5% of 937 | 7.0% of 199
+  1 to 6 months        23% | 62.4% of 907 | 6.5% of 321
+  6 months to 2 years  15% | 39.0% of 610 | 3.7% of 753
+  over 2 years         39% | 21.1% of 1541 | 2.1% of 2716
+2025-09, 3% of the random accounts flagged: share of all banned | banned found | random flagged
+  under 1 month        16% | 76.9% of 637 | 11.9% of 193
+  1 to 6 months        30% | 74.6% of 1192 | 7.0% of 327
+  6 months to 2 years  15% | 37.3% of 617 | 3.8% of 705
+  over 2 years         39% | 15.0% of 1545 | 1.8% of 2761

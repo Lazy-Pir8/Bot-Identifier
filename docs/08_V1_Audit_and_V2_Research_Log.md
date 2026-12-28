@@ -875,3 +875,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 92: 2026-12-28, months from other years
 
 - **My idea:** don't only test on months right next to each other, take random ones from other years too, like one from 2022. It's in the plan for later (docs/24, section 5, point 17). What runs now goes on.
+
+### Entry 93: 2026-12-28, old accounts are the hole
+
+- **Deckard finds 70 to 77% of the banned accounts under a month old, but only 15 to 21% of those over two years old,** and these are 39% of all (docs/18, section 29).
+- New bots are made in batches, old banned accounts weren't. They look like accounts that once belonged to normal people.
+- My guess of a "wave" in August was too simple, corrected in docs/22, section 21.

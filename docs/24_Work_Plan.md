@@ -98,7 +98,7 @@ Most of these I learned the hard way.
 
 **New information**
 1. **What others answer.** A phrase book of the replies an account gets, and of the comments it chooses to answer.
-2. **Something new about old accounts.** Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
+2. **Something new about old accounts. The biggest hole there is:** accounts over two years old are 39% of all banned ones, and Deckard finds only 15 to 21% of them (docs/18, section 29). Their life in 2022 could show it (point 17). Bots over a year old are rarely found, and own limits don't help (docs/18, section 27): the trees see nothing in them. That's where bought accounts hide.
 3. **Posts,** not only comments. Many bots mainly post. 3.7 points more on August, nothing on September: bots come in waves (docs/22, sections 20 and 21). Next: learn from the posts of several months.
 4. **The same text in different accounts:** nearly equal comments, shared rare phrases, copied old comments of other people.
 5. **Accounts as groups:** same hour of creation, same order of subreddits, active at the same times.

@@ -668,3 +668,32 @@ Output: [seen in no other month](results/2025-08/frozen_test.txt), [half B](resu
 **The usual studies of the month:** all signals together have an AUC of 0.79 on half B, the detector's score 0.76 ([banned signals](results/2025-08/banned_signals.txt), [sure humans](results/2025-08/sure_humans.txt), [human rules](results/2025-08/human_rules.txt)).
 
 **The number I give from now on:** on months it has never seen, it finds about 46% of the banned accounts that show up in no other month, 57% of those reported in the same month, and flags 3 to 6% of random accounts.
+
+## 29. Old accounts are the hole (2026-12-28)
+
+I thought I was hunting a wave in August, and found something much more useful. The banned accounts that slip past everything are **old**, about three years in the median. The ones Deckard finds are one or two months old. So I counted it properly: half B, 3% of the random accounts flagged, Deckard as frozen (`scripts/found_by_age.py`, [output](results/2025-08/found_by_age.txt)). Deckard doesn't get to see the age.
+
+| Age of the account | Share of all banned (August / September) | Banned found | Random flagged |
+|---|---|---|---|
+| Under 1 month | 23% / 16% | **69.5% / 76.9%** | 7.0% / 11.9% |
+| 1 to 6 months | 23% / 30% | 62.4% / 74.6% | 6.5% / 7.0% |
+| 6 months to 2 years | 15% / 15% | 39.0% / 37.3% | 3.7% / 3.8% |
+| **Over 2 years** | **39% / 39%** | **21.1% / 15.0%** | 2.1% / 1.8% |
+
+**Woah.** So on new accounts Deckard is already pretty good! Nearly the whole problem is one group: old accounts, and they're two out of five. (A look at the other side, too: new random accounts get flagged more often. Some may be bots that nobody has reported, but that needs watching.)
+
+**Are they old account farms?** For a moment it looked like it: about a quarter of the missed ones seemed to be made on just five days. I got excited, and it was nothing (`scripts/birthdays.py`, [output](results/2025-08/birthdays.txt)). Everything from before July 2018 gets the same date in my table, and January 1st, 2023 is a jump in Reddit's own numbering, which random accounts have too. Without those:
+
+| Accounts made in an hour with at least 4 others of the same group | August | September | November |
+|---|---|---|---|
+| Banned, under 180 days old | **51.1%** | **31.6%** | **61.2%** |
+| Random, under 180 days old | 0.8% | 1.1% | 0.3% |
+| Banned, over 2 years old | 1.5% | 1.7% | 1.7% |
+| Random, over 2 years old | 1.8% | 1.9% | 1.5% |
+
+(There are three to seven times as many banned young accounts as random ones, so a part of that gap comes from the numbers alone. The old groups are the fair comparison.)
+
+**New bots are made in batches. Old banned accounts weren't:** their birthdays are spread out exactly like those of normal people. So they probably *were* normal people's accounts once, and got bought or stolen, or a person is still behind them and got banned anyway. I can't tell which yet.
+
+**And that fits with my idea from this afternoon** (random months from other years, docs/24, point 17). An account banned in 2025 that was already there in 2022 has a past, and there I could see who it used to be. Comparing with the month before brought nothing (section 26), but maybe a month is just too short and the account had changed hands long before. Three years back could be a different story.
+

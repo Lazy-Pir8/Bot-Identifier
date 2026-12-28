@@ -586,7 +586,7 @@ Well, that hurt. Argus learned from August, got frozen, and then met September (
 | August, fair limits | 42.1% | 46.3% | 44.5% |
 | September, fair limits | 41.8% | 42.1% | 42.6% |
 
-**Even when it learns from September itself, the posts bring next to nothing there.** So nothing is wrong with the learning. August is special. Look at the quietest fifth of the banned accounts: in August Deckard finds only 20% of them, and the posts lift that to 30%. In September Deckard finds 42% of them without any help. My best guess is that a wave of quiet accounts that mostly posted went through in August, and was gone a month later. That's a guess, I haven't proven it.
+**Even when it learns from September itself, the posts bring next to nothing there.** So nothing is wrong with the learning. August is special. Look at the quietest fifth of the banned accounts: in August Deckard finds only 20% of them, and the posts lift that to 30%. In September Deckard finds 42% of them without any help. My best guess is that a wave of quiet accounts that mostly posted went through in August, and was gone a month later. (An hour later I checked: it wasn't one ring. The 366 accounts that the posts add in August are spread over many subreddits and creation days, about a year old, and mostly posting 18+ content. So "a wave" at most in the sense of "many of the same kind".)
 
 **What I take from it**
 
