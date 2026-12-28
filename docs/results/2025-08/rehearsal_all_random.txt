@@ -1,1 +1,8 @@
 rehearsal, sha256 269ff89f07bf5e5cc33a184144cd3eb6300317ee4aeba0120271b52e355217e8, exam: 2025-08
+3996 banned, 3992 random accounts of half B
+  now     equally strict 40.7% (single runs 38.7% to 41.6%); with its frozen limits, 3%: 40.1% / 2.7%, 5%: 45.8% / 4.7%
+  habits  equally strict 38.8% (single runs 38.7% to 39.5%); with its frozen limits, 3%: 39.3% / 2.8%, 5%: 45.3% / 4.5%
+  book    equally strict 45.3% (single runs 44.6% to 45.5%); with its frozen limits, 3%: 42.7% / 2.5%, 5%: 47.4% / 4.3%
+  book minus now: 95% interval +0.8% to +8.3%
+  book minus habits: 95% interval +2.4% to +8.2%
+  habits minus now: 95% interval -3.6% to +2.2%

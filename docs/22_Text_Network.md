@@ -428,3 +428,42 @@ It learned from 39,406 banned and 18,250 random accounts, 488 lab bots and 859 t
 - August isn't untouched any more, so this isn't the proof yet.
 
 **Decided before July:** the exam takes up to 4,000 random accounts of half B instead of one in five, because July keeps all of them too. That makes the limits steadier. Nothing else changes. The goal stays: at least 3 points more than the trees now.
+
+**The rehearsal again with 3,992 random accounts instead of 1,435** ([output](results/2025-08/rehearsal_all_random.txt)). Same frozen file, only a steadier limit:
+
+| | Equally strict | 95% interval of the gain |
+|---|---|---|
+| Trees now | 40.7% | |
+| Habits, more months, twins, more lab bots | 38.8% | -3.6 to +2.2 |
+| **With the same hand and the phrase book** | **45.3%** | **+0.8 to +8.3** |
+
+So the 8 points from before were partly luck with a few random accounts. **4.6 points is the better number.** Good that I checked.
+
+### Frozen: `next_1` (2026-12-28, 15:16)
+
+| | |
+|---|---|
+| Learned from | half A of August to December 2025: 47,919 banned and 25,771 random accounts, 488 lab bots of rounds 1 to 5, 859 twins |
+| File | `next_1.joblib`, 22 MB, on my disk only, because it holds writing styles of real accounts |
+| **Fingerprint (SHA-256)** | `61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab` |
+| Half B of its own five months, 3% flagged | 54.8% (trees now 50.4%, habits 50.2%). [Output](results/2025-07/build_next_1.txt) |
+
+I write the fingerprint down before July is finished, so everybody can see that nothing was changed afterwards.
+
+**Its first exam: round 6 of the lab.** It has learned nothing from this round, and it has never met Qwen ([output](results/2025-12/next_1_round6.txt)). BOT with the frozen limits:
+
+| | Accounts | Trees now | **next_1** | and SUSPECT |
+|---|---|---|---|---|
+| Claude Opus 5.6 | 40 | 20 | **32** | 0 |
+| Gemini, both models | 16 | 5 | **15** | 1 |
+| Qwen 2.5 1.5B, never met | 40 | 27 | **36** | 3 |
+| **All bots** | **96** | **52** | **83** | **4** |
+| of them in bought accounts | 56 | 15 | **45** | 2 |
+| Real random accounts | 20 | 0 | **0** | 0 |
+| Real banned accounts | 20 | 5 | 7 | 0 |
+
+- **The bought accounts were my biggest hole,** and most of it is closed: 45 of 56 instead of 15.
+- Hardest are "stays short" (5 of 8) and "slowly somebody else" (6 of 8).
+- **But real banned accounts are much harder than my own bots:** 7 of 20. A good score in my lab doesn't mean that I'd catch the real ones. And 20 random accounts are too few to say anything about false alarms. July will tell both.
+
+**The exam in July, fixed now:** half B, up to 4,000 banned and 4,000 random accounts, equally strict. The goal is at least 3 points more than the trees now. Beside it I'll report the numbers with the frozen limits, and the partner rule.

@@ -1,0 +1,6 @@
+2025-08, 2025-09, 2025-10, 2025-11, 2025-12: half A 47919 banned, 25771 random; 488 lab bots, 859 twins
+books and styles done
+  now     half B of the study months, 3% of the random accounts flagged: banned found 50.4%
+  habits  half B of the study months, 3% of the random accounts flagged: banned found 50.2%
+  book    half B of the study months, 3% of the random accounts flagged: banned found 54.8%
+frozen: next_1, sha256 61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab

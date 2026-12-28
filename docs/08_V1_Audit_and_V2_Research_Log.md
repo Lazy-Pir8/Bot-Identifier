@@ -831,3 +831,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **`scripts/build_next.py` is written** (docs/22, section 18): one part learns and freezes, the other only examines. The training months are now named one by one, so that July can't slip in by itself.
 - **August and September have their training tables:** 11,370 banned and 14,945 random accounts with 10 or more usable comments in September alone.
 - **A small mishap:** the server of the local model kept old prompts in memory, 5.6 GB and growing, while the rehearsal was running. I turned that cache off (`--cache-ram 0`) and started Ministral again. No finished account was lost.
+
+### Entry 85: 2026-12-28, the next detector is frozen
+
+- **`next_1`** learned from five months, 47,919 banned and 25,771 random accounts (docs/22, section 18). Its fingerprint is written down before July is read.
+- **Lab round 6, which it never saw: 83 of 96 bots,** and 0 of 20 real random accounts. In bought accounts 45 of 56, where the trees now find 15.
+- **A correction:** in the first rehearsal it gained 8 points on August. With more random accounts for the limits it's 4.6. I keep the smaller number.
+- **Real banned accounts stay harder than my own bots:** 7 of 20 in the same round.

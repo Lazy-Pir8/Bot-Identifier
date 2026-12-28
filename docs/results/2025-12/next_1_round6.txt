@@ -1,0 +1,38 @@
+
+rehearsal, sha256 269ff89f07bf5e5cc33a184144cd3eb6300317ee4aeba0120271b52e355217e8, lab round 6
+                                           accounts  trees now  BOT  SUSPECT
+claude-opus-5-6                                  40         20   27        3
+gemini-4-hydrogen-high                            8          3    8        0
+gemini-helium-high                                8          2    7        0
+kind: bought, busy operator                      16          5   13        1
+kind: bought, copies the owner                   16          6   12        0
+kind: bought, slept for months                    8          1    6        1
+kind: bought, slowly somebody else                8          1    5        0
+kind: bought, stays short                         8          2    4        0
+kind: careful operator                            8          7    5        2
+kind: grumpy expert                               8          8    8        0
+kind: hidden advert                               8          7    8        0
+kind: same operator                               8          8    8        0
+kind: very short, at home                         8          7    7        1
+qwen-2.5-1.5b                                    40         27   34        2
+real banned                                      20          5    5        0
+real random                                      20          0    0        0
+
+next_1, sha256 61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab, lab round 6
+                                           accounts  trees now  BOT  SUSPECT
+claude-opus-5-6                                  40         20   32        0
+gemini-4-hydrogen-high                            8          3    8        0
+gemini-helium-high                                8          2    7        1
+kind: bought, busy operator                      16          5   14        1
+kind: bought, copies the owner                   16          6   13        0
+kind: bought, slept for months                    8          1    7        1
+kind: bought, slowly somebody else                8          1    6        0
+kind: bought, stays short                         8          2    5        1
+kind: careful operator                            8          7    7        0
+kind: grumpy expert                               8          8    8        0
+kind: hidden advert                               8          7    7        1
+kind: same operator                               8          8    8        0
+kind: very short, at home                         8          7    8        0
+qwen-2.5-1.5b                                    40         27   36        3
+real banned                                      20          5    7        0
+real random                                      20          0    0        0
