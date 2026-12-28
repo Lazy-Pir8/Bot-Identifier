@@ -1,0 +1,10 @@
+called bot: 5 of 10 young banned, 0 of 22 old banned, p = 0.0013
+0 of 22 called bot, if a bot is seen half of the time: at most 25% of the old ones are bots (95%)
+0 of 22 called bot, if a bot is seen 24% of the time (lower end): at most 53% of the old ones are bots (95%)
+Deckard, frozen limits, half B: all banned | without those already writing in July 2022 | only those
+2025-07: 33.7% of 7686 | 36.7% of 6901 | 7.3% of 785
+2025-08: 43.6% of 3996 | 47.0% of 3643 | 7.9% of 353
+2025-09: 45.8% of 3991 | 50.0% of 3597 | 7.1% of 394
+2025-10: 54.8% of 3996 | 57.4% of 3762 | 12.8% of 234
+2025-11: 58.7% of 3997 | 61.0% of 3814 | 10.9% of 183
+2025-12: 62.8% of 3996 | 64.8% of 3844 | 12.5% of 152

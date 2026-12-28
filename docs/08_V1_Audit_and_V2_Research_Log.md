@@ -1000,3 +1000,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **I read 32 old accounts and called none of them a bot,** not the 14 that Deckard misses, and not the 8 that he finds either (docs/14).
 - Either the ban list is wrong about old accounts, or I can't see modern bots by reading. **There was no sure bot in the pile, that was a mistake in the check.** A control page with 10 sure bots is ready.
+
+### Entry 117: 2026-12-29, I see half of the bots
+
+- **Control with sure bots: 5 of 10 spotted.** All 5 of the weak AIs, none of the 5 by Claude and Qwen 3.5 (docs/14). Reading isn't enough for good modern bots.
+- **With the same eyes 5 of 10 young banned accounts look like bots, and 0 of 22 old ones.** The old ones are another kind, most of them probably people. They're "doubtful" now, and each result gets a second number without them, 2 to 4 points higher.

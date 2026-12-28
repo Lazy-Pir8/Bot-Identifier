@@ -75,3 +75,46 @@ Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. That 
 **How it will be read, fixed before:** if I spot at least 7 of the 10 lab bots, my eyes are good enough and the first check counts: the old banned accounts are mostly people. If I spot 3 or fewer, reading can't decide it. In between it stays open. The 10 young banned ones then show how much of the ban list I believe.
 
 **What I expect, written before:** 4 or 5 of the 10 lab bots get spotted.
+
+### The control: I spot half of the sure bots (2026-12-29)
+
+| Group (hidden while reading) | Accounts | Bot | Person | Cannot tell |
+|---|---|---|---|---|
+| **Lab bots, surely bots** | 10 | **5** | 5 | 0 |
+| Young banned accounts, reported in the same month | 10 | **5** | 4 | 1 |
+| Random people | 10 | 2 | 7 | 1 |
+
+**5 of 10. By the rule I fixed beforehand that's exactly in the middle, so the question stays open.** My guess of 4 or 5 was right. But the details fascinate me:
+
+| Written by | Spotted |
+|---|---|
+| Ministral 3 3B | 3 of 3 |
+| Qwen 2.5 1.5B | 2 of 2 |
+| **Qwen 3.5 4B** | **0 of 2** |
+| **Claude Opus 5.6** | **0 of 3** |
+
+My eyes see the weak AIs, all of them, and the good ones not at all. It's the same order as in the detector as it is now (24, 24, 13 and 13 of 40, docs/15, section 20)! Only that Deckard finds every kind of these four much more often than I do. **A good modern bot can't be recognised by reading nine comments.** Not by me anyway. And I called 2 of 10 random accounts a bot who were never reported.
+
+**What it says about the old accounts** ([output](results/without_doubtful.txt)), looked at afterwards, so it's a strong hint and no proof:
+
+- With the same eyes I called 5 of 10 young banned accounts a bot, and 0 of 22 old ones. By chance that happens about once in 800 times. **The old banned accounts are clearly another kind than the young ones.**
+- If I see half of all bots, then at most 25% of those old ones are bots. If my eyes are worse than that, at most 53%.
+- One way out remains: if all of them were run by an AI as good as Claude, I wouldn't see any. But then the change since 2022 should show in the style, and it doesn't (docs/22, section 38). Two different ways of looking say the same.
+
+**What I do with it, and what I don't:**
+
+- **The labels stay as they are,** and nothing gets thrown out of the training. It wouldn't help Argus anyway (docs/22, section 39).
+- **The old banned accounts that already wrote in July 2022 are called "doubtful" from now on, and every result gets a second number without them.** Deckard, frozen limits:
+
+| Month | All banned | Without the doubtful ones | Only the doubtful ones |
+|---|---|---|---|
+| July | 33.7% | 36.7% | 7.3% of 785 |
+| August | 43.6% | 47.0% | 7.9% of 353 |
+| September | 45.8% | 50.0% | 7.1% of 394 |
+| October | 54.8% | 57.4% | 12.8% of 234 |
+| November | 58.7% | 61.0% | 10.9% of 183 |
+| December | 62.8% | 64.8% | 12.5% of 152 |
+
+So it's 2 to 4 points, no revolution. Both numbers will always stand side by side, because leaving out accounts that are hard to find makes any detector look better.
+
+(One reader, 62 accounts. For a paper others have to read them too.)
