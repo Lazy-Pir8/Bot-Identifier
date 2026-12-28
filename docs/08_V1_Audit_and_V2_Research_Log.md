@@ -970,3 +970,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 110: 2026-12-28, one month is enough
 
 - **The mean of several months instead of one brings 0 to 2 points, not certain** (docs/22, section 35). Not used. Deckard is steady from month to month.
+
+### Entry 111: 2026-12-28, two months are enough for Argus
+
+- **Learned from 2 months 56.3%, from 5 months 56.7%** (docs/22, section 36). New clues help, more of the same data doesn't.

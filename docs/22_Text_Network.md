@@ -1052,3 +1052,25 @@ So far every account is judged by a single month. In real life the detector sees
 | 4 or more | 1,270 / 1,757 | 43.1% | 43.2% (-3.4 to +3.9) | 45.1% (-2.1 to +5.5) |
 
 About 1 to 3 points, and nearly every interval touches zero. **So more history helps only a little, if at all.** Deckard says pretty much the same about an account every month. In a way that's reassuring: he's steady, and one month is enough to judge somebody. It doesn't go into the detector. (I didn't look at old accounts apart, the gain is too small for that.)
+
+## 36. Would more months make Argus better? (2026-12-28)
+
+Reading a month costs one to three hours and 5 GB. Is it worth reading many more? I can find out with what I have: let Argus (without the books) learn from 1, 2, 3, 4 and 5 months and ask it about a month it doesn't know (`scripts/learning_curve.py`). If the line still climbs at five months, more data helps. If it's flat, I need new ideas instead of more months.
+
+Every month gets asked, with several choices of months to learn from, five parts by name, equal strictness.
+
+**What I expect, written before:** it climbs from 1 to 3 months by about 3 points, and after that hardly any more, under 0.5 points per month.
+
+**The result** ([output](results/learning_curve.txt)), banned accounts found at equal strictness, mean over the six asked months:
+
+| Learned from | Deckard alone | 1 month | 2 months | 3 months | 4 months | 5 months |
+|---|---|---|---|---|---|---|
+| Found | 50.6% | 54.5% | 56.3% | 56.4% | 56.8% | 56.7% |
+
+**It's flat after two months.** I had expected three. So Argus has seen enough: more months of the same clues bring nothing, and I don't have to fill my disk with them. And one more nice thing: with only a single month to learn from, Argus already beats Deckard in all six asked months, and with five by 6 points in the mean.
+
+- **What helps are new clues, not more data.** The titles brought 4.4 points in one evening (section 33), the last three months brought 0.4 together.
+- This is only true for the trees of Argus without the books. A phrase book knows more words with every month, so there more data may still help. That's worth its own test before I read more months for learning.
+- More months are still needed for two other things: as untouched exams, and for the big run over the years.
+
+(On the way I searched for new datasets of 2026 once more. The one I found, by batrnak on GitHub, with 1,240 bots and 704 people, is the source of my "BotBouncer 2026" set, docs/13.)
