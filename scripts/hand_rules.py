@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 
+FACTS = {"says it is a bot", "never sleeps", "same comment everywhere", "batch", "bot place"}      # always count
+CHATGPT = 1669766400                                          # 30 November 2022. The other rules only count for accounts whose newest comment is older
+
+
 def work(items):
     import evaluate
     import src.models.bot_classifier as c
@@ -69,6 +73,10 @@ def show(reasons: dict, bot: dict) -> None:
         print(f"      {k:30s}{n:5d}{len(only):5d}{sum(not bot.get(a, False) for a in only):5d}", flush=True)
 
 
+def calendar(history: dict, bot: dict, reasons: dict) -> dict[str, bool]:
+    return {a: b and (bool(FACTS & set(reasons[a])) or max(c["created_utc"] for c in history[a]) < CHATGPT) for a, b in bot.items()}
+
+
 def line(text: str, a: dict, b: dict) -> None:
     who = [w for w in a if w in b]
     x, y = np.array([a[w] for w in who]), np.array([b[w] for w in who])
@@ -96,7 +104,9 @@ def main(folder: Path, name: str, months: list[str]) -> None:
                                         [str(ROOT / "data" / "external" / f"stream_{m}" / "own_kept.parquet"), list(e["who"][i])]).fetchall():
                 hist.setdefault(a, []).append(dict(zip(("id", "body", "subreddit", "created_utc", "parent_id", "submission_id", "score", "edited", "is_submitter", "author_fullname"), c)) | {"permalink": ""})
             note, found = {}, dict(zip(e["who"][i], bot[i]))
-            line(f"{m}, {text}", rules(hist, note), found)
+            said = rules(hist, note)
+            line(f"{m}, {text}", said, found)
+            line("   with the calendar", calendar(hist, said, note), found)
             show(note, found)
 
 
