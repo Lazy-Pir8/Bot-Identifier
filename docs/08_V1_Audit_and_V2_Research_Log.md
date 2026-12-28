@@ -927,3 +927,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 102: 2026-12-28, a free model as good as Claude
 
 - **Qwen 3.5 4B, on my own laptop, hides as well as Claude:** Deckard finds 32 of 40 of both, the detector as it is now 13 of 40 of both (docs/15, section 20). Hardest kind: a bought account that writes little, 0 of 4.
+
+### Entry 103: 2026-12-28, how sure is sure?
+
+- **At the top of Deckard's score banned accounts are 50 times more common than random ones, just above the BOT limit only 4 times** (docs/22, section 26). The order holds in all five months. BOT should become more than one word.

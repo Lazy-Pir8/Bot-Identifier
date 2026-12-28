@@ -712,3 +712,30 @@ But let me stay honest:
 - **September stays dark.** Of its old banned accounts even with posts only 12 of 100 are found. Whoever got banned there is of another kind, and I still don't know which.
 - **New accounts pay the price:** 5 to 8% of the random accounts under one month get flagged, against 1 to 2% of the old ones. It was like that before the posts too. A new account of a real person has it hard with my detector, and that isn't fair. Limits by age were tried once and cost too many bots (docs/18, section 27), so this stays open.
 - The groups are small: 81 banned accounts in the smallest one, and 93 to 797 random ones.
+
+## 26. How sure is a verdict? (2026-12-28)
+
+"BOT" is a hard word. "Accounts like this one are 40 times more common among the banned than among the random ones" is a much fairer one. It also shows where Deckard is really sure and where it only guesses, and I need exactly that for my second question, how much of Reddit is bots.
+
+So I cut Deckard's score into steps, by how many random accounts are above it (0.3%, 1%, 3%, 10%, 30%), and count in each step how many times more common banned accounts are (`scripts/how_sure.py`). The steps come from four months, the counting happens in the fifth, and that five times. Only half B.
+
+**What I expect, written before:** over 50 times in the top step, about 5 times just above the BOT limit, and under 0.5 at the bottom. The order should hold in every month.
+
+**The result** ([output](results/how_sure.txt)), mean of the five months:
+
+| Height of Deckard's score | Banned accounts | Random accounts | How many times more common |
+|---|---|---|---|
+| Top 0.3% | 35.3% | 0.7% | **50** (20 to 73, in October not a single random one) |
+| 0.3 to 1% | 15.2% | 1.4% | **11** (8 to 19) |
+| 1 to 3%, just BOT | 11.8% | 2.9% | **4** (2.5 to 6) |
+| 3 to 10%, not BOT | 13.3% | 7.4% | 1.8 |
+| 10 to 30% | 12.3% | 20.5% | 0.6 |
+| The lower 70% | 12.1% | 67.1% | 0.2 |
+
+**The order holds in all five months,** without a single slip. My guesses of 50 and 5 were nearly spot on, for once!
+
+What that means for a normal person is the important part. Let's say 5 of 100 accounts on Reddit are bots (nobody knows, I only need some number to calculate with). Then an account in the top step is a bot in about 7 of 10 cases, in the second step in 4 of 10, and just above my BOT limit in **only 2 of 10**. So one word for all three is unfair to the people in the last step!
+
+- **For the finished detector I want three words instead of one:** something like "almost surely", "likely" and "maybe". The word BOT belongs to the top.
+- The numbers are a little too strict with Deckard, because some of the random accounts are bots that nobody has caught yet.
+- The top steps rest on few random accounts, 0 to 17 per month. July gets counted with the same steps.

@@ -117,7 +117,7 @@ Most of these I learned the hard way.
 
 **New ways to think**
 
-12. **How sure is a verdict?** "70 of 100 such accounts are bots" says more than BOT.
+12. **How sure is a verdict?** "70 of 100 such accounts are bots" says more than BOT. Measured on 2026-12-28 (docs/22, section 26): 50 times, 11 times and 4 times more common in the three top steps. Goes into the finished detector as three words instead of one.
 13. **Kinds of bots,** and not only "bot": karma farm, advertising, contact seeker, bought account, AI debater. Each may need its own judge.
 14. **Ask it the other way round:** what can only a person do?
 15. **Goal 2, the share of bots on Reddit:** the detector doesn't have to be perfect for it, I need to know how often it's wrong. The plan is in docs/10.
