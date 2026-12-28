@@ -25,7 +25,9 @@ from word_analysis import auc, half
 
 MODEL = ROOT / "data" / "learned_model.json"
 LAB_FILE = ROOT / "data" / "external" / "bot_lab" / "lab_table.parquet"
-FILES = sorted(str(f) for f in (ROOT / "data" / "external").glob("stream_2025-*/table.parquet"))
+# Named one by one, so that an untouched month can never slip into the training by itself. More months: STUDY_MONTHS=2025-08,2025-09,...
+MONTHS = tuple(sorted(os.environ.get("STUDY_MONTHS", "2025-10,2025-11,2025-12").split(",")))
+FILES = [str(ROOT / "data" / "external" / f"stream_{m}" / "table.parquet") for m in MONTHS]
 SETTINGS = dict(max_iter=300, max_leaf_nodes=16, learning_rate=0.05, min_samples_leaf=60, l2_regularization=10.0, early_stopping=False, max_features=0.5)
 BANNED_PER_RANDOM, LAB_WEIGHT = 2.7, 3.0      # weight of banned to random accounts, the same in every month
 OLD_NAMES = {"hours at night, busiest 8 hours": "busiest 8 hours"}

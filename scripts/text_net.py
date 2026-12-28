@@ -13,6 +13,7 @@ FOLDER holds text of real people and a network trained on it: never published.
 """
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -23,7 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 DATA = ROOT / "data" / "external"
-MONTHS = ("2025-10", "2025-11", "2025-12")
+MONTHS = tuple(sorted(os.environ.get("STUDY_MONTHS", "2025-10,2025-11,2025-12").split(",")))
 SEEN, BYTES = 48, 128
 LINK, USER = re.compile(r"https?://\S+"), re.compile(r"(?<!\w)/?u/[\w-]+", re.I)
 

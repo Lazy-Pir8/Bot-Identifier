@@ -390,3 +390,24 @@ But without Claude in the training the phrase book found only 5 of its 40 bots (
 2. **The habits alone can only say SUSPECT.** So the net for unknown AIs stays, and it doesn't cost any bots.
 3. **The partner rule goes in beside it** (docs/23, section 13).
 4. It learns again, from half A of all five months from August to December, and from the lab bots of rounds 1 to 5 that are allowed to teach. Then it's frozen, and July is the exam. **Its goal: at least 3 points more than the trees now have, equally strict.** If it doesn't reach that, I'll say so.
+
+## 18. Building the next detector (2026-12-28)
+
+`scripts/build_next.py`. It has two parts that can't mix: `build` learns and saves everything into one file, and `exam` only loads that file, prints its fingerprint, and refuses a month that it has learned from.
+
+**What's new, compared with the candidate in docs/26, section 6**
+
+| | Candidate | Next detector |
+|---|---|---|
+| Months it learns from (half A) | October to December | August to December |
+| Lab bots | rounds 1 to 3 | rounds 1 to 5, still without the kinds that never teach. Only Claude and Gemini |
+| Verdict BOT | tested in several versions | trees with the same hand and the phrase book, over the 3% limit, or the partner rule |
+| Verdict SUSPECT | - | the habits alone over their 3% limit, or the first one over its 5% limit |
+| Trees | each of 3 runs alone | the mean of 3 runs (random states 1, 2, 3) |
+| Limits | half B of October to December | half B of all months it learns from |
+
+Everything else is the same: lab weight 12, twins, no account age, four groups with their own limits.
+
+**First a rehearsal.** Before July counts, I run the whole way once without August: it learns from September to December, and the exam is August. August isn't untouched any more, so this proves nothing new. It shows whether the program works, and whether more months and more lab bots help. The candidate had 44.2% there, equally strict.
+
+**What I expect, written before:** 45 to 46% on August. More months should help a little, because bots change from month to month.
