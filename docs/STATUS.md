@@ -36,6 +36,7 @@ All the big numbers of the project, from gigabytes to bots, are in [docs/25](25_
 | **Random accounts of December 2025, unseen** | | **4.2%** of 9,066 |
 | **November 2025 (11.6 days), unseen, both versions on the same accounts** | 56.4% banned, 6.0% random | 47.8% banned, 6.3% random. Without one factory of 561 accounts: 47.7% before, 57.4% now |
 | **September 2025, unseen, both versions on the same accounts** (docs/18, sections 23 and 24) | 35.2% banned, 6.9% random | **45.1% banned, 6.9% random.** All accounts of half B: 43.4% and 4.4% |
+| **August 2025, unseen, with the complete ban list** (docs/18, section 28) | 41.0% banned, 4.9% random | **46.1% banned, 5.9% random.** Reported in August itself: 57%. All accounts of half B: 40.0% and 3.2% |
 | **AI accounts of the CMV experiment, made by strangers** (docs/23, section 4) | | 20 of 23, and 1 of 134 real debaters (habits without times, not the whole detector) |
 
 | Goal | State |
@@ -88,8 +89,8 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 **Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`). **Gemini reached its usage limit on 2026-12-28 and is free again around 2027-01-01.** 16 of its 80 bots are there; `LAB_ROUND=6 .venv/bin/python scripts/lab_round2.py run MODEL 0-39 3` goes on with the missing ones. First result: bought accounts, frozen detector 2 of 36, candidate 23 (docs/22, section 16).
 
-- **Download:** September is complete and tested. August is read up to the 19th, with the complete ban list (docs/18, section 24). Start it again with step 1.
-- **Detector: frozen** (docs/18, section 22). **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` before August is tested.** Studies beside it may use September, never August.
+- **Download:** August is complete, and the frozen detector is tested on it (docs/18, section 28). No download is running.
+- **Detector: frozen** (docs/18, section 22). It has passed August. **Change nothing in `src`, `data/learned_model.json` and `data/batches.json` until the candidate is tested on August too** (running, output in `docs/results/2025-08`).
 - **Bot lab:** round 5 is complete. The frozen detector finds 82 of 120 (docs/15, section 17). The candidate finds 104, and 23 instead of 13 of the 36 bought accounts (docs/22, section 15). After that: round 6, against bought accounts.
 - **Best new idea:** how close an account writes to known bots (docs/23, section 12), 6 points more on unseen September. The candidate for the next detector (`scripts/next_detector.py`, docs/22, section 14) puts it together with the phrase book, the twins (docs/22, section 13) and two judges. It's tested on September: 40% instead of 36%, equally strict, and four times fewer busy real people flagged. Next: round 5, then August.
 - **Question 32 is still open** (docs/18, section 20): how much more often is it OK to wrongly flag new accounts, short writers and busy people? Working answer: up to 2 times. **Now it has a price** (docs/18, section 27): holding new accounts near twice costs 1.5 points of bots, treating every age the same costs 10.

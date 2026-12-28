@@ -1,0 +1,14 @@
+2025-08: 4000 banned accounts, by the month of the first report
+  reported   accounts  called BOT  median under 40 characters  10 to 14 comments
+  2025-08       1411    56.3% (+-2.6%)      51%      28%
+  2025-09        515    40.6% (+-4.2%)      50%      21%
+  2025-10        633    22.7% (+-3.3%)      41%      18%
+  2025-11        869    32.2% (+-3.1%)      59%      23%
+  2025-12        572    30.2% (+-3.8%)      41%      19%
+2025-08: 4000 banned accounts, by the month of the first report
+  reported   accounts  called BOT  median under 40 characters  10 to 14 comments
+  2025-08       2416    57.2% (+-2.0%)      51%      27%
+  2025-09        881    38.9% (+-3.2%)      49%      20%
+  2025-10        120    25.0% (+-7.7%)      43%      48%
+  2025-11        464    12.3% (+-3.0%)      83%      43%
+  2025-12        119    25.2% (+-7.8%)      45%      39%

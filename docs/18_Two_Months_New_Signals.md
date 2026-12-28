@@ -632,3 +632,39 @@ Section 26 showed that old bots are the blind spot. So what if every age gets it
 **In this order:** the frozen detector on accounts seen in no other month, then on half B, both against the old version. Then the candidate (docs/22, section 14) on half B. Then the partner rule (docs/23, section 13).
 
 **What I expect:** a bit more than in September, because the bots that get noticed quickly are in the list now. About 48% of the banned accounts seen in no other month, about 47% in half B, and about 4% of the random accounts of half B flagged. The candidate finds about 4 points more than the trees now have, equally strict.
+
+### The frozen detector on August
+
+All three fingerprints still matched right before the test. 39,164 accounts were analysed.
+
+| | Accounts | BOT, old version | **BOT, frozen version** | What I expected |
+|---|---|---|---|---|
+| **Seen in no other month:** banned | 4,000 | 41.0% (39.5 to 42.5) | **46.1% (44.5 to 47.6)** | 48% |
+| Seen in no other month: random | 695 | 4.9% (3.3 to 6.5) | **5.9% (4.2 to 7.8)** | |
+| **Half B:** banned | 4,000 | 35.4% (34.0 to 36.9) | **40.0% (38.5 to 41.5)** | 47% |
+| Half B: random | 1,437 | 2.4% (1.7 to 3.3) | **3.2% (2.4 to 4.2)** | 4% |
+
+Output: [seen in no other month](results/2025-08/frozen_test.txt), [half B](results/2025-08/half_b_frozen.txt).
+
+- **September wasn't luck.** Two unseen months, nearly the same number: 45% and 46% of the banned accounts that appear in no other month.
+- **For half B I was wrong,** 40% instead of 47%. Here is why.
+
+**When were they reported?** (`scripts/report_dates.py`, [output](results/2025-08/report_dates.txt)) This time the list is complete, and it makes a huge difference:
+
+| First reported in | Half B: accounts | Called BOT in August | Seen in no other month: accounts | Called BOT |
+|---|---|---|---|---|
+| **August** | 1,411 | **56.3% (±2.6)** | 2,416 | **57.2% (±2.0)** |
+| September | 515 | 40.6% (±4.2) | 881 | 38.9% (±3.2) |
+| October | 633 | 22.7% (±3.3) | 120 | 25.0% (±7.7) |
+| November | 869 | 32.2% (±3.1) | 464 | 12.3% (±3.0) |
+| December | 572 | 30.2% (±3.8) | 119 | 25.2% (±7.8) |
+
+- **Of the bots that people noticed in that same month, the detector finds 56 to 57%,** without ever having seen the month.
+- The later an account gets reported, the less there is to find in August. Some of them probably were still people then, or sleeping. I can't prove which ones. But some are also simply the harder bots, so 57% isn't "the real number", it's the number for bots that show themselves.
+- Half B has more of the late ones (65% against 40%). That explains most of the gap between 40 and 46%.
+
+**What got worse:** r/BossFights, where people invent names for funny pictures in one or two words. The old version finds 25% of the 335 banned accounts there, the frozen one 5%. Under 60 words in all: 22% before, 11% now. I made it careful with people who write very little, and this is the price.
+
+**The usual studies of the month:** all signals together have an AUC of 0.79 on half B, the detector's score 0.76 ([banned signals](results/2025-08/banned_signals.txt), [sure humans](results/2025-08/sure_humans.txt), [human rules](results/2025-08/human_rules.txt)).
+
+**The number I give from now on:** on months it has never seen, it finds about 46% of the banned accounts that show up in no other month, 57% of those reported in the same month, and flags 3 to 6% of random accounts.

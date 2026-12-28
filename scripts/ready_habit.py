@@ -6,6 +6,7 @@ Both ways, with and without, learn from the same accounts of half A and are test
 Usage: python scripts/ready_habit.py score MODEL_FOLDER FOLDER     needs PyTorch and transformers; goes on where it stopped. FOLDER keeps the numbers
        python scripts/ready_habit.py test FOLDER [RUNS]
 """
+import os
 import hashlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -15,7 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-NEWEST, BANNED, RANDOM, NEW = 12, 3000, 2500, "2025-09"
+NEWEST, BANNED, RANDOM, NEW = 12, 3000, 2500, os.environ.get("UNSEEN", "2025-09")      # the unseen month
 
 
 def asked(folder: str):

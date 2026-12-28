@@ -34,7 +34,8 @@ def main(folder: Path, m: str) -> None:
     o = np.argsort(t)
     who, v, t, y = who[o], v[o], t[o], y[o]
     # the candidate, 3% of the random accounts of half B flagged, short writers and other languages apart (only accounts of its test)
-    n = np.load(folder / "next_detector.npz")
+    own = folder / f"next_detector_{m}.npz"
+    n = np.load(own if own.exists() else folder / "next_detector.npz")
     from age_limits import half, tails
     b = (n["month"] == m) & np.array([half(a) == 1 for a in n["who"]])
     runs, at = len(n["scores"]) // len(n["ways"]), list(n["ways"]).index("+ phrase book")

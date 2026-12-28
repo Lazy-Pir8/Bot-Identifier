@@ -7,11 +7,14 @@ The candidate for the next detector, building block by building block, on all ac
   two judges      "+ twins" or "+ phrase book", with stricter limits for both (docs/22, section 11)
 Learns from half A of October to December. Tested on half B, on half B of September (unseen), twins of half B, and round 4 of the lab (with "round5" also round 5, with "round6" also 5 and 6).
 
+UNSEEN=2025-08 before the command takes that month as the unseen one instead of September.
+
 Usage: python scripts/next_detector.py style MODEL_FOLDER FOLDER      the writing style of lab bots and twins; needs PyTorch and transformers
        python scripts/next_detector.py test FOLDER [RUNS] [round5|round6]    after scripts/writing_style.py all and scripts/lab_twins.py make
 """
 import hashlib
 import json
+import os
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -21,7 +24,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-TWINS, NEW = ROOT / "data" / "external" / "bot_lab" / "twins.json", "2025-09"
+TWINS, NEW = ROOT / "data" / "external" / "bot_lab" / "twins.json", os.environ.get("UNSEEN", "2025-09")
 half = lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2
 
 
@@ -133,7 +136,7 @@ def test(folder: Path, runs: int, last: int) -> None:
         jobs = [(file, *way, s) for way in ways.values() for s in range(1, runs + 1)]
         with ProcessPoolExecutor(2) as pool:
             scores = list(pool.map(fit, jobs))
-    np.savez(folder / ("next_detector_round6.npz" if last == 6 else "next_detector.npz"), who=who, month=mon, y=y, scores=np.array(scores), ways=np.array(list(ways)), short=short, other=other)
+    np.savez(folder / (f"next_detector_{NEW}.npz" if NEW != "2025-09" else "next_detector_round6.npz" if last == 6 else "next_detector.npz"), who=who, month=mon, y=y, scores=np.array(scores), ways=np.array(list(ways)), short=short, other=other)
 
     def over(s, share, r):
         return s > np.array([np.quantile(s[r & (group == g)], 1 - share) for g in range(4)])[group]
@@ -149,7 +152,7 @@ def test(folder: Path, runs: int, last: int) -> None:
     known, new = b & ~y, is_new & ~y
     pick = {}
     for no in range(4, last + 1):
-        for g, t in {"bought": lambda k, w: k.startswith("bought") and not w.startswith("real"), "Claude": lambda k, w: w.startswith("claude"), "Gemini": lambda k, w: w.startswith("gemini"), "real random": lambda k, w: w == "real random"}.items():
+        for g, t in {"bought": lambda k, w: k.startswith("bought") and not w.startswith(("real", "qwen")), "Claude": lambda k, w: w.startswith("claude"), "Gemini": lambda k, w: w.startswith("gemini"), "Qwen bought": lambda k, w: w.startswith("qwen") and k.startswith("bought"), "Qwen other": lambda k, w: w.startswith("qwen") and not k.startswith("bought"), "real random": lambda k, w: w == "real random"}.items():
             pick[f"{g} {no}"] = np.zeros(len(at), bool)
             pick[f"{g} {no}"][is_lab] = [r[0] == no and t(r[1], r[2]) for r in lab]
     print(f"half A: {(a & is_real & y).sum()} banned, {(a & is_real & ~y).sum()} random, {taught.sum()} lab bots, {(a & is_twin).sum()} twins; half B: {(b & y).sum()} and {(b & ~y).sum()}; {NEW}: {(is_new & y).sum()} and {new.sum()}")
@@ -159,7 +162,7 @@ def test(folder: Path, runs: int, last: int) -> None:
         f, own = ([over(v, .03, r) for v in s[way]] if way in s else [either(p, q, r) for p, q in zip(s["+ twins"], s["+ phrase book"])] for r in (known, new))
         say = lambda u, f=f: f"{np.mean([v[u].mean() for v in f]):.1%} ({min(v[u].mean() for v in f):.1%} to {max(v[u].mean() for v in f):.1%})"
         print(f"{way:14s} known months {say(b & y)}; {NEW} banned {say(is_new & y)}, random {say(new)}; {NEW} with its own limits {say(is_new & y, own)}; twins of half B flagged {say(is_twin & ~a)}\n               "
-              + ", ".join(f"{g} {np.mean([v[u].sum() for v in f]):.1f} of {u.sum()}" for g, u in pick.items()), flush=True)
+              + ", ".join(f"{g} {np.mean([v[u].sum() for v in f]):.1f} of {u.sum()}" for g, u in pick.items() if u.any()), flush=True)
 
 
 if __name__ == "__main__":

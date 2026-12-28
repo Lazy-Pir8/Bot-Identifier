@@ -805,3 +805,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Gemini is out until about 2027-01-01** (usage limit), with 16 of its 80 bots written. Claude's 40 are complete.
 - **Bought accounts:** the frozen detector finds 2 of 36, the trees alone 6, the candidate 23. Not one of the 20 real people is flagged (docs/15, section 18; docs/22, section 16).
 - **What still gets through:** Claude copying the owner, and Claude writing very little. 0 of 8.
+
+### Entry 81: 2026-12-28, August, the second honest test
+
+- **The frozen detector finds 46.1% of the banned accounts** seen in no other month, and flags 5.9% of the random ones (docs/18, section 28). September had 45.1 and 6.9%, so that wasn't luck.
+- **Of the bots reported in August itself it finds 56 to 57%.** The later an account was reported, the less there is to see in August.
+- **My expectation for half B was wrong:** 40% instead of 47%, because it has many accounts that were reported only months later.
+- **The candidate is next,** together with the partner rule and a free local model (Qwen) as an AI nobody has met.

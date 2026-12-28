@@ -1,0 +1,29 @@
+16983 banned, 2939 random, 328 checked people
+Medians, banned / random / people:
+  subreddits                   10.00 / 8.00 / 22.00
+  different messages, share    0.99 / 1.00 / 1.00
+  comments                     26.00 / 26.00 / 74.00
+
+Variety alone
+  3+ subreddits and 95%+ different messages                                  banned  52.2%  random  71.1%  checked people  89.0%
+  5+ subreddits and 95%+ different messages                                  banned  46.8%  random  60.6%  checked people  87.5%
+  10+ subreddits and 95%+ different messages                                 banned  29.1%  random  35.2%  checked people  75.6%
+
+Variety and one more sign
+  variety + human words 0.8+                                                 banned  19.8%  random  38.6%  checked people  66.5%
+         only human words 0.8+                                               banned  28.7%  random  48.2%  checked people  72.6%
+  variety + comments unlike each other, resemblance under 0.33               banned  11.3%  random  22.5%  checked people  20.4%
+         only comments unlike each other, resemblance under 0.33             banned  14.0%  random  27.6%  checked people  22.3%
+  variety + answers 40%+ of those who reply                                  banned   8.1%  random  17.5%  checked people  21.3%
+         only answers 40%+ of those who reply                                banned  14.8%  random  25.6%  checked people  24.7%
+  variety + 40%+ of its answers continue a conversation                      banned   8.5%  random  19.2%  checked people  22.9%
+         only 40%+ of its answers continue a conversation                    banned  13.8%  random  26.4%  checked people  25.9%
+  variety + length spread 0.8+                                               banned  26.9%  random  49.4%  checked people  72.9%
+         only length spread 0.8+                                             banned  49.4%  random  66.4%  checked people  81.1%
+
+Best combinations, chosen on half A, shown on half B
+  subreddits, human words, resemblance, continues a conversation, length spread, answers
+  at most 1% of banned: -, .7, <.36, .5, .7, .4                              banned   1.0%  random   3.5%  checked people   2.8%
+  at most 2% of banned: -, .6, <.36, .3, .7, .4                              banned   2.0%  random   6.6%  checked people   6.1%
+  at most 4% of banned: -, .7, <.36, .3, -, -                                banned   3.9%  random  11.6%  checked people  15.6%
+  at most 8% of banned: -, -, <.40, .3, .7, -                                banned   7.8%  random  22.1%  checked people  34.4%
