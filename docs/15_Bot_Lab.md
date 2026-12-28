@@ -725,7 +725,7 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 | | |
 |---|---|
 | Program | llama.cpp, build b13743 (commit `7635c1fd4`), Vulkan version for Linux. The checksum matches the published one (`929b4917`) |
-| Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only |
+| Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --cache-ram 0 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only |
 | Choice of words | temperature 0.9, top-p 0.95, top-k and min-p off, repetition penalty 1.05, thinking switched off. Seed: 1000 times the account number plus the number of the comment |
 | Longest comment | 300 tokens instead of 110, because about 12% of the comments of the first model were cut off. How often it still happens is counted |
 | What it sees, and the pauses | exactly as in section 19, with the same random start per account, so the pauses are nearly the same too |

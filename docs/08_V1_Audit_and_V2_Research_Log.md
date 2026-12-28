@@ -825,3 +825,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The version I had chosen before (two judges) gains only 2 points.** So I change my plan, and July has to confirm it.
 - **The partner rule passed** its exam as it was fixed before: 1.4 points more for 0.17 points more random accounts flagged (docs/23, section 13).
 - **The first AI that no version ever met,** a free model on my own card: the frozen detector finds 24 of 40, the candidate 34 to 36 (docs/15, section 19).
+
+### Entry 84: 2026-12-28, building the next detector
+
+- **`scripts/build_next.py` is written** (docs/22, section 18): one part learns and freezes, the other only examines. The training months are now named one by one, so that July can't slip in by itself.
+- **August and September have their training tables:** 11,370 banned and 14,945 random accounts with 10 or more usable comments in September alone.
+- **A small mishap:** the server of the local model kept old prompts in memory, 5.6 GB and growing, while the rehearsal was running. I turned that cache off (`--cache-ram 0`) and started Ministral again. No finished account was lost.
