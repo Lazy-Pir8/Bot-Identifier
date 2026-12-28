@@ -818,3 +818,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **A gap found and closed:** the exact settings of the learned model, the phrase book, the same hand and the candidate stood only in the code, and so did the versions of the libraries. Now they're all in docs/26, read from the code and the saved work sessions. What can't be recovered is listed there too.
 - **New rule for myself:** details go into the docs together with the result, not later.
 - **More local bots:** after Qwen 2.5 1.5B come larger models, quantised to 4 bits so that they fit on a 4 GB card.
+
+### Entry 83: 2026-12-28, the candidate meets August
+
+- **The version with the phrase book finds 44.2% instead of 39.1%** of the banned accounts of August, equally strict (docs/22, section 17). In September it was 5 points too.
+- **The version I had chosen before (two judges) gains only 2 points.** So I change my plan, and July has to confirm it.
+- **The partner rule passed** its exam as it was fixed before: 1.4 points more for 0.17 points more random accounts flagged (docs/23, section 13).
+- **The first AI that no version ever met,** a free model on my own card: the frozen detector finds 24 of 40, the candidate 34 to 36 (docs/15, section 19).

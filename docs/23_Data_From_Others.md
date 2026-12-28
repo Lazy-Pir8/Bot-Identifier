@@ -271,3 +271,14 @@ November shows nearly the same (0.9: 21.3% / 0.22%, 1.6 points more found). Ther
 - The candidate already finds most of these accounts. The gain is small, but it's of a new kind.
 
 **Fixed now, before August is looked at:** the rule is "a partner made within one hour, likeness over 0.9". Its test on August comes after the frozen detector and the candidate. If it brings at least 1 point there for at most 0.3 points more random accounts flagged, it goes in as a rule beside the two judges.
+
+**August, the exam for the partner rule (2026-12-28).** 15,125 banned and 11,997 random accounts ([output](results/2025-08/style_partner.txt)). The rule was fixed before: same hour, likeness over 0.9.
+
+| | September | **August** | Needed |
+|---|---|---|---|
+| Banned / random accounts with a partner | 13.0% / 0.13% | 14.4% / 0.21% | |
+| Groups behind it | 354 | 508 | |
+| More banned found than the phrase book version alone | 1.7 points | **1.4 points** | at least 1 |
+| More random accounts flagged | 0.17 points | **0.17 points** | at most 0.3 |
+
+**Passed.** It goes into the next detector. The warning from above stays: with all of Reddit in it, there would be more partners by chance.

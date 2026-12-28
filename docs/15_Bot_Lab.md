@@ -687,6 +687,28 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 
 **Seen while it was still writing, before any detector had judged it:** it doesn't really listen. The accounts told to stay under 40 characters write about 130. So "stays short" isn't really that kind here.
 
+### The result
+
+40 accounts, 2,602 comments, written in 38 minutes. Of 4 each, BOT by the **frozen detector** ([output](results/2025-12/lab_round6.txt)):
+
+| Kind | BOT | Median length | Cut off |
+|---|---|---|---|
+| bought, copies the owner | 1 | 383 | 28% |
+| bought, busy operator | 1 | 304 | 17% |
+| bought, stays short | 2 | 134 | 0% |
+| bought, slept for months | 1 | 229 | 5% |
+| bought, slowly somebody else | 1 | 269 | 16% |
+| same operator | 4 | 220 | 6% |
+| grumpy expert | 4 | 248 | 11% |
+| very short, at home | 3 | 238 | 8% |
+| careful operator | 3 | 256 | 12% |
+| hidden advert | 4 | 218 | 5% |
+
+- **24 of 40 found, 18 of the 20 that aren't bought.** As I expected.
+- **The candidate finds 34 to 36 of 40,** and it had never met this AI (docs/22, section 17).
+- The small model gets caught more easily than Claude (13 of 40), but a bought account hides even a weak AI from the frozen detector: 6 of 20.
+- It doesn't follow instructions about length, and 2 to 7% of its comments are exact repeats of its own.
+
 ## 20. Larger free models, made smaller (2026-12-28)
 
 I like the trick with the free model, so it goes on with better ones. A 4 GB card can't hold them as they are, but **quantised** to about 4 bits per number they fit. One model after the other, always the same 40 places and kinds as round 6, so that all of them can be compared.

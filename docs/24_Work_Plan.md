@@ -57,7 +57,7 @@ Most of these I learned the hard way.
 | What | Gain | Where |
 |---|---|---|
 | **Written by the same hand:** how close the style of an account is to known bots | **6 points on an unseen month** (35.7 to 41.9%), 3 in known ones. Not in the detector yet | docs/23, section 12 |
-| **A partner:** another account that writes alike and was made in the same hour | 1.7 points more on unseen September for 0.17 more random accounts flagged, no labels needed. To be confirmed on August | docs/23, section 13 |
+| **A partner:** another account that writes alike and was made in the same hour | 1.7 points more on unseen September and 1.4 on August, for 0.17 more random accounts flagged, no labels needed. Confirmed | docs/23, section 13 |
 | **Everything that held up, together** (twins, same hand, phrase book, two judges) | unseen September 35.7 to about 40%, bought accounts 13 to 25 of 36, busy real people flagged 20.5 to about 6%. The candidate for the next detector | docs/22, section 14 |
 | Learned model instead of hand rules only | the biggest step: from 8.9% to about half of the banned accounts | docs/17 |
 | More months in the training | old version 35%, new version 45% on unseen September (batches, account age and new limits are in that too) | docs/18, sections 21 to 23 |
@@ -139,6 +139,7 @@ Most of these I learned the hard way.
 
 | When | New idea | New bots | Result | Next |
 |---|---|---|---|---|
+| 2026-12-28, afternoon | August: the frozen detector, the candidate, the partner rule | Qwen 2.5 1.5B on my own card, 40 accounts | Frozen 46.1%. Phrase book version 5 points better than the trees now, equally strict; two judges only 2. Partner rule passed | Build the next detector, freeze it, July. Ministral and Qwen 3.5 as bots |
 | 2026-12-28, midday | Own limits by account age (no gain), partners with the same style and hour of creation | Round 6: 40 by Claude, 16 of 80 by Gemini (usage limit) | Partner: 1.7 points more on unseen September. Bought accounts of round 6: candidate 23 of 36, trees now 6 | August, then the rest of Gemini. A free local model as a new bot family |
 | 2026-12-28, night | A detector by others, own past, writing style, same hand, twins | Round 5: the frozen detector finds 82, the candidate 104 of 120 | **Same hand: 35.7 to 41.9% on unseen September.** Twins: fewer busy people flagged. The higher weight of my bots was mostly false | August: first the frozen detector, then the candidate. Round 6 |
 | 2026-12-27, evening | Published data, Moltbook, average of models, steady or sudden, company | Round 5 designed | CMV: 20 of 23. September: 45%. The other ideas: no gain | Write round 5, test the ready-made detector, then August |

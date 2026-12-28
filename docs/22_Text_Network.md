@@ -349,3 +349,44 @@ Round 6 (docs/15, section 18) is half bought accounts. The candidate has learned
 I thought "slowly somebody else" would be the hardest. It isn't. A careful AI that copies the owner from the first comment on, or one that hardly writes anything, stays invisible. Gemini copying the owner is caught 8 of 8 times.
 
 **Published work on this, looked up for the next idea:** Kumarage et al. ([arXiv 2303.03697](https://arxiv.org/abs/2303.03697)) look for the point in a Twitter timeline where a person's writing turns into an AI's, and there's a method that checks if new posts still have the old author ([arXiv 2206.03581](https://arxiv.org/abs/2206.03581)). Both need a clear break between before and after, and an AI that copies the owner is made to avoid exactly that.
+
+## 17. August: the candidate's real exam (2026-12-28)
+
+August was never used for anything in the candidate. Same script, same settings (docs/26, section 6), `UNSEEN=2025-08`, three runs, half B, 3,996 banned and 1,435 random accounts. Every version flags 3% of the random accounts of August ([output](results/2025-08/next_detector.txt)):
+
+| | August | 95% interval of the gain | September again | 95% interval of the gain |
+|---|---|---|---|---|
+| Now (the trees alone) | 39.1% (38.6 to 39.6) | | 35.7% | |
+| + twins | 39.0% (38.0 to 40.8) | | 35.4% | |
+| + same hand | 42.0% (41.9 to 42.1) | -0.4 to +6.5 | 40.1% | +1.9 to +9.2 |
+| **+ phrase book** | **44.2% (43.9 to 44.5)** | **+0.2 to +9.4** | 40.5% | +1.6 to +9.3 |
+| **Two judges, my choice before the exam** | **41.1% (39.4 to 42.4)** | -0.7 to +8.9 | 39.1% | +1.0 to +7.6 |
+
+(The brackets behind August are the lowest and highest of the three runs. The intervals come from drawing all accounts again, 200 times.)
+
+**An honest look at it**
+
+- **The version I had chosen gains 2 points, not the 4 I expected,** and in August alone that could still be luck.
+- **The version with one judge, the phrase book inside, gains 5 points,** in August and in September alike. That's a clear step on two unseen months. Busy real people (twins) get flagged 4.4% of the time instead of 20.5%.
+- **But I hadn't chosen that one.** If I take it now because August likes it, August isn't an exam for it any more. So July has to confirm it, and nobody has looked at July.
+- With the limits from October to December, instead of its own, it finds 41.1% and flags 2.6%.
+
+**Was the second judge worth it? The first real test says no.** The local model Qwen (docs/15, section 19) is an AI no version has ever met:
+
+| Qwen, never met | Bought (20) | Other (20) | All (40) |
+|---|---|---|---|
+| Frozen detector, whole | 6 | 18 | 24 |
+| Now (the trees alone) | 9.3 | 18.0 | 27.3 |
+| **+ phrase book** | **17.0** | **19.0** | **36.0** |
+| Two judges | 15.3 | 19.0 | 34.3 |
+
+I had written that the second judge should win here. It didn't. An unknown AI isn't always far away from the known ones: this one writes so much like other bots that the phrase book knows it at once. **About 10% of its comments were cut off** at the length limit, so I checked if that gave it away: no, accounts with hardly any cut comments are found just as often (94 against 87%).
+
+But without Claude in the training the phrase book found only 5 of its 40 bots (section 11). So the danger is real, it just doesn't come from every AI.
+
+**Decided for the next detector, before July:**
+
+1. **The phrase book version is the judge for BOT.**
+2. **The habits alone can only say SUSPECT.** So the net for unknown AIs stays, and it doesn't cost any bots.
+3. **The partner rule goes in beside it** (docs/23, section 13).
+4. It learns again, from half A of all five months from August to December, and from the lab bots of rounds 1 to 5 that are allowed to teach. Then it's frozen, and July is the exam. **Its goal: at least 3 points more than the trees now have, equally strict.** If it doesn't reach that, I'll say so.
