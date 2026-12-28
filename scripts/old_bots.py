@@ -5,6 +5,7 @@ June 2014 and Palmer 2020: mostly declared bots. BotSim-24: simulated. BotBounce
 Usage: STYLE_ON=cpu python scripts/old_bots.py style MODEL_FOLDER OUT      writing styles; needs PyTorch and transformers
        python scripts/old_bots.py test FOLDER NAME OUT
 """
+import json
 import sys
 from pathlib import Path
 
@@ -67,6 +68,7 @@ def test(folder: Path, name: str, out: Path) -> None:
     hand = dict(zip(e["key"], e["four"][:, :512]))
     taught = {a for m in d["months"] for a, in duckdb.execute("SELECT author FROM read_parquet(?)", [str(DATA / f"stream_{m}" / "signals.parquet")]).fetchall() if half(a) == 0}
     print(f"{name}, frozen limits\n{'':28s} accounts | trees now BOT |     BOT (95% interval)     | also SUSPECT | left out, because they may have taught it")
+    verdict = {}
     for g, users in groups().items():
         rows = [(a, c, h) for a, c in users.items() if a not in taught and f"{g}|{a}" in hand and (h := habits(c))]
         gone = sum(a in taught for a in users)
@@ -79,10 +81,12 @@ def test(folder: Path, name: str, out: Path) -> None:
         s = {w: np.mean([q.decision_function(full if w == "book" else m) for q in ms], axis=0) for w, ms in d["models"].items()}
         f = {w: v > np.array(d["limits"][w][.03])[k] for w, v in s.items()}
         bot = f["book"]
+        verdict[g] = {a: bool(b) for a, b in zip(who, bot)}
         more = ~bot & (f["habits"] | (s["book"] > np.array(d["limits"]["book"][.05])[k]))
         low, high = wilson_interval(int(bot.sum()), len(bot))
         print(f"{g:28s} {len(rows):8d} | {f['now'].sum():5d} {f['now'].mean():6.1%} | {bot.sum():5d} {bot.mean():6.1%} ({low:.1%} to {high:.1%}) | {more.sum():5d} {more.mean():6.1%} | {gone}", flush=True)
 
+    out.with_name(f"old_bots_{name}.json").write_text(json.dumps(verdict), encoding="utf-8")
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["style"] and len(sys.argv) == 4:

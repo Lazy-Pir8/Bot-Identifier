@@ -336,3 +336,9 @@ One remembers the past, the other one knows the present. If either of them says 
 (Both months taught Deckard with half A, so this is no exam. And the pair flags more people, so it isn't a fair win over Deckard alone yet.)
 
 **What follows:** Deckard goes in *beside* the hand rules, not instead of them. The learned trees of the old detector can go, Deckard has better ones. What the hand rules alone add in old bots, and what they cost in people, is the next thing to measure. And from now on every new version has to pass the old sets as well.
+
+## 15. Only the hand rules, beside Deckard (2026-12-28)
+
+The old detector is two things in one: my hand rules and its learned trees. I switch off the trees (they may not say BOT) and let the rules stand beside Deckard: `scripts/hand_rules.py`, the old sets, the random people of 2014, and per month 1,500 banned and 1,500 random accounts of half B.
+
+**What I expect, written before:** the rules alone still find about 80% of the 2014 bots and 65% of Palmer's. In 2025 they bring 2 to 4 points on top of Deckard, for less than 1 point more random accounts.
