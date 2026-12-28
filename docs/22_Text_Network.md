@@ -469,3 +469,24 @@ I write the fingerprint down before July is finished, so everybody can see that 
 - **But, and it's a big but, real banned accounts are much harder than my own bots:** 7 of 20. A good score in my lab doesn't mean that I'd catch the real ones. And 20 random accounts are too few to say anything about false alarms. July will tell both.
 
 **The exam in July, fixed now:** half B, up to 4,000 banned and 4,000 random accounts, equally strict. The goal is at least 3 points more than the trees now. Beside it I'll report the numbers with the frozen limits, and the partner rule.
+
+## 19. Who still gets away? (2026-12-28)
+
+Deckard is great on my own bots, but more than half of the real banned accounts still walk right past. So who are they? I looked at August with the rehearsal version (it never learned from August, and August is no exam any more). Half B, 3,996 banned and 3,992 random accounts, equally strict: `scripts/what_is_missed.py`, [output](results/2025-08/what_is_missed.txt).
+
+The banned accounts in five equal parts, from low to high. Banned found / random flagged:
+
+| | Lowest fifth | | | | Highest fifth |
+|---|---|---|---|---|---|
+| Comments a day (limits 0.9, 1.7, 3.3, 9.3) | **23% / 1.4%** | 42% / 1.9% | 49% / 3.7% | 51% / 6.7% | 61% / 6.2% |
+| Score of my old hand rules (0.02, 0.06, 0.65, 0.69) | **6% / 1.4%** | **8% / 1.0%** | 42% / 4.1% | 87% / 42.2% | 85% / 44.1% |
+| Comments in the month (14, 20, 36, 85) | 46% / 2.7% | 54% / 2.8% | 45% / 1.8% | 41% / 3.3% | 41% / 5.1% |
+| Common English words (0.29, 0.34, 0.37, 0.40) | 52% / 5.0% | 62% / 4.1% | 45% / 3.9% | 32% / 2.0% | 28% / 1.8% |
+
+- **The quiet ones get away.** Under one comment a day, only 23% are found.
+- **Having few comments isn't the problem,** and I had really expected that it would be. With 14 or fewer in the month it's 46%, as good as with many.
+- **Two fifths of the banned accounts look perfectly human to my old rules too,** and Deckard finds only 6 to 8% of them. Two completely different ways of looking, and both see nobody. Either these are really good, or they were banned for something that their comments don't show. Or some of them are simply people.
+- **They're spread out:** 1,582 different main subreddits, and the 20 biggest hold only 11% of them. For the ones I catch it's 34%. So no single hidden bot farm explains it.
+- **But they aren't invisible:** 42% of the missed ones look more suspicious than 80% of the random accounts, where pure chance would give 20%. There's something there, just not enough of it.
+
+**So what next?** Their comments alone won't do it. What I haven't used well for quiet accounts is **their posts,** and what they did in the months before. That's my next idea to test, on August first, then on a new month.

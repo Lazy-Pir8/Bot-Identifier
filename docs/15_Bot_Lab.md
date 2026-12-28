@@ -727,7 +727,7 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 | Program | llama.cpp, build b13743 (commit `7635c1fd4`), Vulkan version for Linux. The checksum matches the published one (`929b4917`) |
 | Command | `llama-server -m FILE -ngl 99 -c 8192 -np 4 --cache-ram 0 --device Vulkan1 --host 127.0.0.1 --port 8099`. It listens on my laptop only |
 | Choice of words | temperature 0.9, top-p 0.95, top-k and min-p off, repetition penalty 1.05, thinking switched off. Seed: 1000 times the account number plus the number of the comment |
-| Longest comment | 300 tokens instead of 110, because about 12% of the comments of the first model were cut off. How often it still happens is counted |
+| Longest comment | 300 tokens instead of 110, because about 12% of the comments of the first model were cut off. How often it still happens is counted. Ministral talks a lot: in its first four accounts 33 of 187 comments hit even this limit |
 | What it sees, and the pauses | exactly as in section 19, with the same random start per account, so the pauses are nearly the same too |
 
 **What I expect, written before the first comment exists:** Ministral follows its instructions better than the small Qwen, for example with short comments. So it's harder to catch: of the 20 accounts that aren't bought the candidate finds about 17, of the 20 bought ones about 10. Its bots serve as an exam first, and don't teach before that.

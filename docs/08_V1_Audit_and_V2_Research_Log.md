@@ -844,3 +844,8 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **`next_1` is called Deckard now,** after the hunter in *Blade Runner*. The old name was just sad. The frozen file keeps its name and its fingerprint.
 - **My newest pages had become dry,** so sections 17 and 18 of docs/22 got some life back. Only the wording changed, no number.
 - After all those small steps this is the first time I see a real jump, and I'm really happy about it. July can still ruin the mood, but that's what an exam is for.
+
+### Entry 87: 2026-12-28, who still gets away
+
+- I looked at the banned accounts of August that the new detector misses (docs/22, section 19). **It's the quiet ones:** under one comment a day only 23% are found. Two fifths look human to my old rules as well.
+- Next idea: their posts, and what they did in earlier months.
