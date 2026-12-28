@@ -984,3 +984,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The old banned accounts that Deckard misses write like the same person as three years ago:** 2.4% strangers to themselves, random people 3.0% (docs/22, section 38). Those that Deckard finds: 17.8%. The test notices another writer in about 7 of 10 cases.
 - So many of my "misses" may be real people who got banned for something else. That has to be checked by hand.
 - **Random people of July 2022 get flagged 1.7% of the time, those of 2025 2.7 to 3.2%.** The text rules flag 1.0% in 2022 and pass.
+
+### Entry 114: 2026-12-28, I want to see it with my own eyes
+
+- **A page with 32 old accounts is ready to be read by hand** (docs/14, second check): 14 missed, 8 found, 10 random people, mixed.
+- The group in question is 4% of all banned accounts and 10% of the missed ones, so no reason to throw everything away.
+- BotBouncer's list gives no reasons for its bans.

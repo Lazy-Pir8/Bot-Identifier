@@ -24,3 +24,25 @@ Here's an uncomfortable truth: many labels in this project were not made by a pe
 - The page itself isn't in the repository, because it quotes real people. The accounts are identified by hash, so anyone with the public archive can rebuild it.
 - The model sometimes saw five comments, sometimes more with the replies around them. The page shows eight, so both sides didn't see exactly the same.
 - For a paper, two or more people should label them.
+
+---
+
+## The second check: are the old "bots" bots at all? (prepared 2026-12-28)
+
+In July 2022 I found that the old banned accounts Deckard misses still write like the same person as three years ago (docs/22, section 38). So maybe they're real people. The ban list can't tell me: BotBouncer hunts only bots, but it gives **no reason** for a single account, and part of its verdicts are automatic. Of the reports I have, 260,155 are marked banned and only 238 organic or declined. The authors themselves say a ban is no proof (docs/13).
+
+So I read them myself. `python scripts/old_accounts_page.py FOLDER next_1 2022-07` makes `data/external/old_accounts.html`:
+
+| Group (hidden while reading) | Accounts |
+|---|---|
+| Banned, missed by Deckard | 14 |
+| Banned, found by Deckard | 8 |
+| Random people | 10 |
+
+All 32 were already writing in July 2022, and all are from half B. Each one shows up to 6 comments of 2022, 9 of 2025 and 6 titles of its posts, in random order and without names. There's a fourth answer this time, **"Person who advertises or spams"**, because that's exactly the kind I suspect. Accounts with more than 20% over 18 posts were left out, so this check says nothing about those. Page and answers stay on my laptop.
+
+**How big is the problem at most?** Of 17,896 banned accounts of half B, 8,221 are missed in every month. 792 of those were writing in July 2022 already, so that's **4% of all banned and 10% of the missed ones**. There can be more of this kind that just weren't active enough in that one month.
+
+**What I expect, written before:** at least 9 of the 14 missed ones look like persons to me, spammers included, and at most 3 of the 8 found ones.
+
+**What I do with it:** 14 accounts can't clean a list. If most of them are people, the next step is a bigger sample, and every result gets a second number without this group. The labels for training only change after that, and only by a rule that's written down first.
