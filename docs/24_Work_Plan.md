@@ -181,7 +181,7 @@ Most of these I learned the hard way.
     1. **January, the rest:** `sh data/external/work/january.sh` in the background. About 830 pieces, at 7 seconds each a bit over 1.5 hours.
     2. **The big proof:** `sh data/external/work/january_exam.sh`. Record it in docs/27, section 4, passed or failed.
     3. **Markov:** `markov_more.py all`, then the fresh exam `markov_fresh.py` (4 per group first). The rule is in docs/27, section 8. If it passes, the new judge joins Basanos for the old times.
-    4. **Old accounts that write normally:** the try of docs/27, section 10.
+    4. **Old accounts that write normally:** first the quick one, who woke up (docs/27, section 11), then whether a comment fits what it answers (section 10).
     5. **Wrap up:** all results into the docs, final version and fingerprints, push. Then the crowd on 2026-12-30 (point 23).
 
 ---

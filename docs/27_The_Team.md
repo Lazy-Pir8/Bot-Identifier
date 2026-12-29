@@ -294,3 +294,36 @@ Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a nam
 - **It counts only if** in both months it finds at least 2 points more of these banned accounts with the random ones flagged as often as before, and still does so without the doubtful accounts.
 - **I expect:** a small gain at most. The version with shared words found nothing (section 5).
 - **For the big number:** if nothing helps, these accounts get their own line. I measure how often Basanos finds banned ones there and correct for it, with a wide interval.
+
+## 11. How many old accounts get bought or automated later? (2026-12-29, evening)
+
+My worry: old accounts that were human once and got sold, or whose owners let an AI write now. Is that really such a big space?
+
+**What others found:**
+- **For Reddit: nobody has counted it,** at least I found nothing. Only sellers' own blogs, for example [prices of about 10 to 75 dollars](https://signals.sh/blog/how-much-do-reddit-accounts-cost-2026) for an aged account with karma. So a market exists, and sellers aren't a neutral source.
+- **[YouTube, "Chameleon Channels"](https://arxiv.org/abs/2507.16045):** the best number there is. Of about 1.4 million channels, **about 0.25% were repurposed within three months**. That sample leans towards popular channels.
+- **[Five other platforms](https://arxiv.org/abs/2412.14985)** (X, Instagram, Facebook, TikTok, YouTube, not Reddit): 38,253 accounts for sale on 11 marketplaces from February to June 2024, median price 157 dollars. Offers, not sales.
+
+**What my own data says. First way: is it still the same writer?** (docs/22, section 38: 3,983 random and 2,044 banned accounts that wrote in July 2022 and in 2025.) A new owner or an AI should change the style, and the comparison notices another writer in 71.5% of the cases.
+- **Random accounts: at most about 4 to 5%.** 3.0% look like strangers to themselves. Even if *all* of them had changed hands, that makes 3.0 / 0.715 = 4.2%, with the upper end of the interval 5.3%. In the hardest case, a new writer in the same main subreddit (noticed in 42.4%), it would be 7.1%. The real number is lower, because people change in three years too.
+- **Banned accounts: about 4.7% more than normal** (3.1 to 6.7%). Among those that Deckard finds 21.6% (10.1 to 32.6%), among those he misses **about 0%, at most 1.0%**. Calculated as (share - 3.0) / (71.5 - 3.0).
+
+**Second way: who wakes up?** A sold account often sleeps first. Over two years old, 10 or more comments this month, not a single one in three earlier months (`scripts/woke_up.py`, [output](results/woke_up.txt)):
+
+| | Random accounts woke up | Banned accounts woke up |
+|---|---|---|
+| September 2025 | 4.1% (2.0% of these accounts' comments) | 7.6% |
+| November 2025 | 5.9% (3.7% of these accounts' comments) | **25.6%** |
+
+Normal people take breaks too, so waking up proves nothing. But it's an upper end: old accounts write 58.4% of all comments (49.2% with longer comments, 9.2% with short ones, section 7). **Even if every single one that woke up were a bought bot, that would be 1.2 to 2.2% of all comments.**
+
+**My answer: no, it isn't a huge space.** A few percent of the old accounts at the very most, probably much less. It's big enough to matter for the count, not big enough to turn it around.
+
+**What stays open:**
+- The first way only covers accounts that wrote enough in both years. An AI that imitates the old style well slips through, and so does an account that never slept.
+- Why is November so much higher than September? I don't know. A small check with only the accounts that every month keeps gives 24.5% of 53 for November, but 2.2% of 46 for September.
+- **A mistake on the way:** my first run used October and December too. Their random sample is five times smaller and has no account numbers, so the numbers were wrong. Those months are out.
+
+**Can a survey help here? No.** Whoever took over in 2025 can write with a modern AI, and that's what people can't see. The old comments say nothing about the new owner. So there's no second survey. The sealed one stays as it is, for its own question: can people recognise modern bots?
+
+**But waking up is a new clue for the biggest hole!** Test for tonight, fixed before the numbers: old accounts that write normally get a lower limit if they woke up. Limits learned on one half, tested on the other, September and November 2025. It counts only if both months find at least 2 points more of these banned accounts, with the random ones flagged as often as before.

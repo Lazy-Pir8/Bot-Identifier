@@ -210,7 +210,9 @@ Made with `scripts/survey.py make`, then `judge` (Deckard, `next_1.joblib`, 61bc
 
 ---
 
-## An idea: a second survey, only with comments from before ChatGPT (2026-12-29, not decided yet)
+## An idea: a second survey, only with comments from before ChatGPT (2026-12-29)
+
+**Decided the same evening: it doesn't get made.** The real worry are old accounts that got a new owner or an AI later, and old comments say nothing about those (docs/27, section 11). The idea stays here for the record.
 
 The sealed survey above stays exactly as it is. It answers "can people see modern bots?". But my new thought is this: a bot of 2022 can't have fooled people as well as a modern one. So for *old* accounts human eyes could be worth much more, if they only read what the account wrote in **July 2022**.
 
