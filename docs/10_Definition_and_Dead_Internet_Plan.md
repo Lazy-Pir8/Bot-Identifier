@@ -231,3 +231,67 @@ So about **1 in 200** of these accounts was reported and banned between August a
 - It counts accounts and comments, not posts, votes or views.
 
 **Next:** the same with declared bots, with all accounts and not only the active ones, and by community, because some places could be much worse than others.
+
+---
+
+## 8. Measuring the crowd instead of accusing accounts (2026-12-29)
+
+Like an election forecast: I don't need to know who voted what, only the shares. So no account gets a verdict here. Only the question: **which mixture of people and bots gives exactly the spread of scores that I see?**
+
+**Published first.** [Liang et al. (2024)](https://arxiv.org/abs/2403.07183) did it for AI text in scientific reviews: the scores are a mixture, (1 - share) times "people" plus share times "bots", and the share that fits best wins. No single text gets judged. And [Rauchfleisch and Kaiser (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7580919/) show for Twitter how wrong it goes if one simply counts what a detector flags. My first try (section 7) had no surely human accounts. Now I have some.
+
+**How** (`scripts/measure_crowd.py`), with the scores of frozen Deckard, half B, accounts with 10 or more comments a month:
+
+- **The crowd:** random accounts of a month of 2025. They aren't on the ban list, the known 0.5% come on top.
+- **People, two different ways,** because each has its own weakness: (1) random accounts of July 2022, before ChatGPT. Weakness: other times, other topics. (2) random accounts of the *same month* that were already there in July 2022. Weakness: old accounts write differently from new ones, and a few may be sold.
+- **Bots:** the banned accounts of the same month.
+- The scores go into 12 steps, separately for ordinary, short and foreign language accounts, because these look different by nature. The best share is found for each of the three groups and then added up by their size. 95% interval: 300 redraws of all three samples.
+
+**The test comes before the answer.** I mix crowds myself, where I know the truth: people of July 2022 with 0, 1, 2, 5 and 10% banned accounts, always with other accounts than the ones the ruler is made of. The method may only be used if the mean of 20 mixtures is at most 1 point beside the truth, and the interval holds the truth in at least 80% of them. And one nasty test: 5% real GPT-2 bots, a kind the ruler doesn't know.
+
+**What I expect:** the test passes. With GPT-2 bots it says about 0%, and that's its blind spot. For 2025: 1 to 4% hidden bots with the people of 2022, and less with the old accounts.
+
+June 2025 isn't touched.
+
+### The test: it can count!
+
+First round ([output](results/goal2/measure_crowd_test_first.txt)): the means were great, but at 0% true bots the interval held the truth in only 13 of 20 mixtures. It liked to claim "a little above zero", and by my rule that fails. So the interval now also uses the mirrored redraws (basic bootstrap) and takes the wider side of both. New draws, and a harder case with it ([output](results/goal2/measure_crowd_test.txt)):
+
+| True share of bots | Same bots in ruler and crowd (November) | Interval holds the truth | Ruler with bots of July, crowd with bots of December | Holds the truth |
+|---|---|---|---|---|
+| 0% | 0.13% | 18 of 20 | 0.28% | 19 of 20 |
+| 1% | 1.01% | 20 of 20 | 2.12% | 16 of 20 |
+| 2% | 1.92% | 19 of 20 | 4.04% | 5 of 20 |
+| 5% | **4.81%** | 20 of 20 | **9.00%** | 0 of 20 |
+| 10% | **10.07%** | 20 of 20 | **17.16%** | 0 of 20 |
+
+Woah. No verdict on anybody, a detector that misses half of the bots, and it still says 4.81% when 5% are true. **As long as I know the kind of bots.** If the bots in the crowd are easier to see than the ones of my ruler, the answer gets nearly twice too high. The other way round it would be too low. That's the real uncertainty, much bigger than the statistical one.
+
+**So for the real months (changed before I looked at them):** the banned accounts of all six months take turns as the ruler, and I report the lowest and the highest answer. In the second way the old accounts are the ruler, so only the newer accounts get measured with them. And a control: the old accounts alone, measured with the people of July 2022, should come out near 0%. If they don't, the difference between 2022 and 2025 fakes bots.
+
+### The first answer: between about 1 and 5 of 100
+
+Hidden bots among the accounts with 10 or more comments a month, that is, bots nobody has reported yet ([output](results/goal2/measure_crowd.txt)). From the lowest to the highest ruler:
+
+| Month | Accounts | People = July 2022 | People = old accounts of the same month | Control: only the old accounts |
+|---|---|---|---|---|
+| July 2025 | 7,340 | 0.6 to 2.1% | 1.4 to 4.2% | 0.0% |
+| August | 3,992 | 0.8 to 2.9% | 3.0 to 6.1% | 0.0 to 0.6% |
+| September | 3,988 | 1.6 to 4.6% | 3.4 to 6.7% | 0.0 to 0.2% |
+| October | 1,436 | 1.2 to 2.7% | 4.4 to 7.0% | 0.0% |
+| November | 3,998 | 1.2 to 3.5% | 2.5 to 5.6% | 0.0 to 0.5% |
+| December | 1,496 | 1.0 to 2.8% | 0.0 to 4.1% | 0.0 to 0.7% |
+
+**What convinces me is the last column.** Accounts that were there before ChatGPT come out at practically zero, in all six months, measured with the very same ruler. So it isn't simply that people write differently in 2025. **The extra bot-like accounts are all among the newer ones.**
+
+**My reading:** the first way is the better one. Its people of July 2022 were old and new accounts mixed, just like in 2025. In the second way new accounts are compared with old people only, and newcomers always look a bit more like bots, so it comes out higher. So: **roughly 1 to 5% hidden bots, plus the known 0.5%.** The outermost ends of all intervals go from 0 to about 7% in the first way, and to 10.5% in the second.
+
+**What this number is not:**
+
+- **It only counts bots that resemble the banned ones.** Bots without an example are invisible: 0 of 108 GPT-2 bots, for instance. So the true number can be higher.
+- It's accounts, not comments. A few busy bots could write much more than their share.
+- Only accounts with 10 or more comments in the month.
+- New *people* of 2025 may write differently from new people of 2022 (more help by AI, for example). The control can't see that, because it only has old accounts.
+- It's Deckard alone. Argus and the final frozen detector come later, and then this is measured again. This is a rehearsal with real data, not the final answer.
+
+Section 7 said at most about 0.8% for November. It's more now, because back then every random account counted as a person, and that hides exactly what I'm looking for.

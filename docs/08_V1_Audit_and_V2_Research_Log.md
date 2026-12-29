@@ -1025,3 +1025,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **All 80 Gemini bots of round 6 are there: Deckard finds 74, the detector now 41** (docs/15, section 20).
 - The laptop ran at 97 to 99 °C. Now a small guard pauses heavy jobs (`scripts/keep_cool.py`, docs/26, last section).
 - New idea in test: is an account one person at all? (docs/23, section 17)
+
+### Entry 121: 2026-12-29, I can measure the crowd
+
+- **Counting without accusing works:** crowds mixed by hand with 5% bots come out as 4.81%, 10% as 10.07% (docs/10, section 8). With other bots than in the ruler it's up to twice too high.
+- **First answer: roughly 1 to 5% hidden bots** among accounts with 10 or more comments in July to December 2025. Old accounts from before ChatGPT come out at zero, as they should.
+- **Deckard finds 0 of 108 real GPT-2 bots** (docs/23, section 16).
+- New clues from the comments: zipper +0.1, chameleon +0.2 (about as much as shuffled numbers), surprise so far 0.0 and +0.8. The comments are nearly squeezed out.

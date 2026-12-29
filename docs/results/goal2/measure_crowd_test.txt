@@ -1,0 +1,14 @@
+ruler and crowd with bots of November
+truth | mean of 20 mixtures | interval holds the truth | mean width of the interval
+   0% |  0.13% (single ones 0.00% to 0.55%) | 18 of 20 | 0.63%
+   1% |  1.01% (single ones 0.48% to 1.50%) | 20 of 20 | 1.61%
+   2% |  1.92% (single ones 1.13% to 2.52%) | 19 of 20 | 1.87%
+   5% |  4.81% (single ones 4.22% to 5.59%) | 20 of 20 | 2.68%
+  10% | 10.07% (single ones 8.53% to 11.50%) | 20 of 20 | 3.11%
+ruler with bots of July, crowd with bots of December
+truth | mean of 20 mixtures | interval holds the truth | mean width of the interval
+   0% |  0.28% (single ones 0.00% to 0.76%) | 19 of 20 | 1.22%
+   1% |  2.12% (single ones 1.11% to 3.28%) | 16 of 20 | 2.87%
+   2% |  4.04% (single ones 3.07% to 4.95%) | 5 of 20 | 3.38%
+   5% |  9.00% (single ones 7.44% to 10.13%) | 0 of 20 | 3.77%
+  10% | 17.16% (single ones 15.58% to 18.76%) | 0 of 20 | 4.73%

@@ -1,0 +1,6 @@
+truth | mean of 20 mixtures | interval holds the truth | mean width of the interval
+   0% |  0.17% (single ones 0.02% to 0.47%) | 13 of 20 | 0.61%
+   1% |  1.06% (single ones 0.43% to 1.56%) | 18 of 20 | 1.29%
+   2% |  1.98% (single ones 1.30% to 2.63%) | 19 of 20 | 1.61%
+   5% |  5.00% (single ones 4.38% to 5.55%) | 20 of 20 | 2.26%
+  10% | 10.05% (single ones 9.20% to 11.20%) | 18 of 20 | 2.68%
