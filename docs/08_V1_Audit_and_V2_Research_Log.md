@@ -1038,3 +1038,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **June exam:** Argus without books failed. Argus who reads titles passed all his goals: 24.4% found, 2.9% flagged, Deckard 23.1% / 2.7% (docs/22, section 40). Nothing switched on yet.
 - **A judge for GPT-2 bots:** 98% of real ones it never saw, about 1% of people (docs/23, section 19). Deckard had 0.
 - My 200 old-school bots: 191 found by the detector of now (docs/15, section 21).
+
+### Entry 123: 2026-12-29, Argus and the hand rules
+
+- Argus who reads beside the hand rules: +0.9 points in June, not surely above zero, so not switched on (docs/22, section 41).
+- Argus listening to the hand rules: +0.0. Argus *alone*, with fair limits and equally strict: +1.7, +10.5 and +7.8 points in June, July and November. Needs a frozen exam (docs/22, section 42).
+- Surprise clue for bots of 2025: -0.16, not used (docs/23, section 19).

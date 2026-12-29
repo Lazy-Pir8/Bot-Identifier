@@ -561,3 +561,7 @@ The last line of the output says `nan`, because 19 accounts have too little text
 **All 62 Markov bots** (section 16, [output](results/simulator_bots.txt)): detector now 64.5% (17.7% more are SUSPECT), Deckard 0%. With only 8 of them it was 50%.
 
 **The other two shuffles of the chameleon test** (section 18): +0.08 (-0.09 to +0.23) and +0.10 (-0.06 to +0.27). So nonsense gives between -0.19 and +0.10, and the real clue +0.19. Hardly above luck, so it's not used.
+
+### Question A: nothing for the bots of 2025
+
+[Output](results/surprise_2025.txt), found beside Deckard at 3% of the random accounts: August +0.0, September +0.8, October -0.4, November -0.8, December -0.3. **Mean -0.16 points (-0.49 to +0.17).** I expected 1 to 2. Only one month gains, so the clue is not used for modern bots. It stays what it is: a very good judge for GPT-2 bots.

@@ -1229,3 +1229,25 @@ He's better in every column except SUSPECT for random accounts, and for people w
 **What I expect:** 2 to 4 points more than "before" at the same strictness, and around 1 point more than Argus alone.
 
 **On the way:** October and December were read without the account numbers (`author_fullname`), so the batch clue can't say anything in those two months. Everything else works. And the first run gave a script the name of an older one (`hand_rules.py`) and overwrote it. The tests noticed, Git had the old one, nothing was lost. The new one is `ask_hand_rules.py`.
+
+### The result: listening brings nothing, but something else came out
+
+Learned from five months, tested on the sixth, as many random accounts flagged as the detector of now ([output](results/argus_listens.txt)). Mean of the six months:
+
+- **Listening to the hand rules: +0.0 points** (-0.1 to +0.2), better in 3 of 6 months. The idea failed. Argus knows it all already.
+- **Argus alone against the whole detector of now: +17 points, in 6 of 6 months?!** I had expected 2 to 4. That's too good, so I went looking for the catch.
+
+**The catch:** that test had one limit for everybody. So who pays for it? (`scripts/who_pays.py`, [output](results/who_pays.txt), three months, up to 4,000 banned and 4,000 random accounts each)
+
+| | June | July | November | Real heavy posters wrongly flagged (June, July, November) |
+|---|---|---|---|---|
+| Detector of now | 23.9% | 35.2% | 58.3% | 21, 16, 23% |
+| Argus, one limit | 31.1% | 55.3% | 77.0% | **36, 30, 41%** |
+| **Argus, fair limits** | **25.6%** | **45.7%** | **66.1%** | **6, 6, 6%** |
+| Argus, as strict as now in each crowd | 29.9% | 53.3% | 76.0% | 21, 16, 23% |
+
+With one limit, Argus flags a third of the real people who post a lot. Never like that! **The honest line is the fair one: +1.7, +10.5 and +7.8 points at the same share of flagged people,** and with far fewer heavy posters among them.
+
+**Still not proven.** The limits were set on the tested month itself, and July and November helped with choosing Argus's design. June, the only month he had never met, has the smallest gain. With his truly frozen limits it was 24.4% / 2.9% there, against 23.9% / 3.2% now.
+
+**What I learn from it:** in section 41 I gave Argus a seat beside the hand rules, and their wrong alarms were added up. For modern accounts with 10 or more comments he may be better off **alone**. The hand rules stay for what they're great at: old bots (docs/15, section 21), and accounts Argus can't judge. To be checked first: which bots would be lost, and then a frozen exam on a new month.

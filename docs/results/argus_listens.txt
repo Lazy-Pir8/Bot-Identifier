@@ -1,0 +1,13 @@
+month   | banned/random | random flagged | before | Argus who reads | Argus who listens | shuffled
+2025-07 | 4000/4000 | 3.0% | 35.2% | 54.9% | 55.2% | 54.8% | 54.9% | 54.9%
+2025-08 | 3996/3992 | 3.4% | 39.5% | 59.5% | 58.9% | 59.2% | 59.0% | 59.1%
+2025-09 | 3991/3988 | 3.7% | 42.9% | 54.4% | 54.3% | 54.2% | 54.1% | 54.2%
+2025-10 | 3996/1436 | 5.2% | 59.2% | 77.2% | 77.7% | 77.3% | 77.5% | 77.1%
+2025-11 | 3997/3998 | 3.6% | 58.3% | 77.2% | 77.2% | 77.0% | 77.1% | 77.2%
+2025-12 | 3996/1496 | 3.9% | 67.9% | 81.5% | 81.7% | 81.4% | 81.5% | 81.5%
+2025-06 | 4000/4000 | 3.2% | 23.9% | 31.3% | 31.1% | 31.5% | 31.4% | 31.2%
+listens minus before, mean of six months: +17.0% (95% interval +16.4% to +17.5%), better in 6 of 6
+listens minus Argus who reads, mean of six months: +0.0% (95% interval -0.1% to +0.2%), better in 3 of 6
+shuffled 1 minus Argus who reads, mean of six months: -0.1% (95% interval -0.2% to -0.1%), better in 1 of 6
+shuffled 2 minus Argus who reads, mean of six months: -0.1% (95% interval -0.2% to -0.0%), better in 2 of 6
+shuffled 3 minus Argus who reads, mean of six months: -0.1% (95% interval -0.2% to -0.0%), better in 1 of 6
