@@ -57,8 +57,29 @@ def lab(ask) -> None:
         print(f"{k:24s} {len(s):8d} | {np.median(s[:, 0]):.2f} {np.median(s[:, 1]):.2f} | {auc(-np.r_[s[:, 0], r[:, 0]], y):.3f} {auc(-np.r_[s[:, 1], r[:, 1]], y):.3f}")
 
 
-def months(ask, folder: str, name: str) -> None:
+def beside_deckard(who, y, old, new) -> tuple[np.ndarray, np.ndarray]:
+    """BOT with the old numbers and with the new ones too, at 3% of the random accounts. Five parts by name: nobody is judged by trees that learned from him"""
     from sklearn.ensemble import HistGradientBoostingClassifier
+    part = np.array([zlib.crc32(str(w).encode()) % 5 for w in who])
+
+    def judged(x):
+        s = np.zeros(len(y))
+        for seed in range(3):
+            for k in range(5):
+                t = part != k
+                q = HistGradientBoostingClassifier(random_state=seed, max_depth=3, learning_rate=.05, max_iter=150, min_samples_leaf=80).fit(x[t], y[t], sample_weight=np.where(y[t], (~y[t]).sum() / y[t].sum(), 1))
+                s[~t] += q.decision_function(x[~t])
+        return s > np.quantile(s[~y], .97)
+    return judged(old), judged(np.column_stack([old, new]))
+
+
+def summary(gains: list[np.ndarray]) -> str:
+    rng = np.random.default_rng(1)
+    draws = [np.mean([g[rng.integers(0, len(g), len(g))].mean() for g in gains]) for _ in range(2000)]
+    return f"mean gain {np.mean([g.mean() for g in gains]) * 100:+.2f} points (95% interval {np.quantile(draws, .025) * 100:+.2f} to {np.quantile(draws, .975) * 100:+.2f}), at 3% of the random accounts"
+
+
+def months(ask, folder: str, name: str) -> None:
     gains = []
     for m in MONTHS:
         started, e = time.time(), np.load(Path(folder) / f"exam_{name}_{m}.npz")
@@ -75,24 +96,11 @@ def months(ask, folder: str, name: str) -> None:
         y, a, b = e["y"][i].astype(bool), z["a"][at].astype(float), z["b"][at].astype(float)
         new = two(a, b, (a[~y] + b[~y]).mean(0) / 2)
         old = np.column_stack([e["scores"][-1][i], [len(texts[w]) for w in e["who"][i]], [np.median([len(t) for t in texts[w]]) for w in e["who"][i]]])
-        part = np.array([zlib.crc32(str(w).encode()) % 5 for w in e["who"][i]])
-
-        def judged(x):
-            s = np.zeros(len(y))
-            for seed in range(3):
-                for k in range(5):
-                    t = part != k
-                    q = HistGradientBoostingClassifier(random_state=seed, max_depth=3, learning_rate=.05, max_iter=150, min_samples_leaf=80).fit(x[t], y[t], sample_weight=np.where(y[t], (~y[t]).sum() / y[t].sum(), 1))
-                    s[~t] += q.decision_function(x[~t])
-            return s
-        s0, s1 = judged(old), judged(np.column_stack([old, new]))
-        bot = lambda s: s > np.quantile(s[~y], .97)
-        d = (bot(s1).astype(float) - bot(s0))[y]
+        b0, b1 = beside_deckard(e["who"][i], y, old, new)
+        d = (b1.astype(float) - b0)[y]
         gains.append(d)
-        print(f"{m}: {y.sum()} banned, {(~y).sum()} random | AUC alone {auc(-new[:, 0], y):.3f} {auc(-new[:, 1], y):.3f} | found {bot(s0)[y].mean():.1%} -> {bot(s1)[y].mean():.1%} ({d.mean() * 100:+.1f}) | {time.time() - started:.0f} s", flush=True)
-    rng = np.random.default_rng(1)
-    draws = [np.mean([g[rng.integers(0, len(g), len(g))].mean() for g in gains]) for _ in range(2000)]
-    print(f"mean gain {np.mean([g.mean() for g in gains]) * 100:+.2f} points (95% interval {np.quantile(draws, .025) * 100:+.2f} to {np.quantile(draws, .975) * 100:+.2f}), at 3% of the random accounts")
+        print(f"{m}: {y.sum()} banned, {(~y).sum()} random | AUC alone {auc(-new[:, 0], y):.3f} {auc(-new[:, 1], y):.3f} | found {b0[y].mean():.1%} -> {b1[y].mean():.1%} ({d.mean() * 100:+.1f}) | {time.time() - started:.0f} s", flush=True)
+    print(summary(gains))
 
 
 if __name__ == "__main__":

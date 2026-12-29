@@ -407,9 +407,11 @@ Until now I had old bots from 2014 and new ones from 2025, and nothing in betwee
 | How it writes | a Markov chain: it glues together pieces of sentences that people wrote in one subreddit | GPT-2, a language model from before ChatGPT, taught with the comments of one subreddit |
 | How I know the bots | the name ends in `SS` | the name ends in `GPT2Bot` |
 
-**How they're collected** (`scripts/simulator_bots.py fetch`): one look into the place every two months (GPT-2: every month) to find the names, then up to 100 comments of each bot from PullPush's comment search. One request at a time with a pause of 15 seconds (first 1.5, but then the archive answered 429, "too many requests", so I slowed down). If the archive refuses, the program waits longer and longer, up to 20 minutes. A bot needs 20 readable comments to be tested.
+**Markov** (`scripts/simulator_bots.py fetch`): one look into the place every two months, 2015 to 2020, gave 268 bots. PullPush soon answered "too many requests" (429), so a fixed random order (SHA-256 of the name) picks 60 of them, up to 100 comments each, one request a minute. Three more had been loaded before that.
 
-**There's also a ready-made collection:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) kept 401,214 comments of the 108 GPT-2 bots, June 2019 to January 2020 ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on Google Drive). I take the comments from the archive instead, because I need the times too.
+**GPT-2:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) had already collected them all ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on their Google Drive). `dataset.json`, 274,001,243 bytes, SHA-256 `ccadcd98…`, holds 400,283 comments of 108 bots with their exact times, June 2019 to January 2020. What a gift! The second file, `dataset.pkl`, stays out, because opening such a file can run foreign code. I take the last 30 days of each bot (246 to 868 comments). Which comment they answer isn't recorded.
+
+A bot needs 20 readable comments to be tested. The detector doesn't get to see the names, because they say "bot".
 
 **Not a perfect test, and I know why:** they only write in one place, to each other, by a timetable. That's easy to notice without reading a word. So the honest number is the one without times and places. And nobody here wanted to fool anybody.
 
@@ -429,3 +431,36 @@ A bot that copies other people's comments has the perfect disguise: every single
 **The test, fixed before looking:** August to December 2025, half B, the accounts of Deckard's exams. Small trees get Deckard's score, the number of comments and their median length, five parts by name so that nobody is judged by a tree that knows him. Then the same with the two new numbers. The clue counts if it adds banned accounts at 3% flagged random ones in at least two months, with the interval of the mean above zero. June isn't touched.
 
 **What I expect:** on my own copy bots it's great (AUC over 0.9). On the real banned accounts under 1 point more, because most bots of 2025 write with an AI and an AI is always the same "person".
+
+### On the bots of 2025: nothing gained, but a funny surprise
+
+| | Same person, AUC alone | Found with Deckard's score alone | With the zipper |
+|---|---|---|---|
+| August | 0.434 | 46.6% | 47.1% |
+| September | 0.425 | 45.9% | 45.5% |
+| October | 0.401 | 60.5% | 60.5% |
+| November | 0.396 | 67.8% | 68.0% |
+| December | 0.362 | 65.9% | 66.1% |
+
+**Mean gain +0.09 points (95% interval -0.21 to +0.39). That's nothing, so it doesn't go into Deckard** ([output](results/one_person.txt), all at 3% of the random accounts). As expected.
+
+But look at the first column. Under 0.5 means that banned accounts are **more** one person than real people are! And it grows from month to month. Real people are messy: they joke here, rant there and answer with one word somewhere else. A bot stays in its role. Deckard knows that already from his other clues, that's why nothing is added. (These found rates aren't comparable with the ones of the exams: only accounts with 20 or more comments, and small trees on top that learned from other accounts of the same month.)
+
+---
+
+## 18. The chameleon test: does the tone change with the place? (2026-12-29)
+
+The zipper test mixed all places, so it couldn't see one thing. A real person is a chameleon: polite in one subreddit, rude in the next, all jokes in the third. Do bots do that too, or do they talk the same way everywhere?
+
+**Published first:** people who write in several communities really move toward the style of the place ([EMNLP 2024, the Manosphere study](https://aclanthology.org/2024.emnlp-main.1226.pdf), [a 2026 preprint on r/ADHD and r/autism](https://arxiv.org/pdf/2604.10063), [style matching in 2.3 million Reddit conversations](https://arxiv.org/pdf/2307.02758)). I found nobody who used it to find bots (short search, 2026-12-29).
+
+**How it's measured** (`scripts/chameleon.py`): newest 48 comments of an account, sorted by subreddit, places with at least 4 of them. LUAR gives the style of the account in each place. The style of a *place* is the mean of the random accounts there (5,000 random ones of the month and the random ones of the exam, at least 5 in that place, the account itself left out). Then:
+
+1. **fits in:** does the account differ from the average of all Reddit in the same direction as the place does?
+2. **moves along:** from one place to the other, does its style move the way the places differ? (needs two places)
+3. **changes:** how far apart is its own style in two places?
+4. how many such places it has.
+
+**Fixed before looking:** the same exam as for the zipper: small trees with Deckard's score, number of comments and median length, five parts by name, three seeds, 3% of the random accounts flagged, August to December 2025, half B. It counts if at least two months gain and the interval of the mean is above zero. June isn't touched.
+
+**What I expect:** bots fit in less and change less, AUC about 0.55 to 0.60 alone. Beside Deckard maybe 1 point. The new part is that Deckard knows nothing at all about how a place talks.

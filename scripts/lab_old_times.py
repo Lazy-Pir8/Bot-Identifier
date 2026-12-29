@@ -150,7 +150,7 @@ def gpt2(folder: str) -> None:
     by, *_ = pool()
     words = AutoTokenizer.from_pretrained(folder, trust_remote_code=False, padding_side="left")
     words.pad_token = words.eos_token
-    net = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float16, trust_remote_code=False).to("cuda").eval()
+    net = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float16, trust_remote_code=False, use_kernels=False).to("cuda").eval()
     torch.manual_seed(7)
     OUT.mkdir(exist_ok=True)
     out = []
