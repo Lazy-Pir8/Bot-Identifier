@@ -1,5 +1,5 @@
 """
-The big proof of Gom Jabbar on a month it has never seen: five goals and the full statistics. Rules: docs/27, section 4.
+The big proof of Basanos on a month it has never seen: five goals and the full statistics. Rules: docs/27, section 4.
 
 Usage: BOUNCER_LIST=... python scripts/proof.py FOLDER NAME MONTH      after the exam of NAME, scripts/read_posts.py and scripts/ask_hand_rules.py
 """
@@ -31,7 +31,7 @@ def main(folder: Path, name: str, month: str) -> None:
     who, y, argus, c, age = (d[q][k] for q in ("who", "y", "argus", "cell", "age"))
     now, r = np.array([at[a] for a in who]), ~y
     sure, any_ = argus & now, argus | now
-    print(f"Gom Jabbar on {month}: {y.sum()} banned and {r.sum()} random accounts, {(~k).sum()} not asked, because the detector before has no verdict for them")
+    print(f"Basanos on {month}: {y.sum()} banned and {r.sum()} random accounts, {(~k).sum()} not asked, because the detector before has no verdict for them")
     say = lambda f, u: (lambda x, i: f"{x.mean():6.1%} ({i[0]:.1%} to {i[1]:.1%})")(x := f[u].astype(float), between(x, rng)) if u.sum() >= 30 else f"too few ({u.sum()})"
     print(f"{'':26s} | banned found (95% interval)  | random flagged (95% interval)")
     for t, f in (("almost surely", sure), ("maybe", any_ & ~sure), ("almost surely or maybe", any_), ("Argus alone", argus), ("detector before", now)):
@@ -58,7 +58,7 @@ def main(folder: Path, name: str, month: str) -> None:
     print("\nThe five goals:")
     for t, ok, v in goals:
         print(f"  {'PASSED' if ok else 'FAILED'}  {t}: {v}")
-    print("GOM JABBAR PASSED" if all(ok for _, ok, _ in goals) else "GOM JABBAR DID NOT PASS")
+    print("BASANOS PASSED" if all(ok for _, ok, _ in goals) else "BASANOS DID NOT PASS")
 
 
 if __name__ == "__main__":

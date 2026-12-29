@@ -176,7 +176,13 @@ Most of these I learned the hard way.
     5. **Before and after ChatGPT:** July 2022 with the old-times team against 2025 and January 2026.
     6. **What if:** a separate line for accounts under 10 comments, for old accounts that write normally (only 24.8% of the banned ones found, docs/27, section 8), and for unknown AI bots.
     7. **To discuss with a human:** what to do with the accounts under 10 comments. Leave them out and say so, or judge them with the weaker old trees?
-24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5).
+24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5). **Now planned for the evening of 2026-12-29, for old accounts (docs/27, section 10).**
+25. **The evening of 2026-12-29, after the pause** (paused at 17:22, everything of January saved up to piece 650, the jobs of the Markov judge start from the beginning). One heavy thing at a time, so the laptop stays cooler:
+    1. **January, the rest:** `sh data/external/work/january.sh` in the background. About 830 pieces, at 7 seconds each a bit over 1.5 hours.
+    2. **The big proof:** `sh data/external/work/january_exam.sh`. Record it in docs/27, section 4, passed or failed.
+    3. **Markov:** `markov_more.py all`, then the fresh exam `markov_fresh.py` (4 per group first). The rule is in docs/27, section 8. If it passes, the new judge joins Basanos for the old times.
+    4. **Old accounts that write normally:** the try of docs/27, section 10.
+    5. **Wrap up:** all results into the docs, final version and fingerprints, push. Then the crowd on 2026-12-30 (point 23).
 
 ---
 

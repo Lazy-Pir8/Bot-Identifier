@@ -1,6 +1,6 @@
-# Gom Jabbar: my best detector (started 2026-12-29)
+# Basanos: my best detector (started 2026-12-29)
 
-**The name:** in *Dune*, the Gom Jabbar is the test that decides whether somebody is human. I chose it on the evening of 2026-12-29. In this document it's still called "the team" in the older parts, and its file is `best_team.joblib`. Same thing.
+**The name:** the basanos was the Greek touchstone. Rub real gold on it and it leaves its own mark, so nobody can sell you a fake. For a few hours on 2026-12-29 the detector was called Gom Jabbar, after the test in *Dune* (section 9). In this document it's still called "the team" in the older parts, and its file is `best_team.joblib`. Same thing.
 
 All my good judges know different things. The hand rules know the old school, Argus knows the bots of 2025, the GPT-2 judge knows the children of GPT-2. Alone, each of them is blind somewhere. So now they become one team! After that I freeze it, and then it's time to measure the crowd (docs/24, point 23).
 
@@ -123,7 +123,7 @@ A month that no part of the team has ever seen, later than anything it learned f
 
 **What I expect:** "almost surely" 40 to 50% / 1.0%, Argus 55 to 65% / 3.3%, and newcomers will be the tightest one. If a goal fails, it stands here as failed.
 
-## 5. What Gom Jabbar can't see (2026-12-29)
+## 5. What Basanos can't see (2026-12-29)
 
 I talked it through and decided what to leave open. It stands here so that nobody, me included, forgets it when the big numbers come.
 
@@ -136,7 +136,7 @@ I talked it through and decided what to leave open. It stands here so that nobod
 
 **My idea for the last two: does the comment fit what it answers?** A copied or stitched comment should miss the topic. I tried the simple version on 2026-12-25 already: shared words with the answered comment. It finds nothing on real accounts (AUC 0.51 and 0.50, docs/15). A better version would be possible with the memory test: how much does it help GPT-2 to know the comment that's being answered? For a person it should help, for a copy it shouldn't. Not tested, on the list for later (docs/24).
 
-**So every number of Gom Jabbar about "how many bots" is a lower end:** it counts bots that look like the ones somebody noticed.
+**So every number of Basanos about "how many bots" is a lower end:** it counts bots that look like the ones somebody noticed.
 
 ## 6. Where everything is
 
@@ -254,7 +254,7 @@ In section 7 one copied comment was 19 times as common among banned accounts. Do
 - **How:** July to December 2025, the tested half only, nothing gets learned. If the clue fires, the account becomes at least "maybe".
 - **It counts as a gain only if** it brings at least 1 point more banned accounts in the mean, more in at least two months, and at most 0.3 points more random ones.
 - **I expect:** about +1 point for all, and +1 to +2 for old accounts that write normally. I only see about 3% of all comments, so most copies stay hidden.
-- Gom Jabbar stays frozen for January whatever comes out.
+- Basanos stays frozen for January whatever comes out.
 
 **Result: failed, it doesn't go in** ([output](results/copied_clue.txt)). Mean over the months:
 
@@ -278,4 +278,19 @@ Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a nam
 - **Basanos:** the [touchstone](https://en.wikipedia.org/wiki/Touchstone_(assaying_tool)). Real gold leaves its own mark on it. Later the word also meant any test for genuineness, and torture too.
 - **Maat:** the Egyptian goddess of truth. The heart of the dead is [weighed against her feather](https://www.worldhistory.org/article/42/the-egyptian-afterlife--the-feather-of-truth/), in front of 42 judges.
 
-Until I decide, it stays Gom Jabbar everywhere.
+**Decided on 2026-12-29 at about 17:15: it's Basanos.** Only the name changed. The file is still `best_team.joblib` with the same fingerprint `00045a45ce1c…`, and the rules for January are the same.
+
+## 10. The biggest hole: old accounts that write normally (2026-12-29)
+
+**How much is it?** Accounts over two years old, 10 or more comments, mostly 40 characters or longer: 14.9% of the random accounts of November 2025, but **49.2% of all comments**. So the hole is important for the big number. That does *not* mean half of it is bots, only that a small mistake here counts a lot.
+
+**Is the hole as deep as it looks?** Maybe not. I find 24.8% of the banned ones, but the ban list is at its weakest here: none of the 32 old ones I checked by hand looked like a bot (docs/14). That check is no proof either, I only spot 5 of 10 sure bots.
+
+**Tried already, no help:** the account against its own past (docs/18, section 26), copied comments (section 8), remembering earlier months (section 2). Posts helped, they are in.
+
+**The new try for tonight: does a comment fit what it answers?** Fixed before any number:
+- GPT-2 reads each comment twice, once after the comment it really answers and once after a random other one from the same subreddit. How much more likely does the right one make it? A bot that doesn't really read should gain less, and an AI that repeats the question should gain more.
+- Only this group: September and November 2025, up to 400 banned and 400 random accounts each, up to 20 answers per account.
+- **It counts only if** in both months it finds at least 2 points more of these banned accounts with the random ones flagged as often as before, and still does so without the doubtful accounts.
+- **I expect:** a small gain at most. The version with shared words found nothing (section 5).
+- **For the big number:** if nothing helps, these accounts get their own line. I measure how often Basanos finds banned ones there and correct for it, with a wide interval.
