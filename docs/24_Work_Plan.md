@@ -177,12 +177,20 @@ Most of these I learned the hard way.
     6. **What if:** a separate line for accounts under 10 comments, for old accounts that write normally (only 24.8% of the banned ones found, docs/27, section 8), and for unknown AI bots.
     7. **Accounts under 10 comments** (11.8% of the comments): judge 6.2 points of them with several months together, if a test shows that it works. The last 5.6% stay openly unknown. Not the weaker old trees (docs/27, section 12).
 24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5). **Now planned for the evening of 2026-12-29, for old accounts (docs/27, section 10).**
-25. **The evening of 2026-12-29, after the pause** (paused at 17:22, everything of January saved up to piece 650, the jobs of the Markov judge start from the beginning). One heavy thing at a time, so the laptop stays cooler:
-    1. **January, the rest:** `sh data/external/work/january.sh` in the background. About 830 pieces, at 7 seconds each a bit over 1.5 hours.
-    2. **The big proof:** `sh data/external/work/january_exam.sh`. Record it in docs/27, section 4, passed or failed.
-    3. **Markov:** `markov_more.py all`, then the fresh exam `markov_fresh.py` (4 per group first). The rule is in docs/27, section 8. If it passes, the new judge joins Basanos for the old times.
-    4. **Old accounts that write normally:** first the quick one, who woke up (docs/27, section 11), then whether a comment fits what it answers (section 10).
-    5. **Wrap up:** all results into the docs, final version and fingerprints, push. Then the crowd on 2026-12-30 (point 23).
+25. **The evening of 2026-12-29, starts by itself at 20:00** (`data/external/work/tonight.sh`; paused at 17:22, January saved up to piece 650). The script does steps 1 to 3 one after the other, waits for the plug and New Volume, tries January again if the connection breaks, and skips what is finished. After a restart: `START=now sh data/external/work/tonight.sh`.
+    1. **January, the rest:** about 830 pieces, a bit over 1.5 hours. Watch the heat: if the reader alone goes over 95 C, stop it after a restart point and give it fewer cores (`taskset`).
+    2. **The big proof of Basanos** (rules: docs/27, section 4). Record it completely, passed or failed, with all statistics. Never tune anything on January.
+    3. **Markov:** more text + lost brackets, then the fresh exam, 4 per group first. Rule: docs/27, section 8. If it passes, the new judge replaces the old one in the old-times team, with a new fingerprint and a backup.
+
+    **Beside it, by hand, light work only while January is read:**
+
+    4. **Who woke up,** the new clue for old accounts that write normally. First search what others published about accounts that sleep and wake up (into docs/13), then the test with the rule in docs/27, section 11.
+    5. **Does a comment fit what it answers?** Rule: docs/27, section 10. Needs the graphics card, so only after step 3.
+    6. **Accounts that write little:** does Basanos work on accounts put together from several months? Rule and numbers: docs/27, section 12. Write the exact limit down before looking.
+    7. **What passes goes into the final version** with its own fingerprint. January's result belongs to the frozen Basanos and never gets moved to a changed version. A changed version is called "tested on 2025, not proven on January".
+    8. **Wrap up:** every number, mistake and failed idea into docs/27, docs/26 and docs/08, STATUS, memory, push. Then one clear answer: what's my best detector, how good is it, what can't it see.
+    9. **Survey files:** if they come, into `data/external/survey/answers`, then `scripts/survey.py read`. Under 20 readers no conclusion.
+    10. **2026-12-30, first thing:** remind of the count, then point 23.
 
 ---
 
