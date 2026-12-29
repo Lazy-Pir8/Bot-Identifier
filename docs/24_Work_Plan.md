@@ -181,6 +181,7 @@ Most of these I learned the hard way.
     1. **January, the rest:** about 830 pieces, a bit over 1.5 hours. Watch the heat: if the reader alone goes over 95 C, stop it after a restart point and give it fewer cores (`taskset`).
     2. **The big proof of Basanos** (rules: docs/27, section 4). Record it completely, passed or failed, with all statistics. Never tune anything on January.
     3. **Markov:** more text + lost brackets, then the fresh exam, 4 per group first. Rule: docs/27, section 8. If it passes, the new judge replaces the old one in the old-times team, with a new fingerprint and a backup.
+    3b. **Second exam for the new Markov judge** (he failed the first by one person, docs/27, section 13): 2,000 new people, new chains with other seeds and subreddits, same frozen files. He goes in if he finds at least 10 points more chains of three words, isn't worse on the others, and hits at most 0.3 points more people than the old judge. After January and the count.
 
     **Beside it, by hand, light work only while January is read:**
 

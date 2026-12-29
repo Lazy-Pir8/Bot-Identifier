@@ -399,3 +399,5 @@ What stays open: many accounts with one or two comments each could be one operat
 | 500 new people of November 2025 | 1.8% | 1.4% |
 
 Three of four goals passed. The new one finds more of every kind and hits exactly as many people of 2022 as the old one. But my rule said at most 1.5%, it was written before the numbers, and I don't bend it afterwards. My mistake was the rule: with a limit made for 1%, 700 people land above 1.5% now and then by pure luck, and the old judge would have failed it too. If it gets another chance, then only in a new exam with new people, more of them, new chains, and a rule against the old judge.
+
+**What I think about it:** to me the new Markov judge looks good, he does his work. The measure stays as it is, so he gets that second, fair exam (docs/24, point 25, step 3b).
