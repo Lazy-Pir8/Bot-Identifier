@@ -376,3 +376,7 @@ What stays open: many accounts with one or two comments each could be one operat
 - **They get judged on 2026-12-30 only if** "almost surely" hits at most 1.5% of the random ones, "almost surely or maybe" at most 2 points more than for normal accounts, and at least two thirds as many banned ones are found as for normal accounts.
 - **I expect** that it gets close but the times look odd to him: five months in one, with a hole in October. The hand rules about hours and pauses could suffer.
 - October is missing on purpose, its random sample is smaller.
+
+**Does a comment fit what it answers? The exact test** (written at about 20:50, before any number; idea and goal in section 10; `scripts/fits_parent.py`). The stored parent comments are cut at 150 characters, and only answers to comments count, not to posts. GPT-2 medium reads the answer (at most 200 characters) after the real parent and after a random other parent from the same subreddit. Numbers per account: how much the real one helps per token (mean, share above zero, spread), and how likely the answer is with it. At least 8 usable answers.
+- A judge learns on one half from Argus's score plus these numbers, and gets tested on the other half, 20 cuts. **Compared with the same judge without the numbers and with shuffled numbers,** as learned from the clue that failed. Without the protected crowds, their limit doesn't move.
+- Goal as fixed: 2 points more in both months, also without the doubtful accounts (those that already wrote in July 2022), and now also at least 1 point better than shuffled.
