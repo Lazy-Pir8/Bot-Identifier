@@ -1,0 +1,9 @@
+June 2025, frozen Argus who reads and the detector of now, up to 4,000 banned and 4,000 random accounts
+detector of now            banned  23.9% random   3.2% =   7.5x | heavy posters wrongly 21%
+Argus alone                banned  23.4% random   3.0% =   7.8x | heavy posters wrongly 5%
+both say BOT               banned  16.8% random   0.9% =  19.2x | heavy posters wrongly 5%
+at least one says BOT      banned  30.6% random   5.3% =   5.8x | heavy posters wrongly 22%
+only the detector of now   banned   7.1% random   2.3% =   3.1x | heavy posters wrongly 17%
+only Argus                 banned   6.7% random   2.1% =   3.1x | heavy posters wrongly 1%
+Argus alone minus now, banned: -0.5% (95% interval -1.6% to +0.7%)
+Argus alone minus now, random: -0.2% (95% interval -0.8% to +0.5%)

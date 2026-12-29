@@ -1248,6 +1248,23 @@ Learned from five months, tested on the sixth, as many random accounts flagged a
 
 With one limit, Argus flags a third of the real people who post a lot. Never like that! **The honest line is the fair one: +1.7, +10.5 and +7.8 points at the same share of flagged people,** and with far fewer heavy posters among them.
 
-**Still not proven.** The limits were set on the tested month itself, and July and November helped with choosing Argus's design. June, the only month he had never met, has the smallest gain. With his truly frozen limits it was 24.4% / 2.9% there, against 23.9% / 3.2% now.
+**Still not proven.** The limits were set on the tested month itself, and July and November helped with choosing Argus's design. June, the only month he had never met, has the smallest gain. With his truly frozen limits, on the same accounts, it's 23.4% / 3.0% against 23.9% / 3.2% now. So there he finds nothing more.
 
 **What I learn from it:** in section 41 I gave Argus a seat beside the hand rules, and their wrong alarms were added up. For modern accounts with 10 or more comments he may be better off **alone**. The hand rules stay for what they're great at: old bots (docs/15, section 21), and accounts Argus can't judge. To be checked first: which bots would be lost, and then a frozen exam on a new month.
+
+### Alone or beside? June again, with the frozen Argus
+
+Up to 4,000 banned and 4,000 random accounts ([output](results/2025-06/argus_alone_or_beside.txt)). A look afterwards, no exam:
+
+| | Banned | Random | How much more often banned | Heavy posters wrongly flagged |
+|---|---|---|---|---|
+| Detector of now | 23.9% | 3.2% | 7.5x | 21% |
+| Argus alone | 23.4% | 3.0% | 7.8x | **5%** |
+| **Both say BOT** | 16.8% | **0.9%** | **19.2x** | 5% |
+| At least one says BOT | 30.6% | 5.3% | 5.8x | 22% |
+| Only the detector of now | 7.1% | 2.3% | 3.1x | 17% |
+| Only Argus | 6.7% | 2.1% | 3.1x | 1% |
+
+Argus alone minus now: -0.5 points of the banned accounts (-1.6 to +0.7), -0.2 of the random ones (-0.8 to +0.5). **So in June he's as good as everything else together, and only a quarter as many real heavy posters get flagged. But he doesn't find more.**
+
+**The nice find is the third line.** When both agree, only 0.9 of 100 random people are hit, and an account is 19 times as often from the ban list. That fits perfectly to what I want: not accuse, but say how sure it is. Both: "almost surely". Only one of them: "maybe".
