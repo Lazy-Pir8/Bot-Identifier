@@ -479,6 +479,22 @@ The zipper test mixed all places, so it couldn't see one thing. A real person is
 
 **What I expect:** bots fit in less and change less, AUC about 0.55 to 0.60 alone. Beside Deckard maybe 1 point. The new part is that Deckard knows nothing at all about how a place talks.
 
+### It passes on paper, and I don't believe it yet
+
+| | fits in | moves along | changes | Found before | Found with it |
+|---|---|---|---|---|---|
+| August | 0.438 | 0.510 | 0.444 | 49.3% | 49.7% |
+| September | 0.491 | 0.502 | 0.423 | 48.7% | 49.0% |
+| October | 0.384 | 0.471 | 0.457 | 61.5% | 62.2% |
+| November | 0.406 | 0.524 | 0.435 | 66.5% | 66.2% |
+| December | 0.362 | 0.562 | 0.412 | 70.0% | 69.8% |
+
+(AUC alone, under 0.5 means that banned accounts do it less. [Output](results/chameleon.txt).)
+
+**Mean gain +0.19 points (95% interval +0.02 to +0.36).** By my own rules that counts: three months gain, and the interval is above zero. But 0.19 is tiny, and a dry run with pure random numbers in August had already "gained" 0.10. So a counter-test runs: the same numbers, shuffled between the accounts, three times. If nonsense gains as much, the clue is worth nothing.
+
+The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **change less** from place to place (0.41 to 0.46). They really are less of a chameleon! But only 14 to 34% of the accounts write enough in a place where I know the tone, and only 2 to 10% in two of them. There's too little to see it in.
+
 ---
 
 ## 19. How surprised is GPT-2? (2026-12-29)
@@ -502,3 +518,16 @@ Deckard gets 0 of 108 GPT-2 bots. So why not ask GPT-2 itself? It reads every co
 June isn't touched.
 
 **What I expect:** B works well, over 70% of the other 54. My own GPT-2 bots less, about half, because they come from another version of the model. In A 1 point, maybe 2: ChatGPT and its friends write very predictable text, but Deckard notices that in other ways already.
+
+### The small trial: wow
+
+40 real GPT-2 bots against 125 random accounts of July 2022, only to see whether the program works (medians):
+
+| | GPT-2 bots | People |
+|---|---|---|
+| the word was the model's first choice | 38% | 26% |
+| in its top 10 | 76% | 56% |
+| outside of its top 1,000 | 1.7% | 7.6% |
+| likelier than its own choice would be | +0.31 | -0.14 |
+
+That's a big gap for something Deckard is completely blind to. "The quick brown fox" surprises the model little (-1.94 per word), and word salad a lot (-7.54), as it should be. The real tests of questions A and B come next.

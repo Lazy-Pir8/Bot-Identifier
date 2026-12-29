@@ -1,3 +1,7 @@
 AUC alone: over 0.5 means higher for banned accounts
 2025-08: 3996 banned, 3992 random | fits in 0.438 (of 32%), moves along 0.510 (of 9%), changes 0.444 (of 9%), places 0.499 (of 100%) | found 49.3% -> 49.7% (+0.3) | 415 s
 2025-09: 3991 banned, 3988 random | fits in 0.491 (of 34%), moves along 0.502 (of 10%), changes 0.423 (of 10%), places 0.504 (of 100%) | found 48.7% -> 49.0% (+0.3) | 445 s
+2025-10: 3996 banned, 1436 random | fits in 0.384 (of 14%), moves along 0.471 (of 2%), changes 0.457 (of 2%), places 0.496 (of 100%) | found 61.5% -> 62.2% (+0.8) | 142 s
+2025-11: 3997 banned, 3998 random | fits in 0.406 (of 31%), moves along 0.524 (of 9%), changes 0.435 (of 9%), places 0.472 (of 100%) | found 66.5% -> 66.2% (-0.3) | 277 s
+2025-12: 3996 banned, 1496 random | fits in 0.362 (of 15%), moves along 0.562 (of 3%), changes 0.412 (of 3%), places 0.513 (of 100%) | found 70.0% -> 69.8% (-0.2) | 181 s
+mean gain +0.19 points (95% interval +0.02 to +0.36), at 3% of the random accounts

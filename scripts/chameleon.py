@@ -2,7 +2,9 @@
 The chameleon test: does an account change its tone with the place, as people do? Styles by LUAR. Plan and results: docs/23, section 18.
 
 Usage: python scripts/chameleon.py FOLDER NAME [MONTH ...]      needs PyTorch and transformers; keeps the styles of a finished month
+       MIXED=1 before the command: the counter-test, the new numbers are shuffled between the accounts and can only be nonsense
 """
+import os
 import sys
 import time
 from collections import defaultdict
@@ -70,6 +72,8 @@ def main(folder: str, name: str, months: list[str]) -> None:
             texts[a] += [len(x) for x in t]
         y = e["y"].astype(bool)
         new = np.array([got.get(str(a), [np.nan, np.nan, np.nan, 0]) for a in e["who"]])
+        if os.environ.get("MIXED"):
+            new = new[np.random.default_rng(int(os.environ["MIXED"])).permutation(len(new))]
         old = np.array([[s, len(texts[str(a)]), np.median(texts[str(a)]) if texts[str(a)] else np.nan] for a, s in zip(e["who"], e["scores"][-1])])
         b0, b1 = beside_deckard(e["who"], y, old, new)
         gains.append((b1.astype(float) - b0)[y])
