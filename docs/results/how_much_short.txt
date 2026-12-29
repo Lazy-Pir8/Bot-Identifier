@@ -1,0 +1,6 @@
+2025-11: 168,282 random accounts, 2,862,322 comments
+                                           accounts | comments | written characters
+fewer than 10 comments (never judged)        73.7% |   11.8% |   11.5%
+10 or more, mostly under 40 characters        6.2% |   19.5% |    5.3%
+  of those: over two years old                3.3% |    9.2% |    2.7%
+10 or more, longer ones                      20.1% |   68.8% |   83.2%

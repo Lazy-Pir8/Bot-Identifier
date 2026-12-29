@@ -21,14 +21,14 @@ LINE = Path(os.environ.get("HEAVY_LINE") or Path(__file__).resolve().parents[1] 
 
 
 def fast() -> bool:
-    """data/external/FULL_SPEED exists: no pauses, all cores. Still one job at a time, that protects the memory"""
+    """data/external/FULL_SPEED exists: pauses only as an emergency brake (95 C, card 90 C), all cores. Still one job at a time, that protects the memory"""
     return FAST.exists()
 
 
 def decide(paused: bool, since: float, chip: int, card: int) -> bool:
     """Should the jobs be paused now? since: seconds since the last change"""
-    if fast():
-        return False
+    if fast():         # only an emergency brake
+        return chip >= 95 or card >= 90 if not paused else since < 15 and (chip > 88 or card > 86)
     if paused:
         return since < LONGEST and (chip > COOL or card >= CARD_HOT)
     return since >= SHORTEST_RUN and (chip >= HOT or card >= CARD_HOT)
@@ -107,7 +107,7 @@ def test() -> None:
     global FAST
     FAST = Path("/tmp") / f"heavy_fast_{os.getpid()}"
     FAST.touch()
-    assert not decide(False, 10, 99, 99) and not decide(True, 1, 99, 99)
+    assert not decide(False, 10, 94, 89) and decide(False, 10, 95, 60) and decide(False, 10, 60, 90) and not decide(True, 16, 99, 99) and not decide(True, 3, 85, 80)
     FAST.unlink()
     assert decide(False, 10, 90, 50) and decide(False, 10, 60, 85) and not decide(False, 10, 80, 60) and not decide(False, 1, 99, 50)
     assert decide(True, 5, 82, 50) and not decide(True, 5, 78, 50) and not decide(True, 16, 99, 90)

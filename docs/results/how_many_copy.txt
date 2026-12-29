@@ -1,0 +1,3 @@
+2025-11: 9,881,909 stored comments = 3.3% of all
+banned: 3997 accounts, 1384 with 10 or more long comments | at least 1 copied comment 7.73%, at least 2: 3.54% (95% interval 2.53% to 4.55%) | an account that only copies would get at least 2 with a chance of 30%
+random: 3998 accounts, 2256 with 10 or more long comments | at least 1 copied comment 0.40%, at least 2: 0.04% (95% interval 0.00% to 0.13%) | an account that only copies would get at least 2 with a chance of 28%

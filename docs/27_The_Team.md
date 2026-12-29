@@ -152,3 +152,36 @@ I talked it through and decided what to leave open. It stands here so that nobod
 | Argus listens (failed) | `scripts/argus_listens.py` | [argus_listens.txt](results/argus_listens.txt) |
 | June exams | `scripts/june_look.py` and the frozen exams | [exam_argus.txt](results/2025-06/exam_argus.txt), [exam_argus_reads.txt](results/2025-06/exam_argus_reads.txt), [june_look.txt](results/2025-06/june_look.txt), [fingerprints.txt](results/2025-06/fingerprints.txt) |
 | Deckard on any set of accounts (helper for the lab and the survey) | `scripts/deckard_on.py` | - |
+
+## 7. Hunting the stitching Markov bots, and how many are there at all? (2026-12-29, evening)
+
+Two questions of mine after section 5: can the stitching ones be caught after all, and are there so many of them that they would change the big number?
+
+**Published first, properly this time.** I was wrong that nobody caught Markov text before:
+- [Lavergne, Urvoy and Yvon (2008)](https://ceur-ws.org/Vol-377/paper4.pdf) catch generated text, also from second order Markov generators, by comparing it with language statistics. It gets weaker if the bot's memory is another one than the detector's.
+- [Detecting Content Spam on the Web through Text Diversity Analysis](https://cyberleninka.ru/article/n/detecting-content-spam-on-the-web-through-text-diversity-analysis/pdf): 20,000 real pages against 20,000 Markov pages. They also saw that a longer memory makes the chain repeat larger pieces of the originals. That's my stitching problem!
+- Pages stitched together from other pages are found by comparing with the sources ([DSpin](https://www.ndss-symposium.org/wp-content/uploads/2017/09/04_1_1.pdf) and others). For Reddit that would need all comments ever written.
+
+What I still haven't found is the use of a language model's long memory against its short one for this.
+
+**The jump test** (`scripts/memory_jumps.py`). Where a chain jumps from one sentence into another, the last words still fit, but the sentence before doesn't. There the long memory should *hurt* the guess. So besides the mean I look at the worst places: how often the long memory makes the real word much less likely (by 1, by 2), the mean of the worst tenth, and how much it varies.
+- **New teachers:** 90 own Markov bots, 30 each with a memory of one, two and three words, from comments of July 2022 in one half of the subreddits. **New exam:** 90 more from the other half. Besides, the 28 real ones and my old 20. Limit 1% of 700 random people who taught nothing.
+- **I expect:** memory of one word nearly 100%, two words 60%, three words 20%.
+
+**How many are there?** The same judge looks at 500 random and 500 banned accounts of November 2025. It hits about 1% of people by design. **If clearly more than 1% of the random accounts look like Markov bots, they matter for the big number. If not, they don't.** I expect: not.
+
+### How big can the blind spots be? (measured in November 2025)
+
+**Copy bots: rare.** I looked for every long comment (80 characters or more) of the judged accounts in 9.9 million stored comments, about 3.3% of the month (`scripts/how_many_copy.py`, [output](results/how_many_copy.txt)). Two or more comments that somebody else had written first, word for word: **1 of 2,256 random accounts**, and 3.5% of the banned ones. An account that only copies would be caught that way with a chance of about 28%. So among ordinary accounts roughly 0.2% are copy bots, at most about 0.9% (95%). Copies from older months can't be seen this way. *By the way: one copied comment is 19 times as common among banned accounts (7.7 against 0.4%). That could be a clue of its own, but it needs all those stored comments.*
+
+**Accounts that write little** (`scripts/how_much_short.py`, [output](results/how_much_short.txt)), 168,282 random accounts:
+
+| | Accounts | Comments | Written characters |
+|---|---|---|---|
+| Fewer than 10 comments, never judged | **73.7%** | 11.8% | 11.5% |
+| 10 or more, mostly under 40 characters | 6.2% | **19.5%** | 5.3% |
+| 10 or more, longer ones | 20.1% | 68.8% | **83.2%** |
+
+**What it means for the big number:** counting *accounts* I'm blind for three of four. Counting *comments* I can judge 88%, and for 69% I can judge well. How many bots hide in the rest, nobody knows. If 5% of what they write came from hidden bots, my result would be 1.6 points of all comments too low. With 10% it would be 3.1, with 20% it would be 6.3.
+
+**So for the measuring (docs/24, point 23):** the main number is the share of *comments*, not of accounts. And the answer gets three parts: what I measured, what the blind spots could add (as a table like above, not as a guess), and what is simply unknown.
