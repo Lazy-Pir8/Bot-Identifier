@@ -16,11 +16,19 @@ from pathlib import Path
 
 HOT, COOL, CARD_HOT, LONGEST, SHORTEST_RUN = 87, 80, 80, 15, 3      # the processor protects itself at 100. Its heat is the mean of the last 5 seconds, because short peaks of a browser say nothing
 SLOW_CORES = {8, 9, 10, 11}
+FAST = Path(__file__).resolve().parents[1] / "data" / "external" / "FULL_SPEED"
 LINE = Path(os.environ.get("HEAVY_LINE") or Path(__file__).resolve().parents[1] / "data" / "external" / "heavy_job.lock")
+
+
+def fast() -> bool:
+    """data/external/FULL_SPEED exists: no pauses, all cores. Still one job at a time, that protects the memory"""
+    return FAST.exists()
 
 
 def decide(paused: bool, since: float, chip: int, card: int) -> bool:
     """Should the jobs be paused now? since: seconds since the last change"""
+    if fast():
+        return False
     if paused:
         return since < LONGEST and (chip > COOL or card >= CARD_HOT)
     return since >= SHORTEST_RUN and (chip >= HOT or card >= CARD_HOT)
@@ -56,7 +64,7 @@ def watch(pids: list[int], group: bool = False) -> None:
                 pass
     paused, last, rest, begun, seen = False, time.monotonic(), 0.0, time.monotonic(), []
     recent: list[int] = []
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))      # not 0: a stopped job is no success
     try:
         while any(alive(p) for p in held):
             now, (chip, card) = time.monotonic(), heat()
@@ -76,21 +84,31 @@ def watch(pids: list[int], group: bool = False) -> None:
 
 
 def run(command: list[str]) -> int:
+    quick = fast()
+
     def calm():
+        if quick:
+            return
         os.sched_setaffinity(0, SLOW_CORES)
         os.nice(10)
     turn = open(LINE, "w")
     fcntl.flock(turn, fcntl.LOCK_EX)      # waits here for its turn. Let go by itself when this program ends, however it ends
-    p = subprocess.Popen(command, preexec_fn=calm, start_new_session=True, env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
+    p = subprocess.Popen(command, preexec_fn=calm, start_new_session=True, env={**os.environ, **dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"), "8" if quick else "2")})
     try:
         watch([p.pid], group=True)
     except BaseException:
         os.killpg(p.pid, signal.SIGTERM)
+        os.killpg(p.pid, signal.SIGCONT)      # a paused job can't end
         raise
     return p.wait()
 
 
 def test() -> None:
+    global FAST
+    FAST = Path("/tmp") / f"heavy_fast_{os.getpid()}"
+    FAST.touch()
+    assert not decide(False, 10, 99, 99) and not decide(True, 1, 99, 99)
+    FAST.unlink()
     assert decide(False, 10, 90, 50) and decide(False, 10, 60, 85) and not decide(False, 10, 80, 60) and not decide(False, 1, 99, 50)
     assert decide(True, 5, 82, 50) and not decide(True, 5, 78, 50) and not decide(True, 16, 99, 90)
     global heat

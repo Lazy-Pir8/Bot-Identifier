@@ -125,3 +125,9 @@ My fans never stopped, so I had it checked: 97 to 99 °C, and the limit is 100. 
 - Only one heavy job runs at a time, the next one waits in line (a file lock). The first version only looked whether a job was still running, and two jobs once slipped through and filled the graphics card. A job's helper programs are paused with it.
 
 The results are the same, it only takes longer. **Learned on the way:** a program that starts with 12 threads must not be squeezed onto 4 cores afterwards. The zipper test crawled for ten minutes that way, and with two threads the same step took 9 seconds.
+
+**Full speed since 2026-12-29, 13:00.** I want to get this done today, so the pauses are off: as long as the file `data/external/FULL_SPEED` exists, `keep_cool.py` doesn't pause anything, gives a job all cores and 8 threads instead of 2, and still lets only one heavy job run at a time (15 GB of memory, 4 GB on the graphics card). Without the file everything is calm again.
+
+**Two mistakes found while switching:** a job that was stopped by hand reported "success" (code 0), and so an empty file replaced the results of `simulator_bots.py`. Nothing was lost, the old version came back from Git. Now a stopped job reports 143, tested with four cases (stopped, good, bad, no job left behind), and a new result only replaces an old one if the job succeeded and wrote something.
+
+**Shuffled numbers for the chameleon test** (`MIXED=1` and `2`): -0.19 points (-0.35 to -0.03) and +0.08 (-0.09 to +0.23). The third one runs again.
