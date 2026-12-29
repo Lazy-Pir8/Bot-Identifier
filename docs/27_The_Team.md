@@ -185,3 +185,27 @@ What I still haven't found is the use of a language model's long memory against 
 **What it means for the big number:** counting *accounts* I'm blind for three of four. Counting *comments* I can judge 88%, and for 69% I can judge well. How many bots hide in the rest, nobody knows. If 5% of what they write came from hidden bots, my result would be 1.6 points of all comments too low. With 10% it would be 3.1, with 20% it would be 6.3.
 
 **So for the measuring (docs/24, point 23):** the main number is the share of *comments*, not of accounts. And the answer gets three parts: what I measured, what the blind spots could add (as a table like above, not as a guess), and what is simply unknown.
+
+### The stitching ones: mostly caught now
+
+2,750 accounts, limit 1% of 700 random people who taught nothing ([output](results/memory_jumps.txt)):
+
+| Exam, never seen | Four numbers as in section 2, new teachers | With the jumps |
+|---|---|---|
+| Real Markov bots (28) | 100% | **100%** |
+| My old 20, who stitch | 65% | **75%** (25% in section 2) |
+| New chains, memory of 1 word (30) | 96.7% | 96.7% |
+| New chains, memory of 2 words (30) | 83.3% | **93.3%** |
+| New chains, memory of 3 words (30) | 0% | 23.3% |
+
+Most of the gain comes from the better teachers, a good part from the jumps. I expected nearly 100, 60 and 20%, so two words went much better than I thought. With a memory of three words a chain in a small subreddit repeats real sentences nearly word for word. That's more a copy bot than a Markov bot. (My old 20 come from the same comments of July 2022 as the teachers, other chains though.)
+
+**The Markov judge joins the team for old times** (`scripts/markov_judge.py`, `markov_judge.joblib`, sha256 `d03711e7f0f7…`, [output](results/markov_judge.txt)). On 383 random accounts of July 2022 that all three judged and that taught nothing: at least one says BOT for 3.1%, without him 2.3%. The frozen file of Gom Jabbar and the January exam stay untouched, he only works on the old times.
+
+### How many Markov bots are there today? Practically none
+
+November 2025, 500 random accounts: the judge flags 2.0% (0.8 to 3.2%), and 1% would be normal. I read a few comments of all ten: people with slang, short scraps, lists of football players. No Markov bot. With a strict sign (long memory helps by less than 0.4 and hurts at over 12% of the words), which catches 26 of the 28 real ones and 15 of my 30 with two words: **0 of 500.** So at most about 0.7% of ordinary accounts (95%), and probably far fewer.
+
+Of 500 banned accounts five have the strict sign: advertisers with garbled texts, at most one could be a real Markov bot. The detector before has four of the five already.
+
+**So for the big number of 2025 neither Markov nor copy bots matter much.** They matter for the years before ChatGPT, and there I can find them now.

@@ -1,0 +1,8 @@
+markov_judge.joblib, sha256 d03711e7f0f7518d4ca8fc29c8143914b11f4f44d902986245af68aacaccf82c
+383 random accounts of July 2022 judged by all three: detector before 1.6%, text judge 0.8%, Markov judge 0.8%, at least one 3.1% (without the Markov judge 2.3%)
+November 2025, random: 2.0% (95% interval 0.8% to 3.2%)
+  long memory helps by less than 0.4 and hurts often: Markov, exam 26 of 28
+  long memory helps by less than 0.4 and hurts often: own chain 2, exam 15 of 30
+  long memory helps by less than 0.4 and hurts often: random, exam 0 of 700
+  long memory helps by less than 0.4 and hurts often: November 2025, random 0 of 500
+  long memory helps by less than 0.4 and hurts often: November 2025, banned 5 of 500
