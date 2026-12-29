@@ -256,6 +256,19 @@ In section 7 one copied comment was 19 times as common among banned accounts. Do
 - **I expect:** about +1 point for all, and +1 to +2 for old accounts that write normally. I only see about 3% of all comments, so most copies stay hidden.
 - Gom Jabbar stays frozen for January whatever comes out.
 
+**Result: failed, it doesn't go in** ([output](results/copied_clue.txt)). Mean over the months:
+
+| | Clue fires, banned / random | Banned found | Random hit |
+|---|---|---|---|
+| All, copied from somebody unmarked (main test) | 0.92% / 0.22% | 62.6 -> 62.8% (**+0.18**) | +0.19 |
+| All, copied from anybody | 2.93% / 0.29% | 62.6 -> 62.9% (+0.32) | +0.24 |
+| Old accounts, longer comments, unmarked | 1.57% / 0.30% | 24.8 -> 25.3% (+0.49) | +0.30 |
+| Old accounts, longer comments, anybody | 3.99% / 0.37% | 24.8 -> 25.3% (+0.56) | +0.33 |
+
+I wanted +1 point and got +0.18, for just as many people hit. Two things learned:
+- The trap was real. In all six months together the clue is 10 times as common among banned accounts, but only 4 times if they aren't allowed to copy each other. So the 19 times of section 7 (November, only accounts with 10 or more long comments) looked better than it is.
+- Most accounts that copy get found by the team anyway. The old accounts that write normally stay the biggest hole. With all comments of a month in hand, instead of 3%, the clue could be worth another look in the big run.
+
 ## 9. The name, once more (2026-12-29, evening)
 
 Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a name that says what the detector *is*. My favourite is now **Minos**. In [Plato's Gorgias (524a)](https://cts.perseids.org/read/greekLit/tlg0059/tlg023/perseus-eng2/524) three judges decide about the dead: Rhadamanthus judges those from Asia, Aeacus those from Europe, and Minos has the last word when the other two are in doubt. Not changed yet, I decide after thinking about it.
