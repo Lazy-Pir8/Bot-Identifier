@@ -1,0 +1,15 @@
+2025-09: 400 banned, 400 random; with 8 or more answers 59% / 53%; doubtful 222
+   real parent helps: median 0.236 / 0.228, AUC 0.503
+   helps how often: median 0.750 / 0.750, AUC 0.507
+   spread: median 0.424 / 0.387, AUC 0.523
+   likely with the parent: median -5.028 / -4.901, AUC 0.452
+   all: Argus's score alone +0.72 banned, -0.47 random | with the numbers +0.57 banned, +0.04 random | shuffled numbers +0.45 banned, -0.01 random
+   without the doubtful ones: Argus's score alone -1.66 banned, -0.45 random | with the numbers -0.45 banned, +0.08 random | shuffled numbers -0.59 banned, +0.07 random
+2025-11: 400 banned, 400 random; with 8 or more answers 50% / 56%; doubtful 185
+   real parent helps: median 0.224 / 0.203, AUC 0.527
+   helps how often: median 0.750 / 0.743, AUC 0.551
+   spread: median 0.405 / 0.428, AUC 0.496
+   likely with the parent: median -5.012 / -4.990, AUC 0.514
+   all: Argus's score alone -2.91 banned, -0.30 random | with the numbers -2.09 banned, +0.28 random | shuffled numbers -2.04 banned, +0.11 random
+   without the doubtful ones: Argus's score alone -3.40 banned, -0.55 random | with the numbers -1.51 banned, +0.20 random | shuffled numbers -1.28 banned, +0.23 random
+FAILED

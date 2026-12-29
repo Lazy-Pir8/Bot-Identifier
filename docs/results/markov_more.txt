@@ -1,0 +1,9 @@
+repeats itself: Markov, exam 0.000 (AUC 0.398), lab: Markov chain 0.000 (AUC 0.436), own chain 1, exam 0.000 (AUC 0.374), own chain 2, exam 0.001 (AUC 0.632), own chain 3, exam 0.000 (AUC 0.526), lab: copies comments 0.000 (AUC 0.388), random, exam 0.000 (AUC 0.500)
+lost brackets or quotes: Markov, exam 0.083 (AUC 0.974), lab: Markov chain 0.043 (AUC 0.897), own chain 1, exam 0.104 (AUC 0.980), own chain 2, exam 0.062 (AUC 0.879), own chain 3, exam 0.021 (AUC 0.706), lab: copies comments 0.000 (AUC 0.496), random, exam 0.000 (AUC 0.500)
+                         | Markov, exam | lab: Markov chain | own chain 1, exam | own chain 2, exam | own chain 3, exam | lab: copies comments | random, exam
+own repeats              |   0.0% |   0.0% |   0.0% |   3.3% |   3.3% |   0.0% |   0.9%
+lost brackets            |  64.3% |  15.0% |  63.3% |  33.3% |  10.0% |   0.0% |   1.0%
+more text                | 100.0% |  85.0% |  90.0% |  90.0% |  10.0% |   0.0% |   1.0%
+both signs               |  67.9% |  15.0% |  76.7% |  33.3% |  10.0% |   0.0% |   1.0%
+more text + brackets     | 100.0% |  90.0% |  93.3% |  93.3% |  26.7% |   0.0% |   1.0%
+everything               | 100.0% |  95.0% |  93.3% |  96.7% |  13.3% |   0.0% |   1.0%
