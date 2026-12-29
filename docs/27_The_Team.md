@@ -52,3 +52,52 @@ So he finds a bit more than everything I had, hits fewer people, and newcomers a
 ### D: remembering doesn't help
 
 The mean over earlier months: **-1.8 points** (-2.3 to -1.4), worse in 6 of 6 ([output](results/remember.txt)). I had expected +2. In the same table the *highest* score looked good, but I only had that idea after seeing it, so I checked it strictly (`scripts/remember_highest.py`, [output](results/remember_highest.txt)): +2.7 points of the banned ones, but also +1.4 of the random ones. People seen in four or more months get flagged at 5 to 6% instead of 2 to 3%. The longer I watch somebody, the more often they look strange once. Not used. For the big run over all months it may be worth another try, with own limits for every number of months.
+
+### A: the memory test catches the Markov bots. All of them!
+
+How much better GPT-2 guesses the next word when it knows everything before it, and not only the last four tokens (median per account, [output](results/memory_old.txt)):
+
+| | Long memory helps |
+|---|---|
+| 1,000 random people of July 2022 | **+1.00** |
+| Real GPT-2 bots | +1.00 |
+| Real Markov bots | **+0.07** |
+| My own Markov bots | +0.51 |
+
+A Markov bot has no memory, and you can simply measure it. This one number separates the 28 Markov bots of the exam from the people with an AUC of 0.999. The judge got half of the real GPT-2 and Markov bots as teachers and 1,000 random accounts, limit 1% of the 1,000 others:
+
+| Exam, never seen | Surprise only | Memory only | **Both** |
+|---|---|---|---|
+| Real GPT-2 bots (51) | 98.0% | 80.4% | **98.0%** |
+| Real Markov bots (28) | 96.4% | 85.7% | **100%** |
+| My own GPT-2 bots (20) | 100% | 100% | 100% |
+| My own Markov bots (20) | 5% | 15% | 25% |
+
+I expected 70 and 95%. Deckard had 0 of both this morning!
+
+**Where I stay careful:** only 28 and 51 accounts, and all real ones come from two subreddits (r/SubredditSimulator and r/SubSimulatorGPT2). My own Markov bots mostly get through: each learned from one small subreddit, so they often repeat long pieces of real sentences, and those do have a memory. The detector of now gets 18 of those 20 by other signs, mostly their times. And I didn't expect that surprise alone gets 96% of the Markov bots once it has seen some.
+
+**The whole team for old times** (`scripts/old_team.py`, [output](results/old_team.txt)): one BOT is enough. Of the real people of July 2022, 2.6% get hit by at least one of the two.
+
+### E: June may teach
+
+June is used up as an exam, so why not let it teach? Equally strict, limits set on the tested month (`scripts/june_teaches.py`, [output](results/june_teaches.txt)): **+0.4 points** (+0.2 to +0.6), better in 4 of 6 months. Small, but it costs nothing, so the final version learns from all seven months.
+
+**And with that the stopping rule from section 1 is reached:** remembering brought -1.8, June +0.4. Two ideas in a row under one point. The comments and posts of 2025 are squeezed out, for now.
+
+## 3. The final version
+
+| Time | Who judges | "Almost surely" | "Maybe" |
+|---|---|---|---|
+| Comments from 30 November 2022 on | Argus who reads, fair to newcomers, and the detector of now | both say BOT | only one of them |
+| Before that | the judge for old text bots, and the detector of now | - | at least one |
+
+"Almost surely" doesn't mean proven. It means: of 100 real people about one gets hit. In the old times both hardly ever agree, because they know completely different bots, so there I don't give the strong word yet.
+
+**It's in one file with one fingerprint** (`python scripts/team.py freeze`, [output](results/best_team_frozen.txt)): Argus with three times five judges and his books, the fair limits, and the three judges for old text bots with their limit. The detector of now stays the frozen one of docs/18. The file never goes to GitHub, because it knows real accounts' writing.
+
+**What it can't do, to be honest:**
+- Short bought accounts still mostly get through.
+- An AI that nobody taught it, and that behaves like a person, may be invisible.
+- "Maybe" is wrong for about 5 of 100 real people, so it's never a verdict.
+- The numbers of July to December come from months that helped to build it. June looked weaker. **The final proof is a month nobody has seen: January 2026** (docs/24, point 16).

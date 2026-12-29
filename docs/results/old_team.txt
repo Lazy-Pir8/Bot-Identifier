@@ -1,3 +1,2 @@
-random accounts of July 2022 that both judged: 970
-  detector of now 2.7%, GPT-2 judge 0.8%, at least one 3.4%
-all random accounts of July 2022, detector of now: 2.3% of 4000
+exam: GPT-2, exam 98.0% of 51, Markov, exam 100.0% of 28
+random accounts of July 2022 that both judged: 529 | detector of now 1.9%, text judge 0.8%, at least one 2.6%, both 0.0%

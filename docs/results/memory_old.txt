@@ -1,0 +1,37 @@
+2370 accounts, 748 s
+medians: long memory helps, helps how often, helps late in the comment, likely, short memory
+  GPT-2, exam                     51 |    1.00    0.73    1.18   -3.81
+  GPT-2, taught                   57 |    1.04    0.75    1.19   -3.86
+  Markov, exam                    28 |    0.07    0.50    0.13   -4.67
+  Markov, taught                  34 |    0.03    0.49    0.13   -4.91
+  lab: GPT-2                      20 |    1.00    0.75    1.14   -3.82
+  lab: Markov chain               20 |    0.51    0.60    0.60   -5.38
+  lab: answers a keyword          20 |    0.51    0.65     nan   -3.81
+  lab: copies and changes         20 |    1.07    0.71    1.34   -5.33
+  lab: copies comments            20 |    1.07    0.71    1.26   -5.16
+  lab: fill-in template           20 |    0.63    0.69     nan   -3.73
+  lab: half copied, half AI       20 |    0.98    0.74    1.08   -4.46
+  lab: link spam                  20 |    2.02    0.77     nan   -4.36
+  lab: open helper                20 |    0.58    0.61    1.00   -5.39
+  lab: same sentence              20 |     nan     nan     nan     nan
+  random, exam                  1000 |    1.00    0.71    1.18   -5.14
+  random, taught                1000 |    1.00    0.71    1.19   -5.15
+AUC against random, Markov, exam: 0.001 0.001 0.002 0.714
+AUC against random, Markov, taught: 0.000 0.000 0.001 0.680
+AUC against random, GPT-2, exam: 0.502 0.687 0.513 0.977
+AUC against random, lab: Markov chain: 0.059 0.029 0.089 0.386
+taught by 91 real old bots and 1000 random accounts, limit 1%
+                               accounts | memory only | surprise only | both
+  GPT-2, exam                        51 |  80.4% |  98.0% |  98.0%
+  Markov, exam                       28 |  85.7% |  96.4% | 100.0%
+  lab: GPT-2                         20 | 100.0% | 100.0% | 100.0%
+  lab: Markov chain                  20 |  15.0% |   5.0% |  25.0%
+  lab: answers a keyword             20 |   0.0% | 100.0% |   0.0%
+  lab: copies and changes            20 |   0.0% |   0.0% |   0.0%
+  lab: copies comments               20 |   0.0% |   0.0% |   0.0%
+  lab: fill-in template              20 |   0.0% |  50.0% |  15.0%
+  lab: half copied, half AI          20 |  10.0% |   0.0% |   5.0%
+  lab: link spam                     20 |   0.0% |  70.0% |   0.0%
+  lab: open helper                   20 |   0.0% | 100.0% |   0.0%
+  lab: same sentence                 20 |   0.0% |  65.0% |  40.0%
+  random, exam                     1000 |   1.0% |   1.0% |   1.0%
