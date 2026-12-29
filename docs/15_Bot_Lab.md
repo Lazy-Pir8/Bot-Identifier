@@ -781,3 +781,30 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 - Without time and place it's even 34, so the made-up pauses don't help Deckard here either.
 
 **What follows:** all three local models stay an exam. Nothing learns from them for now. For the next round of the lab the kind to beat is clear: the short bought account.
+
+---
+
+## 21. Bots of all times: the old school (2026-12-29)
+
+My lab only had modern AI bots. But Reddit had bots long before ChatGPT, and Deckard already forgot those once (docs/23, section 14). So now the lab gets grandpas! And the fun part: for most of them I don't even need an AI, a small program does it (`scripts/lab_old_times.py`).
+
+200 accounts, 20 of each kind, 40 to 80 comments each, all in July 2022. Whatever they copy or learn from are comments of random accounts of that month (8 to 600 characters, no links, no names, only from places with at least 300 such comments). It all stays on my laptop.
+
+| Kind | How it's made |
+|---|---|
+| Same sentence | one to three sentences out of eight ("Take my upvote!"), again and again |
+| Fill-in template | three sentence frames, filled with changing words and one word of a real comment |
+| Answers a keyword | "You said cat! Cats sleep for 12 to 16 hours a day." Eight words, eight facts |
+| Copies comments | word for word somebody else's comment from the same subreddit |
+| Copies and changes | the same, but 19 common words get swapped (good/great, movie/film ...) and half of the longer ones lose the last sentence |
+| Link spam | three sentences with the link to one invented shop (`.example`, so it can't exist) |
+| Open helper | counts words and says "I am a bot" |
+| Markov chain | two words decide the next one, learned from one subreddit, like r/SubredditSimulator |
+| GPT-2 | the real thing from 2019: [gpt2-medium](https://huggingface.co/openai-community/gpt2-medium), 355 million parameters, MIT license, revision `6dcaa7a9`, half precision on my card. It sees five real comments of the subreddit and writes the sixth. Temperature 0.9, top-p 0.95, at most 80 tokens, seed 7 |
+| Half copied, half AI | every second comment copied, the others by Qwen 2.5 1.5B from round 6 |
+
+**Four ways to run, five accounts of each per kind:** around the clock (15 to 90 minutes apart), shifts (nine hours a day), bursts (six comments within minutes, then 4 to 20 hours of nothing), and the times of a real person.
+
+"Copies and changes" and "half copied, half AI" are never used for training. All ten kinds are an exam first.
+
+**What I expect, before the first test:** the hand rules get nearly all of same sentence, template, keyword, link spam and helper, and Deckard only about half of them. GPT-2 and Markov: around half with both together. **Copied comments: nearly nobody finds them,** under 20%, because every single comment was written by a real person. That can only be seen by comparing with other accounts.

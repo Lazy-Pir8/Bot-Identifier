@@ -394,3 +394,23 @@ I let the test note the reason behind every verdict ([output](results/hand_rules
 | **With the hand rules and the calendar** | **35.7%** | **2.1%** |
 
 One point more bots for 0.1 points more random accounts. My goal was at least 0.5 for at most 0.3. The full set of rules finds one more point, but pays 0.9 for it, that's the bad bargain from before. Nearly all of the gain comes from "bot place". The second half of the exam, at most 2% of the random accounts of July 2022, comes when that month is read.
+
+---
+
+## 16. Real bots from the years between: Markov and GPT-2 (2026-12-29)
+
+Until now I had old bots from 2014 and new ones from 2025, and nothing in between. And then PullPush, an open archive that was dead every time I tried it, was alive this morning. Woah. Inside: two places on Reddit where **every single account is a bot and says so.**
+
+| | r/SubredditSimulator | r/SubSimulatorGPT2 |
+|---|---|---|
+| Years I look at | September 2015 to 2020 | June 2019 to June 2022 |
+| How it writes | a Markov chain: it glues together pieces of sentences that people wrote in one subreddit | GPT-2, a language model from before ChatGPT, taught with the comments of one subreddit |
+| How I know the bots | the name ends in `SS` | the name ends in `GPT2Bot` |
+
+**How they're collected** (`scripts/simulator_bots.py fetch`): one look into the place every two months (GPT-2: every month) to find the names, then up to 100 comments of each bot from PullPush's comment search. One request at a time with a pause of 1.5 seconds. A bot needs 20 readable comments to be tested.
+
+**There's also a ready-made collection:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) kept 401,214 comments of the 108 GPT-2 bots, June 2019 to January 2020 ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on Google Drive). I take the comments from the archive instead, because I need the times too.
+
+**Not a perfect test, and I know why:** they only write in one place, to each other, by a timetable. That's easy to notice without reading a word. So the honest number is the one without times and places. And nobody here wanted to fool anybody.
+
+**What I expect, written before the first look:** without times and places Deckard finds about 40% of the GPT-2 bots and 50% of the Markov bots. The detector as it is now finds under 30% of both, because they never repeat themselves.
