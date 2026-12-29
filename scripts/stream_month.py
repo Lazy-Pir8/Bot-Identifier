@@ -48,6 +48,7 @@ URL = "https://huggingface.co/datasets/Binxk/pushshift-reddit/resolve/main/origi
 NEWER = "https://seed.pullpush.io/file/RaiderB/reddit/comments/RC_{}.zst"      # from 2026 on: the web server named in the torrents of Arctic Shift
 PIECE = 400 * 2**20      # bytes of text per piece, about half an hour of Reddit
 DECODER = Path(__file__).resolve().parents[1] / "data" / "external" / "tools" / "resumable_zstd"
+SLOW = 200_000           # bytes per second, below that the download connects again
 SAVE_EVERY = 25          # pieces between two saved states, about 4 minutes
 WINDOW = 40              # pieces of slim text kept to look up what somebody answered, most of a day
 SAMPLE = 100
@@ -72,10 +73,20 @@ def download(url: str, sink, state: dict, done: int = 0) -> None:
                     if done and r.status != 206:
                         raise RuntimeError("the server cannot continue a download")
                     total = done + int(r.headers["Content-Length"])
-                    while block := r.read(2**20):
+                    waited = got = 0
+                    while True:
+                        begun = time.monotonic()
+                        block = r.read1(2**20)
+                        waited, got = waited + time.monotonic() - begun, got + len(block)
+                        if not block:
+                            break
                         sink.write(block)
                         done += len(block)
                         state["done"], failures = done, 0
+                        if waited > 60:         # a connection can shrink to a trickle and never break by itself
+                            if got < 60 * SLOW:
+                                raise RuntimeError(f"only {got / waited / 1000:.0f} kB/s, connecting again")
+                            waited = got = 0
                 if done >= total:
                     state["complete"] = True
                     return

@@ -346,3 +346,33 @@ Normal people take breaks too, so waking up proves nothing. But it's an upper en
 I don't judge them with the weaker old trees. A bad guess about them would be worse than an honest gap.
 
 What stays open: many accounts with one or two comments each could be one operator's army. One by one nobody sees that, only as a group (same creation hour, same place, docs/18, section 14).
+
+## 13. The final run (started 2026-12-29, about 20:40)
+
+**Who woke up? What others found first:**
+- [Misleading Repurposing on Twitter](https://arxiv.org/html/2010.10600v2): about 106,000 of 1.57 million *popular* accounts changed their identity in a misleading way. Those from known campaigns had more often slept for a long time before. That's my clue, on another platform.
+- [Black market retweet bots](https://arxiv.org/pdf/2112.02366): compromised accounts go from normal to bot and back or fall asleep. Judging them by their whole life mixes that up.
+- For Reddit I only found blogs of sellers and marketing people, no study.
+
+**The exact test, fixed before the numbers** (`scripts/woke_clue.py`): September and November 2025, accounts over two years old, 10 or more comments, mostly 40 characters or longer. "Woke up" is defined as in section 11. Only Argus's limit moves, the detector before stays beside him. On the learned half, those who woke up get a lower limit and the others a higher one, so that the same share of random accounts is flagged and most banned ones are found. The tested half counts. Goal: at least 2 points more in both months, random accounts at most 0.3 points more.
+
+**Result: waking up FAILED, it doesn't go in** ([output](results/woke_clue.txt)). And it nearly fooled me:
+
+| Banned found / random hit, change in points | September | November |
+|---|---|---|
+| With the clue, first look | **+2.02** / +0.10 | **+5.58** / +0.03 |
+| Control: the mark "woke up" shuffled | +1.82 / +0.08 | +5.83 / +0.19 |
+| Without the protected crowds, with the clue | +0.71 / +0.15 | -0.80 / +0.15 |
+| Without the protected crowds, control | +0.33 / +0.23 | -0.66 / +0.21 |
+
+- The first line passed my rule. The control, added afterwards because I didn't trust it, shows that a *shuffled* mark is just as good. So the gain has nothing to do with waking up.
+- Where it came from: my test took away the own, stricter limit of the protected crowds (20 or more posts, mostly over 18). One limit for all would flag 16.9 and 21.2% of the real people there instead of 1.5 and 0.0%. The same mistake as in docs/22 with the "+17 points" of Argus. A shuffled control belongs in every test like this.
+- Why it doesn't help: of the banned ones that woke up Argus already finds 70 to 83%. He sees them without the clue.
+- **Changed after seeing the first numbers, for the record:** the limits were meant to come from the learned half. That can't work, those accounts were chosen because they wrote in other months, so nobody there ever wakes up. So the tested accounts were cut into two halves, 20 times, one half sets the limit and the other tests it.
+
+**January got stuck once** (20:37 to 20:41): the download had shrunk to about 7 kB/s without breaking, while fresh connections made 2.5 MB/s. `scripts/stream_month.py` now connects again below 200 kB/s. Tested with a local server that trickles, the bytes are the same. The reader went on from piece 650, nothing lost.
+
+**Quiet accounts, the exact test** (written at about 20:45, before any number; the idea is in section 12). Accounts with 1 to 9 comments in November 2025, but 10 or more together with June to September. `scripts/quiet_month.py` puts these five months into one pretend month (`stream_quiet`), and that goes through exactly the same chain as January, with the frozen Basanos. Only half B, which taught nothing: all banned ones and up to 4,000 random ones. Compared with the normal accounts of half B in November 2025, same file, same limits.
+- **They get judged on 2026-12-30 only if** "almost surely" hits at most 1.5% of the random ones, "almost surely or maybe" at most 2 points more than for normal accounts, and at least two thirds as many banned ones are found as for normal accounts.
+- **I expect** that it gets close but the times look odd to him: five months in one, with a hole in October. The hand rules about hours and pauses could suffer.
+- October is missing on purpose, its random sample is smaller.

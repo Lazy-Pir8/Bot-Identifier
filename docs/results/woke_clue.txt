@@ -1,0 +1,21 @@
+EVERYBODY, the protected crowds lose their own limit
+2025-09: 1057 banned, 2254 random; woke up 4.2% / 3.5% (78 random ones) | with the detector before now: banned 17.1%, random 3.8% | with the clue: banned +2.02 points (+1.6 to +2.7 over 20 cuts), random +0.10 (-0.2 to +0.4)
+   control, the mark shuffled: banned +1.82 (+1.5 to +2.2), random +0.08
+   woke up: Argus above his limit now 70.5% of banned, 12.8% of random
+   others: Argus above his limit now 10.7% of banned, 1.8% of random
+2025-11: 587 banned, 2256 random; woke up 19.6% / 5.3% (119 random ones) | with the detector before now: banned 42.6%, random 3.6% | with the clue: banned +5.58 points (+5.1 to +6.0 over 20 cuts), random +0.03 (-0.2 to +0.3)
+   control, the mark shuffled: banned +5.83 (+5.1 to +6.6), random +0.19
+   woke up: Argus above his limit now 82.6% of banned, 5.9% of random
+   others: Argus above his limit now 29.9% of banned, 2.2% of random
+FAILED
+
+WITHOUT THE PROTECTED CROWDS (20 or more posts, mostly over 18), whose limit stays
+2025-09: 967 banned, 2189 random; woke up 3.7% / 3.5% (76 random ones) | with the detector before now: banned 14.9%, random 3.7% | with the clue: banned +0.71 points (+0.4 to +0.9 over 20 cuts), random +0.15 (-0.1 to +0.4)
+   control, the mark shuffled: banned +0.33 (-0.2 to +0.8), random +0.23
+   woke up: Argus above his limit now 72.2% of banned, 13.2% of random
+   others: Argus above his limit now 10.2% of banned, 1.8% of random
+2025-11: 417 banned, 2176 random; woke up 15.8% / 5.1% (112 random ones) | with the detector before now: banned 33.1%, random 3.5% | with the clue: banned -0.80 points (-1.7 to +0.0 over 20 cuts), random +0.15 (-0.1 to +0.3)
+   control, the mark shuffled: banned -0.66 (-1.7 to +0.5), random +0.21
+   woke up: Argus above his limit now 80.3% of banned, 6.2% of random
+   others: Argus above his limit now 23.4% of banned, 2.3% of random
+FAILED
