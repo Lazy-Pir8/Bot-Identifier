@@ -88,12 +88,10 @@ def months(model: str, folder: str, name: str, which: list[str]) -> None:
     print(summary(gains))
 
 
-def old(model: str, folder: str) -> None:
-    from sklearn.ensemble import HistGradientBoostingClassifier
+def old_sets() -> dict:
+    """{group: {account: comments}}: real and own old bots, random accounts of July 2022, half of the real ones and of the random ones may teach"""
     from next_detector import half
-    from outside_bots import UNKNOWN
     from simulator_bots import load
-    from src.features.habits import habits
     sets = {}
     for a, c in load().items():
         kind = a.split("_")[0]
@@ -108,6 +106,14 @@ def old(model: str, folder: str) -> None:
     for a, c in rnd.items():
         if len(c) >= 20:
             sets.setdefault("random, taught" if half(a) == 0 else "random, exam", {})[a] = c
+    return sets
+
+
+def old(model: str, folder: str) -> None:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from outside_bots import UNKNOWN
+    from src.features.habits import habits
+    sets = old_sets()
     keys = [(s, a) for s, v in sets.items() for a in v]
     file = Path(folder) / "surprise_old.npz"
     if not file.exists():

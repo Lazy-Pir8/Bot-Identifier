@@ -1,0 +1,8 @@
+month   | accounts seen before: banned, random | found with this month alone | with the mean | with the highest | past alone
+2025-07 |  3648  4776 | 40.5% | 38.9% | 39.6% | 34.1%
+2025-08 |  1877  2840 | 43.0% | 42.0% | 43.4% | 37.5%
+2025-09 |  2103  2972 | 38.5% | 37.6% | 38.6% | 36.3%
+2025-10 |  1909  1006 | 64.3% | 60.3% | 67.3% | 55.1%
+2025-11 |  2014  2824 | 70.0% | 67.9% | 72.5% | 64.3%
+2025-12 |  2133  1096 | 74.0% | 72.6% | 80.3% | 69.0%
+mean minus this month alone: -1.8% (95% interval -2.3% to -1.4%), better in 0 of 6

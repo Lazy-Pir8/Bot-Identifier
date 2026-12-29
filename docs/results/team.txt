@@ -1,0 +1,48 @@
+2025-07: 4000 banned, 4000 random
+  detector of now                banned 35.2%, random 3.0% | random: heavy posters 15.8%, over 18  8.1%, under 30 days  7.9%, under 90 days  5.9%
+  Argus, no rule for newcomers   banned 41.6%, random 2.4% | random: heavy posters  3.8%, over 18  3.8%, under 30 days  7.3%, under 90 days  6.5%
+  Argus, fair to newcomers too   banned 36.2%, random 2.6% | random: heavy posters  3.8%, over 18  3.2%, under 30 days  3.7%, under 90 days  2.5%
+  both say BOT                   banned 24.9%, random 0.8% | random: heavy posters  3.8%, over 18  1.1%, under 30 days  3.0%, under 90 days  2.2%
+  at least one                   banned 46.6%, random 4.9% | random: heavy posters 15.8%, over 18 10.2%, under 30 days  8.5%, under 90 days  6.2%
+2025-08: 3996 banned, 3992 random
+  detector of now                banned 39.5%, random 3.4% | random: heavy posters 24.8%, over 18  9.3%, under 30 days 13.6%, under 90 days 10.2%
+  Argus, no rule for newcomers   banned 50.4%, random 2.9% | random: heavy posters  3.8%, over 18  4.2%, under 30 days  9.5%, under 90 days  8.2%
+  Argus, fair to newcomers too   banned 46.7%, random 2.7% | random: heavy posters  2.3%, over 18  3.2%, under 30 days  4.5%, under 90 days  4.0%
+  both say BOT                   banned 31.4%, random 0.9% | random: heavy posters  2.3%, over 18  0.9%, under 30 days  2.5%, under 90 days  2.8%
+  at least one                   banned 54.8%, random 5.2% | random: heavy posters 24.8%, over 18 11.6%, under 30 days 15.6%, under 90 days 11.3%
+2025-09: 3991 banned, 3988 random
+  detector of now                banned 42.9%, random 3.7% | random: heavy posters 26.6%, over 18  8.0%, under 30 days  9.3%, under 90 days  8.3%
+  Argus, no rule for newcomers   banned 46.9%, random 3.5% | random: heavy posters  9.5%, over 18  6.7%, under 30 days 11.4%, under 90 days 10.5%
+  Argus, fair to newcomers too   banned 42.3%, random 3.2% | random: heavy posters  7.0%, over 18  4.9%, under 30 days  5.7%, under 90 days  5.0%
+  both say BOT                   banned 32.6%, random 1.0% | random: heavy posters  5.7%, over 18  1.3%, under 30 days  3.6%, under 90 days  3.3%
+  at least one                   banned 52.6%, random 5.9% | random: heavy posters 27.8%, over 18 11.6%, under 30 days 11.4%, under 90 days 10.0%
+2025-10: 3996 banned, 1436 random
+  detector of now                banned 59.2%, random 5.2% | random: heavy posters 35.1%, over 18 10.5%, under 30 days     -, under 90 days     -
+  Argus, no rule for newcomers   banned 63.5%, random 2.8% | random: heavy posters  7.0%, over 18  3.5%, under 30 days     -, under 90 days     -
+  Argus, fair to newcomers too   banned 62.5%, random 2.9% | random: heavy posters  5.3%, over 18  2.3%, under 30 days     -, under 90 days     -
+  both say BOT                   banned 49.9%, random 1.3% | random: heavy posters  5.3%, over 18  2.3%, under 30 days     -, under 90 days     -
+  at least one                   banned 71.8%, random 6.8% | random: heavy posters 35.1%, over 18 10.5%, under 30 days     -, under 90 days     -
+2025-11: 3997 banned, 3998 random
+  detector of now                banned 58.3%, random 3.6% | random: heavy posters 23.2%, over 18 10.5%, under 30 days  8.9%, under 90 days  8.5%
+  Argus, no rule for newcomers   banned 66.6%, random 3.2% | random: heavy posters  7.0%, over 18  9.6%, under 30 days  8.3%, under 90 days  9.4%
+  Argus, fair to newcomers too   banned 61.7%, random 3.0% | random: heavy posters  5.6%, over 18  4.8%, under 30 days  2.4%, under 90 days  3.3%
+  both say BOT                   banned 48.7%, random 1.0% | random: heavy posters  4.9%, over 18  2.6%, under 30 days  1.8%, under 90 days  2.9%
+  at least one                   banned 71.4%, random 5.7% | random: heavy posters 23.9%, over 18 12.7%, under 30 days  9.5%, under 90 days  8.8%
+2025-12: 3996 banned, 1496 random
+  detector of now                banned 67.9%, random 3.9% | random: heavy posters 27.9%, over 18  7.2%, under 30 days     -, under 90 days     -
+  Argus, no rule for newcomers   banned 69.5%, random 2.6% | random: heavy posters  6.6%, over 18  6.0%, under 30 days     -, under 90 days     -
+  Argus, fair to newcomers too   banned 67.9%, random 3.1% | random: heavy posters  4.9%, over 18  4.8%, under 30 days     -, under 90 days     -
+  both say BOT                   banned 57.5%, random 1.2% | random: heavy posters  4.9%, over 18  2.4%, under 30 days     -, under 90 days     -
+  at least one                   banned 78.3%, random 5.8% | random: heavy posters 27.9%, over 18  9.6%, under 30 days     -, under 90 days     -
+2025-06: 4000 banned, 4000 random
+  detector of now                banned 23.9%, random 3.2% | random: heavy posters 21.5%, over 18 10.4%, under 30 days  8.0%, under 90 days  7.4%
+  Argus, no rule for newcomers   banned 23.3%, random 3.0% | random: heavy posters  5.4%, over 18  4.6%, under 30 days 11.4%, under 90 days 11.8%
+  Argus, fair to newcomers too   banned 20.9%, random 3.0% | random: heavy posters  4.7%, over 18  4.0%, under 30 days  6.9%, under 90 days  5.9%
+  both say BOT                   banned 15.3%, random 0.8% | random: heavy posters  4.0%, over 18  1.7%, under 30 days  5.1%, under 90 days  4.0%
+  at least one                   banned 29.6%, random 5.4% | random: heavy posters 22.1%, over 18 12.7%, under 30 days  9.7%, under 90 days  9.3%
+mean of July to December:
+  detector of now                banned 50.5%, random 3.8%
+  Argus, no rule for newcomers   banned 56.4%, random 2.9%
+  Argus, fair to newcomers too   banned 52.9%, random 2.9%
+  both say BOT                   banned 40.8%, random 1.0%
+  at least one                   banned 62.6%, random 5.7%
