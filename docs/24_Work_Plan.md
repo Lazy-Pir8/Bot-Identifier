@@ -168,6 +168,14 @@ Most of these I learned the hard way.
     - Still open: Argus in June, the old bots (0 of 108 GPT-2 bots), bought accounts that write little, newcomers under one month (5 to 8% flagged), other languages.
 23. **Measuring the crowd: on 2026-12-30, not before.** The method is built and tested (docs/10, section 8), and the first look says 1 to 5% hidden bots. **Remind me of it at the start of that day.** Main number: the share of the *comments*. Blind spots get an extra line of "what if" (docs/27, section 7). What's to do then: the share of the comments and not only of the accounts, the kinds of bots that are invisible now, new people of 2025 who write differently, and later all of it again with the final frozen detector.
 
+    **How to count on 2026-12-30, my draft of the evening before** (decided: comments are the main number, accounts stand beside it):
+    1. **What gets counted:** the share of all comments of a month written by bots. Accounts with fewer than 10 comments aren't judged, but they write only 11.8% of the comments (docs/27, section 7).
+    2. **How:** nobody gets a verdict. Every account counts with its number of comments, and the mixture of people and bots that explains the scores best wins (docs/10, section 8). To be tested first on mixed crowds where I know the truth, this time measured in comments.
+    3. **The trap:** a few accounts write thousands of comments and can move the whole number. So the intervals come from redrawing accounts and not comments, and I also give the result without the busiest 1% of accounts.
+    4. **Three rulers for bots,** because the kind of bot decides the result (docs/10, section 8): banned accounts of the same month, of other months, and only those reported in the same month.
+    5. **Before and after ChatGPT:** July 2022 with the old-times team against 2025 and January 2026.
+    6. **What if:** a separate line for accounts under 10 comments, for old accounts that write normally (only 24.8% of the banned ones found, docs/27, section 8), and for unknown AI bots.
+    7. **To discuss with a human:** what to do with the accounts under 10 comments. Leave them out and say so, or judge them with the weaker old trees?
 24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5).
 
 ---

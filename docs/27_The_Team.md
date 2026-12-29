@@ -209,3 +209,36 @@ November 2025, 500 random accounts: the judge flags 2.0% (0.8 to 3.2%), and 1% w
 Of 500 banned accounts five have the strict sign: advertisers with garbled texts, at most one could be a real Markov bot. The detector before has four of the five already.
 
 **So for the big number of 2025 neither Markov nor copy bots matter much.** They matter for the years before ChatGPT, and there I can find them now.
+
+## 8. One more try at the hard Markov bots, and who is really invisible (2026-12-29, evening)
+
+**Correction to sections 5 and 7: accounts with short comments are no blind spot** (`scripts/short_ones.py`, [output](results/short_ones.txt)). Mean over July to December 2025, banned accounts found / random accounts hit:
+
+| | "Almost surely" | "Almost surely" or "maybe" |
+|---|---|---|
+| Short comments | 37.9% / 1.9% | **67.1%** / 9.2% |
+| Longer comments | 44.4% / 0.7% | 57.5% / 4.5% |
+| Short, over two years old | 20.0% / 0.9% | 46.1% / 6.3% |
+| **Longer, over two years old** | **13.1%** / 0.4% | **24.8%** / 3.7% |
+
+So short writers get found like the others, but real people among them get hit twice as often. **The real hole are old accounts that write normally.** That's where the bought accounts sit, and also some people whom the ban list calls bots by mistake (docs/14).
+
+**The new try** (`scripts/markov_more.py`), fixed before the numbers. A chain with a memory of three words jumps only now and then, so I need more text and other signs:
+- **More text:** 48 comments instead of 24, up to 1,600 words instead of 400.
+- **Repeats itself:** the share of runs of five words that stand in two or more of its own comments. A chain draws again and again from the same comments.
+- **Lost brackets and quotes:** a chain opens a bracket or a quote in one sentence and jumps away before it closes.
+- Same teachers, same exam, limit 1% of the same 700 people.
+- **I expect:** three words 23 to 50%, two words over 95%. The own repeats will help my chains more than real ones, because mine learn from small subreddits. So the judge is also tested without that clue.
+
+**First result, the two cheap signs, without any AI** (medians and AUC against 700 people):
+
+| | Real Markov bots | One word | Two words | Three words | My old 20 | People |
+|---|---|---|---|---|---|---|
+| Lost brackets or quotes, share of comments | 8.3% (0.974) | 10.4% (0.980) | 6.2% (0.879) | 2.1% (0.706) | 4.3% (0.897) | 0% |
+| Repeats itself | AUC 0.398 | 0.374 | 0.632 | 0.526 | 0.436 | - |
+
+**Wow, counting brackets nearly does it!** Alone it finds 64.3% of the real Markov bots with 1% of people hit. A bot that forgets can't close what it opened. Repeating itself brings nothing: people repeat themselves just as much. I had expected that one to help my own chains, and it didn't even do that.
+
+## 9. The name, once more (2026-12-29, evening)
+
+Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a name that says what the detector *is*. My favourite is now **Minos**. In [Plato's Gorgias (524a)](https://cts.perseids.org/read/greekLit/tlg0059/tlg023/perseus-eng2/524) three judges decide about the dead: Rhadamanthus judges those from Asia, Aeacus those from Europe, and Minos has the last word when the other two are in doubt. Not changed yet, I decide after thinking about it.

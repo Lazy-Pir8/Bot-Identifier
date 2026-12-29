@@ -1,0 +1,7 @@
+mean over the months from July to December 2025 | almost surely | almost surely or maybe | random: almost surely | with maybe | banned accounts
+short comments               (6 months) | 37.9% | 67.1% | 1.9% | 9.2% | 13000
+longer comments              (6 months) | 44.4% | 57.5% | 0.7% | 4.5% | 10976
+short, over two years old    (4 months) | 20.0% | 46.1% | 0.9% | 6.3% | 2260
+longer, over two years old   (4 months) | 13.1% | 24.8% | 0.4% | 3.7% | 3513
+short, under two years old   (4 months) | 35.7% | 67.2% | 2.0% | 10.5% | 6305
+longer, under two years old  (4 months) | 59.2% | 73.5% | 1.4% | 6.4% | 3905
