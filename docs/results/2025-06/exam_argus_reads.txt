@@ -1,0 +1,6 @@
+2025-06, fixed limits, all: 4892 / 7392 | with books 24.4% / 2.9%
+2025-06, fixed limits, everybody else: 3338 / 6771 | with books 16.6% / 2.7%
+2025-06, fixed limits, 20 or more posts: 1052 / 268 | with books 47.0% / 5.2%
+2025-06, fixed limits, mostly over 18: 502 / 353 | with books 28.5% / 5.4%
+equally strict, 3% in each group: 28.0%
+argus_reads.joblib, sha256 0f2e27368fc3b51d7ace6e4b53c59cb7272d61f1048cac8365a64b0afba43133

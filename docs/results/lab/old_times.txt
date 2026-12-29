@@ -1,0 +1,18 @@
+
+                         accounts | detector now | Deckard | without times and places | one of the two
+same sentence                  20 |           20 |       6 |                        3 |             20
+fill-in template               20 |           20 |       8 |                        0 |             20
+answers a keyword              20 |           20 |      10 |                        0 |             20
+copies comments                20 |           17 |       3 |                        0 |             17
+copies and changes             20 |           19 |       4 |                        0 |             19
+link spam                      20 |           20 |       3 |                        0 |             20
+open helper                    20 |           20 |       0 |                        0 |             20
+Markov chain                   20 |           18 |       7 |                        1 |             18
+GPT-2                          20 |           17 |       1 |                        0 |             17
+half copied, half AI           20 |           20 |      14 |                        8 |             20
+
+                         accounts | detector now | Deckard | without times and places | one of the two
+around the clock               50 |           50 |      18 |                        5 |             50
+shifts                         50 |           50 |       5 |                        3 |             50
+bursts                         50 |           50 |      29 |                        3 |             50
+times of a person              50 |           41 |       4 |                        1 |             41

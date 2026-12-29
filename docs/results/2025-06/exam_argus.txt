@@ -1,0 +1,7 @@
+argus_six.joblib, sha256 438d7de4945b09a9ce86087cbc1ff6f8c59a4bfdb252b2c43b9320b199a713f9
+2025-06, fixed limits, all: 4892 / 7392 | next_1 23.1% / 2.7% | Argus 22.3% / 2.8%
+2025-06, fixed limits, everybody else: 3338 / 6771 | next_1 13.7% / 1.8% | Argus 15.9% / 2.5%
+2025-06, fixed limits, 20 or more posts: 1052 / 268 | next_1 54.8% / 15.7% | Argus 42.3% / 5.2%
+2025-06, fixed limits, mostly over 18: 502 / 353 | next_1 19.1% / 9.9% | Argus 23.3% / 7.9%
+more banned accounts than next_1: 95% interval -1.6% to +0.0% (limits fixed)
+equally strict, 3% in each group: next_1 24.7%, Argus 26.7%

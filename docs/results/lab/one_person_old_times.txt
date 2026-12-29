@@ -1,0 +1,12 @@
+1823 random accounts of July 2022, median same person 0.71, special 0.56
+                         accounts | median same person, special | AUC (1 = always less one person than random) same person, special
+same sentence                  20 | 0.99 0.78 | 0.007 0.007
+fill-in template               20 | 0.93 0.73 | 0.025 0.018
+answers a keyword              20 | 0.98 0.86 | 0.010 0.001
+copies comments                20 | 0.40 0.39 | 0.933 0.991
+copies and changes             20 | 0.37 0.37 | 0.954 0.991
+link spam                      20 | 0.99 0.74 | 0.008 0.015
+open helper                    20 | 1.00 0.82 | 0.005 0.002
+Markov chain                   20 | 0.43 0.40 | 0.909 0.992
+GPT-2                          20 | 0.57 0.47 | 0.758 0.886
+half copied, half AI           20 | -0.03 0.40 | 1.000 0.993

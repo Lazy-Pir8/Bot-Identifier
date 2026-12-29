@@ -535,3 +535,29 @@ June isn't touched.
 | likelier than its own choice would be | +0.31 | -0.14 |
 
 That's a big gap for something Deckard is completely blind to. "The quick brown fox" surprises the model little (-1.94 per word), and word salad a lot (-7.54), as it should be. The real tests of questions A and B come next.
+
+### Question B: the old bots are caught!
+
+Limit: 1% of the random accounts of July 2022 ([output](results/surprise_old.txt)).
+
+| | Accounts | Surprise only |
+|---|---|---|
+| Real GPT-2 bots that taught nothing | 51 | **98.0%** |
+| My own GPT-2 bots | 20 | **100%** |
+| Half copied, half AI | 20 | 40% |
+| Same sentence | 20 | 25% |
+| Real Markov bots, and all other old kinds | 62 and 120 | 0% |
+
+Deckard: 0 of 108. One number alone, "likelier than its own choice", separates the GPT-2 bots of the exam from people with an AUC of 0.999. I expected over 70% and about half of my own ones. Wow!
+
+**Don't trust the other two columns of the output.** "Habits only" gets 100% of the real GPT-2 bots, but 0% of mine. All real ones write in one single subreddit, and that's most likely what the trees learned. A shortcut! With "both" they take it too. So only the text alone counts.
+
+**Does it leave people of 2025 alone?** ([output](results/old_judge_2025.txt)) It flags 0.94% of the random accounts in August and 1.25% in September, as strict as in 2022. But only 0.90 and 0.57% of the banned ones, so for modern bots it's useless. **A judge for the years of GPT-2, not for today.** And the test is a friendly one: I ask GPT-2 about texts of GPT-2. Other models of that time are not tested.
+
+The last line of the output says `nan`, because 19 accounts have too little text for a number. Without them the AUCs are fine.
+
+**Question A so far:** August 0.0, September +0.8 points. October to December are running.
+
+**All 62 Markov bots** (section 16, [output](results/simulator_bots.txt)): detector now 64.5% (17.7% more are SUSPECT), Deckard 0%. With only 8 of them it was 50%.
+
+**The other two shuffles of the chameleon test** (section 18): +0.08 (-0.09 to +0.23) and +0.10 (-0.06 to +0.27). So nonsense gives between -0.19 and +0.10, and the real clue +0.19. Hardly above luck, so it's not used.

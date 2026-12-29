@@ -1032,3 +1032,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **First answer: roughly 1 to 5% hidden bots** among accounts with 10 or more comments in July to December 2025. Old accounts from before ChatGPT come out at zero, as they should.
 - **Deckard finds 0 of 108 real GPT-2 bots** (docs/23, section 16).
 - New clues from the comments: zipper +0.1, chameleon +0.2 (about as much as shuffled numbers), surprise so far 0.0 and +0.8. The comments are nearly squeezed out.
+
+### Entry 122: 2026-12-29, June and the old bots
+
+- **June exam:** Argus without books failed. Argus who reads titles passed all his goals: 24.4% found, 2.9% flagged, Deckard 23.1% / 2.7% (docs/22, section 40). Nothing switched on yet.
+- **A judge for GPT-2 bots:** 98% of real ones it never saw, about 1% of people (docs/23, section 19). Deckard had 0.
+- My 200 old-school bots: 191 found by the detector of now (docs/15, section 21).

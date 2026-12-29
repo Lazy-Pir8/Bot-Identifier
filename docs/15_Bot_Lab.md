@@ -823,3 +823,20 @@ My lab only had modern AI bots. But Reddit had bots long before ChatGPT, and Dec
 "Copies and changes" and "half copied, half AI" are never used for training. All ten kinds are an exam first.
 
 **What I expect, before the first test:** the hand rules get nearly all of same sentence, template, keyword, link spam and helper, and Deckard only about half of them. GPT-2 and Markov: around half with both together. **Copied comments: nearly nobody finds them,** under 20%, because every single comment was written by a real person. That can only be seen by comparing with other accounts.
+
+### The exam of the old school
+
+| Kind (20 each) | Detector now | Deckard |
+|---|---|---|
+| Same sentence, template, keyword, link spam, open helper | 20 each | 6, 8, 10, 3, 0 |
+| Copies comments | 17 | 3 |
+| Copies and changes | 19 | 4 |
+| Markov chain | 18 | 7 |
+| GPT-2 | 17 | 1 |
+| Half copied, half AI | 20 | 14 |
+
+**191 of 200 with the detector of now, 56 with Deckard** ([output](results/lab/old_times.txt)). The hand rules are great at the old school. I was badly wrong about copied comments: I expected under 20%, and it's 17 of 20.
+
+But careful, most of it comes from the *times* I gave them: 150 of 150 with machine times (around the clock, shifts, bursts), and 41 of 50 with the times of a real person. A real copy bot may be cleverer. **Lesson:** Deckard can't replace the old rules, they only work side by side.
+
+**The zipper on them** ([output](results/lab/one_person_old_times.txt)): copied comments really don't look like one person (AUC 0.93 to 1.00, with "special" 0.99), Markov 0.91 and 0.99. Bots that repeat themselves look *more* like one person than people do. So the zipper is a good clue for copy bots, even if it brings nothing on the ban list.

@@ -1,0 +1,16 @@
+taught by 57 GPT-2 bots and 1748 random accounts
+                             accounts | habits only | surprise only | both
+GPT-2, exam                        51 |      100.0% |       98.0% |      100.0%
+Markov, exam                       62 |       64.5% |        0.0% |        0.0%
+lab: GPT-2                         20 |        0.0% |      100.0% |        0.0%
+lab: Markov chain                  20 |        0.0% |        0.0% |        0.0%
+lab: answers a keyword             20 |        0.0% |        0.0% |        0.0%
+lab: copies and changes            20 |        0.0% |        0.0% |        0.0%
+lab: copies comments               20 |        0.0% |        0.0% |        0.0%
+lab: fill-in template              20 |        0.0% |        0.0% |        0.0%
+lab: half copied, half AI          20 |        0.0% |       40.0% |        0.0%
+lab: link spam                     20 |        0.0% |        0.0% |        0.0%
+lab: open helper                   20 |        0.0% |        0.0% |        0.0%
+lab: same sentence                 20 |        0.0% |       25.0% |        0.0%
+random, exam                     1871 |        1.0% |        1.0% |        1.0%
+each number alone, AUC of the GPT-2 bots of the exam against random: likely nan, differs between comments nan, first choice nan, in the top 10 nan, in the top 100 nan, outside the top 1000 nan, model unsure nan, likelier than its own choice nan

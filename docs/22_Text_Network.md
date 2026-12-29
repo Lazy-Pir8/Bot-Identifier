@@ -1160,3 +1160,36 @@ If some "bots" in my list are people (section 38), they also teach Argus somethi
 **No change, as I expected.** The doubtful labels don't spoil the lessons: Argus learns the same with half of them left out. That's good news after the shock of section 38. **The problem is only in the counting, not in Argus itself.**
 
 And look at the right column: **of the bots that people noticed in the same month, Argus finds 68 to 78%.** That's a much friendlier picture than 43 to 71%. Both are true. The first asks "how many obvious bots do you catch?", the second "how many of everything that ever landed on the list?".
+
+## 40. June opens its box (2026-12-29)
+
+The untouched month. Fingerprints of all three frozen files are the same as before. 4,892 banned and 7,392 random accounts of half B ([outputs](results/2025-06/)). June is used up now, it can't be an untouched exam a second time.
+
+**With the limits frozen before June was read:**
+
+| | Banned found | Random flagged | Random with 20 or more posts | Random, mostly over 18 |
+|---|---|---|---|---|
+| Deckard | 23.1% | 2.7% | 15.7% | 9.9% |
+| Argus (`argus_six`) | 22.3% | 2.8% | 5.2% | 7.9% |
+| **Argus who reads titles** (`argus_reads`) | **24.4%** | 2.9% | **5.2%** | **5.4%** |
+
+At equal strictness: learned model of now 22.8%, Deckard 24.7%, Argus 26.7%, Argus who reads 28.0%.
+
+**Argus without books did not pass.** He had to find more than Deckard (it's -0.8 points, 95% interval -1.6 to 0.0), and flag at most 6% of the over 18 posters (it's 7.9%). Both failed. He's fairer to busy posters, but that wasn't the goal.
+
+**Argus who reads passed all of his goals:** at least 2 points more than Argus without books (+2.1, so only just), 2 to 4% flagged, and heavy and over 18 posters under 6 to 7%. Against Deckard it's +1.3 points (+0.4 to +2.1; `scripts/june_look.py`, this interval was made after the exam). That's much less than the +4.4 of the other six months, which were measured at equal strictness.
+
+**Why is everything so low? In July Deckard had 37%.** My ban list starts in July. So June has no account that was reported in the same month, and those are the easy ones (section 34). By months until the first report:
+
+| Months | Banned | Deckard | Argus who reads |
+|---|---|---|---|
+| 1 | 966 | 43.4% | 46.0% |
+| 2 | 575 | 20.3% | 20.3% |
+| 3 | 518 | 19.1% | 22.0% |
+| 4 | 952 | 12.6% | 14.0% |
+| 5 | 989 | 23.7% | 25.4% |
+| 6 | 892 | 15.7% | 14.9% |
+
+One month before the report it was 33.7 to 57.4% in the other months, so June's 43.4% fits in. The gap in the list explains a big part, but I can't prove that it explains everything.
+
+**What follows:** my rule said both get switched on if Argus passes. The Argus of that rule didn't, so nothing gets switched on today. The candidate is now Argus who reads, and first he has to beat "before" inside the complete detector (section 32).
