@@ -73,7 +73,7 @@ def _work(items):
 def main(folder: Path, least: int, look: bool = False) -> None:
     most = 4000 if look else RANDOM_MOST
     con = duckdb.connect()
-    con.execute("SET threads = 4; SET memory_limit = '4GB'")
+    con.execute(f"SET threads = 4; SET memory_limit = '4GB'; SET temp_directory = '{folder}/temporary'")      # the Linux disk ran full on 2026-12-29
     for t in ("own", "parents", "replies"):
         files = [str(f) for f in sorted(folder.glob(f"{t}_*.parquet"))]
         files = files[:-1] if look else files      # the last one may still be being written

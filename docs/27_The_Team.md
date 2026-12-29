@@ -385,3 +385,5 @@ What stays open: many accounts with one or two comments each could be one operat
 - 222 of the 400 banned ones in September and 185 of 400 in November are "doubtful", they already wrote in July 2022. About half of the biggest hole may be people whom the ban list calls bots.
 
 **More text and lost brackets, on the exam I already knew** ([output](results/markov_more.txt)), 1% of people hit: real Markov bots 100%, my old 20 90% (75% before), memory of one word 93.3% (96.7%), two words 93.3% (93.3%), **three words 26.7% (23.3%)**. More text alone gives only 10.0% for three words. The fresh exam decides (section 8).
+
+**January is complete** (read by 22:49, signals by 23:18): 1,526 pieces, 8,597,227 kept comments, 43,791 banned and 15,000 random accounts. The last step of `scripts/month_signals.py`, merging the pieces, failed at 23:19 because the Linux disk had only 2.3 GB left for temporary files. All pieces were still there, so I did only that step again with the same rules and the temporary files on New Volume. Every count is the same before and after. The rules of the exam weren't touched, and nobody had seen a result.
