@@ -2,12 +2,14 @@
 The complete detector before and after Deckard moved in, on the same accounts. Deckard's scores come from the exam (checked with scripts/deckard_same.py). Results: docs/22, section 32.
 
 Usage: python scripts/whole_detector.py FOLDER NAME MONTH [ACCOUNTS]
+If argus_reads.joblib is in FOLDER and did not learn from MONTH, Argus who reads titles takes part too (docs/22, section 41).
 """
 import asyncio
 import json
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import duckdb
@@ -45,6 +47,12 @@ def main(folder: Path, name: str, month: str, n: int = 1500) -> None:
         a = e["who"][k]
         say[a] = verdict(float(e["scores"][-1][k]), float(e["scores"][1][k]), group[k], d, fair, *posts.get(a, (0, False)))
     loose = {a: verdict(float(e["scores"][-1][k]), float(e["scores"][1][k]), group[k], d, fair, 0, False) for k in i if (a := e["who"][k])}
+    ways = [("before", {}), ("Deckard, fair limits", say), ("Deckard, one limit", loose)]
+    if (folder / "argus_reads.joblib").exists() and month not in (g := joblib.load(folder / "argus_reads.joblib"))["months"]:
+        from argus_reads import judged, part, read, table
+        b = read(folder, name, month, False)[1]
+        flag = dict(zip(b["who"], judged(g["judges"], table(b, g["books"], g["names"]), part(b["who"])) > g["limits"][b["cell"]]))
+        ways.append(("Argus who reads", {a: replace(v, bot=bool(flag[a]), suspect=v.bot or v.suspect, held_back=False) for a, v in loose.items()}))
     items = []
     for a in who:
         try:
@@ -54,13 +62,19 @@ def main(folder: Path, name: str, month: str, n: int = 1500) -> None:
             pass
     banned, label = dict(zip(e["who"][i], e["y"][i])), {}
     with ProcessPoolExecutor(5) as pool:
-        for text, said in (("before", {}), ("Deckard, fair limits", say), ("Deckard, one limit", loose)):
+        for text, said in ways:
             label[text] = dict(r for part in pool.map(work, [(items[j::20], said) for j in range(20)]) for r in part)
             for kind, u in (("banned", True), ("random", False)):
                 q = [label[text][a] for a, _ in items if banned[a] == u]
                 c = Counter(q)
                 heavy = [label[text][a] == "BOT" for a, _ in items if banned[a] == u and posts.get(a, (0, 0))[0] >= 20]
-                print(f"{month}, {text:22s} {kind} {len(q)}: BOT {c['BOT'] / len(q):.1%}, SUSPECT {c['SUSPECT'] / len(q):.1%} | heavy posters {len(heavy)}: BOT {np.mean(heavy):.1%}", flush=True)
+                print(f"{month}, {text:22s} {kind} {len(q)}: BOT {c['BOT'] / len(q):.1%}, SUSPECT {c['SUSPECT'] / len(q):.1%} | heavy posters {len(heavy)}: BOT {np.mean(heavy) if heavy else 0:.1%}", flush=True)
+    rng = np.random.default_rng(1)
+    for text in list(label)[1:]:
+        for kind, u in (("banned", True), ("random", False)):
+            x = np.array([(label[text][a] == "BOT") - float(label["before"][a] == "BOT") for a, _ in items if banned[a] == u])
+            v = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(2000)]
+            print(f"{text} minus before, {kind}: {x.mean():+.1%} (95% interval {np.quantile(v, .025):+.1%} to {np.quantile(v, .975):+.1%})")
 
 
 if __name__ == "__main__":

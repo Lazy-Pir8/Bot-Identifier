@@ -1193,3 +1193,11 @@ At equal strictness: learned model of now 22.8%, Deckard 24.7%, Argus 26.7%, Arg
 One month before the report it was 33.7 to 57.4% in the other months, so June's 43.4% fits in. The gap in the list explains a big part, but I can't prove that it explains everything.
 
 **What follows:** my rule said both get switched on if Argus passes. The Argus of that rule didn't, so nothing gets switched on today. The candidate is now Argus who reads, and first he has to beat "before" inside the complete detector (section 32).
+
+## 41. Argus who reads inside the complete detector (2026-12-29)
+
+The last hurdle before anything is switched on. The same table as in section 32, now on 1,500 banned and 1,500 random accounts of half B from June (drawn with seed 1): "before", Deckard with fair limits, Deckard with one limit, and new: **Argus who reads says BOT or not in place of the old trees.** SUSPECT stays with Deckard's looser limit. Hand rules and batches stay as they are.
+
+**The rule, fixed before the run:** he gets switched on only if he finds more banned accounts than "before" with a 95% interval above zero (same accounts, 2,000 redraws), and doesn't flag more random accounts than "before" by over half a point.
+
+**What I expect:** before about 24% / 3.3%, with Argus about 26% / 3%, and far fewer real heavy posters called BOT. The interval could go either way.
