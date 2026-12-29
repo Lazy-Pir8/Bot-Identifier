@@ -239,6 +239,30 @@ So short writers get found like the others, but real people among them get hit t
 
 **Wow, counting brackets nearly does it!** Alone it finds 64.3% of the real Markov bots with 1% of people hit. A bot that forgets can't close what it opened. Repeating itself brings nothing: people repeat themselves just as much. I had expected that one to help my own chains, and it didn't even do that.
 
+**The rule for letting it in, fixed shortly after 17:08, before I saw any number with more text.** I've looked at the exam above several times now, so it isn't fresh any more. The final word gets a new one (`scripts/markov_fresh.py`):
+- **One candidate only:** more text + lost brackets. Without the own repeats, they bring nothing. Teachers and limit come from the old data and don't get touched again.
+- **New people:** 700 random accounts of July 2022 that no test has used, and 500 of November 2025 that this judge has never seen.
+- **New chains:** 40 each with a memory of one, two and three words, from comments of November 2025. Another time, other subreddits, other people than the teachers.
+- **It replaces the Markov judge of section 7 only if all of this is true:** three words at least 10 points better than him, two words at most 3 points worse, the 28 real Markov bots not worse, and at most 1.5% of the new people of July 2022 flagged.
+- If one fails, the old Markov judge stays. He only works on the old times either way, and the January exam stays with the frozen team.
+
+### A clue against bought old accounts: one copied comment
+
+In section 7 one copied comment was 19 times as common among banned accounts. Does it find anybody the team misses? Fixed before the numbers (`scripts/copied_clue.py`):
+- **The clue:** at least one long comment (80 characters or more) that somebody else had written before, word for word, in the stored comments of the same month. Texts by five or more accounts don't count, those are quotes and jokes everybody knows.
+- **The trap:** banned accounts are over-represented in what I stored, so copying *each other* would look bigger than it is. So the main test only counts a copy if the earlier writer is *not* on the ban list and not one of the judged accounts.
+- **How:** July to December 2025, the tested half only, nothing gets learned. If the clue fires, the account becomes at least "maybe".
+- **It counts as a gain only if** it brings at least 1 point more banned accounts in the mean, more in at least two months, and at most 0.3 points more random ones.
+- **I expect:** about +1 point for all, and +1 to +2 for old accounts that write normally. I only see about 3% of all comments, so most copies stay hidden.
+- Gom Jabbar stays frozen for January whatever comes out.
+
 ## 9. The name, once more (2026-12-29, evening)
 
 Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a name that says what the detector *is*. My favourite is now **Minos**. In [Plato's Gorgias (524a)](https://cts.perseids.org/read/greekLit/tlg0059/tlg023/perseus-eng2/524) three judges decide about the dead: Rhadamanthus judges those from Asia, Aeacus those from Europe, and Minos has the last word when the other two are in doubt. Not changed yet, I decide after thinking about it.
+
+**A little later:** maybe not Minos either. The name should say what the detector does: test whether something is genuine, with several judges, and admit when it isn't sure. Looked up and on the list:
+- **Dokimastes:** the public coin tester of Athens. By [Nikophon's law of 375/4 BC](https://atticinscriptions.com/inscription/RO/25) he sat among the bankers' tables, gave good coins back and cut the fakes through.
+- **Basanos:** the [touchstone](https://en.wikipedia.org/wiki/Touchstone_(assaying_tool)). Real gold leaves its own mark on it. Later the word also meant any test for genuineness, and torture too.
+- **Maat:** the Egyptian goddess of truth. The heart of the dead is [weighed against her feather](https://www.worldhistory.org/article/42/the-egyptian-afterlife--the-feather-of-truth/), in front of 42 judges.
+
+Until I decide, it stays Gom Jabbar everywhere.
