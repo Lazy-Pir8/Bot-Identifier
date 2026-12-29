@@ -417,6 +417,20 @@ A bot needs 20 readable comments to be tested. The detector doesn't get to see t
 
 **What I expect, written before the first look:** without times and places Deckard finds about 40% of the GPT-2 bots and 50% of the Markov bots. The detector as it is now finds under 30% of both, because they never repeat themselves.
 
+### GPT-2: zero. More human than the humans
+
+| | Accounts | Detector now, BOT | also SUSPECT | **Deckard, BOT** | Deckard without times and places |
+|---|---|---|---|---|---|
+| Real GPT-2 bots, 2019/2020 | 108 | 5 (4.6%) | 10 (9.3%) | **0** | **0** |
+
+I expected 40%. It's **zero of 108**. ([output](results/simulator_bots.txt). The Markov bots in it are only the first 8, their exam comes when all 60 are there.)
+
+A round zero smells like a mistake, so I checked the ruler first: 50 accounts of the August exam, measured again in the same way, come out nearly the same (median difference 0.08, largest 0.33, on a scale from about -2 to 5). So it's true. And it's even crazier than zero: the typical GPT-2 bot gets -1.14, the typical random person of August 2025 gets -0.47. **For Deckard, 91% of the random real people look more like a bot than the typical GPT-2 bot does.**
+
+Why? Every GPT-2 bot was taught with up to 500,000 real comments of one subreddit. It's rude, messy, short, off topic. Deckard learned that a bot is smooth and friendly and always in form, because that's what bots of 2025 are. GPT-2 is the exact opposite. It just makes no sense, and Deckard doesn't check for sense!
+
+**What it means for counting bots (docs/24, point 18):** Deckard's numbers may only be used for the kinds of bots he knows. For the years before ChatGPT a small number would say nothing at all.
+
 ---
 
 ## 17. Is it one person at all? The zipper test (2026-12-29)
@@ -464,3 +478,27 @@ The zipper test mixed all places, so it couldn't see one thing. A real person is
 **Fixed before looking:** the same exam as for the zipper: small trees with Deckard's score, number of comments and median length, five parts by name, three seeds, 3% of the random accounts flagged, August to December 2025, half B. It counts if at least two months gain and the interval of the mean is above zero. June isn't touched.
 
 **What I expect:** bots fit in less and change less, AUC about 0.55 to 0.60 alone. Beside Deckard maybe 1 point. The new part is that Deckard knows nothing at all about how a place talks.
+
+---
+
+## 19. How surprised is GPT-2? (2026-12-29)
+
+Deckard gets 0 of 108 GPT-2 bots. So why not ask GPT-2 itself? It reads every comment word by word and says before each word how likely it is. Its own children shouldn't surprise it much, and a real person should, all the time. "How predictable is the next word" stands in one of my oldest documents as an idea, and nobody ever measured it. Oops!
+
+**Published first:** [GLTR, Gehrmann et al. 2019](https://arxiv.org/abs/1906.04043) counts how high each word was on the model's own list. With that help, people recognised 72% instead of 54% of generated texts. Fast-DetectGPT (Bao et al. 2024) compares how likely a text is with how likely the model's own choice would have been on average. I found nothing about short Reddit comments or whole accounts, and short texts are known to be the weak spot. But I have up to 48 comments of each account. Together they aren't short any more.
+
+**How it's measured** (`scripts/surprise.py`): gpt2-medium (revision `6dcaa7a9`), the newest 48 comments, 300 characters of each at most, links cut out, at most 80 tokens, each comment read on its own. For every account, over all its words:
+
+1. how likely the words are on average, and how much that differs between its comments,
+2. how often the word was the model's first choice, in its top 10, in its top 100, and outside of the top 1,000,
+3. how unsure the model itself was,
+4. the comparison of Fast-DetectGPT: likelier than the model's own choice would be?
+
+**Two questions, both fixed before looking:**
+
+- **A, the bots of 2025:** the same exam as for the zipper and the chameleon, August to December 2025, half B, beside Deckard's score. It counts if at least two months gain and the interval of the mean is above zero.
+- **B, the old ones:** small trees learn from 54 of the 108 GPT-2 bots (drawn by name) and half A of the random accounts of July 2022. The limit is set so that 1% of the random accounts of half B are flagged. Exam: the other 54 bots, my own 20 GPT-2 bots, and the Markov bots, none of which taught anything. Text only, no times, no places. To see what the surprise is worth, the same trees also run without it, only with the ordinary habits.
+
+June isn't touched.
+
+**What I expect:** B works well, over 70% of the other 54. My own GPT-2 bots less, about half, because they come from another version of the model. In A 1 point, maybe 2: ChatGPT and its friends write very predictable text, but Deckard notices that in other ways already.

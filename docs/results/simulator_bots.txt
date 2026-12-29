@@ -1,0 +1,3 @@
+         accounts | detector now BOT, also SUSPECT | Deckard BOT | Deckard without times and places | one of the two
+GPT-2         108 |   4.6%   9.3% |   0.0% |   0.0% |   4.6%
+Markov          8 |  50.0%  12.5% |   0.0% |   0.0% |  50.0%

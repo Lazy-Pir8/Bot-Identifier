@@ -815,7 +815,7 @@ My lab only had modern AI bots. But Reddit had bots long before ChatGPT, and Dec
 | Link spam | three sentences with the link to one invented shop (`.example`, so it can't exist) |
 | Open helper | counts words and says "I am a bot" |
 | Markov chain | two words decide the next one, learned from one subreddit, like r/SubredditSimulator |
-| GPT-2 | the real thing from 2019: [gpt2-medium](https://huggingface.co/openai-community/gpt2-medium), 355 million parameters, MIT license, revision `6dcaa7a9`, half precision on my card. It sees five real comments of the subreddit and writes the sixth. Temperature 0.9, top-p 0.95, at most 80 tokens, seed 7 |
+| GPT-2 | the real thing from 2019: [gpt2-medium](https://huggingface.co/openai-community/gpt2-medium), 355 million parameters, MIT license, revision `6dcaa7a9`, half precision on my card. It sees five real comments of the subreddit and writes the sixth. Temperature 0.9, top-p 0.95, at most 80 tokens, seed 7000 plus the number of the account |
 | Half copied, half AI | every second comment copied, the others by Qwen 2.5 1.5B from round 6 |
 
 **Four ways to run, five accounts of each per kind:** around the clock (15 to 90 minutes apart), shifts (nine hours a day), bursts (six comments within minutes, then 4 to 20 hours of nothing), and the times of a real person.

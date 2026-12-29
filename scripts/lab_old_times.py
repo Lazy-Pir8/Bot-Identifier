@@ -151,10 +151,11 @@ def gpt2(folder: str) -> None:
     words = AutoTokenizer.from_pretrained(folder, trust_remote_code=False, padding_side="left")
     words.pad_token = words.eos_token
     net = AutoModelForCausalLM.from_pretrained(folder, dtype=torch.float16, trust_remote_code=False, use_kernels=False).to("cuda").eval()
-    torch.manual_seed(7)
     OUT.mkdir(exist_ok=True)
-    out = []
-    for k in range(EACH):
+    part = OUT / "gpt2_part.json"      # goes on where it stopped
+    out = json.loads(part.read_text(encoding="utf-8")) if part.exists() else []
+    for k in range(len(out), EACH):
+        torch.manual_seed(7000 + k)
         r = random.Random(f"gpt2 {k}")
         home, got = r.sample(sorted(by), r.randint(3, 8)), []
         for _ in range(6):
@@ -165,6 +166,7 @@ def gpt2(folder: str) -> None:
                 y = net.generate(**x, max_new_tokens=80, do_sample=True, temperature=.9, top_p=.95, pad_token_id=words.eos_token_id)
             got += [(s, t) for s, t in zip(where, (t.strip().split("\n")[0].strip() for t in words.batch_decode(y[:, x["input_ids"].shape[1]:], skip_special_tokens=True))) if len(t) >= 3]
         out.append({"places": home, "comments": got[:80]})
+        part.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
         print(k, len(got), flush=True)
     (OUT / "gpt2.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
 

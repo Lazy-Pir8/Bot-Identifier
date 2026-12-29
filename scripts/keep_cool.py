@@ -3,9 +3,10 @@ Keeps the laptop cool: pauses heavy jobs for a moment when the processor or the 
 A pause is never longer than 15 seconds, so that a download doesn't break off. It only touches the processes it is given, and always leaves them running when it ends.
 
 Usage: python scripts/keep_cool.py PID [PID ...]
-       python scripts/keep_cool.py run COMMAND ...      starts one job calmly (economical cores, low priority) and watches it
+       python scripts/keep_cool.py run COMMAND ...      starts one job calmly (economical cores, low priority) and watches it. Only one at a time: the next one waits in line
        python scripts/keep_cool.py test
 """
+import fcntl
 import os
 import signal
 import subprocess
@@ -15,6 +16,7 @@ from pathlib import Path
 
 HOT, COOL, CARD_HOT, LONGEST, SHORTEST_RUN = 87, 80, 80, 15, 3      # the processor protects itself at 100. Its heat is the mean of the last 5 seconds, because short peaks of a browser say nothing
 SLOW_CORES = {8, 9, 10, 11}
+LINE = Path(os.environ.get("HEAVY_LINE") or Path(__file__).resolve().parents[1] / "data" / "external" / "heavy_job.lock")
 
 
 def decide(paused: bool, since: float, chip: int, card: int) -> bool:
@@ -71,6 +73,8 @@ def run(command: list[str]) -> int:
     def calm():
         os.sched_setaffinity(0, SLOW_CORES)
         os.nice(10)
+    turn = open(LINE, "w")
+    fcntl.flock(turn, fcntl.LOCK_EX)      # waits here for its turn. Let go by itself when this program ends, however it ends
     p = subprocess.Popen(command, preexec_fn=calm, env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
     try:
         watch([p.pid])
@@ -84,10 +88,16 @@ def test() -> None:
     assert decide(False, 10, 90, 50) and decide(False, 10, 60, 85) and not decide(False, 10, 80, 60) and not decide(False, 1, 99, 50)
     assert decide(True, 5, 82, 50) and not decide(True, 5, 78, 50) and not decide(True, 16, 99, 90)
     global heat
+    global LINE
+    kept, LINE = LINE, Path("/tmp") / f"heavy_test_{os.getpid()}.lock"
     real, heat = heat, lambda: (99, 50)      # always hot: the job must still get to its end, with its own exit code
     begun = time.monotonic()
     code = run([sys.executable, "-c", "import time,sys\nfor _ in range(4): time.sleep(1)\nsys.exit(3)"])
     assert code == 3 and time.monotonic() - begun < 40
+    a, b = (subprocess.Popen([sys.executable, __file__, "run", sys.executable, "-c", "import time; print(time.time(), flush=True); time.sleep(2); print(time.time())"], stdout=subprocess.PIPE, text=True,
+                             env={**os.environ, "HEAVY_LINE": str(LINE) + "2"}) for _ in range(2))      # a line of its own, not behind the real jobs
+    one, two = sorted([float(x) for x in q.communicate()[0].split()] for q in (a, b))
+    assert one[1] <= two[0], "two heavy jobs ran at the same time"
     p = subprocess.Popen(["sleep", "30"])
     heat = lambda: (_ for _ in ()).throw(KeyboardInterrupt) if time.monotonic() - begun2 > 6 else (99, 50)
     begun2 = time.monotonic()
@@ -100,7 +110,9 @@ def test() -> None:
     p.kill()
     p.wait()
     assert state == "S", f"a job was left paused: {state}"
-    heat = real
+    LINE.unlink(missing_ok=True)
+    Path(str(LINE) + "2").unlink(missing_ok=True)
+    heat, LINE = real, kept
     assert 20 < heat()[0] < 110
     print("ok")
 
