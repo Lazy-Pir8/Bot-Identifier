@@ -135,3 +135,28 @@ The results are the same, it only takes longer. **Learned on the way:** a progra
 **Back to calm in the evening of 2026-12-29:** all jobs of the day are done, `FULL_SPEED` is removed. The card reached 89 °C during the memory test and slowed itself down.
 
 **The team, exact settings** (docs/27): protected crowds at most 5% (20 or more posts, mostly over 18, under 90 days), 3% of all random accounts; trees with 150 rounds, 8 leaves, learning rate 0.05, at least 40 accounts per leaf, L2 10, seeds 0 to 2, each on 80% of the accounts, five parts by name; learned from 32,554 banned and 29,642 random accounts of June to December 2025. Old text bots: 3 judges (depth 3, learning rate 0.05, 150 rounds, at least 10 per leaf, seeds 0 to 2), 91 real bots and 1,000 random accounts.
+
+## An index of what no document pointed to (2026-12-29)
+
+I went through all 184 scripts and 209 result files of the project. The work itself was written down, but 22 result files and 5 scripts weren't named anywhere, so nobody would have found them. Here they are:
+
+| Result file (`docs/results/`) | What it is |
+|---|---|
+| `argus_frozen.txt` | Fingerprint of the second Argus, frozen before July: 19,976 banned and 14,910 random (account and month) |
+| `2025-07/argus_exam.txt` | His July exam, the one with the too easy accounts (docs/22, sections 28 to 31) |
+| `2025-07/why_too_strict_all_random.txt` | Search for the bug in my ruler, with every random account (docs/22, sections 30 and 31) |
+| `2025-09/month_log.txt`, `2025-10/…`, `2025-11/…`, `2025-12/…` | Logs of reading these months: pieces, comments, time |
+| `2025-11/batches_reach.txt` | How many accounts the batch clue can reach (docs/18) |
+| `2025-11/train_three_months.txt` | Training of the detector on three months, 104 lab bots, 65 habits (docs/18) |
+| `2025-12/later_month_test.txt`, `later_month_more.txt` | First test ever on an unseen month (docs/17) |
+| `2025-12/next_1_round6_ministral.txt`, `next_1_round6_qwen35.txt` | Deckard on the bots by Ministral 3 and Qwen 3.5 (docs/15) |
+| `text_net/seed_1.txt`, `seed_2.txt`, `both_seeds.txt` | The small neural network, two seeds (docs/22) |
+| `text_net/phrase_book.txt` and `_whole_comments`, `_unseen_december`, `_5000`, `_20000`, `_lab` | The phrase book and its versions (docs/22) |
+
+| Script | What it does |
+|---|---|
+| `account_age_test.py` | What the age of an account adds to the learned model (docs/18) |
+| `check_deckard.py` | Does Deckard in `src` say the same as in his exam? (docs/22, section 32) |
+| `habits_language.py` | Helper for the habits in other languages |
+| `points_study.py` | Questions about the points model (docs/17) |
+| `style_features.py` | Many small writing habits as numbers (docs/15) |
