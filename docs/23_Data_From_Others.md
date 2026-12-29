@@ -565,3 +565,7 @@ The last line of the output says `nan`, because 19 accounts have too little text
 ### Question A: nothing for the bots of 2025
 
 [Output](results/surprise_2025.txt), found beside Deckard at 3% of the random accounts: August +0.0, September +0.8, October -0.4, November -0.8, December -0.3. **Mean -0.16 points (-0.49 to +0.17).** I expected 1 to 2. Only one month gains, so the clue is not used for modern bots. It stays what it is: a very good judge for GPT-2 bots.
+
+### The detector of now and the GPT-2 judge as a team
+
+What if both look at an account from the old times, and one BOT is enough? 970 random accounts of July 2022 that both judged and that taught nothing ([output](results/old_team.txt)): the detector of now flags 2.7%, the GPT-2 judge 0.8%, **at least one of them 3.4%.** Of the old bots, that team gets 86% of the ones of 2014 (hand rules alone, section 14), at least 64.5% of the 62 Markov bots, and 98% of the 51 GPT-2 bots of the exam. So the hole of the old times is mostly closed. The Markov bots are the weakest spot left.
