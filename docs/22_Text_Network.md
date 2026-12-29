@@ -1227,3 +1227,5 @@ He's better in every column except SUSPECT for random accounts, and for people w
 - **Then** freeze it, and a new untouched month decides.
 
 **What I expect:** 2 to 4 points more than "before" at the same strictness, and around 1 point more than Argus alone.
+
+**On the way:** October and December were read without the account numbers (`author_fullname`), so the batch clue can't say anything in those two months. Everything else works. And the first run gave a script the name of an older one (`hand_rules.py`) and overwrote it. The tests noticed, Git had the old one, nothing was lost. The new one is `ask_hand_rules.py`.

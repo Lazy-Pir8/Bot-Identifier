@@ -32,7 +32,9 @@ def work(job):
 def history(data: Path, who: list[str]) -> dict:
     """The newest 1,000 comments of each account, as the detector wants them"""
     hist: dict = {}
-    for a, *c in duckdb.execute("""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter, author_fullname FROM read_parquet(?)
+    has = {r[0] for r in duckdb.execute("DESCRIBE SELECT * FROM read_parquet(?)", [str(data / "own_kept.parquet")]).fetchall()}
+    number = "author_fullname" if "author_fullname" in has else "NULL"      # October and December 2025 were read without it
+    for a, *c in duckdb.execute(f"""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter, {number} FROM read_parquet(?)
             WHERE author IN (SELECT unnest(?)) QUALIFY row_number() OVER (PARTITION BY author ORDER BY created_utc DESC) <= 1000 ORDER BY created_utc DESC""", [str(data / "own_kept.parquet"), who]).fetchall():
         hist.setdefault(a, []).append(dict(zip(("id", "body", "subreddit", "created_utc", "parent_id", "submission_id", "score", "edited", "is_submitter", "author_fullname"), c)) | {"permalink": ""})
     return hist
