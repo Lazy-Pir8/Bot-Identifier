@@ -1216,3 +1216,14 @@ Argus minus before: +0.9 points of the banned accounts (95% interval -0.8 to +2.
 He's better in every column except SUSPECT for random accounts, and for people who post a lot he's a different world: 3 of 62 instead of 14 of 62. But a rule is a rule, and I won't bend it after seeing the numbers.
 
 **What it tells me:** beside the old trees the hand rules and batches fill the same gap that Argus fills, and here everything is just added up: whoever gets caught by one of them is a BOT, and every wrong alarm adds up too. **Next idea: let Argus know what the hand rules say, and let him weigh it.** This has to be learned on the other months, and it needs a new untouched month for its exam, because June is used up.
+
+## 42. Argus listens to the hand rules (2026-12-29)
+
+**The plan, before any number is seen.** `scripts/ask_hand_rules.py` asks the complete detector of now ("before") about up to 4,000 banned and 4,000 random accounts of half B per month (seed 1), and keeps what it says: BOT or SUSPECT, the score, never sleeps, how alike the comments are, bursts. Argus who reads gets these five numbers beside his own judgement, and small trees learn how much to trust whom.
+
+- **Test:** always learned from five of the six months (July to December), tested on the sixth. Compared at the same share of flagged random accounts as "before" has in that month. It counts if at least two months gain, the mean gain is above zero with its whole interval, and it beats the five numbers shuffled between the accounts.
+- **June** is only a look on the side. It's been opened, so it's no exam any more.
+- **A trap:** the list of batches (`data/batches.json`) was partly made from these months, so the hand rules may look better there than they are. June isn't in it. If the gain is there in the six months but not in June, I don't believe it.
+- **Then** freeze it, and a new untouched month decides.
+
+**What I expect:** 2 to 4 points more than "before" at the same strictness, and around 1 point more than Argus alone.

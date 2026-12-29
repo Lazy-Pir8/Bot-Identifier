@@ -29,6 +29,15 @@ def work(job):
     return [(r["name"], r["visible"]["label"]) for r in asyncio.run(evaluate._chunk(items))]
 
 
+def history(data: Path, who: list[str]) -> dict:
+    """The newest 1,000 comments of each account, as the detector wants them"""
+    hist: dict = {}
+    for a, *c in duckdb.execute("""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter, author_fullname FROM read_parquet(?)
+            WHERE author IN (SELECT unnest(?)) QUALIFY row_number() OVER (PARTITION BY author ORDER BY created_utc DESC) <= 1000 ORDER BY created_utc DESC""", [str(data / "own_kept.parquet"), who]).fetchall():
+        hist.setdefault(a, []).append(dict(zip(("id", "body", "subreddit", "created_utc", "parent_id", "submission_id", "score", "edited", "is_submitter", "author_fullname"), c)) | {"permalink": ""})
+    return hist
+
+
 def main(folder: Path, name: str, month: str, n: int = 1500) -> None:
     from src.collectors.reddit_collector import clean_username
     from src.models.deckard import verdict
@@ -38,10 +47,7 @@ def main(folder: Path, name: str, month: str, n: int = 1500) -> None:
     i = np.concatenate([np.random.default_rng(1).permutation(np.flatnonzero(u))[:n] for u in (e["y"], ~e["y"])])
     who = list(e["who"][i])
     posts = {a: (k, o) for a, k, o in duckdb.execute("SELECT author, count(*), avg(over_18::INT) > .5 FROM read_parquet(?) WHERE author IN (SELECT unnest(?)) GROUP BY 1", [str(data / "posts.parquet"), who]).fetchall()}
-    hist: dict = {}
-    for a, *c in duckdb.execute("""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter, author_fullname FROM read_parquet(?)
-            WHERE author IN (SELECT unnest(?)) QUALIFY row_number() OVER (PARTITION BY author ORDER BY created_utc DESC) <= 1000 ORDER BY created_utc DESC""", [str(data / "own_kept.parquet"), who]).fetchall():
-        hist.setdefault(a, []).append(dict(zip(("id", "body", "subreddit", "created_utc", "parent_id", "submission_id", "score", "edited", "is_submitter", "author_fullname"), c)) | {"permalink": ""})
+    hist = history(data, who)
     say = {}
     for k in i:
         a = e["who"][k]
