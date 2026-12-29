@@ -1,0 +1,3 @@
+learned from 32554 banned and 29642 random accounts, judged by trees that do not know them: 47.7% / 3.0%
+limits: 4 3.792, 5 2.044, new 2.587, 0 -0.091, 1 1.008, 2 -0.372, 3 0.358, old text bots -2.296
+best_team.joblib, sha256 00045a45ce1c545d85340f5bc17916674b7f6bb3316762517ea0496737bc92ce

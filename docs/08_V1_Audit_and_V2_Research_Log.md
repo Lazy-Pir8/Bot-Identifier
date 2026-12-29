@@ -1044,3 +1044,10 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - Argus who reads beside the hand rules: +0.9 points in June, not surely above zero, so not switched on (docs/22, section 41).
 - Argus listening to the hand rules: +0.0. Argus *alone*, with fair limits and equally strict: +1.7, +10.5 and +7.8 points in June, July and November. Needs a frozen exam (docs/22, section 42).
 - Surprise clue for bots of 2025: -0.16, not used (docs/23, section 19).
+
+### Entry 124: 2026-12-29, the team is frozen
+
+- **The memory test:** Markov bots have no memory, and GPT-2 can measure it. 28 of 28 real ones found, never seen before, at 1% of people (docs/27).
+- **Fair to newcomers:** 2 to 6% of real accounts under 30 days flagged instead of 8 to 14%.
+- **The team:** two answers instead of one, "almost surely" (1.0% of people) and "maybe".
+- Not used: remembering earlier months (-1.8). June as a teacher: +0.4. With that my stopping rule was reached, and the team is frozen.

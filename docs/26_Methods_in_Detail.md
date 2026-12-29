@@ -131,3 +131,7 @@ The results are the same, it only takes longer. **Learned on the way:** a progra
 **Two mistakes found while switching:** a job that was stopped by hand reported "success" (code 0), and so an empty file replaced the results of `simulator_bots.py`. Nothing was lost, the old version came back from Git. Now a stopped job reports 143, tested with four cases (stopped, good, bad, no job left behind), and a new result only replaces an old one if the job succeeded and wrote something.
 
 **Shuffled numbers for the chameleon test** (`MIXED=1` and `2`): -0.19 points (-0.35 to -0.03) and +0.08 (-0.09 to +0.23). The third one runs again.
+
+**Back to calm in the evening of 2026-12-29:** all jobs of the day are done, `FULL_SPEED` is removed. The card reached 89 °C during the memory test and slowed itself down.
+
+**The team, exact settings** (docs/27): protected crowds at most 5% (20 or more posts, mostly over 18, under 90 days), 3% of all random accounts; trees with 150 rounds, 8 leaves, learning rate 0.05, at least 40 accounts per leaf, L2 10, seeds 0 to 2, each on 80% of the accounts, five parts by name; learned from 32,554 banned and 29,642 random accounts of June to December 2025. Old text bots: 3 judges (depth 3, learning rate 0.05, 150 rounds, at least 10 per leaf, seeds 0 to 2), 91 real bots and 1,000 random accounts.
