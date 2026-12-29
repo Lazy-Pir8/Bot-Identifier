@@ -151,7 +151,7 @@ Most of these I learned the hard way.
     - At least 20 readers, and the rules for reading the result fixed before.
     - Every account gets only an ID that I make up. No name, no date, no time.
     - **Decided on 2026-12-29:** I give the survey to my friends myself, in person. It doesn't go on a website or on GitHub.
-    - **TO DO at the next start: make the survey lists** (IDs only, sure bots of several AIs and people mixed), first for me, on my laptop.
+    - **Done on 2026-12-29: three lists are ready and sealed** (docs/14, last section). Next: I read one myself as a test run, then my friends get them.
 20. **Better bots of my own, built from what real bots do:** first how they act before ChatGPT, after it, and in different corners of Reddit, then bots made after those patterns, and the detector against them. First kind: the bought account that writes little, 0 of 4 caught with Qwen 3.5 (docs/15, section 20). Everything stays local, as always.
     - **Bots of all times, not only better ones (my addition of 2026-12-29).** The lab only has modern AI bots so far. But Reddit had bots long before ChatGPT, and Deckard forgot exactly those (docs/23, section 14). So the lab gets every era:
         - **Before AI:** the same sentence everywhere, fill-in templates, answers to a keyword, copied old comments and reposted titles of other people, link spam, open helper bots.

@@ -1014,3 +1014,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **The direction is clear:** the best detector I can get, a survey with my friends, and then I count the bots. Measure instead of accuse (docs/24, section 5, points 18 to 21).
 - June 2025 is stopped in the middle and goes on tomorrow. Nobody has looked at it.
+
+### Entry 120: 2026-12-29, the survey is ready, and an archive came back
+
+- **Three survey lists are ready and sealed:** 30 sure bots of six AIs, 30 people, 10 comments each, only made-up IDs (docs/14, last section).
+- Gemini was free again earlier than expected and wrote its missing bots of kinds 20 to 39 of round 6.
+- PullPush answers again, slowly. It has the Markov and GPT-2 bots of 2015 to 2022 (docs/23, section 16).
+- Bots of all times: 10 old kinds are designed (docs/15, section 21).
+- June 2025 goes on, unseen.

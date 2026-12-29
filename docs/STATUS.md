@@ -1,6 +1,6 @@
 # Where It Stands
 
-Last updated: 2026-12-28. **Start here.** This page gets updated at the end of every working day, so I (and Claude Code) can jump straight back in.
+Last updated: 2026-12-29. **Start here.** This page gets updated at the end of every working day, so I (and Claude Code) can jump straight back in.
 
 ---
 
@@ -95,7 +95,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 - **Download:** August is complete, and the frozen detector is tested on it (docs/18, section 28). **July 2025 is being read now, and nobody looks at it before the next detector is frozen,** first its ban list, then its comments: the new month nobody may look at before the next detector is frozen. Start it again with step 1, with `2025-07` instead of `2025-08`.
 - **STOPPED ON PURPOSE in the night to 2026-12-29, everything is saved. The plan for the next start:**
   1. Connect New Volume, then run `data/external/work/start.sh` in the background: June 2025 goes on, and its three frozen exams follow (docs/22, sections 31 and 33). Start the two Gemini runners and the hourly round again.
-  2. **Make the survey lists** (docs/24, section 5, point 19). First job, before anything else that needs me.
+  2. **The survey lists are ready since 2026-12-29** (docs/14, last section; `data/external/survey/to_send`). The answers of the readers go into `data/external/survey/answers`, then `scripts/survey.py read`. Under 20 readers there's no conclusion.
   3. Go on with the best detector I can get: new clues from the posts, own bots of all times and kinds, old school ones from before ChatGPT too (docs/24, section 5, point 20), and the bought account that writes little. The regular process goes on the same way: new data sets, clues, signals, weights, fair tests.
   4. When it's as good as it gets: freeze it, measure both its errors, and count the bots (point 18).
 - **July 2022 is read and tested (docs/22, section 38).** Deckard flags 1.7% of the random people of 2022. The old banned accounts he misses write like the same person as in 2022, so many may be real people. **Checked 32 by hand on 2026-12-29: none looks like a bot, not even those Deckard finds (docs/14). The control: I spot 5 of 10 sure bots, so the old ones are most likely people. Every result now gets a second number without these doubtful accounts (docs/14).**

@@ -23,8 +23,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 OUT = ROOT / "data" / "external" / "survey"
 WRITERS = ("claude-opus-5-6", "gemini-4-hydrogen-high", "gemini-helium-high", "ministral-3-3b", "qwen-2.5-1.5b", "qwen-3.5-4b")
 PEOPLE = {"A": 8, "B": 10, "C": 12}      # beside 10 bots each, so that nobody can count half and half
-MONTHS, SHOWN, LONGEST, OTHERS = ("2025-11", "2025-12"), 12, 1000, 400
+MONTHS, SHOWN, LONGEST, OTHERS = ("2025-11", "2025-12"), 10, 600, 400
 UNFIT = (28, 32)      # lab accounts whose places (caste politics, sex tourism) are nothing for friends
+ADULT = re.compile(r"nsfw|porn|gonewild|sex|nude|onlyfans|hentai|intercourse|fetish|kink|bdsm|milf|boob|escort", re.I)      # nothing for friends: such an account is left out as a whole
 order = lambda t: hashlib.sha256(("survey" + t).encode()).hexdigest()
 data = lambda month, f: str(ROOT / "data" / "external" / f"stream_{month}" / f"{f}.parquet")
 KEYS = ("id", "body", "subreddit", "created_utc", "parent_id", "submission_id")
@@ -36,7 +37,7 @@ section{border-top:2px solid #8886;padding:.5rem 0 1.2rem}li p{margin:.1rem 0 .7
 small{opacity:.7}label{display:inline-block;margin:.2rem 1.2rem .2rem 0;cursor:pointer}footer{position:fixed;bottom:0;left:0;right:0;padding:.7rem 1rem;
 background:Canvas;border-top:1px solid #8886;text-align:center}button,input[type=text],input[type=number]{font:inherit;padding:.3rem .8rem}textarea{width:100%;height:6rem}</style>
 <h1>Bot or person?</h1><p>These are Reddit accounts. Behind some of them is a real person, behind the others a program that writes by itself. How many are bots? That's a secret, and it's different in every list.</p>
-<p>Read the comments of each account and trust your feeling. Please don't search for them and don't ask an AI or a friend. It takes about 20 minutes, and you can stop and go on later in the same browser. There are no trick questions, and nobody is good at this!</p>
+<p>Read the comments of each account and trust your feeling. Please don't search for them and don't ask an AI or a friend. It takes about 30 minutes, and you can stop and go on later in the same browser. There are no trick questions, and nobody is good at this!</p>
 <p><label>A made-up name for you (not your real one): <input type=text id=code maxlength=20></label></p>
 <p>How often do you read Reddit?<br><label><input type=radio name=reddit value=never> Hardly ever</label><label><input type=radio name=reddit value=sometimes> Sometimes</label><label><input type=radio name=reddit value=daily> Nearly every day</label></p>
 """
@@ -86,22 +87,25 @@ def people(folder: Path, name: str, most: int) -> list[tuple[str, list[dict]]]:
         names, hist = sorted((a for a in pool if pool[a] == month), key=order)[:most], {}
         for a, *c in ask("SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id FROM read_parquet(?) WHERE author IN (SELECT unnest(?))", data(month, "own_kept"), names):
             hist.setdefault(a, []).append(dict(zip(KEYS, c)))
-        out += [(a, c) for a, c in hist.items() if sum(map(usable, c)) >= 40]
+        out += [(a, c) for a, c in hist.items() if sum(map(usable, c)) >= 40 and not any(ADULT.search(x["subreddit"]) for x in c)]
     return sorted(out, key=lambda r: order(r[0]))
 
 
 def bots() -> dict[str, list[tuple[str, str, list[dict]]]]:
-    """{list: ten bots}: every AI plays every kind once, two of a kind in each list, never two with the same places"""
+    """{list: ten bots}: every AI plays every kind once, two of a kind in each list, one or two of every AI in each list, never two with the same places"""
     os.environ["LAB_ROUND"] = "6"
     from lab_round2 import kind
     from lab_round2_results import histories
-    h, out = histories(), {k: [] for k in PEOPLE}
+    h, out, ais = histories(), {k: [] for k in PEOPLE}, sorted(WRITERS, key=order)
     for i, first in enumerate(range(20, 40, 4)):
-        free = [n for n in range(first, first + 4) if n not in UNFIT]
-        for j, w in enumerate(sorted(WRITERS, key=lambda w: order(w + str(first)))):
-            n = free[(j + j // 3) % len(free)] if len(free) == 3 else free[j % 4]
-            out["ABC"[j % 3]].append((f"{w}, {kind(n)}", f"{w} {n}", h[w, f"{n:02d}"]))
-    assert all(len({r[1].split()[1] for r in v}) == 10 == len(v) for v in out.values()), "two bots of one list have the same places"
+        free, used = [n for n in range(first, first + 4) if n not in UNFIT], {k: [] for k in PEOPLE}
+        for j, w in enumerate(ais):
+            which = "ABC"[(j + i + j // 3) % 3]
+            n = next(n for n in sorted(free, key=lambda n: order(f"{w}{n}")) if n not in used[which] and sum(map(usable, h[w, f"{n:02d}"])) >= SHOWN)
+            used[which].append(n)
+            out[which].append((f"{w}, {kind(n)}", f"{w} {n}", h[w, f"{n:02d}"]))
+    for v in out.values():
+        assert len(v) == 10 and all(1 <= sum(r[1].startswith(w + " ") for r in v) <= 2 for w in WRITERS)
     return out
 
 

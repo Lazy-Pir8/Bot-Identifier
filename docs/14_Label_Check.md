@@ -158,26 +158,26 @@ My ten bots and one reader (me!) aren't proof of anything. So now others get to 
 **What a reader gets** (`scripts/survey.py`, everything stays on my laptop, I hand it over in person):
 
 - One of three lists, A, B or C. Each has 10 sure bots, and 8, 10 or 12 people. The page only says that the number of bots is a secret and different in every list.
-- 12 comments per account, with the subreddit. An account is only an ID that I made up. No name, date or time, and names of other users are hidden too. No comment is cut off: longer ones than 1,000 characters are left out, for bots and people alike.
+- 10 comments per account, with the subreddit. An account is only an ID that I made up. No name, date or time, and names of other users are hidden too. No comment is cut off: longer ones than 600 characters are left out, for bots and people alike.
 - Four answers: surely a bot, probably a bot, probably a person, surely a person. Plus: how often do you read Reddit, and how many do you think you got right?
 
-**The 30 bots:** round 6 of my bot lab, which Deckard has never been trained on. Six AIs (Claude Opus 5.6, Gemini 4 Hydrogen high, Gemini Helium high, Ministral 3 3B, Qwen 2.5 1.5B, Qwen 3.5 4B), and each plays five kinds once: same operator, grumpy expert, very short at home, careful operator, hidden advert. No bought accounts, because those begin with a real person. In one list no two bots write in the same places. Two lab accounts were left out, 28 and 32, because their places (caste politics, sex tourism) are nothing for friends.
+**The 30 bots:** round 6 of my bot lab, which Deckard has never been trained on. Six AIs (Claude Opus 5.6, Gemini 4 Hydrogen high, Gemini Helium high, Ministral 3 3B, Qwen 2.5 1.5B, Qwen 3.5 4B), and each plays five kinds once: same operator, grumpy expert, very short at home, careful operator, hidden advert. No bought accounts, because those begin with a real person. Every list has two bots of each kind and one or two of each AI, and in one list no two bots write in the same places. Two lab accounts were left out, 28 and 32, because their places (caste politics, sex tourism) are nothing for friends.
 
-**The 30 people:** random accounts of November and December 2025, English, on no ban list, not mostly over 18, at least 40 usable comments, never used for teaching (half B). And they have to be there **already in July 2022**, before ChatGPT. That makes them as surely human as I can get without knowing them. A sold account could still hide among them. 350 accounts fit, and a fixed random order (SHA-256 of "survey" and the name) picks them, not me.
+**The 30 people:** random accounts of November and December 2025, English, on no ban list, not mostly over 18 and nothing at all in places with an adult name, at least 40 usable comments, never used for teaching (half B). And they have to be there **already in July 2022**, before ChatGPT. That makes them as surely human as I can get without knowing them. A sold account could still hide among them. 265 accounts fit, and a fixed random order (SHA-256 of "survey" and the name) picks them, not me.
 
 **Deckard's side has to be fair:**
 
-- He gets exactly the same 12 comments of every account, with the same hidden names, and nothing else.
+- He gets exactly the same 10 comments of every account, with the same hidden names, and nothing else.
 - The main comparison is **without times and places**, because readers see no times. Readers do see the subreddit, so here he even knows less than they do. The version with times is reported beside it.
 - His scores were computed before the first answer, and only the fingerprint of the file is shown, so that nobody knows his result too early.
-- 12 comments is little for him, he normally reads a whole month. The other people of the 350 who aren't in a list are his yardstick for how strict he is.
+- 10 comments is the least he can work with, he normally reads a whole month. The other 235 people of the 265 who aren't in a list are his yardstick for how strict he is.
 
 **How the result will be read:**
 
 1. A list counts if at least 90% of it is answered. With **under 20 readers there's no conclusion**, only a look. My own lists are marked "pilot" and never counted, because I know the plan and have seen bots like these before.
 2. The main number is the AUC: how often a bot gets a higher mark than a person. 0.5 is pure guessing, 1.0 is perfect. It's compared between each reader and Deckard on the same list.
 3. "Deckard sees these bots better than my readers" may only be written if the whole 95% interval of the difference is above zero (2,000 draws of other readers and other accounts). If it isn't, it's written that it's not shown.
-4. It never says "better than humans" in general. It's *these* readers, *these* bots, 12 comments.
+4. It never says "better than humans" in general. It's *these* readers, *these* bots, 10 comments.
 5. Also reported: bots found and people wrongly called a bot, Deckard at the same strictness and at his frozen limit, each AI and each kind apart, and what people thought of their own result.
 6. No account gets taken out afterwards.
 
@@ -189,4 +189,21 @@ My ten bots and one reader (me!) aren't proof of anything. So now others get to 
 
 - [Radivojevic et al. (2024)](https://arxiv.org/abs/2409.06653) asked 1,095 people to spot the bots among short replies, written by GPT-4, Claude 2 and Llama 2 Chat. They were right **only 42% of the time**, and 49% of the bots passed as people. That's worse than throwing a coin! But they judged single posts of a discussion, not whole accounts.
 - [Qiao et al. (2024), BotSim](https://arxiv.org/abs/2412.13420) gave 200 samples (half bots, made with GPT-4o-mini) to three graduate students who know the field. Even they had "considerable difficulties". The exact numbers are only in a picture (Figure 4), so I don't quote any.
-- What I add: 12 comments of one account side by side, how sure the reader is, free models from a laptop next to big ones, and a detector on exactly the same comments. I found no study that has all of that, after a short search on 2026-12-29, so there may well be one.
+- What I add: 10 comments of one account side by side, how sure the reader is, free models from a laptop next to big ones, and a detector on exactly the same comments. I found no study that has all of that, after a short search on 2026-12-29, so there may well be one.
+
+**Changed on the same day, before anybody had a list or an answer existed:** the first version had 12 comments of up to 1,000 characters. That made list A 10,700 words long, no friend survives that. It also had five bots by the same AI in list A, and one person who posts in an adult subreddit. Now it's 10 comments of up to 600 characters, about 6,100 to 6,400 words or half an hour per list, and the AIs are spread evenly. Deckard's judging of the first version was stopped before it was finished, and nobody saw anything of it.
+
+**One difference I can see and leave as it is:** the bots write longer comments (median 170 characters, the people 99). That's how these bots are, and readers and Deckard can both use it.
+
+**Sealed on 2026-12-29, before the first answer.** SHA-256 of the files on my laptop. If one of them changes, everybody can see it:
+
+| File | SHA-256 |
+|---|---|
+| `deckard_do_not_look.json` | `482e068628b4e4c3f942e2fc238f67740b16f88b2e86372a104911e5e8029499` |
+| `key_do_not_send.csv` | `7c43b2f39b13c3c625eefb8cf0b3e1cbf3b27f736a59c044e76323a010e846a7` |
+| `comments.json` | `e31e35fcf65b006e622683bd7b3f15660d938b27731b1feb421182092796dca9` |
+| `to_send/bot_or_person_A.html` | `2ec2a1e4192ddab07ac24a3db5fbe65d515f0e682193bda77dbe69b112946d37` |
+| `to_send/bot_or_person_B.html` | `8ec0973d551536f4c650c23288900d43963d748dae1996838aa6c82c42245ea7` |
+| `to_send/bot_or_person_C.html` | `1a682a52235fb201211565ed2fcd80e2f2b8bab4f26756f5fd991f405fe2a05a` |
+
+Made with `scripts/survey.py make`, then `judge` (Deckard, `next_1.joblib`, 61bc2561…, writing style on the CPU). The answers go into `data/external/survey/answers`, and `scripts/survey.py read` prints the result.
