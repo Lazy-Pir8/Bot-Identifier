@@ -1,0 +1,4 @@
+2025-08: 2456 banned, 2448 random | AUC alone 0.434 0.520 | found 46.6% -> 47.1% (+0.5) | 9 s
+09:57 processor mean 86, highest 98 C, card 75 C, paused 73% of the time
+09:58 processor mean 85, highest 98 C, card 78 C, paused 66% of the time
+09:59 processor mean 88, highest 98 C, card 78 C, paused 68% of the time

@@ -90,7 +90,7 @@ I decided on 2026-12-27 that this runs for a few days without me stepping in. Cl
 
 ## Start here next time
 
-**Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`). **Gemini reached its usage limit on 2026-12-28 and is free again around 2027-01-01.** 16 of its 80 bots are there; `LAB_ROUND=6 .venv/bin/python scripts/lab_round2.py run MODEL 0-39 3` goes on with the missing ones. First result: bought accounts, frozen detector 2 of 36, candidate 23 (docs/22, section 16).
+**Running again since 2026-12-28, midday:** the August download, and round 6 of the bot lab (docs/15, section 18; its bots go to `data/external/bot_lab_6`). **Gemini is complete since 2026-12-29: Deckard finds 74 of its 80 bots, the detector now 41 (docs/15, section 20).** The command was: `LAB_ROUND=6 .venv/bin/python scripts/lab_round2.py run MODEL 0-39 3`. First result: bought accounts, frozen detector 2 of 36, candidate 23 (docs/22, section 16).
 
 - **Download:** August is complete, and the frozen detector is tested on it (docs/18, section 28). **July 2025 is being read now, and nobody looks at it before the next detector is frozen,** first its ban list, then its comments: the new month nobody may look at before the next detector is frozen. Start it again with step 1, with `2025-07` instead of `2025-08`.
 - **STOPPED ON PURPOSE in the night to 2026-12-29, everything is saved. The plan for the next start:**

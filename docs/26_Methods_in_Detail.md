@@ -113,3 +113,13 @@ The prompts of round 1 are in docs/16. Those of rounds 2 to 6 are in `scripts/la
 - **The versions of the Python libraries on earlier days.** They weren't written down. The environment was made on December 25, and I know of no change to scikit-learn since, but I can't prove it.
 - **A third Gemini in round 2:** `gemini-helium-low` was in the queue too, and the run was stopped before it. No answers of it exist, and no result used it.
 - **The hidden settings of Claude and Gemini** (temperature, system prompts). The companies don't show them. So the bots can't be made again word for word, only in the same way. The answers themselves are kept on my disk.
+
+## Keeping the laptop cool (2026-12-29)
+
+My fans never stopped, so I had it checked: 97 to 99 °C, and the limit is 100. The heat came from reading June, already alone. Since then every heavy job runs through `scripts/keep_cool.py`:
+
+- on the four economical cores (8 to 11), with low priority and two threads,
+- all heavy jobs pause when the mean of the last 5 seconds reaches 87 °C (or the graphics card 80 °C), and go on at 80 °C, or after 15 seconds at the latest,
+- big jobs run one after the other. Only the reading of a month goes on beside them.
+
+The results are the same, it only takes longer. **Learned on the way:** a program that starts with 12 threads must not be squeezed onto 4 cores afterwards. The zipper test crawled for ten minutes that way, and with two threads the same step took 9 seconds.

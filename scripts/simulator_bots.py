@@ -23,12 +23,12 @@ FIND = {"SubredditSimulator": range(1441065600, 1609459200, 86400 * 60), "SubSim
 
 def ask(**what) -> list[dict]:
     url = "https://api.pullpush.io/reddit/search/comment/?" + urllib.parse.urlencode(what)
-    for wait in (5, 20, 60):
+    for wait in (15, 60, 120, 300, 600, 1200):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-script/1.0"}), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-script/1.0"}), timeout=60) as r:
                 return json.load(r)["data"]
         except (OSError, ValueError, KeyError) as e:
-            print("  again in", wait, "s:", type(e).__name__, flush=True)
+            print("  again in", wait, "s:", type(e).__name__, getattr(e, "code", ""), flush=True)
             time.sleep(wait)
     raise SystemExit("PullPush does not answer. Start it again later, everything so far is kept")
 
@@ -41,7 +41,7 @@ def fetch() -> None:
             found = set()
             for t in FIND[place]:
                 found |= {x["author"] for x in ask(subreddit=place, after=t, before=t + 86400 * 5, size=100) if mine(x["author"])}
-                time.sleep(1.5)
+                time.sleep(15)
             names.write_text(json.dumps(sorted(found)), encoding="utf-8")
         who = json.loads(names.read_text(encoding="utf-8"))
         print(place, len(who), "bots", flush=True)
@@ -50,7 +50,7 @@ def fetch() -> None:
                 continue
             got = [{k: x.get(k) for k in ("id", "body", "subreddit", "created_utc", "parent_id", "link_id", "score")} for x in ask(author=a, size=100)]
             f.write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
-            time.sleep(1.5)
+            time.sleep(15)
     print("done", flush=True)
 
 

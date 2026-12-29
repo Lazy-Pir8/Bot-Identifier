@@ -407,10 +407,25 @@ Until now I had old bots from 2014 and new ones from 2025, and nothing in betwee
 | How it writes | a Markov chain: it glues together pieces of sentences that people wrote in one subreddit | GPT-2, a language model from before ChatGPT, taught with the comments of one subreddit |
 | How I know the bots | the name ends in `SS` | the name ends in `GPT2Bot` |
 
-**How they're collected** (`scripts/simulator_bots.py fetch`): one look into the place every two months (GPT-2: every month) to find the names, then up to 100 comments of each bot from PullPush's comment search. One request at a time with a pause of 1.5 seconds. A bot needs 20 readable comments to be tested.
+**How they're collected** (`scripts/simulator_bots.py fetch`): one look into the place every two months (GPT-2: every month) to find the names, then up to 100 comments of each bot from PullPush's comment search. One request at a time with a pause of 15 seconds (first 1.5, but then the archive answered 429, "too many requests", so I slowed down). If the archive refuses, the program waits longer and longer, up to 20 minutes. A bot needs 20 readable comments to be tested.
 
 **There's also a ready-made collection:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) kept 401,214 comments of the 108 GPT-2 bots, June 2019 to January 2020 ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on Google Drive). I take the comments from the archive instead, because I need the times too.
 
 **Not a perfect test, and I know why:** they only write in one place, to each other, by a timetable. That's easy to notice without reading a word. So the honest number is the one without times and places. And nobody here wanted to fool anybody.
 
 **What I expect, written before the first look:** without times and places Deckard finds about 40% of the GPT-2 bots and 50% of the Markov bots. The detector as it is now finds under 30% of both, because they never repeat themselves.
+
+---
+
+## 17. Is it one person at all? The zipper test (2026-12-29)
+
+A bot that copies other people's comments has the perfect disguise: every single comment *was* written by a human. But not by the *same* human! So my idea: split the comments of an account like a zipper, first, third, fifth ... into one half, second, fourth, sixth ... into the other. Then the writing style model (LUAR, section 11) looks at both halves.
+
+- **A real person** is special in some way, and special in the *same* way in both halves.
+- **A copy bot** is a crowd. Both halves look like the average of everybody.
+
+**How it's measured** (`scripts/one_person.py`): newest 48 comments, at least 20, 300 characters of each at most. The style of the average random account of that month gets subtracted from both halves first, because otherwise everybody looks alike. Then the cosine between the two halves ("same person"), and how far the whole account is from the average ("special"). Time plays no role, because both halves run through the same days.
+
+**The test, fixed before looking:** August to December 2025, half B, the accounts of Deckard's exams. Small trees get Deckard's score, the number of comments and their median length, five parts by name so that nobody is judged by a tree that knows him. Then the same with the two new numbers. The clue counts if it adds banned accounts at 3% flagged random ones in at least two months, with the interval of the mean above zero. June isn't touched.
+
+**What I expect:** on my own copy bots it's great (AUC over 0.9). On the real banned accounts under 1 point more, because most bots of 2025 write with an AI and an AI is always the same "person".

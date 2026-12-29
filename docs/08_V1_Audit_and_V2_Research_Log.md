@@ -1022,3 +1022,6 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - PullPush answers again, slowly. It has the Markov and GPT-2 bots of 2015 to 2022 (docs/23, section 16).
 - Bots of all times: 10 old kinds are designed (docs/15, section 21).
 - June 2025 goes on, unseen.
+- **All 80 Gemini bots of round 6 are there: Deckard finds 74, the detector now 41** (docs/15, section 20).
+- The laptop ran at 97 to 99 °C. Now a small guard pauses heavy jobs (`scripts/keep_cool.py`, docs/26, last section).
+- New idea in test: is an account one person at all? (docs/23, section 17)

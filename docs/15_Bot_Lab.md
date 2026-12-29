@@ -782,6 +782,21 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 
 **What follows:** all three local models stay an exam. Nothing learns from them for now. For the next round of the lab the kind to beat is clear: the short bought account.
 
+### Round 6 with all Gemini bots: 74 of 80 (2026-12-29)
+
+Gemini was free again earlier than expected and wrote the missing 64 accounts. So now both Geminis are complete, 40 bots each (`scripts/lab_deckard.py`, [output](results/lab/round6_gemini.txt)):
+
+| BOT | Detector now | **Deckard** | Deckard without times and places |
+|---|---|---|---|
+| Gemini 4 Hydrogen high, 40 | 20 | **38** | 38 |
+| Gemini Helium high, 40 | 21 | **36** | 37 |
+| of these, bought accounts, 40 | 4 | **34** | 35 |
+| of these, the others, 40 | 37 | **40** | 40 |
+
+34 of 40 bought accounts instead of 4! Those were always the ones that got away. And it isn't the made-up pauses either, without times it's even one more.
+
+The hole is still the same: "bought, stays short", 5 of 8. And to be fair: Deckard knows both Geminis from earlier rounds (other bots, other kinds). That's why Qwen 3.5, which he has never met, is so much harder for him.
+
 ---
 
 ## 21. Bots of all times: the old school (2026-12-29)

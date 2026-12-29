@@ -1,0 +1,17 @@
+BOT                              accounts | detector now | Deckard | without times and places | one of the two
+gemini-4-hydrogen-high                 40 |           20 |      38 |                       38 |             38
+   bought                              20 |            2 |      18 |                       18 |             18
+   not bought                          20 |           18 |      20 |                       20 |             20
+gemini-helium-high                     40 |           21 |      36 |                       37 |             37
+   bought                              20 |            2 |      16 |                       17 |             17
+   not bought                          20 |           19 |      20 |                       20 |             20
+bought, copies the owner                8 |            0 |       8 |                        8 |              8
+bought, busy operator                   8 |            2 |       7 |                        7 |              7
+bought, stays short                     8 |            1 |       5 |                        6 |              6
+bought, slept for months                8 |            1 |       8 |                        8 |              8
+bought, slowly somebody else            8 |            0 |       6 |                        6 |              6
+same operator                           8 |            8 |       8 |                        8 |              8
+grumpy expert                           8 |            8 |       8 |                        8 |              8
+very short, at home                     8 |            7 |       8 |                        8 |              8
+careful operator                        8 |            8 |       8 |                        8 |              8
+hidden advert                           8 |            6 |       8 |                        8 |              8
