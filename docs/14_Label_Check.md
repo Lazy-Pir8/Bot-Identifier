@@ -207,3 +207,20 @@ My ten bots and one reader (me!) aren't proof of anything. So now others get to 
 | `to_send/bot_or_person_C.html` | `1a682a52235fb201211565ed2fcd80e2f2b8bab4f26756f5fd991f405fe2a05a` |
 
 Made with `scripts/survey.py make`, then `judge` (Deckard, `next_1.joblib`, 61bc2561…, writing style on the CPU). The answers go into `data/external/survey/answers`, and `scripts/survey.py read` prints the result.
+
+---
+
+## An idea: a second survey, only with comments from before ChatGPT (2026-12-29, not decided yet)
+
+The sealed survey above stays exactly as it is. It answers "can people see modern bots?". But my new thought is this: a bot of 2022 can't have fooled people as well as a modern one. So for *old* accounts human eyes could be worth much more, if they only read what the account wrote in **July 2022**.
+
+**Where the thought is right:** GPT-2 and Markov bots wrote nonsense that people notice more easily. I expect that, and controls have to show it.
+
+**Where it needs help:**
+- An old *account* isn't an old *bot*. It can be from 2015 and run by an AI since 2025. So reading 2022 only says who wrote back then. Whether it's still the same writer has to come from the style comparison (docs/22, section 38), and that one notices another writer in about 7 of 10 cases.
+- Bots that copied real comments look human in 2022 too.
+- So no single answer is final. Several readers per account, and sure bots and sure people hidden in the pile, show how often readers are wrong. Then the result can be corrected for it.
+
+**How it could look:** about 40 old banned accounts that Basanos misses, 15 random people of 2022, 15 sure bots of that time (GPT-2, Markov, copiers). Ten comments each, only from July 2022, no names or dates. I can read them all myself, because I won't know which is which, and friends read parts of it.
+
+**What it's good for:** if people see a human in 2022 and the style is still the same, the ban is probably wrong or was for something else. Then I know how much of my biggest hole (docs/27, section 10) is really a hole. It doesn't teach the detector anything, and it says nothing about accounts that weren't there in July 2022.

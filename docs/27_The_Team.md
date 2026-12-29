@@ -284,7 +284,7 @@ Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a nam
 
 **How much is it?** Accounts over two years old, 10 or more comments, mostly 40 characters or longer: 14.9% of the random accounts of November 2025, but **49.2% of all comments**. So the hole is important for the big number. That does *not* mean half of it is bots, only that a small mistake here counts a lot.
 
-**Is the hole as deep as it looks?** Maybe not. I find 24.8% of the banned ones, but the ban list is at its weakest here: none of the 32 old ones I checked by hand looked like a bot (docs/14). That check is no proof either, I only spot 5 of 10 sure bots.
+**Is the hole as deep as it looks?** Maybe not. I find 24.8% of the banned ones, but the ban list is at its weakest here: none of the 22 old banned ones I checked by hand looked like a bot (docs/14; the pile had 32 accounts, 10 of them random people). And those that Deckard misses still write like in 2022: only 2.4% look like a stranger to themselves, against 3.0% of random people (docs/22, section 38). The reading alone is no proof, I only spot 5 of 10 sure bots.
 
 **Tried already, no help:** the account against its own past (docs/18, section 26), copied comments (section 8), remembering earlier months (section 2). Posts helped, they are in.
 
