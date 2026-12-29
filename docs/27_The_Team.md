@@ -1,4 +1,6 @@
-# The team: my best detector (started 2026-12-29)
+# Gom Jabbar: my best detector (started 2026-12-29)
+
+**The name:** in *Dune*, the Gom Jabbar is the test that decides whether somebody is human. I chose it on the evening of 2026-12-29. In this document it's still called "the team" in the older parts, and its file is `best_team.joblib`. Same thing.
 
 All my good judges know different things. The hand rules know the old school, Argus knows the bots of 2025, the GPT-2 judge knows the children of GPT-2. Alone, each of them is blind somewhere. So now they become one team! After that I freeze it, and then it's time to measure the crowd (docs/24, point 23).
 
@@ -120,3 +122,33 @@ A month that no part of the team has ever seen, later than anything it learned f
 **Also reported, without a goal:** everything apart for accounts reported in January itself, later, and earlier; and for banned accounts that were in none of the older months, because those are really new.
 
 **What I expect:** "almost surely" 40 to 50% / 1.0%, Argus 55 to 65% / 3.3%, and newcomers will be the tightest one. If a goal fails, it stands here as failed.
+
+## 5. What Gom Jabbar can't see (2026-12-29)
+
+I talked it through and decided what to leave open. It stands here so that nobody, me included, forgets it when the big numbers come.
+
+| Blind spot | What I know | Decision |
+|---|---|---|
+| **Bought accounts that write little** | In my lab 5 of 8 that "stay short" were caught by Deckard, who knew that AI already (docs/15, section 20). On the real list the old accounts are the big hole: 9.9% found if they're reported three or more months later (docs/22, section 34) | Not solvable for now. There's just too little text |
+| **New kinds of AI bots** | An AI nobody taught it can stay invisible. I built bots with Claude, Gemini, Qwen, Ministral and GPT-2 to learn about that (docs/15) | Enough for now, no new bots |
+| **Markov bots that repeat long pieces** | The text judge gets 5 of my 20. They don't paste a whole comment. In a small subreddit two words often have only one possible follower, so the chain runs along a real sentence for a while and then jumps to another one. Inside such a piece the memory is real. The detector before gets 18 of the 20, mostly by their times | Left open |
+| **Copied comments** | A real sentence by a real person. The text itself is innocent. 17 of 20 caught by the detector before, mostly by their times, 0 of 20 by the text judge | Left open |
+
+**My idea for the last two: does the comment fit what it answers?** A copied or stitched comment should miss the topic. I tried the simple version on 2026-12-25 already: shared words with the answered comment. It finds nothing on real accounts (AUC 0.51 and 0.50, docs/15). A better version would be possible with the memory test: how much does it help GPT-2 to know the comment that's being answered? For a person it should help, for a copy it shouldn't. Not tested, on the list for later (docs/24).
+
+**So every number of Gom Jabbar about "how many bots" is a lower end:** it counts bots that look like the ones somebody noticed.
+
+## 6. Where everything is
+
+| What | Script | Output |
+|---|---|---|
+| Team, month by month | `scripts/team.py scores`, `test` | [team.txt](results/team.txt), with June as a teacher [team_with_june.txt](results/team_with_june.txt) |
+| June as a teacher | `scripts/june_teaches.py` | [june_teaches.txt](results/june_teaches.txt) |
+| Memory test | `scripts/memory_test.py` | [memory_old.txt](results/memory_old.txt) |
+| Old times | `scripts/old_team.py` | [old_team.txt](results/old_team.txt) |
+| Remembering (failed) | `scripts/remember.py`, `scripts/remember_highest.py` | [remember.txt](results/remember.txt), [remember_highest.txt](results/remember_highest.txt) |
+| Freezing, and the file loaded again | `scripts/team.py freeze` | [best_team_frozen.txt](results/best_team_frozen.txt), [best_team_check.txt](results/best_team_check.txt) |
+| GPT-2 judge on accounts of 2025 | `scripts/old_judge.py` | [old_judge_2025.txt](results/old_judge_2025.txt) |
+| Argus listens (failed) | `scripts/argus_listens.py` | [argus_listens.txt](results/argus_listens.txt) |
+| June exams | `scripts/june_look.py` and the frozen exams | [exam_argus.txt](results/2025-06/exam_argus.txt), [exam_argus_reads.txt](results/2025-06/exam_argus_reads.txt), [june_look.txt](results/2025-06/june_look.txt), [fingerprints.txt](results/2025-06/fingerprints.txt) |
+| Deckard on any set of accounts (helper for the lab and the survey) | `scripts/deckard_on.py` | - |

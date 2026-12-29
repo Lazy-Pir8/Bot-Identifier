@@ -88,12 +88,12 @@ def freeze(folder: Path, name: str, file: Path) -> None:
 
 
 def apply(file: Path, folder: Path, name: str, month: str) -> dict:
-    """what the frozen Argus of the team says: {account: (banned, BOT or not)} for the accounts of the exam of a month"""
+    """the frozen Argus of the team on the accounts of the exam of a month: names, banned, BOT or not, crowd, age in days"""
     d = joblib.load(file)
     b, at = read(folder, name, month, False)[1], ages(month)
+    age = np.array([at.get(a, np.nan) for a in b["who"]], float)
     v = judged(d["judges"], table(b, d["books"], d["names"]), part(b["who"]))
-    f = v > limit_of(b["cell"], np.array([at.get(a, np.nan) for a in b["who"]], float), d["limits"], d["new"])
-    return {a: (bool(y), bool(q)) for a, y, q in zip(b["who"], b["y"], f)}
+    return {"who": b["who"], "y": b["y"].astype(bool), "argus": v > limit_of(b["cell"], age, d["limits"], d["new"]), "cell": b["cell"], "age": age}
 
 
 def test(folder: Path, source: str = "team") -> None:

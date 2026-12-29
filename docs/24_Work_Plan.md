@@ -168,6 +168,8 @@ Most of these I learned the hard way.
     - Still open: Argus in June, the old bots (0 of 108 GPT-2 bots), bought accounts that write little, newcomers under one month (5 to 8% flagged), other languages.
 23. **Measuring the crowd: on 2026-12-30, not before.** The method is built and tested (docs/10, section 8), and the first look says 1 to 5% hidden bots. **Remind me of it at the start of that day.** What's to do then: the share of the comments and not only of the accounts, the kinds of bots that are invisible now, new people of 2025 who write differently, and later all of it again with the final frozen detector.
 
+24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5).
+
 ---
 
 ## 6. Limits that stay
