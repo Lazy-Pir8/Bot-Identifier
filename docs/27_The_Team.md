@@ -6,7 +6,7 @@ All my good judges know different things. The hand rules know the old school, Ar
 
 ## 1. The plan, fixed before any number (2026-12-29)
 
-**A. Markov bots: the memory test** (`scripts/memory_test.py`). A Markov chain chooses the next word from the last two words and forgets everything before. A person remembers the whole sentence. So GPT-2 guesses the next word of a comment twice: once with everything before it, once with only the last four tokens. For people the long memory should help a lot, for Markov bots hardly. I found similar ideas (what shuffling does to a text, [Luminol-AIDetect](https://arxiv.org/abs/2604.25860)), but nobody who did it for Markov bots.
+**A. Markov bots: the memory test** (`scripts/memory_test.py`). A Markov chain chooses the next word from the last two words and forgets everything before. A person remembers the whole sentence. So GPT-2 guesses the next word of a comment twice: once with everything before it, once with only the last four tokens. For people the long memory should help a lot, for Markov bots hardly. I found similar ideas (what shuffling does to a text, [Luminol-AIDetect](https://arxiv.org/abs/2604.25860)), but nobody who did it for Markov bots. *Added in the evening, after a deeper search:* the measure itself isn't mine alone. [Short-Context Dominance (2025)](https://arxiv.org/abs/2512.08082) uses the difference between long and short memory ("Long-Short Difference") to study how much context ordinary language needs. Using it to catch Markov bots is what I still haven't found anywhere.
 - Newest 24 comments of each account, 300 characters and 80 tokens at most, only words with at least 8 tokens before them, at most 400 of those per account (seed 1). gpt2-medium as in docs/23, section 19.
 - One judge for old text bots learns from half of the real GPT-2 and half of the real Markov bots (drawn by name) and random accounts of July 2022. Limit: 1% of the random accounts of the other half. Exam: the other halves, and my own old-school bots.
 - **I expect:** 70% of the unseen real Markov bots, and still over 95% of the GPT-2 bots.
@@ -101,3 +101,22 @@ June is used up as an exam, so why not let it teach? Equally strict, limits set 
 - An AI that nobody taught it, and that behaves like a person, may be invisible.
 - "Maybe" is wrong for about 5 of 100 real people, so it's never a verdict.
 - The numbers of July to December come from months that helped to build it. June looked weaker. **The final proof is a month nobody has seen: January 2026** (docs/24, point 16).
+
+## 4. The big proof: January 2026 (rules fixed on 2026-12-29, before one account of it was read)
+
+A month that no part of the team has ever seen, later than anything it learned from. 42 GB of comments, everything people wrote on Reddit in 31 days.
+
+**Where it comes from:** the comments from [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift/releases) (`2026_01`, `RC_2026-01.zst`, 42,027,209,694 bytes), read in pieces from the web server that its torrent names (`seed.pullpush.io`), one connection. The posts and the ban list from open-index/arctic, like in 2025. The ban list for this month: July 2025 to February 2026, in its own folder (`BOUNCER_LIST`), so nothing changes for the older months.
+
+**Who gets judged:** all banned accounts and all random accounts (1 in 100) of half B with 10 or more comments. No sample of 4,000 this time. The team is the frozen file `00045a45ce1c545d…`, with its frozen limits. Nothing gets adjusted.
+
+**It passes if all five hold:**
+1. "Almost surely" hits at most 1.5% of the random accounts (upper end of the 95% interval).
+2. An account that is "almost surely" a bot is at least 20 times as often on the ban list as a random one is flagged (share of banned found / share of random hit).
+3. Argus alone flags 2 to 4% of all random accounts.
+4. Of the heavy posters, the over 18 posters and the accounts under 90 days, Argus flags at most 7% each.
+5. "Almost surely" or "maybe" together find more banned accounts than the detector before, with the 95% interval of the difference above zero.
+
+**Also reported, without a goal:** everything apart for accounts reported in January itself, later, and earlier; and for banned accounts that were in none of the older months, because those are really new.
+
+**What I expect:** "almost surely" 40 to 50% / 1.0%, Argus 55 to 65% / 3.3%, and newcomers will be the tightest one. If a goal fails, it stands here as failed.

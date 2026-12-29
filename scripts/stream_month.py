@@ -45,6 +45,7 @@ _addresses = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: sorted(_addresses(*a, **k), key=lambda x: x[0] != socket.AF_INET)
 
 URL = "https://huggingface.co/datasets/Binxk/pushshift-reddit/resolve/main/original_dump/comments/RC_{}.zst"
+NEWER = "https://seed.pullpush.io/file/RaiderB/reddit/comments/RC_{}.zst"      # from 2026 on: the web server named in the torrents of Arctic Shift
 PIECE = 400 * 2**20      # bytes of text per piece, about half an hour of Reddit
 DECODER = Path(__file__).resolve().parents[1] / "data" / "external" / "tools" / "resumable_zstd"
 SAVE_EVERY = 25          # pieces between two saved states, about 4 minutes
@@ -137,7 +138,7 @@ def run(month: str, out: Path, days: float) -> None:
     zstd = subprocess.Popen([DECODER, slim, str(PIECE), str(SAVE_EVERY), *([at] if at else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     offset = int(zstd.stdout.readline().split()[1])
     state = {"done": offset, "complete": False}
-    threading.Thread(target=download, args=(URL.format(month), zstd.stdin, state, offset), daemon=True).start()
+    threading.Thread(target=download, args=((NEWER if month >= "2026" else URL).format(month), zstd.stdin, state, offset), daemon=True).start()
     while True:
         size = 0
         with open(raw, "wb") as f:

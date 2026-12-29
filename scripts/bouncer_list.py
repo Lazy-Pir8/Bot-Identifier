@@ -8,6 +8,7 @@ Names stay in data/external/, out of git.
 Usage: python scripts/bouncer_list.py 2025-10 [MONTH ...]     then without months: a summary
 """
 import json
+import os
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +18,7 @@ import duckdb
 
 REPO = "https://huggingface.co/datasets/open-index/arctic/resolve/da567f9441c5a7ebf02d13eeeaa020b11f321f8d/"
 FILES = "https://huggingface.co/api/datasets/open-index/arctic/tree/main/data/submissions/{}/{}"
-FOLDER = Path(__file__).resolve().parents[1] / "data" / "external" / "bouncer_list"
+FOLDER = Path(__file__).resolve().parents[1] / "data" / "external" / os.environ.get("BOUNCER_LIST", "bouncer_list")      # January 2026 has its own, longer list
 
 
 def read(path: str) -> None:
