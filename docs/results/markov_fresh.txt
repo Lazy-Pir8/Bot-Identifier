@@ -1,0 +1,13 @@
+1179 subreddits of November 2025 that taught nothing
+markov_judge_2.joblib, sha256 c01dd3086d6dfd4a35c7a7ba00b8a86727d6c06dc76bf2d52feb2012df641d24
+new people, July 2022       700 | before 1.6% (0.7% to 2.6%) | more 1.6% (0.7% to 2.4%)
+new people, November 2025   500 | before 1.8% (0.8% to 3.2%) | more 1.4% (0.4% to 2.4%)
+new chain 1                  40 | before 95.0% (87.5% to 100.0%) | more 100.0% (100.0% to 100.0%)
+new chain 2                  40 | before 85.0% (72.5% to 95.0%) | more 92.5% (82.5% to 100.0%)
+new chain 3                  40 | before 10.0% (2.5% to 20.0%) | more 27.5% (15.0% to 42.5%)
+28 real Markov bots with the new judge: 100.0%
+passed: three words at least 10 points better
+passed: two words at most 3 points worse
+passed: real Markov bots not worse
+FAILED: at most 1.5% of new people of July 2022
+The old judge stays
