@@ -495,6 +495,10 @@ The zipper test mixed all places, so it couldn't see one thing. A real person is
 
 The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **change less** from place to place (0.41 to 0.46). They really are less of a chameleon! But only 14 to 34% of the accounts write enough in a place where I know the tone, and only 2 to 10% in two of them. There's too little to see it in.
 
+**The first shuffle is back, and wow, that's a lesson.** Pure nonsense "changed" the result by **-0.19 points, 95% interval -0.35 to -0.03.** So nonsense was "significant" too! My interval only asks what happens with other banned accounts. It doesn't know that the trees and the 3% line wobble as well. For gains of 4 or 5 points that doesn't matter, but for 0.2 it's everything.
+
+**New rule from today on:** a gain under one point only counts if it also beats the same numbers shuffled between the accounts.
+
 ---
 
 ## 19. How surprised is GPT-2? (2026-12-29)

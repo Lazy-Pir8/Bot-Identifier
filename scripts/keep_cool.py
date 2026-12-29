@@ -39,10 +39,16 @@ def alive(pid: int) -> bool:
         return False
 
 
-def watch(pids: list[int]) -> None:
+def watch(pids: list[int], group: bool = False) -> None:
     held = {p: os.pidfd_open(p) for p in pids if alive(p)}      # a held process can never be mixed up with a later one of the same number
 
     def send(what) -> None:
+        if group:       # the job and all its helpers
+            try:
+                os.killpg(pids[0], what)
+            except ProcessLookupError:
+                pass
+            return
         for fd in held.values():
             try:
                 signal.pidfd_send_signal(fd, what)
@@ -75,11 +81,11 @@ def run(command: list[str]) -> int:
         os.nice(10)
     turn = open(LINE, "w")
     fcntl.flock(turn, fcntl.LOCK_EX)      # waits here for its turn. Let go by itself when this program ends, however it ends
-    p = subprocess.Popen(command, preexec_fn=calm, env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
+    p = subprocess.Popen(command, preexec_fn=calm, start_new_session=True, env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
     try:
-        watch([p.pid])
+        watch([p.pid], group=True)
     except BaseException:
-        p.terminate()
+        os.killpg(p.pid, signal.SIGTERM)
         raise
     return p.wait()
 
@@ -94,6 +100,12 @@ def test() -> None:
     begun = time.monotonic()
     code = run([sys.executable, "-c", "import time,sys\nfor _ in range(4): time.sleep(1)\nsys.exit(3)"])
     assert code == 3 and time.monotonic() - begun < 40
+    mark = Path(f"/tmp/heavy_helper_{os.getpid()}")      # a helper of the job must pause too: it writes a letter ten times a second, always hot means at most a fifth of the time
+    begun = time.monotonic()
+    run(["sh", "-c", f"for i in $(seq 40); do printf x >> {mark}; sleep .1; done & wait"])
+    took, wrote = time.monotonic() - begun, len(mark.read_text())
+    mark.unlink()
+    assert wrote == 40 and took > 12, f"the helper was not paused: {took:.0f} s"
     a, b = (subprocess.Popen([sys.executable, __file__, "run", sys.executable, "-c", "import time; print(time.time(), flush=True); time.sleep(2); print(time.time())"], stdout=subprocess.PIPE, text=True,
                              env={**os.environ, "HEAVY_LINE": str(LINE) + "2"}) for _ in range(2))      # a line of its own, not behind the real jobs
     one, two = sorted([float(x) for x in q.communicate()[0].split()] for q in (a, b))

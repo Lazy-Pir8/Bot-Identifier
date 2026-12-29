@@ -122,4 +122,6 @@ My fans never stopped, so I had it checked: 97 to 99 °C, and the limit is 100. 
 - all heavy jobs pause when the mean of the last 5 seconds reaches 87 °C (or the graphics card 80 °C), and go on at 80 °C, or after 15 seconds at the latest,
 - big jobs run one after the other. Only the reading of a month goes on beside them.
 
+- Only one heavy job runs at a time, the next one waits in line (a file lock). The first version only looked whether a job was still running, and two jobs once slipped through and filled the graphics card. A job's helper programs are paused with it.
+
 The results are the same, it only takes longer. **Learned on the way:** a program that starts with 12 threads must not be squeezed onto 4 cores afterwards. The zipper test crawled for ten minutes that way, and with two threads the same step took 9 seconds.
