@@ -200,7 +200,7 @@ What I still haven't found is the use of a language model's long memory against 
 
 Most of the gain comes from the better teachers, a good part from the jumps. I expected nearly 100, 60 and 20%, so two words went much better than I thought. With a memory of three words a chain in a small subreddit repeats real sentences nearly word for word. That's more a copy bot than a Markov bot. (My old 20 come from the same comments of July 2022 as the teachers, other chains though.)
 
-**The Markov judge joins the team for old times** (`scripts/markov_judge.py`, `markov_judge.joblib`, sha256 `d03711e7f0f7…`, [output](results/markov_judge.txt)). On 383 random accounts of July 2022 that all three judged and that taught nothing: at least one says BOT for 3.1%, without him 2.3%. The frozen file of Gom Jabbar and the January exam stay untouched, he only works on the old times.
+**The Markov judge joins the team for old times** (`scripts/markov_judge.py`, `markov_judge.joblib`, sha256 `d03711e7f0f7…`, [output](results/markov_judge.txt)). On 383 random accounts of July 2022 that all three judged and that taught nothing: at least one says BOT for 3.1%, without him 2.3%. The frozen file of Basanos and the January exam stay untouched, he only works on the old times.
 
 ### How many Markov bots are there today? Practically none
 
