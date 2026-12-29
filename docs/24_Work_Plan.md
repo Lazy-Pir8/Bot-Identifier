@@ -175,7 +175,7 @@ Most of these I learned the hard way.
     4. **Three rulers for bots,** because the kind of bot decides the result (docs/10, section 8): banned accounts of the same month, of other months, and only those reported in the same month.
     5. **Before and after ChatGPT:** July 2022 with the old-times team against 2025 and January 2026.
     6. **What if:** a separate line for accounts under 10 comments, for old accounts that write normally (only 24.8% of the banned ones found, docs/27, section 8), and for unknown AI bots.
-    7. **To discuss with a human:** what to do with the accounts under 10 comments. Leave them out and say so, or judge them with the weaker old trees?
+    7. **Accounts under 10 comments** (11.8% of the comments): judge 6.2 points of them with several months together, if a test shows that it works. The last 5.6% stay openly unknown. Not the weaker old trees (docs/27, section 12).
 24. **For later: does a comment fit what it answers?** My idea of 2026-12-29 against copied and stitched comments: how much does it help GPT-2 to know the answered comment? The simple version with shared words found nothing (docs/27, section 5). **Now planned for the evening of 2026-12-29, for old accounts (docs/27, section 10).**
 25. **The evening of 2026-12-29, after the pause** (paused at 17:22, everything of January saved up to piece 650, the jobs of the Markov judge start from the beginning). One heavy thing at a time, so the laptop stays cooler:
     1. **January, the rest:** `sh data/external/work/january.sh` in the background. About 830 pieces, at 7 seconds each a bit over 1.5 hours.

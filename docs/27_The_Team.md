@@ -327,3 +327,22 @@ Normal people take breaks too, so waking up proves nothing. But it's an upper en
 **Can a survey help here? No.** Whoever took over in 2025 can write with a modern AI, and that's what people can't see. The old comments say nothing about the new owner. So there's no second survey. The sealed one stays as it is, for its own question: can people recognise modern bots?
 
 **But waking up is a new clue for the biggest hole!** Test for tonight, fixed before the numbers: old accounts that write normally get a lower limit if they woke up. Limits learned on one half, tested on the other, September and November 2025. It counts only if both months find at least 2 points more of these banned accounts, with the random ones flagged as often as before.
+
+## 12. Accounts that write little: the conclusion (2026-12-29, evening)
+
+74% of all accounts write fewer than 10 comments a month, too few to judge. Counting comments shrinks that to 11.8% of the comments (section 7). **And half of the rest can be judged as well, if I put several months together** (`scripts/few_comments.py`, [output](results/few_comments.txt)), random accounts of November 2025:
+
+| | Accounts | Comments |
+|---|---|---|
+| 10 or more comments in November alone | 26.3% | 88.2% |
+| Fewer, but 10 or more together with June to September | 27.0% | 6.2% |
+| **Still fewer than 10** | 46.7% | **5.6%** |
+
+**So for the count on 2026-12-30:**
+1. The main number covers the 88.2%, judged as always.
+2. The next 6.2% get judged with several months together. **Only if a test passes first:** Basanos never learned from such accounts. Known banned and random accounts with few comments a month have to come out about as well as normal ones. If not, they go to point 3.
+3. The last 5.6% get no verdict, they're written down openly as unknown with a "what if". Even if every fifth of these comments came from a bot, that would be 1.1 points.
+
+I don't judge them with the weaker old trees. A bad guess about them would be worse than an honest gap.
+
+What stays open: many accounts with one or two comments each could be one operator's army. One by one nobody sees that, only as a group (same creation hour, same place, docs/18, section 14).
