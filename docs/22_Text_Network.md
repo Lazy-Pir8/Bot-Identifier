@@ -1201,3 +1201,18 @@ The last hurdle before anything is switched on. The same table as in section 32,
 **The rule, fixed before the run:** he gets switched on only if he finds more banned accounts than "before" with a 95% interval above zero (same accounts, 2,000 redraws), and doesn't flag more random accounts than "before" by over half a point.
 
 **What I expect:** before about 24% / 3.3%, with Argus about 26% / 3%, and far fewer real heavy posters called BOT. The interval could go either way.
+
+**The result: not switched on** ([output](results/2025-06/whole_detector.txt)).
+
+| | Banned: BOT | Banned: SUSPECT | Random: BOT | Random: SUSPECT | Random heavy posters (62): BOT |
+|---|---|---|---|---|---|
+| Before | 23.1% | 6.9% | 3.3% | 2.9% | 22.6% |
+| Deckard, fair limits | 17.9% | 13.5% | 2.2% | 5.0% | 8.1% |
+| Deckard, one limit | 23.0% | 8.4% | 2.5% | 4.7% | 11.3% |
+| **Argus who reads** | **24.1%** | 9.9% | **3.0%** | 4.9% | **4.8%** |
+
+Argus minus before: +0.9 points of the banned accounts (95% interval -0.8 to +2.8), -0.3 of the random ones (-1.3 to +0.7). The first interval had to be above zero, and it isn't. My guesses were 26 and 3%, so a bit too hopeful.
+
+He's better in every column except SUSPECT for random accounts, and for people who post a lot he's a different world: 3 of 62 instead of 14 of 62. But a rule is a rule, and I won't bend it after seeing the numbers.
+
+**What it tells me:** beside the old trees the hand rules and batches fill the same gap that Argus fills, and here everything is just added up: whoever gets caught by one of them is a BOT, and every wrong alarm adds up too. **Next idea: let Argus know what the hand rules say, and let him weigh it.** This has to be learned on the other months, and it needs a new untouched month for its exam, because June is used up.
