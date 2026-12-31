@@ -21,14 +21,14 @@ LINE = Path(os.environ.get("HEAVY_LINE") or Path(__file__).resolve().parents[1] 
 
 
 def fast() -> bool:
-    """data/external/FULL_SPEED exists: pauses from 88 C (card 84 C) until 76 C, all cores. It was 95 and 90 until the laptop switched itself off on 2026-12-31 after 1.5 hours at 97 C. Still one job at a time, that protects the memory"""
+    """data/external/FULL_SPEED exists: pauses from 88 C (card 84 C) until 80 C. It was 95 and 90 until the laptop switched itself off on 2026-12-31 after 1.5 hours at 97 C. Still one job at a time, that protects the memory"""
     return FAST.exists()
 
 
 def decide(paused: bool, since: float, chip: int, card: int) -> bool:
     """Should the jobs be paused now? since: seconds since the last change"""
     if fast():         # a higher limit than the calm mode
-        return chip >= 88 or card >= 84 if not paused else since < 30 and (chip > 76 or card > 76)
+        return chip >= 88 or card >= 84 if not paused else since < 30 and (chip > 80 or card > 78)
     if paused:
         return since < LONGEST and (chip > COOL or card >= CARD_HOT)
     return since >= SHORTEST_RUN and (chip >= HOT or card >= CARD_HOT)
@@ -87,13 +87,12 @@ def run(command: list[str]) -> int:
     quick = fast()
 
     def calm():
-        if quick:
-            return
-        os.sched_setaffinity(0, SLOW_CORES)
-        os.nice(10)
+        os.sched_setaffinity(0, SLOW_CORES)       # always: one fast core alone takes the processor to 98 C within a second
+        if not quick:
+            os.nice(10)
     turn = open(LINE, "w")
     fcntl.flock(turn, fcntl.LOCK_EX)      # waits here for its turn. Let go by itself when this program ends, however it ends
-    p = subprocess.Popen(command, preexec_fn=calm, start_new_session=True, env={**os.environ, **dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"), "8" if quick else "2")})
+    p = subprocess.Popen(command, preexec_fn=calm, start_new_session=True, env={**os.environ, **dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"), "4" if quick else "2")})
     try:
         watch([p.pid], group=True)
     except BaseException:
