@@ -4,6 +4,7 @@ Does a new clue beside Argus's score find more bots than the same clue shuffled?
 Usage: python scripts/new_clue.py reader FOLDER         after scripts/reader.py
        python scripts/new_clue.py marks FOLDER          share of comments with a flair, and marked controversial
        python scripts/new_clue.py words FOLDER          behaviour as words; places FOLDER: the marks compared with the place (both after scripts/behaviour_words.py); together FOLDER: reader, words and places
+       ... trees at the end: with the first tool, which turned out to do harm; blind: only checks the tool with shuffled clues
        python scripts/new_clue.py teachers FOLDER NAME  Argus without the doubtful accounts among his teachers, against as many random other banned ones left out
 """
 import sys
@@ -45,13 +46,34 @@ def judge(x, y, who, z):
     return own, other
 
 
+def judge_line(x, y, who, z):
+    """the same with a logistic regression: Argus's score keeps its order, the clue only shifts it. x and z: score, group of the account, clue"""
+    from sklearn.linear_model import LogisticRegression
+    middle, wide = np.nanmean(x[:, 2:], axis=0), np.nanstd(x[:, 2:], axis=0) + 1e-9
+
+    def ready(q):
+        c = np.clip(np.nan_to_num((q[:, 2:] - middle) / wide), -5, 5)
+        return np.column_stack([q[:, 0], *[q[:, 1] == k for k in range(1, 6)], c, c ** 2])
+    a, b, p, own = ready(x), ready(z), part(who), np.empty(len(y))
+    fit = lambda u: LogisticRegression(max_iter=2000).fit(a[u], y[u])
+    for k in range(5):
+        own[p == k] = fit(p != k).decision_function(a[p == k])
+    return own, fit(np.ones(len(y), bool)).decision_function(b)
+
+
 def flags(v, y, cell, age, tv, tcell, tage):
     return tv > limit_of(tcell, tage, fair_limits(v, y, cell, age))
 
 
-def report(rows: dict, doubt: set) -> None:
+def report(rows: dict, doubt: set, blind: bool = False) -> None:
     """rows: month -> (names, banned, age, detector before, flags before, flags with the clue, list of flags with the control)"""
-    rng, gains, good = np.random.default_rng(1), [], []
+    rng, gains, good, real = np.random.default_rng(1), [], [], []
+    if blind:           # is the measuring tool harmless? Only shuffled clues, the real one is not shown
+        off = {m: (np.mean(fake, axis=0)[y].mean() - old[y].mean(), np.mean(fake, axis=0)[~y].mean() - old[~y].mean()) for m, (_, y, _, _, old, _, fake) in rows.items()}
+        print("shuffled clue against Argus alone: " + ", ".join(f"{m} banned {a * 100:+.2f}, random {b * 100:+.2f}" for m, (a, b) in off.items()))
+        ok = all(abs(off[m][0]) <= .01 and abs(off[m][1]) <= .003 for m in TEST)
+        print("the tool is harmless" if ok else "THE TOOL DOES HARM, no test with it")
+        sys.exit(0 if ok else 1)
     for m, (who, y, age, rules, old, new, fake) in rows.items():
         d = np.array([a in doubt for a in who])
         f = np.mean(fake, axis=0)
@@ -62,10 +84,14 @@ def report(rows: dict, doubt: set) -> None:
         if m in TEST:
             g = new[y] - f[y]
             gains.append(g)
+            real.append(new[y].astype(float) - old[y])
             good.append(g.mean() > 0 and new[~y].mean() - f[~y].mean() <= .003)
-    b = [np.mean([g[rng.integers(0, len(g), len(g))].mean() for g in gains]) for _ in range(2000)]
-    mean, low, high = np.mean([g.mean() for g in gains]), *np.quantile(b, [.025, .975])
-    print(f"mean of September and November against the control: {mean * 100:+.2f} points ({low * 100:+.2f} to {high * 100:+.2f})\n{'PASSED' if all(good) and mean >= .02 and low > 0 else 'FAILED'}")
+    for text, all_ in (("the control", gains), ("Argus alone", real)):
+        b = [np.mean([g[rng.integers(0, len(g), len(g))].mean() for g in all_]) for _ in range(2000)]
+        mean, low, high = np.mean([g.mean() for g in all_]), *np.quantile(b, [.025, .975])
+        good.append(mean >= .02 and low > 0)
+        print(f"mean of September and November against {text}: {mean * 100:+.2f} points ({low * 100:+.2f} to {high * 100:+.2f})")
+    print("PASSED" if all(good) else "FAILED")
 
 
 def rules_of(folder, m, who):
@@ -74,7 +100,7 @@ def rules_of(folder, m, who):
     return np.array([at.get(a, False) for a in who])
 
 
-def beside(kind: str, folder: Path) -> dict:
+def beside(kind: str, folder: Path, judge=judge_line) -> dict:
     c, out = clue(kind, folder), {}
     wide = len(next(iter(next(iter(c.values())).values())))
     for m in c:
@@ -123,7 +149,8 @@ def teachers(folder: Path, name: str, doubt: set) -> dict:
 
 if __name__ == "__main__":
     a = sys.argv
+    how = a.pop() if a[-1] in ("trees", "blind") else ""
     if not (len(a) == 3 and a[1] in ("reader", "marks", "words", "places", "together") or len(a) == 4 and a[1] == "teachers"):
         sys.exit(__doc__)
     old = {q for q, in duckdb.execute("SELECT DISTINCT author FROM read_parquet(?)", [str(DATA / "stream_2022-07" / "own_kept.parquet")]).fetchall()}
-    report(teachers(Path(a[2]), a[3], old) if a[1] == "teachers" else beside(a[1], Path(a[2])), old)
+    report(teachers(Path(a[2]), a[3], old) if a[1] == "teachers" else beside(a[1], Path(a[2]), judge if how == "trees" else judge_line), old, how == "blind")

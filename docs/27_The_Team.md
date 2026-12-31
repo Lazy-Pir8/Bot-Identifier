@@ -523,3 +523,19 @@ Basanos passed January, and before I count I want to know if there's anything le
 - `data/external/work/rest.sh` runs everything that's left, one after the other.
 
 **Cooler and faster (16:40):** the new brake alone made the training stand still 78% of the time, and the processor still jumped to 97 to 100 °C within a second. The cause was one fast processor core that mostly waits for the graphics card at full speed. Now every heavy job stays on the four economical cores (8 to 11, 3.3 instead of 4.4 GHz), uses 4 threads, and goes on from 80 °C (card 78) instead of 76, because the laptop hardly gets below 76 even when my job rests. It still pauses from 88 °C. The training went on from step 2,000 of round 2.
+
+**Result A, the reader, first test: FAILED** (2026-12-31, 18:04, [output](results/clue_reader.txt)). Trained in three rounds (loss 0.577, about 0.52, 0.463), done at 17:56. Alone, on accounts and months it never saw, by text only, at 3% of the random accounts:
+
+| | September | October | November | December |
+|---|---|---|---|---|
+| AUC | 0.802 | 0.866 | 0.877 | 0.891 |
+| Banned found | 43.6% | 54.4% | 58.5% | 59.4% |
+
+Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal missed.
+
+**But the test itself is broken.** With *shuffled* answers the judge is worse than Argus alone: September -1.2, November -3.6, December -14.1 points. An empty column must not do any harm. Likely reason (not proven): the judge is made of small trees with at least 40 accounts per leaf. The limits sit at the top 3 to 5%, and up there such trees give many accounts the same value and throw away Argus's fine order. A tool like that also swallows a good clue.
+
+**The second tool, fixed at 18:10 before any number with it:** a logistic regression. Argus's score keeps its order, the clue (and its square, for "very low or very high") only shifts it. First it's checked **blind, with shuffled answers only:** in September and November it may be at most 1 point away from Argus alone for banned accounts and 0.3 for random ones. If it isn't harmless, no test is done with it. The rest of the clues (B2, D, E) use it too.
+- **The goal gets stricter, not softer:** at least 2 points more than the shuffled clue *and* 2 points more than Argus alone, both intervals above zero, at most 0.3 points more random accounts.
+- The first result stays as failed. If the reader passes the second test, it says so openly: passed on the second try, after a broken tool, on the same two months.
+- The first test of the flairs (section above) used the broken tool too. B2 covers them with the new one.
