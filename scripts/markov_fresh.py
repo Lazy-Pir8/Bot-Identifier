@@ -1,7 +1,7 @@
 """
 The fresh exam of the better Markov judge (more text + lost brackets) against the one of section 7. Rule and results: docs/27, section 8.
 
-Usage: python scripts/markov_fresh.py MODEL FOLDER [ACCOUNTS PER GROUP]      after scripts/markov_judge.py and scripts/markov_more.py all
+Usage: python scripts/markov_fresh.py MODEL FOLDER [ACCOUNTS PER GROUP] [second]      second: the second exam, with nobody and nothing from the first one; after scripts/markov_judge.py and scripts/markov_more.py all
 """
 import hashlib
 import random
@@ -28,12 +28,14 @@ def people(month: str, names: list[str], n: int) -> dict:
     return {a: out[a] for a in [a for a in names if len(out[a]) >= 20][:n]}
 
 
-def fresh(folder: Path) -> dict:
-    late = [a for a, in duckdb.execute("""SELECT author FROM read_parquet(?) WHERE "group" = 'random' ORDER BY hash(author || 'surprise') LIMIT 3500 OFFSET 6000""", [str(DATA / "stream_2022-07" / "signals.parquet")]).fetchall()]
+def fresh(folder: Path, second: bool = False) -> dict:
+    late = [a for a, in duckdb.execute("""SELECT author FROM read_parquet(?) WHERE "group" = 'random' ORDER BY hash(author || 'surprise') LIMIT ? OFFSET 6000""", [str(DATA / "stream_2022-07" / "signals.parquet"), 20000 if second else 3500]).fetchall()]
     e = np.load(folder / "exam_next_1_2025-11.npz")
     seen = {k.split("|", 1)[1] for k in np.load(folder / "memory_jumps.npz")["key"]}
+    if second:
+        seen |= {k.split("|", 1)[1] for k in np.load(folder / "markov_fresh.npz")["key"]}
     now = [str(a) for a in e["who"][np.random.default_rng(2).permutation(np.flatnonzero(e["y"] == 0))] if str(a) not in seen]
-    sets = {"new people, July 2022": people("2022-07", [a for a in late if a not in seen], 700), "new people, November 2025": people("2025-11", now, 500)}
+    sets = {"new people, July 2022": people("2022-07", [a for a in late if a not in seen], 1500 if second else 700), "new people, November 2025": people("2025-11", now, 500)}
     by = defaultdict(list)
     for s, b in duckdb.execute(f"""SELECT subreddit, body FROM read_parquet(?) WHERE hash(author) % 100 = 0 AND author <> 'AutoModerator' AND length(body) BETWEEN 8 AND 600 AND {CLEAN}
             AND body NOT LIKE '%http%' AND body NOT LIKE '%u/%' ORDER BY created_utc, id""", [str(DATA / "stream_2025-11" / "own_kept.parquet")]).fetchall():
@@ -41,10 +43,13 @@ def fresh(folder: Path) -> dict:
     from lab_old_times import pool
     old = set(pool()[0])
     subs = sorted(s for s, v in by.items() if len(v) >= 300 and s not in old)
+    if second:
+        used = {s for order in (1, 2, 3) for k in range(40) for s in random.Random(f"fresh {order} {k}").sample(subs, 4)}
+        subs = [s for s in subs if s not in used]
     print(f"{len(subs)} subreddits of November 2025 that taught nothing", flush=True)
     for order in (1, 2, 3):
-        for k in range(40):
-            r, comments = random.Random(f"fresh {order} {k}"), []
+        for k in range(100 if second else 40):
+            r, comments = random.Random(f"{'second' if second else 'fresh'} {order} {k}"), []
             for s in r.sample(subs, 4):
                 follow = defaultdict(list)
                 for t in by[s][:3000]:
@@ -76,11 +81,11 @@ def candidate(folder: Path) -> dict:
     return joblib.load(file)
 
 
-def main(model: str, folder: Path, most: int = 10 ** 6) -> None:
-    sets = fresh(folder)
+def main(model: str, folder: Path, most: int = 10 ** 6, second: bool = False) -> None:
+    sets = fresh(folder, second)
     keys = [(s, a) for s, v in sets.items() for a in list(v)[:most]]
     s = np.array([k[0] for k in keys])
-    file = folder / f"markov_fresh{'' if most == 10 ** 6 else f'_{most}'}.npz"
+    file = folder / f"markov_{'second' if second else 'fresh'}{'' if most == 10 ** 6 else f'_{most}'}.npz"
     if not file.exists():
         M.numbers, M.NAMES = J.numbers, J.NAMES
         ask, x = M.reader(model), {}
@@ -102,11 +107,18 @@ def main(model: str, folder: Path, most: int = 10 ** 6) -> None:
     print(f"28 real Markov bots with the new judge: {new['real']:.1%}")
     goals = {"three words at least 10 points better": f["more"]["new chain 3"] - f["before"]["new chain 3"] >= .1 - 1e-9, "two words at most 3 points worse": f["more"]["new chain 2"] - f["before"]["new chain 2"] >= -.03 - 1e-9,
              "real Markov bots not worse": new["real"] >= 1, "at most 1.5% of new people of July 2022": f["more"]["new people, July 2022"] <= .015}
+    if second:       # docs/24, point 25, step 3b: against the old judge and not against a fixed number
+        people = np.char.startswith(s, "new people")
+        more = hit["more"][people].mean() - hit["before"][people].mean()
+        print(f"{people.sum()} new people together: {hit['before'][people].mean():.2%} -> {hit['more'][people].mean():.2%}")
+        goals = {"three words at least 10 points better": goals["three words at least 10 points better"], "one and two words not worse": all(f["more"][g] >= f["before"][g] for g in ("new chain 1", "new chain 2")),
+                 "real Markov bots not worse": new["real"] >= 1, "at most 0.3 points more people than the old judge": more <= .003}
     print("\n".join(f"{'passed' if v else 'FAILED'}: {k}" for k, v in goals.items()))
     print("The new judge goes in" if all(goals.values()) else "The old judge stays")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    more = [a for a in sys.argv[3:] if a != "second"]
+    if len(sys.argv) < 3 or len(more) > 1:
         sys.exit(__doc__)
-    main(sys.argv[1], Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    main(sys.argv[1], Path(sys.argv[2]), *map(int, more), second="second" in sys.argv)

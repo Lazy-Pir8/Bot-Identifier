@@ -401,3 +401,5 @@ What stays open: many accounts with one or two comments each could be one operat
 Three of four goals passed. The new one finds more of every kind and hits exactly as many people of 2022 as the old one. But my rule said at most 1.5%, it was written before the numbers, and I don't bend it afterwards. My mistake was the rule: with a limit made for 1%, 700 people land above 1.5% now and then by pure luck, and the old judge would have failed it too. If it gets another chance, then only in a new exam with new people, more of them, new chains, and a rule against the old judge.
 
 **What I think about it:** to me the new Markov judge looks good, he does his work. The measure stays as it is, so he gets that second, fair exam (docs/24, point 25, step 3b).
+
+**The second Markov exam, exact version** (written on 2026-12-31 before any number, `scripts/markov_fresh.py ... second`): up to 1,500 people of July 2022 and 500 of November 2025 that no Markov test has used, 100 chains for each memory length from subreddits that weren't in the first exam. The same two frozen judges, the rules of docs/24, point 25, step 3b.
