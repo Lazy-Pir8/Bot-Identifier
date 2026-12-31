@@ -435,6 +435,22 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 
 **The second Markov exam, exact version** (written on 2026-12-31 before any number, `scripts/markov_fresh.py ... second`): up to 1,500 people of July 2022 and 500 of November 2025 that no Markov test has used, 100 chains for each memory length from subreddits that weren't in the first exam. The same two frozen judges, the rules of docs/24, point 25, step 3b.
 
+**Result: quiet accounts, NOT passed for verdicts** (2026-12-31, 13:41; [quiet](results/quiet/basanos_quiet.txt), [normal accounts of November](results/quiet/basanos_2025-11.txt), same frozen file, same limits, half B):
+
+| | Quiet accounts, five months in one | Normal accounts, November | Rule |
+|---|---|---|---|
+| Accounts | 3,292 banned, 3,994 random | 3,997 banned, 3,998 random | |
+| Random, "almost surely" | 0.4% (0.2 to 0.6) | 1.0% | at most 1.5%: held |
+| Random, "almost surely or maybe" | 3.3% (2.8 to 3.8) | 5.8% | at most 2 points more: held |
+| Banned, "almost surely" | 20.8% (19.5 to 22.2) | 50.1% | two thirds of it: **41.5%, missed** |
+| Banned, "almost surely or maybe" | 48.4% (46.7 to 50.1) | 72.4% | two thirds of it: 66.9%, held by a hair |
+
+- **My rule had a hole:** it said "at least two thirds as many banned ones", but not with which of the two answers. With one it fails clearly, with the other it holds by 0.2 points. I don't pick the nicer reading afterwards, so it counts as not passed.
+- **The good side:** people are safer here than anywhere else, and the detector before finds only 25.6% of these banned accounts. So Basanos isn't blind for quiet accounts, he's careful.
+- The five goals that the script prints belong to January. Here only the rule above counts.
+- **What it means for the count:** a single quiet account gets no verdict. A crowd of them could still be measured, because that only needs the right ruler: quiet banned and quiet random accounts instead of the normal ones. That has to pass its own test on mixed crowds first (docs/24, point 23). Otherwise their 6.2% of the comments stay openly unknown.
+- All of these banned accounts were reported before this pretend month ended, so the comparison isn't perfectly even: in November, those reported in the month itself are the easy ones. Against November's accounts reported earlier (38.7 and 56.4%) quiet ones look less bad. Seen afterwards, changes nothing.
+
 ## 14. New clues before the count (plan written on 2026-12-31, 13:05, before any number)
 
 Basanos passed January, and before I count I want to know if there's anything left to win. I went through docs/24, sections 4 and 5, and the raw data, so that nothing gets tried twice. Not possible: "accounts that keep meeting in the same threads". My data has *every* banned account but only 1 in 100 random ones, so banned ones would meet each other more often just because of how I sampled. January isn't touched by any of this.
