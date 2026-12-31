@@ -594,3 +594,23 @@ The second tool passed its blind check with real accounts: shuffled answers move
 
 **What he can't see:** old accounts that write normally (January, over two years old: 25.0% "almost surely"), Markov bots with a memory of three words (8%), copied comments, AIs nobody taught him, and accounts with fewer than 10 comments.
 
+
+**A fairer comparison of the reader and Argus** (18:20, corrects what I said in the evening before the test): I had put the reader's 43.6% beside Argus's 42.8%. But Argus had his limits that protect people, the reader had none. Measured alike, one limit for all, 3% of random accounts: Argus 52.5% and 75.2% (September, November), the reader 43.6% and 58.5%. So the reader is clearly weaker, not equal. He sees a part of the same bots.
+
+## 16. What did I miss? A search through everything (2026-12-31, 18:25)
+
+I listed every topic of docs/15, 17, 18, 22, 23 and 27 and searched online for what's not in there (nine searches, three papers and one data set read, some of it only as summaries).
+
+| Found | What it could bring | State |
+|---|---|---|
+| [TRACE-Bot](https://arxiv.org/html/2604.02147) (2026): a language network and behaviour in **one** judge, F1 0.985 on Twitter, 0.924 without the behaviour | Mixing the reader with the habits. I only added his score on top | **F, tested next** |
+| The same paper: how well an account's actions can be compressed, and scores of AI text detectors per account (mean, spread, extremes) | Close to my behaviour words and to "how surprised is GPT-2" (docs/23, section 19), which brought nothing | Low hope |
+| [LLM-Boost](https://arxiv.org/abs/2502.02672) (2025): trees that start from the language network's score and learn only its mistakes | Another way of mixing | Covered by F |
+| [OMNI-A](https://arxiv.org/html/2612.35937) (December 2026): a detector for Reddit **without a ban list**. 670 of 703 public bots found, but 40 of 400 people wrongly called bots, and those people were chosen by the same rule | Labels that don't depend on BotBouncer. Too many wrong alarms, and its bots are open helper bots | Idea noted, not better than mine |
+| [batrnak's data set](https://github.com/batrnak/Reddit-Bot-Detection-Dataset), which I have as "BotBouncer 2026": of 2,779 accounts on the ban list **only 1,240 were also banned by Reddit itself**, and 704 people have a checked author tag | **The clean exam (G):** surely bots against surely people of today. And the sure people are a ruler for the count | **Next after F** |
+| [Mapping the Reddit Bot Ecosystem](https://arxiv.org/html/2607.23941) (2026): 3,389 public bots in 18 kinds, first one from 2005 | Only open bots, no hidden ones, no share | For the paper |
+| Networks of accounts (many papers, nearly all Twitter) | Needs *everybody* in the data, not 1 in 100 people (section 14) | Only with a new kind of data |
+
+**What I think is really missing:** not another clue, but better labels. If more than half of the ban list isn't confirmed by Reddit, then some of my "missed bots" may be no bots at all, and Basanos may be better than his numbers. G can show that.
+
+**F, exact plan (before any number):** Argus's trees with all his 34 or so habits, plus the reader's score, the book of behaviour words and the four numbers about change, learned together. Teachers: September to December without the tested month. Compared with the same trees without the new columns, and with shuffled ones (3 shuffles). Same goals as before: 2 points against both, intervals above zero, at most 0.3 points more random accounts. First the tool check in the same run: a useless and a weak true made-up clue. **I expect** +0.5 to +1.5, so probably a miss. It's the eighth idea on these two months, so a pass would need a new month as proof.

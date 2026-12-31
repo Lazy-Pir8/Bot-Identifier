@@ -5,6 +5,7 @@ Usage: python scripts/new_clue.py reader FOLDER         after scripts/reader.py
        python scripts/new_clue.py marks FOLDER          share of comments with a flair, and marked controversial
        python scripts/new_clue.py words FOLDER          behaviour as words; places FOLDER: the marks compared with the place (both after scripts/behaviour_words.py); together FOLDER: reader, words and places
        ... trees at the end: with the first tool, which turned out to do harm; blind: only checks the tool with shuffled clues
+       python scripts/new_clue.py mixed FOLDER NAME     reader and behaviour words inside Argus's trees (docs/27, section 16)
        python scripts/new_clue.py teachers FOLDER NAME  Argus without the doubtful accounts among his teachers, against as many random other banned ones left out
 """
 import sys
@@ -147,10 +148,39 @@ def teachers(folder: Path, name: str, doubt: set) -> dict:
     return out
 
 
+def mixed(folder: Path, name: str) -> dict:
+    """reader and behaviour words inside Argus's own trees, next to all his habits"""
+    c = [clue(k, folder) for k in ("reader", "words")]
+    months, out = sorted(c[0]), {}
+    R = {m: read(folder, name, m, True) for m in MONTHS}
+    names = [n for n in R[MONTHS[0]][1]["names"] if all(n in r[1]["names"] for r in R.values())]
+    more = {m: np.array([np.concatenate([q[m][a] for q in c]) for a in R[m][1]["who"]]) for m in months}
+    for m in TEST:
+        rest, d = [k for k in months if k != m], np.load(folder / f"team_{m}.npz")
+        x = {k: table(R[k][1], learn_books([R[q][0] for q in MONTHS if q not in (k, m)]), names) for k in [*rest, m]}
+        X, who, y, e = (np.concatenate(q) for q in ([x[k] for k in rest], [R[k][1]["who"] for k in rest], [R[k][1]["y"].astype(bool) for k in rest], [more[k] for k in rest]))
+        u = np.isin(d["learned month"], rest)
+        assert (who == d["learned who"][u]).all() and (R[m][1]["who"] == d["tested who"]).all()
+        cell, age, tcell, tage, p, tw, ty = d["learned cell"][u], d["learned age"][u], d["tested cell"], d["tested age"], part(who), d["tested who"], d["tested y"].astype(bool)
+
+        def run(a, b):
+            q, z = np.column_stack([X, a]), np.column_stack([x[m], b])
+            judges = [[P.trees(r).fit(q[u], y[u]) for r in range(3) if (u := (p != k) & (np.random.default_rng(r).random(len(q)) < .8)).any()] for k in range(5)]
+            return flags(judged(judges, q, p), y, cell, age, judged(judges, z, part(tw)), tcell, tage)
+
+        old, g = run(np.empty((len(y), 0)), np.empty((len(ty), 0))), np.random.default_rng(5)
+        for t, s in (("useless", 0), ("weak but true", .5)):
+            made = run(g.normal(size=len(y)) + s * y, g.normal(size=len(ty)) + s * ty)
+            print(f"{m}, made-up clue, {t}: banned {(made[ty].mean() - old[ty].mean()) * 100:+.2f}, random {(made[~ty].mean() - old[~ty].mean()) * 100:+.2f}", flush=True)
+        fake = [run(e[np.random.default_rng(r).permutation(len(e))], more[m][np.random.default_rng(r).permutation(len(ty))]) for r in range(3)]
+        out[m] = tw, ty, tage, rules_of(folder, m, tw), old, run(e, more[m]), fake
+    return out
+
+
 if __name__ == "__main__":
     a = sys.argv
     how = a.pop() if a[-1] in ("trees", "blind") else ""
-    if not (len(a) == 3 and a[1] in ("reader", "marks", "words", "places", "together") or len(a) == 4 and a[1] == "teachers"):
+    if not (len(a) == 3 and a[1] in ("reader", "marks", "words", "places", "together") or len(a) == 4 and a[1] in ("teachers", "mixed")):
         sys.exit(__doc__)
     old = {q for q, in duckdb.execute("SELECT DISTINCT author FROM read_parquet(?)", [str(DATA / "stream_2022-07" / "own_kept.parquet")]).fetchall()}
-    report(teachers(Path(a[2]), a[3], old) if a[1] == "teachers" else beside(a[1], Path(a[2]), judge if how == "trees" else judge_line), old, how == "blind")
+    report(mixed(Path(a[2]), a[3]) if a[1] == "mixed" else teachers(Path(a[2]), a[3], old) if a[1] == "teachers" else beside(a[1], Path(a[2]), judge if how == "trees" else judge_line), old, how == "blind")
