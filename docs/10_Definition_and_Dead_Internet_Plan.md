@@ -295,3 +295,20 @@ Hidden bots among the accounts with 10 or more comments a month, that is, bots n
 - It's Deckard alone. Argus and the final frozen detector come later, and then this is measured again. This is a rehearsal with real data, not the final answer.
 
 Section 7 said at most about 0.8% for November. It's more now, because back then every random account counted as a person, and that hides exactly what I'm looking for.
+
+## 9. Counting comments instead of accounts (plan written on 2026-12-31, 13:50, before any number)
+
+The main number is the share of the **comments** written by bots (docs/24, point 23). One busy bot counts more than fifty quiet people, so section 8 isn't enough. And Basanos does the scoring now, not Deckard alone.
+
+**How** (`scripts/count_comments.py`):
+- Every account gets Argus's score from the frozen Basanos and the verdict of the detector before. Together they put it into one of up to 16 boxes (8 steps of the score, BOT or not). Accounts from months that Argus knows are judged by the trees that didn't learn from them, as always.
+- The crowd is cut by how much an account wrote in the month: 10 to 19, 20 to 49, 50 to 199, 200 or more comments, and apart from that whether it writes English. In each group the best mixture of people and bots is found, like in section 8. The share of each group counts as much as its share of all comments. So a few very busy accounts can't push the number around alone, and I don't have to pretend that every comment is a new witness.
+- Groups with fewer than 30 accounts in one of the rulers borrow the ruler of all groups.
+- People: random accounts of July 2022. Their posts were still missing, they get read now, only for these accounts. Bots: banned accounts of half B.
+- Interval: accounts are redrawn, never comments, 200 times, with the mirrored version like in section 8.
+
+**The test on mixed crowds, where I know the truth:** people of July 2022 with 0, 1, 2, 5 and 10% bots among the accounts, 20 mixtures each, ruler and crowd always from different accounts. The truth is the share of the *comments* that really come from the bots I mixed in. Three cases: bots of January in ruler and crowd; ruler of November, bots of January; and the first case without the busiest 1% of the accounts.
+
+**It may be used if,** in the first case, the mean of 20 mixtures is at most 1 point beside the true mean (1.5 points at 10%), and the interval holds the truth in at least 16 of 20 mixtures at every step. The second case only shows how wrong the wrong ruler makes it.
+
+**I expect** that it passes up to 5% and that the intervals get much wider than for accounts, about 3 to 4 points, because so much hangs on few busy accounts.
