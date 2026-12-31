@@ -115,7 +115,7 @@ def main(folder: Path, name: str) -> None:
         score = lambda own=None, other=None: together(base[ok], y[ok], tbase, None if own is None else own[ok], other)
         s = {"J without": score(), "J": score(clash(base), clash(tbase)),
              "useless": np.array([score(g.normal(size=len(y)), g.normal(size=len(ty))) for _ in range(SHUFFLES)]),
-             "weak but true": np.array([score(g.normal(size=len(y)) + .5 * y, g.normal(size=len(ty)) + .5 * ty) for _ in range(SHUFFLES)])}
+             "true": np.array([score(g.normal(size=len(y)) + y, g.normal(size=len(ty)) + ty) for _ in range(SHUFFLES)])}
         made = {"P": folds(people, x, y, who, X[m], tw), "S": folds(specialists, x, y, who, X[m], tw), "R": folds(trees, b, y, who, beat[m], tw),
                 "M": folds(trees, np.column_stack([x, e]), y, who, np.column_stack([X[m], more[m]]), tw)}
         p, plain = part(who), d["learned v"]
@@ -166,8 +166,9 @@ def main(folder: Path, name: str) -> None:
         print(f"{k:14s} against {against:11s}: {g.mean() * 100:+.2f} points (99%: {low * 100:+.2f} to {high * 100:+.2f}) | September {g[0] * 100:+.2f}, November {g[1] * 100:+.2f}", flush=True)
         return g.mean(), g.mean() >= .02 and low > 0 and g.min() > 0
 
+    np.savez(folder / "last_clues.npz", **{f"{m} {k}": v for m in TEST for k, v in (S[m] | {"banned": Y[m], "sure": B[m][0], "any": B[m][1]}).items()})
     print("\nTool check with made-up clues")
-    a, b = line("useless", "J without")[0], line("weak but true", "J without")[0]
+    a, b = line("useless", "J without")[0], line("true", "J without")[0]
     if not (abs(a) <= .01 and b >= .02):
         sys.exit("THE TOOL IS NOT GOOD ENOUGH, nothing gets read")
     print("the tool works\n")

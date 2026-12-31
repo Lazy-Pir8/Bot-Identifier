@@ -1,0 +1,12 @@
+2025-07: 7686 banned, 7340 random. With at least one post: 76.3% / 54.8%; median posts of those: 10 / 3
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+2025-09: 3991 banned, 3988 random. With at least one post: 61.6% / 53.3%; median posts of those: 11 / 3
+2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
+2025-09: Basanos almost surely 32.6% / 0.98%, with maybe 52.6% / 5.92%. AUC alone: Argus 0.829, P 0.680, S 0.823, R 0.747, M 0.834, L 0.828
+2025-11: Basanos almost surely 48.7% / 0.98%, with maybe 71.4% / 5.68%. AUC alone: Argus 0.929, P 0.810, S 0.922, R 0.824, M 0.930, L 0.926
+
+Tool check with made-up clues
+useless        against J without  : -0.02 points (99%: -0.19 to +0.11) | September -0.03, November -0.01
+weak but true  against J without  : +0.69 points (99%: -0.17 to +2.10) | September +0.58, November +0.80

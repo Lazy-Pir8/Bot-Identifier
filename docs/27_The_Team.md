@@ -682,3 +682,18 @@ If January's ban list were as old as these bots, he'd find 34.3% and 53.4% there
 ### The checked people in the count: 0.00% ([output](results/clean/people_count.txt))
 
 286 people of today with 46,979 comments, measured with the people of July 2022 as ruler: **0.00% bots** (95%: 0.00 to 0.00%). Allowed were 2.2%. So writing in 2026 doesn't make people look like bots by itself. The narrow interval isn't to be taken literally: 286 people from serious places aren't all of Reddit.
+
+### The last round: my tool check asked for the impossible (written 18:57, before any gain of the seven ideas was shown)
+
+The first start broke off on a wrong call, the second one stopped itself at the tool check: a useless clue changed nothing (-0.02), but the weak true one brought only +0.69 instead of the 2 points I wanted. All I've seen of the ideas so far is how well each one does *alone* (AUC), not one gain.
+
+So: is the ruler blind, or is such a clue worth so little? With made-up clues I know the best possible use exactly (`scripts/test_last_clues.py`, 8 seeds, [output](results/last_clues_tool.txt)). Points gained, mean of both strengths and both months:
+
+| Made-up clue: distance between bots and people | My ruler | Best possible |
+|---|---|---|
+| 0 (useless) | -0.02 | 0.00 |
+| 0.5 (weak) | +0.97 | **+1.68** |
+| 1 | +4.14 | +4.81 |
+| 1.5 | +9.72 | +10.49 |
+
+**The ruler is fine, my requirement was wrong.** Even used perfectly, the weak clue can't reach 2 points beside a detector that's already this good. The new check: the useless clue within 1 point, and the clue with distance 1 at least 2 points. The goal for the ideas stays exactly as it was. For very weak clues the ruler gives away up to 0.7 points, so an idea that ends just under 2 would deserve a second look.
