@@ -3,6 +3,7 @@ Does a new clue beside Argus's score find more bots than the same clue shuffled?
 
 Usage: python scripts/new_clue.py reader FOLDER         after scripts/reader.py
        python scripts/new_clue.py marks FOLDER          share of comments with a flair, and marked controversial
+       python scripts/new_clue.py words FOLDER          behaviour as words; places FOLDER: the marks compared with the place (both after scripts/behaviour_words.py); together FOLDER: reader, words and places
        python scripts/new_clue.py teachers FOLDER NAME  Argus without the doubtful accounts among his teachers, against as many random other banned ones left out
 """
 import sys
@@ -21,6 +22,12 @@ def clue(kind: str, folder: Path) -> dict:
     """month -> account -> numbers"""
     if kind == "reader":
         return {m: dict(zip(d["who"], d["v"][:, None])) for m in ("2025-09", "2025-10", "2025-11", "2025-12") for d in [np.load(folder / f"reader_{m}.npz")]}
+    if kind in ("words", "places"):
+        return {m: dict(zip(d["who"], d["v"])) for m in (*TEST, *(("2025-10", "2025-12") if kind == "words" else ("2025-07", "2025-08"))) for d in [np.load(folder / f"{kind}_{m}.npz")]}
+    if kind == "together":
+        c = [clue(k, folder) for k in ("reader", "words", "places")]
+        wide = [len(next(iter(next(iter(q.values())).values()))) for q in c]
+        return {m: {a: np.concatenate([q.get(m, {}).get(a, np.full(w, np.nan)) for q, w in zip(c, wide)]) for a in c[0][m]} for m in c[0]}
     con = duckdb.connect()
     con.execute("SET threads = 3; SET memory_limit = '2500MB'")
     return {m: {a: np.array(v, float) for a, *v in con.execute("SELECT author, avg((flair IS NOT NULL AND flair::VARCHAR NOT IN ('', 'false'))::INT), avg((controversiality > 0)::INT) FROM read_parquet(?) GROUP BY 1",
@@ -71,7 +78,7 @@ def beside(kind: str, folder: Path) -> dict:
     c, out = clue(kind, folder), {}
     wide = len(next(iter(next(iter(c.values())).values())))
     for m in c:
-        if kind == "marks" and m not in TEST:
+        if kind in ("marks", "places") and m not in TEST:
             continue
         d = np.load(folder / f"team_{m}.npz")
         u = np.isin(d["learned month"], [k for k in c if k != m])
@@ -116,7 +123,7 @@ def teachers(folder: Path, name: str, doubt: set) -> dict:
 
 if __name__ == "__main__":
     a = sys.argv
-    if not (len(a) == 3 and a[1] in ("reader", "marks") or len(a) == 4 and a[1] == "teachers"):
+    if not (len(a) == 3 and a[1] in ("reader", "marks", "words", "places", "together") or len(a) == 4 and a[1] == "teachers"):
         sys.exit(__doc__)
     old = {q for q, in duckdb.execute("SELECT DISTINCT author FROM read_parquet(?)", [str(DATA / "stream_2022-07" / "own_kept.parquet")]).fetchall()}
     report(teachers(Path(a[2]), a[3], old) if a[1] == "teachers" else beside(a[1], Path(a[2])), old)

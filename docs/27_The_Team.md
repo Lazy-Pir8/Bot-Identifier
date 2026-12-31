@@ -460,3 +460,21 @@ Basanos passed January, and before I count I want to know if there's anything le
 **Result B, flair and controversial: FAILED, doesn't go in** (13:05, [output](results/clue_marks.txt)). Against the shuffled marks: +0.32 points in the mean (+0.12 to +0.54), the goal was +2. September +0.8, November -0.2. A bit of truth is in it, but far too little.
 
 **My mistake (13:04):** I ran the trial and this small test beside the big job, and the processor touched 100 °C for a moment. The rule "one heavy job at a time" also counts for small ones.
+
+### Second round of clues (plan written on 2026-12-31, 13:20, before any number of these)
+
+**What I searched** (three web searches, only the summaries read so far, not the whole papers): [Behavior Change as a Signal for Identifying Social Media Manipulation](https://arxiv.org/html/2603.03128) (2026): an account's life written as symbols and cut into stretches. Real accounts change by a fairly steady amount, bots either hardly or extremely. For readers like mine: [Veit and Lones (2025)](https://arxiv.org/abs/2509.14936) compare language networks for bot detection. I found no published one that reads whole Reddit accounts.
+
+**Is +0.32 for the flairs a good gain?** I hoped so, and it's worth a second look. But +0.32 is the distance to the *shuffled* marks. Against Basanos as he is, September got +0.3 and November -0.5 points, with slightly fewer random accounts hit. So in practice about nothing. Raw shares have an obvious weakness: in some subreddits everybody wears a flair, in others nobody can.
+
+**B2. Flair and controversial, compared with the place:** the share of an account minus the share that's normal in exactly the subreddits where it writes. What's normal comes from random accounts of half A, subreddits with under 20 of their comments get the overall mean.
+
+**D. Behaviour as words:** every comment becomes one word made of four parts: answers a post or a comment, pause since the last one (6 steps), length (5 steps), and the same, an earlier or a new subreddit. Newest 200 comments. Two things come out:
+- how a book of these words, pairs and triples judges the account (logistic regression, learned from half A of June to August, the same teachers as the reader),
+- how much the words change between neighbouring stretches of 10 comments: mean, smallest, largest, spread.
+
+**E. All together:** the reader, B2 and D in one judge. One single try.
+
+**The rule stays the one from above,** also for E. I'm now trying six things on the same two months, so one of them could look good by luck. That's why the bar of 2 points stays where it is.
+
+**I expect:** B2 under +0.5. D +0.5, because the trees already know many habits of time. E about as much as the reader alone.
