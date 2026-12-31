@@ -451,6 +451,23 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 - **What it means for the count:** a single quiet account gets no verdict. A crowd of them could still be measured, because that only needs the right ruler: quiet banned and quiet random accounts instead of the normal ones. That has to pass its own test on mixed crowds first (docs/24, point 23). Otherwise their 6.2% of the comments stay openly unknown.
 - All of these banned accounts were reported before this pretend month ended, so the comparison isn't perfectly even: in November, those reported in the month itself are the easy ones. Against November's accounts reported earlier (38.7 and 56.4%) quiet ones look less bad. Seen afterwards, changes nothing.
 
+**Result: the second Markov exam FAILED too, the old judge stays for good** (2026-12-31, 14:37, [output](results/markov_second.txt)). Bigger and fairer than the first one, and clearer:
+
+| Never seen before | Old judge | New: more text + brackets |
+|---|---|---|
+| 100 chains, one word | 92.0% | 98.0% |
+| 100 chains, two words | 78.0% | 85.0% |
+| 100 chains, three words | 8.0% | 17.0% |
+| 28 real Markov bots (known already) | | 100% |
+| 1,500 new people of July 2022 | 1.2% (0.7 to 1.8) | 2.0% (1.3 to 2.7) |
+| 500 new people of November 2025 | 2.4% (1.2 to 3.8) | 2.0% (1.0 to 3.4) |
+| All 2,000 people | 1.50% | 2.00% |
+
+- **Two of four goals missed:** three words +9 points instead of 10, and 0.5 points more people hit instead of at most 0.3.
+- He does find more of every kind. But he's also less strict, and part of the gain may be just that. I liked him, and he had his fair second chance. No third exam, otherwise I'd be repeating it until luck says yes.
+- **What stays open:** Markov bots with a memory of three words are nearly invisible to both (8 and 17%). They hardly matter for today's numbers: the strict sign fired for 0 of 500 random accounts (section 7).
+- For the count: the old judge hits 1.5% of these 2,000 people, so his 1% limit is a bit too kind on paper.
+
 ## 14. New clues before the count (plan written on 2026-12-31, 13:05, before any number)
 
 Basanos passed January, and before I count I want to know if there's anything left to win. I went through docs/24, sections 4 and 5, and the raw data, so that nothing gets tried twice. Not possible: "accounts that keep meeting in the same threads". My data has *every* banned account but only 1 in 100 random ones, so banned ones would meet each other more often just because of how I sampled. January isn't touched by any of this.
