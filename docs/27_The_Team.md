@@ -697,3 +697,31 @@ So: is the ruler blind, or is such a clue worth so little? With made-up clues I 
 | 1.5 | +9.72 | +10.49 |
 
 **The ruler is fine, my requirement was wrong.** Even used perfectly, the weak clue can't reach 2 points beside a detector that's already this good. The new check: the useless clue within 1 point, and the clue with distance 1 at least 2 points. The goal for the ideas stays exactly as it was. For very weak clues the ruler gives away up to 0.7 points, so an idea that ends just under 2 would deserve a second look.
+
+### The last round, the result: all seven failed, but something else turned up (2026-12-31, 19:05, [output](results/last_clues.txt))
+
+The tool check passed this time: useless -0.02, true +3.96 points. Mean of September and November and of both strengths, 99% intervals:
+
+| Idea | Against the common score without it | Against itself shuffled | |
+|---|---|---|---|
+| J. Disagreement as a clue | -0.14 (-0.92 to +0.37) | | FAILED |
+| P. A judge that only knows people | +0.01 (-0.12 to +0.09) | +0.03 | FAILED |
+| S. Specialists | +0.31 (-0.51 to +0.98) | +0.30 | FAILED |
+| R. The rhythm | +0.30 (-0.73 to +0.91) | +0.31 | FAILED |
+| M. The reader and the behaviour words among the habits | +0.34 (-1.00 to +1.09) | +0.24 | FAILED |
+| L. Doubt your teachers | +0.24 (-0.48 to +0.34) | +0.15 | FAILED |
+| Z. All together | +0.09 (-1.41 to +1.49) | +0.25 | FAILED |
+
+None comes near 2 points, not even as a "second look". The judge that only knows people is interesting all the same: without having seen one single bot he gets an AUC of 0.680 and 0.810. But Argus knows it all already.
+
+**And now the strange part.** The common score *without* any new idea, just both judges added up instead of "both / one of them", finds **10.05 points more** than Basanos (7.12 to 11.79) at the same share of random accounts. That's too good. And I know this trap (docs/22, section 42): Basanos has limits that protect heavy posters, over 18 posters and newcomers, and the common score had one limit for all. So these 10 points may be paid by real people in exactly those crowds.
+
+### N: the common score, the strict test (plan written 19:10, before any number of it)
+
+`scripts/common_score.py`. July to December, each month judged by what the other five taught.
+- **Strict comparison:** in *every* crowd (six kinds of account, each split into younger and older than 90 days) the common score may flag exactly as many random accounts as Basanos does there. Then nobody pays more than before.
+- **Three versions:** Argus's score alone (N1), a simple sum by logistic regression of Argus and the answers of the detector before (N2), and N2 shuffled in its second part as the control.
+- **In real life** the limits can't come from the tested month. So also: limits learned from the other five months, for 1.2 and 5.8% of random accounts, protected crowds at most 2 and 7%.
+- **Goal:** in the strict comparison at least 2 points more at "almost surely", 99% interval above zero, better in at least 5 of 6 months, and not worse at "with maybe". In real life at most 1.5% of random accounts "almost surely" in the mean, and no protected crowd over 3%.
+- **January isn't touched.** Its result belongs to the frozen Basanos. If N passes, it's "better on 2025, not proven", and only a new month can prove it.
+- **I expect** that 2 to 4 of the 10 points survive.

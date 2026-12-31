@@ -4,9 +4,41 @@
 2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
 2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
 2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
-2025-09: Basanos almost surely 32.6% / 0.98%, with maybe 52.6% / 5.92%. AUC alone: Argus 0.829, P 0.680, S 0.823, R 0.747, M 0.834, L 0.828
+2025-09: Basanos almost surely 32.6% / 0.98%, with maybe 52.6% / 5.92%. AUC alone: Argus 0.829, P 0.680, S 0.821, R 0.747, M 0.834, L 0.829
 2025-11: Basanos almost surely 48.7% / 0.98%, with maybe 71.4% / 5.68%. AUC alone: Argus 0.929, P 0.810, S 0.922, R 0.824, M 0.930, L 0.926
 
 Tool check with made-up clues
 useless        against J without  : -0.02 points (99%: -0.19 to +0.11) | September -0.03, November -0.01
-weak but true  against J without  : +0.69 points (99%: -0.17 to +2.10) | September +0.58, November +0.80
+true           against J without  : +3.96 points (99%: +2.67 to +5.77) | September +4.77, November +3.16
+the tool works
+
+J without      against Basanos    : +10.05 points (99%: +7.12 to +11.79) | September +7.03, November +13.07
+J              against Basanos    : +9.91 points (99%: +6.89 to +11.71) | September +6.80, November +13.02
+J              against J without  : -0.14 points (99%: -0.92 to +0.37) | September -0.23, November -0.05
+   J: FAILED
+P              against Basanos    : +10.06 points (99%: +7.05 to +11.82) | September +7.04, November +13.07
+P              against J without  : +0.01 points (99%: -0.12 to +0.09) | September +0.01, November +0.00
+P              against P shuffled : +0.03 points (99%: -0.19 to +0.28) | September +0.19, November -0.13
+   P: FAILED
+S              against Basanos    : +10.36 points (99%: +7.52 to +11.93) | September +7.18, November +13.54
+S              against J without  : +0.31 points (99%: -0.51 to +0.98) | September +0.15, November +0.46
+S              against S shuffled : +0.30 points (99%: -0.45 to +1.00) | September +0.20, November +0.40
+   S: FAILED
+R              against Basanos    : +10.35 points (99%: +7.01 to +12.02) | September +7.48, November +13.22
+R              against J without  : +0.30 points (99%: -0.73 to +0.91) | September +0.45, November +0.15
+R              against R shuffled : +0.31 points (99%: -0.72 to +0.94) | September +0.48, November +0.15
+   R: FAILED
+M              against Basanos    : +10.39 points (99%: +6.91 to +11.92) | September +7.45, November +13.34
+M              against J without  : +0.34 points (99%: -1.00 to +1.09) | September +0.43, November +0.26
+M              against M shuffled : +0.24 points (99%: -1.27 to +1.01) | September +0.38, November +0.11
+   M: FAILED
+L              against Basanos    : +10.29 points (99%: +7.17 to +11.79) | September +7.19, November +13.40
+L              against J without  : +0.24 points (99%: -0.48 to +0.34) | September +0.16, November +0.33
+L              against L shuffled : +0.15 points (99%: -0.77 to +0.48) | September +0.21, November +0.09
+   L: FAILED
+Z              against Basanos    : +10.14 points (99%: +7.07 to +11.92) | September +6.89, November +13.40
+Z              against J without  : +0.09 points (99%: -1.41 to +1.49) | September -0.14, November +0.33
+Z              against Z shuffled : +0.25 points (99%: -1.23 to +1.50) | September +0.07, November +0.43
+   Z: FAILED
+2025-09, banned found, almost surely / with maybe: Basanos 32.6% / 52.6%, J without 40.3% / 59.0%, J 39.8% / 59.1%, P 40.3% / 59.0%, S 40.4% / 59.2%, R 41.3% / 58.9%, M 41.3% / 58.8%, L 40.6% / 59.0%, Z 39.4% / 59.6%
+2025-11, banned found, almost surely / with maybe: Basanos 48.7% / 71.4%, J without 66.0% / 80.3%, J 65.8% / 80.3%, P 66.0% / 80.2%, S 66.7% / 80.5%, R 66.2% / 80.4%, M 66.4% / 80.3%, L 66.6% / 80.3%, Z 66.5% / 80.4%
