@@ -511,3 +511,8 @@ Basanos passed January, and before I count I want to know if there's anything le
 **The rule stays the one from above,** also for E. I'm now trying six things on the same two months, so one of them could look good by luck. That's why the bar of 2 points stays where it is.
 
 **I expect:** B2 under +0.5. D +0.5, because the trees already know many habits of time. E about as much as the reader alone.
+
+**Correction (2026-12-31, 15:20, before any number of D): half of clue D is not new.** I had written that I never measured how much an account changes. Wrong! I tested exactly this study's idea in docs/23, section 8 (`scripts/steady_or_sudden.py`): it holds on Reddit (42% of the banned accounts have nearly identical neighbouring stretches, against 20% of the random ones), but the trees gained nothing (55.7 to 55.5%), because the 65 habits know it already. I had only searched docs/24 and the section titles, not the whole of docs/. From now on: search all of docs/ and scripts/ for the paper and the idea first.
+- **What is new in D:** the book of behaviour words, pairs and triples, with the pause and the step to the same, an earlier or a new subreddit in it. So if D brings something, it has to come from there.
+- The test runs as planned. The four numbers about change stay in, the trees may ignore them.
+- **About the study itself** (partly read now, partly only as a summary): Twitter only. Its F1 of 0.86 is below Botometer's 0.92 on the same accounts. Another reason not to expect much.
