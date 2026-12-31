@@ -35,7 +35,8 @@ def month_accounts(month: str, all_random: bool = False) -> list:
     con = duckdb.connect()
     con.execute("SET threads = 3; SET memory_limit = '2500MB'")
     con.create_function("half", lambda a: int(hashlib.md5(a.encode()).hexdigest(), 16) % 2, ["VARCHAR"], "INTEGER")
-    who = dict(con.execute(f"""SELECT author, "group" <> 'random' FROM read_parquet(?) WHERE half(author) = 1 AND ("group" = 'random' AND ({all_random} OR hash(author || 'y') % 5 = 0) OR "group" = 'BotBouncer list, banned')
+    only = f"author IN (SELECT author FROM read_parquet('{d}/only.parquet'))" if (d / "only.parquet").exists() else "half(author) = 1"      # the clean exam names its accounts itself
+    who = dict(con.execute(f"""SELECT author, "group" <> 'random' FROM read_parquet(?) WHERE {only} AND ("group" = 'random' AND ({all_random} OR hash(author || 'y') % 5 = 0) OR "group" = 'BotBouncer list, banned')
         QUALIFY row_number() OVER (PARTITION BY "group" ORDER BY hash(author || 'c')) <= {MOST}""", [str(d / "signals.parquet")]).fetchall())
     hist = {}
     for a, *c in con.execute("""SELECT author, id, body, subreddit, created_utc::DOUBLE, parent_id, link_id, coalesce(score, 0), coalesce(edited, false), is_submitter FROM read_parquet(?)
