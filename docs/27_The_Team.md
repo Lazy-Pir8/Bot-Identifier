@@ -516,3 +516,8 @@ Basanos passed January, and before I count I want to know if there's anything le
 - **What is new in D:** the book of behaviour words, pairs and triples, with the pause and the step to the same, an earlier or a new subreddit in it. So if D brings something, it has to come from there.
 - The test runs as planned. The four numbers about change stay in, the trees may ignore them.
 - **About the study itself** (partly read now, partly only as a summary): Twitter only. Its F1 of 0.86 is below Botometer's 0.92 on the same accounts. Another reason not to expect much.
+
+**The laptop switched itself off (2026-12-31, 15:28), in the middle of the reader's second round.** The system log breaks off without a shutdown, the battery was full, and the processor had been at up to 98 °C since 13:41 at full power. So most likely the protection against heat, but the log can't prove it. Consequences:
+- `scripts/keep_cool.py`: at full power it now pauses from 88 °C (card 84 °C) until 76 °C, for up to 30 seconds. It was 95 and 90 °C before. My brake was too kind.
+- `scripts/reader.py` now saves every 500 steps instead of once per round. Lost: round 2 from step 1 to at least 2,600. It goes on from the end of round 1 (loss 0.577). After a restart the order of the accounts and the pieces is the same as without a break, only the random switching off inside the network (dropout) differs.
+- `data/external/work/rest.sh` runs everything that's left, one after the other.

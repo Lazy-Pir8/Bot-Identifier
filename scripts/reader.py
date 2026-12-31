@@ -1,9 +1,10 @@
 """
 The reader: a ready language network learns on to tell banned from random accounts by reading their comments. Plan and results: docs/27, section 14.
 
-Usage: python scripts/reader.py learn MODEL_FOLDER FOLDER [N]    from half A of June to August 2025 (N accounts per group and month for a trial); goes on after the last finished round
+Usage: python scripts/reader.py learn MODEL_FOLDER FOLDER [N]    from half A of June to August 2025 (N accounts per group and month for a trial); saves every 500 steps and goes on from there
        python scripts/reader.py ask MODEL_FOLDER FOLDER [N]      half B of September to December, the accounts of the team's exam
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -75,17 +76,30 @@ def learn(model: str, folder: Path, most: int) -> None:
     steps, w = ROUNDS * (len(X) // BATCH), torch.tensor([(1 - Y.mean()) / Y.mean()]).float().cuda()
     best = torch.optim.AdamW(net.parameters(), lr=RATE, weight_decay=.01)
     plan = torch.optim.lr_scheduler.LambdaLR(best, lambda s: min(s / (.1 * steps), (steps - s) / (.9 * steps)))
-    scale, begun, first = torch.amp.GradScaler("cuda"), time.time(), 0
+    scale, begun, first, skip = torch.amp.GradScaler("cuda"), time.time(), 0, 0
+
+    def save(r: int, s: int) -> None:
+        part = file.with_suffix(".part")
+        with open(part, "wb") as f:
+            torch.save({"net": net.state_dict(), "best": best.state_dict(), "plan": plan.state_dict(), "scale": scale.state_dict(), "round": r, "step": s}, f)
+            f.flush()
+            os.fsync(f.fileno())
+        part.replace(file)
+
     if file.exists():
         k = torch.load(file, weights_only=True)
         net.load_state_dict(k["net"]), best.load_state_dict(k["best"]), plan.load_state_dict(k["plan"]), scale.load_state_dict(k["scale"])
-        first = k["round"]
+        first, skip = k["round"], k.get("step", 0)
+        print(f"goes on after round {first}, step {skip}", flush=True)
     for r in range(first, ROUNDS):
         rng, net, loss_sum = np.random.default_rng(r + 1), net.train(), []
         order = rng.permutation(len(X))
         for s in range(len(X) // BATCH):
             i = order[s * BATCH:(s + 1) * BATCH]
-            ids, mask = pad([pieces(words, X[k], int(rng.integers(0, max(1, len(X[k]) - 9))), 1)[0] for k in i])
+            starts = [int(rng.integers(0, max(1, len(X[k]) - 9))) for k in i]
+            if r == first and s < skip:         # already learned before the break, only the dice are thrown again
+                continue
+            ids, mask = pad([pieces(words, X[k], b, 1)[0] for k, b in zip(i, starts)])
             with torch.autocast("cuda", torch.float16):
                 loss = torch.nn.functional.binary_cross_entropy_with_logits(net(ids, mask).float(), torch.tensor(Y[i]).float().cuda(), pos_weight=w)
             scale.scale(loss).backward()
@@ -95,9 +109,9 @@ def learn(model: str, folder: Path, most: int) -> None:
             loss_sum.append(loss.item())
             if (s + 1) % 200 == 0:
                 print(f"round {r + 1}, step {s + 1} of {len(X) // BATCH}, loss {np.mean(loss_sum[-200:]):.3f}, {time.time() - begun:.0f} s", flush=True)
-        part = file.with_suffix(".part")
-        torch.save({"net": net.state_dict(), "best": best.state_dict(), "plan": plan.state_dict(), "scale": scale.state_dict(), "round": r + 1}, part)
-        part.replace(file)
+            if (s + 1) % 500 == 0:
+                save(r, s + 1)
+        save(r + 1, 0)
         print(f"round {r + 1} done, loss {np.mean(loss_sum):.3f}", flush=True)
 
 
