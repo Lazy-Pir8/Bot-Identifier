@@ -1059,3 +1059,13 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **A language network that reads whole accounts** finds 43.6 to 59.4% alone, but the same bots as Argus. Also not in: flairs, cleaner teaching, behaviour as words, all together (docs/27, section 14).
 - **Mistakes:** my first test tool was broken and made even true clues look bad; now test tools are tested with made-up clues first. I called an old idea new. And the laptop switched itself off at 98 °C, the brake is lower now.
 - Final version: Basanos, unchanged (docs/27, section 15).
+
+### Entry 126: 2026-12-31, the last round of ideas, and a surprise
+
+- **Every concept on one page, with its source and why it's in or out:** the new docs/28.
+- **Comments can be counted:** the true share was inside the interval in 100 of 100 mixed crowds (docs/10, section 9).
+- **The clean exam:** 126 bots banned by Reddit too: 28.6% "almost surely". 286 checked people: 0.7%. I had guessed that the ban list is full of people, and this test gives no sign of it. The confirmed bots are mostly old accounts (docs/27, section 16).
+- **Seven last ideas, straight on Basanos:** -0.14 to +0.34 points, all out.
+- **The surprise:** Argus alone with stricter limits finds 5.9 points more than the team, in 6 of 6 months, without flagging more people. Frozen as a candidate, not proven. The exam would be February 2026.
+- **Mistakes:** a tool check that asked for the impossible, two scripts that broke off on small errors, and the first +10 points were partly an illusion, because the limits came from the tested month.
+- **Correction:** two blogs said Arctic Shift stopped collecting in December 2026. Its own page shows every month from February to November 2026 and no such notice.

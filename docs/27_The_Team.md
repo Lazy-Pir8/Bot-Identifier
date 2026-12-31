@@ -725,3 +725,49 @@ None comes near 2 points, not even as a "second look". The judge that only knows
 - **Goal:** in the strict comparison at least 2 points more at "almost surely", 99% interval above zero, better in at least 5 of 6 months, and not worse at "with maybe". In real life at most 1.5% of random accounts "almost surely" in the mean, and no protected crowd over 3%.
 - **January isn't touched.** Its result belongs to the frozen Basanos. If N passes, it's "better on 2025, not proven", and only a new month can prove it.
 - **I expect** that 2 to 4 of the 10 points survive.
+
+### N, first half: huge on paper, gone in real life? (19:20, [output](results/common_score.txt))
+
+| "Almost surely", mean of July to December | Banned found | Random flagged |
+|---|---|---|
+| Basanos | 40.8% | 1.01% |
+| Argus alone, as strict as Basanos in every crowd | **50.6%** (+9.73, 99%: 7.76 to 13.24, 6 of 6 months) | 1.01% |
+| Argus alone, limits from the other months | **37.0%** | 1.21% |
+
+So the detector before isn't even needed for it: shuffled answers do as well (+9.68), the real ones even cost a little (+7.94). It looks as if "both must agree" wastes a lot, and a stricter Argus alone is better.
+
+**But two things are wrong with the +9.73:**
+1. The limits come from the tested month. With 12 crowds and only about 40 flagged people that's a cheat of its own: each limit sits exactly under the next person, so on new people about 12 more of 4,000 would get flagged (0.3 points on top of 1.0).
+2. My real-life limits were much kinder than Basanos (heavy posters at most 2%, he flags 2 to 6% of them), so that line isn't a fair comparison either. And in October 3.5% of the heavy posters were flagged, over my 3%. **By my own goal N isn't passed.**
+
+**N3, to settle it (plan written 19:22, before any number):** in the other five months I look how often Basanos flags people in each crowd, and set the limits of the new score there to exactly that. Then the limits go untouched to the tested month. **Goal:** at "almost surely" at least 2 points more banned accounts in the mean and in at least 5 of 6 months, while the mean share of random accounts is at most 0.1 points over Basanos. **I expect** that +4 to +8 stay.
+
+### N3, the result: PASSED. A stricter Argus alone beats the team (2026-12-31, 19:25, [output](results/common_score_carried.txt))
+
+Limits only from the other five months, as strict in every crowd as Basanos was there. "Almost surely", points more than Basanos:
+
+| | July | August | September | October | November | December | Mean | Random accounts, mean |
+|---|---|---|---|---|---|---|---|---|
+| **N1. Argus alone** | +5.7 | +8.5 | +2.5 | +6.6 | +6.3 | +5.9 | **+5.91** | **-0.03** |
+| N2. Common score of both | +4.2 | +7.8 | +3.5 | +5.3 | +5.9 | +3.9 | +5.06 | +0.06 |
+| N2 with shuffled answers | +5.2 | +8.8 | +3.0 | +5.8 | +4.5 | +5.4 | +5.44 | -0.03 |
+
+With "maybe" N1 finds 4.27 points more, and flags 0.35 points fewer random accounts. Goal reached: at least 2 points, 6 of 6 months. So about 4 of the 10 points were an illusion, and 6 are real.
+
+**Why?** "Almost surely" was a yes from Argus *and* a yes from the detector before. A bot that Argus is completely sure about dropped out as soon as the older one said no, and the older one says no a lot. It's better to ask Argus *how* sure he is. In these months the older detector adds nothing to that. So the answer to "what's the better combination" is: **no combination. One judge less.** I like that.
+
+**June, looked at afterwards** ([output](results/strict_argus_june.txt)), always Argus's hardest month: "almost surely" 15.3 to 16.6% (+1.27, 99%: +0.40 to +2.05), but random accounts 0.80 to 0.92%. With "maybe" 29.6 to 33.1% (+3.52) at the same 5.4%. It holds, but small. So the gain isn't the same everywhere.
+
+**Careful:** N came up by accident, as the comparison line of another test, on months I've looked at many times. It's **better on 2025, not proven.**
+
+**Frozen before any new month is read** (19:35, `scripts/strict_argus.py`, [output](results/strict_argus_frozen.txt)): `strict_argus.joblib`, sha256 `f8ba495ba1fe06a7806bd6424b4268febb8e063ad2eb79db1be56ae618db7b68`. It holds only limits, two for each of 12 crowds. The judges are those of the frozen Basanos. On its teachers: 38.1 to 44.1% "almost surely", both 0.97% random. **Basanos stays the official detector** until a new month has decided.
+
+**The exam, rules fixed now:** February 2026, all accounts of half B with 10 or more comments, both versions on the same accounts, nothing adjusted. The candidate replaces Basanos if all four hold:
+1. "Almost surely" finds at least 2 points more banned accounts than Basanos, 95% interval above zero.
+2. It hits at most 1.5% of the random accounts (upper end of the 95% interval).
+3. With "maybe" it doesn't find fewer, at no more than 0.5 points more random accounts.
+4. No protected crowd is hit more than 2 points more often than by Basanos.
+
+It needs about 7.5 GB (January's size) and 6.5 are free, so space comes first. It's also my decision whether to do it before or after the count.
+
+**The count doesn't depend on it.** It never uses the limits, only Argus's score itself and the answer of the detector before (docs/10, section 9).

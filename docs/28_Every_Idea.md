@@ -95,4 +95,21 @@ Written on 2026-12-31, before I start counting the bots. I've tried so many thin
 | Better labels | Time and people: the survey, and accounts banned by Reddit itself |
 
 ## 5. The last round, and the answer
+All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and it was checked with made-up clues first.
 
+| Idea | Points gained | |
+|---|---|---|
+| J. Disagreement as a clue | -0.14 | out |
+| P. A judge that only knows people | +0.01 | out |
+| S. Specialists | +0.31 | out |
+| R. The rhythm | +0.30 | out |
+| M. The reader and behaviour words among the habits | +0.34 | out |
+| L. Doubt your teachers | +0.24 | out |
+| Z. All together | +0.09 | out |
+| **N. Argus alone, with stricter limits, instead of "both must agree"** | **+5.91, in 6 of 6 months** | **frozen, waits for a new month as proof** |
+
+**So can I say that nothing more can be added?** Almost, and I want to say it exactly:
+- **From the comments and posts of one account in one month: yes, I've reached the end.** Fifteen new ideas since the evening of 2026-12-29 (waking up, fitting answers, the reader, flairs, cleaner teachers, behaviour words, all of those together, the reader mixed in, and the seven here) and not one brought 2 points. A language network that only reads, and habits that are only counted, end up at the same bots.
+- **From better use of what he already knows: no, there was still something,** and I only found it by accident. That's why I don't write "perfect" here.
+- **From new kinds of data: probably a lot.** Whole networks, and better labels (section 4).
+- **The hole that stays:** old accounts. Of 81 confirmed bots over two years old, 11 are found "almost surely".

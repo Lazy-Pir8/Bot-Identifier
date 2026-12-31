@@ -1,0 +1,10 @@
+2025-06: 4892 banned, 7392 random. With at least one post: 66.4% / 55.1%; median posts of those: 7 / 3
+2025-07: 7686 banned, 7340 random. With at least one post: 76.3% / 54.8%; median posts of those: 10 / 3
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+2025-09: 3991 banned, 3988 random. With at least one post: 61.6% / 53.3%; median posts of those: 11 / 3
+2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
+almost surely: Basanos 38.1% / 0.97%, new 44.1% / 0.97% | limits 0 1.003, 1 2.663, 2 1.758, 3 3.090, 4 0.388, 5 0.398, 6 1.167, 7 2.118, 8 3.818, 9 3.974, 10 2.684, 11 3.000
+with maybe: Basanos 58.5% / 5.60%, new 62.6% / 5.60% | limits 0 -0.281, 1 0.277, 2 0.466, 3 1.705, 4 -0.420, 5 -0.028, 6 0.278, 7 2.045, 8 1.454, 9 2.664, 10 1.266, 11 1.658
+strict_argus.joblib, sha256 f8ba495ba1fe06a7806bd6424b4268febb8e063ad2eb79db1be56ae618db7b68

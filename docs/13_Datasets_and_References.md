@@ -155,3 +155,5 @@ The repository links to the months from `data/external`, so all scripts work as 
 - **Compromised account detection using authorship verification** ([arXiv 2206.03581](https://arxiv.org/pdf/2206.03581)): one account, two writers. It says itself that accounts with little text give many false alarms.
 - **Stylometric Detection of AI-Generated Text in Twitter Timelines** ([arXiv 2303.03697](https://arxiv.org/pdf/2303.03697)): looks for the point in a timeline where a person ends and an AI begins. A change counts when enough signs of style agree on the same point.
   (These three were already used in docs/15, docs/18 and docs/22, section 16, and were only missing in this list. Added on 2026-12-28.) Now also for the plan in docs/22, section 27.
+
+**All papers behind single ideas, and how closely each one was read, are in [docs/28](28_Every_Idea.md)** (added 2026-12-31). The clean exam uses the "BotBouncer 2026" set of section 2: only the names and labels, with their comments of January 2026 from my own data.
