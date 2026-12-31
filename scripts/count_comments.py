@@ -3,6 +3,7 @@ Which share of the comments comes from bots, without a verdict on any account? P
 
 Usage: python scripts/count_comments.py scores FOLDER NAME MONTH [MONTH ...]    frozen Basanos on the accounts of the exams, writes FOLDER/count_MONTH.npz
        python scripts/count_comments.py test FOLDER                             crowds mixed by hand, where the truth is known
+       python scripts/count_comments.py count FOLDER                            the answer for all months (docs/10, section 10)
        python scripts/count_comments.py people FOLDER MONTH                     only the random accounts of MONTH as crowd (docs/27, section 16)
 """
 import hashlib
@@ -13,6 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = "00045a45ce1c545d85340f5bc17916674b7f6bb3316762517ea0496737bc92ce"
+MONTHS = ("2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01")
 STEPS, LEAST, SHARES, SIZES = 8, 30, np.linspace(0, 1, 1001), [20, 50, 200]
 
 
@@ -44,22 +46,22 @@ def best_share(people, bots, crowd) -> float:
     return float(SHARES[np.argmax(np.log((1 - SHARES)[:, None] * p + SHARES[:, None] * q) @ n)])
 
 
-def measure(people, bots, crowd) -> float:
-    """each: rows of (score, detector before, comments, other language). The share of the comments"""
+def measure(people, bots, crowd, accounts=False) -> float:
+    """each: rows of (score, detector before, comments, other language). The share of the comments, or of the accounts"""
     group = lambda x: 2 * np.searchsorted(SIZES, x[:, 2], side="right") + x[:, 3].astype(int)
     pair = lambda x: (x[:, 0], x[:, 1].astype(int))
-    g, out = [group(x) for x in (people, bots, crowd)], 0.0
+    g, out, size = [group(x) for x in (people, bots, crowd)], 0.0, np.ones(len(crowd)) if accounts else crowd[:, 2]
     for k in np.unique(g[2]):
         rulers = [x[i == k] if (i == k).sum() >= LEAST else x for x, i in zip((people, bots), g)]
         c = crowd[g[2] == k]
-        out += best_share(*map(pair, rulers), pair(c)) * c[:, 2].sum()
-    return out / crowd[:, 2].sum()
+        out += best_share(*map(pair, rulers), pair(c)) * size[g[2] == k].sum()
+    return out / size.sum()
 
 
-def interval(people, bots, crowd, rng, draws=200) -> tuple[float, float]:
+def interval(people, bots, crowd, rng, draws=200, accounts=False) -> tuple[float, float]:
     again = lambda x: x[rng.integers(0, len(x), len(x))]
-    v = [measure(again(people), again(bots), again(crowd)) for _ in range(draws)]
-    low, high, here = float(np.quantile(v, .025)), float(np.quantile(v, .975)), measure(people, bots, crowd)
+    v = [measure(again(people), again(bots), again(crowd), accounts) for _ in range(draws)]
+    low, high, here = float(np.quantile(v, .025)), float(np.quantile(v, .975)), measure(people, bots, crowd, accounts)
     return max(0.0, min(low, 2 * here - high)), max(high, 2 * here - low)
 
 
@@ -72,6 +74,45 @@ def load(folder: Path, m: str):
 def quiet(x):
     """without the busiest 1%"""
     return x[x[:, 2] <= np.quantile(x[:, 2], .99)]
+
+
+def one_month(job) -> dict:
+    """everything about one month; the months run side by side"""
+    folder, m, months, old = job
+    rng, people = np.random.default_rng(int(m.replace("-", ""))), load(folder, "2022-07")[0]
+    crowd, same, who, _ = load(folder, m)
+    rulers = {k: load(folder, k)[1] for k in months if k != m} | {"confirmed": load(folder, "clean")[1]}
+    was = np.isin(who, old)
+    out = {"n": len(crowd), "comments": crowd[:, 2].sum(), "main": (measure(people, same, crowd), *interval(people, same, crowd, rng)),
+           "accounts": (measure(people, same, crowd, True), *interval(people, same, crowd, rng, accounts=True)),
+           "quiet": (measure(quiet(people), quiet(same), quiet(crowd)), *interval(quiet(people), quiet(same), quiet(crowd), rng)),
+           "rulers": {k: measure(people, b, crowd) for k, b in rulers.items()}, "old n": int(was.sum())}
+    out["confirmed"] = out["rulers"]["confirmed"], *interval(people, rulers["confirmed"], crowd, rng)
+    out["old"] = (measure(people, same, crowd[was]), *interval(people, same, crowd[was], rng)) if was.sum() >= 100 else None
+    return out
+
+
+def count(folder: Path, old=None) -> dict:
+    """the answer, month by month. Plan: docs/10, section 10"""
+    from concurrent.futures import ProcessPoolExecutor
+    if old is None:
+        import duckdb
+        old = np.array([a for a, in duckdb.execute("SELECT DISTINCT author FROM read_parquet(?)", [str(ROOT / "data" / "external" / "stream_2022-07" / "own_kept.parquet")]).fetchall()])
+    months = [m for m in MONTHS if (folder / f"count_{m}.npz").exists()]
+    with ProcessPoolExecutor(4) as pool:
+        all_ = dict(zip(months, pool.map(one_month, [(folder, m, months, old) for m in months])))
+    say = lambda v: f"{v[0]:.2%} ({v[1]:.2%} to {v[2]:.2%})" if v else "too few"
+    print("hidden bots beyond July 2022, 95% intervals\nmonth | accounts | SHARE OF THE COMMENTS | lowest to highest ruler | without the busiest 1% | confirmed bots as ruler | share of the accounts | control: there since 2022, about 0")
+    for m, o in all_.items():
+        v = [o["main"][0], *o["rulers"].values()]
+        print(f"{m} | {o['n']} | {say(o['main'])} | {min(v):.2%} to {max(v):.2%} | {say(o['quiet'])} | {say(o['confirmed'])} | {say(o['accounts'])} | {say(o['old'])}, {o['old n']} accounts")
+    sure, then = load(folder, "clean")[0], load(folder, "2022-07")[0]
+    b = load(folder, months[-1])[1]
+    print(f"July 2022, rough look with {len(sure)} checked people as ruler: {say((measure(sure, b, then), *interval(sure, b, then, np.random.default_rng(1))))}")
+    print("what if the accounts with fewer than 10 comments (11.8% of all comments) hold as many bots, twice or five times as many: share of all comments")
+    for m, o in all_.items():
+        print(f"{m} | " + " | ".join(f"{.882 * o['main'][0] + .118 * min(1, k * o['main'][0]):.2%}" for k in (0, 1, 2, 5)))
+    return all_
 
 
 def test(folder: Path) -> None:
@@ -112,6 +153,8 @@ if __name__ == "__main__":
         print(f"{len(crowd)} people, {crowd[:, 2].sum():.0f} comments, share measured as bots: {measure(ruler, bots, crowd):.2%}, 95% {' to '.join(f'{q:.2%}' for q in interval(ruler, bots, crowd, np.random.default_rng(2)))}")
     elif sys.argv[1:2] == ["scores"] and len(sys.argv) >= 5:
         scores(Path(sys.argv[2]), sys.argv[3], sys.argv[4:])
+    elif sys.argv[1:2] == ["count"] and len(sys.argv) == 3:
+        count(Path(sys.argv[2]))
     elif sys.argv[1:2] == ["test"] and len(sys.argv) == 3:
         test(Path(sys.argv[2]))
     else:

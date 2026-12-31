@@ -330,3 +330,18 @@ People: 4,000 random accounts of July 2022 (of 7,524; only those were asked by t
 - **Weak spots:** a crowd without any bot gives 0.86% on average, and up to 2.17%. So everything below about 2% is "could be zero". And a single crowd can be far off (2 to 10% for a true 5.6%). The intervals say so honestly, they even held the truth in 100 of 100 mixtures, so they're rather too wide than too narrow.
 - The mixtures have 2,000 people. The real months have up to 7,341 random accounts and all 4,000 people as a ruler, so the real intervals should be narrower.
 - My expectation (good up to 5%, intervals of 3 to 4 points) was right about the first and too hopeful about the second.
+
+## 10. THE COUNT: how much of Reddit is written by bots? (plan written on 2026-12-31, 23:55, before any number)
+
+Everything before this was only there to make this possible. `python scripts/count_comments.py count FOLDER`, with the frozen Basanos.
+
+- **The crowd:** random accounts of a month, half B, 10 or more comments. Nobody on the ban list is among them, so this counts the *hidden* bots. The known ones come on top.
+- **Months:** June 2025 to January 2026, each alone.
+- **People as ruler:** July 2022. **This is important:** old hidden bots sit in that ruler as "people". So the result really means *how much more bot-like writing there is than in July 2022*, before ChatGPT.
+- **July 2022 itself** can't be measured with itself. It gets one rough look with the 286 checked people as ruler, and no more than that.
+- **Bots as ruler, because the kind of bot decides the answer:** (1) banned accounts of the same month, (2) those of every other month in turn, (3) the 126 bots that Reddit banned too, which are older and harder to see.
+- **The main number:** share of the **comments**, ruler (1), with its 95% interval. Beside it always the lowest and highest answer of all rulers, the same without the busiest 1% of the accounts, and the share of the *accounts*.
+- **Controls, which have to be near 0:** accounts of the crowd that were already there in July 2022 (at most 2.2%, the most that a crowd without bots gave in the test). If that fails, the month's number doesn't count as an answer, and I say so.
+- **How to read it, fixed now:** if an interval reaches below 0.1%, it's "maybe none at all", however large the middle looks. A trend over the months only counts if January's interval and that of June don't overlap.
+- **What stays invisible:** accounts with fewer than 10 comments (11.8% of all comments), kinds of bots nobody taught, and AI that writes for a person. For the first there's a "what if" table: they're as full of bots as the others, or twice, or five times.
+- **I expect** 1 to 5% of the comments, with wide intervals, and no clear trend.
