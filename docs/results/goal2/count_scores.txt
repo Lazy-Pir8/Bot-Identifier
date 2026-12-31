@@ -1,0 +1,6 @@
+2022-07: 1699 banned, 7524 random. With at least one post: 57.4% / 53.8%; median posts of those: 2 / 2
+2022-07: 1699 banned, 4000 random, 3524 left out
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-11: 3997 banned, 3998 random, 0 left out
+2026-01: 19980 banned, 7341 random. With at least one post: 69.6% / 53.1%; median posts of those: 20 / 3
+2026-01: 19980 banned, 7341 random, 0 left out

@@ -312,3 +312,21 @@ The main number is the share of the **comments** written by bots (docs/24, point
 **It may be used if,** in the first case, the mean of 20 mixtures is at most 1 point beside the true mean (1.5 points at 10%), and the interval holds the truth in at least 16 of 20 mixtures at every step. The second case only shows how wrong the wrong ruler makes it.
 
 **I expect** that it passes up to 5% and that the intervals get much wider than for accounts, about 3 to 4 points, because so much hangs on few busy accounts.
+
+### The test: PASSED, comments can be counted (2026-12-31, 18:27, [output](results/goal2/count_comments_test.txt), [accounts](results/goal2/count_scores.txt))
+
+People: 4,000 random accounts of July 2022 (of 7,524; only those were asked by the detector before). 2,000 in the ruler, 2,000 in the crowd. Bots: up to 19,980 banned accounts of January 2026.
+
+| Bots among the accounts | True share of the comments | Measured, mean of 20 | Lowest to highest | Interval holds the truth | Width of the interval |
+|---|---|---|---|---|---|
+| 0% | 0.00% | 0.86% | 0.02 to 2.17% | 20 of 20 | 3.7 |
+| 1% | 1.23% | 1.25% | 0.28 to 2.31% | 20 of 20 | 4.3 |
+| 2% | 2.42% | 2.68% | 0.75 to 5.95% | 20 of 20 | 6.3 |
+| 5% | 5.63% | 5.09% | 2.51 to 10.28% | 20 of 20 | 9.1 |
+| 10% | 12.25% | 11.41% | 9.17 to 13.16% | 20 of 20 | 10.4 |
+
+- **Ruler of November, bots of January:** 0.43, 1.50, 3.09, 6.05 and 10.22% for a truth of 0.00, 1.07, 2.76, 6.22 and 12.10%. In December's test with Deckard alone the wrong month made it nearly twice too high. With Basanos it's nearly right. But November and January are close to each other, June or a new kind of bot could still be off.
+- **Without the busiest 1%** it's steadier: width 2.1 to 7.4 instead of 3.7 to 10.4 points.
+- **Weak spots:** a crowd without any bot gives 0.86% on average, and up to 2.17%. So everything below about 2% is "could be zero". And a single crowd can be far off (2 to 10% for a true 5.6%). The intervals say so honestly, they even held the truth in 100 of 100 mixtures, so they're rather too wide than too narrow.
+- The mixtures have 2,000 people. The real months have up to 7,341 random accounts and all 4,000 people as a ruler, so the real intervals should be narrower.
+- My expectation (good up to 5%, intervals of 3 to 4 points) was right about the first and too hopeful about the second.
