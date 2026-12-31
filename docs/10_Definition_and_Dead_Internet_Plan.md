@@ -390,3 +390,28 @@ I've been working towards this number the whole time. **Hidden bots beyond July 
 - On made-up months with the real group sizes the truth was inside the interval 12 of 12 times, but where bots were mixed in, 7 of 8 answers were a little too low, about a tenth on average. My first made-up data was much too low (13.2 instead of 16.2%), because it had hardly any people who write a lot. I changed the made-up data, not the method.
 
 **And the dead internet?** On Reddit, in the comments, by the bots that can be recognised: **no.** The large majority of what I can judge doesn't look like a bot. But the part I can't see stays open, and I won't pretend otherwise.
+
+## 11. Who talks to whom, where, and who posts? (plan written on 2027-01-01, before any number)
+
+Section 10 counted comments. But "humans talking to humans" needs two people. So now I ask about both ends (`scripts/both_ends.py`).
+
+**Published first:** I found no study that measures the share of human-to-human replies on Reddit. The nearest is [Xu et al. 2025](https://link.springer.com/article/10.1140/epjds/s13688-025-00528-y) (only found, not read): human answers to bot comments divided by all human answers, for one war topic.
+
+**The trick:** I hardly ever know both ends of one reply, because only 1 in 100 normal accounts is in my data. But I don't need to. The same mixture as in section 10 works with *another weight*:
+
+| Question | Weight of an account | Known bots, counted directly |
+|---|---|---|
+| **B. How many replies answer a comment by a bot?** | the replies its comments received | is the author of the answered comment on the ban list? (random accounts' replies, about 92% of the answered authors are known) |
+| **P. How many posts are by bots?** | its posts in that month | posts of banned accounts in the 1 in 100 sample |
+| **C. How many comments stand under a post by a bot?** | comments under its posts | does a random account's comment stand under a post of a banned account? |
+
+- Accounts are now grouped by that weight (replies 1 to 4, 5 to 19, 20 to 99, 100 and more; posts 1, 2 to 4, 5 to 19, 20 and more; comments under posts 1 to 19, 20 to 199, 200 to 1,999, 2,000 and more), in the rulers as well. Everything else stays as in section 10: frozen Basanos, people of July 2022, bots of the same month, months June 2025 to January 2026, mean of all months, accounts redrawn with all their months.
+- **First the test on mixed crowds, for each weight by itself,** with the rule of section 9 (mean at most 1 point off, 1.5 at 10%, interval holds the truth in at least 16 of 20). **What fails gets no number.** I'm least sure about C, because one viral post can outweigh thousands.
+- **Then, for replies to comments:** both ends human = neither the writer nor the answered one is a bot. If bots choose their partners like everybody else, that's (1 - writers) x (1 - answered ones). I can't check that well, so I also give the lowest and highest possible value.
+
+**Where? By community:**
+- **Known bots, exactly:** the comments of all banned accounts divided by *all* comments of the community. My crowd files have everybody, without names, in January 2026 and November 2025. Communities with 10,000 or more comments a month. How different are they, and do the same ones stand out in both months (rank correlation)?
+- **Hidden bots** only for groups of communities, because single ones have too few judged accounts: large (100,000 or more comments), medium (10,000 to 99,999), small. The weight is what an account wrote there. Same test first.
+- **Careful:** BotBouncer is a program that moderators install. A community without it may look clean only because nobody reports there.
+
+**I expect:** B a bit lower than the share of comments, because bots get fewer answers. P clearly higher than comments, maybe 5 to 10%. C fails its test. Communities differ a lot, by more than ten times.
