@@ -1,1 +1,10 @@
 2025-09 done
+2025-11 done
+2025-09, all: banned 42.8% before, 43.1% with the clue, 42.3% control | random 3.23%, 3.13%, 3.19% | almost surely 32.9% / 1.03% -> 33.0% / 1.00% | with maybe 52.8% / 5.89% -> 52.9% / 5.82%
+2025-09, over two years: banned 16.1% before, 16.4% with the clue, 15.9% control | random 2.35%, 2.25%, 2.33% | almost surely 10.5% / 0.51% -> 10.6% / 0.51% | with maybe 22.9% / 4.35% -> 23.2% / 4.24%
+2025-09, without the doubtful: banned 50.1% before, 50.3% with the clue, 49.5% control | random 3.23%, 3.13%, 3.19% | almost surely 38.9% / 1.03% -> 39.1% / 1.00% | with maybe 61.2% / 5.89% -> 61.3% / 5.82%
+2025-11, all: banned 62.2% before, 61.7% with the clue, 61.9% control | random 3.18%, 2.98%, 3.01% | almost surely 49.0% / 1.03% -> 48.8% / 0.90% | with maybe 71.5% / 5.78% -> 71.3% / 5.70%
+2025-11, over two years: banned 43.1% before, 42.1% with the clue, 42.1% control | random 2.56%, 2.27%, 2.41% | almost surely 27.1% / 0.58% -> 26.7% / 0.43% | with maybe 50.7% / 4.43% -> 50.1% / 4.29%
+2025-11, without the doubtful: banned 65.6% before, 65.2% with the clue, 65.3% control | random 3.18%, 2.98%, 3.01% | almost surely 52.7% / 1.03% -> 52.4% / 0.90% | with maybe 75.4% / 5.78% -> 75.3% / 5.70%
+mean of September and November against the control: +0.32 points (+0.12 to +0.54)
+FAILED

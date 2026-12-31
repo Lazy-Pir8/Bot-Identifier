@@ -1,0 +1,6 @@
+2025-07: 7686 banned, 7340 random. With at least one post: 76.3% / 54.8%; median posts of those: 10 / 3
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+2025-09: 3991 banned, 3988 random. With at least one post: 61.6% / 53.3%; median posts of those: 11 / 3
+2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3

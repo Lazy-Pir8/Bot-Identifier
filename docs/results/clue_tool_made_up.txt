@@ -1,0 +1,8 @@
+Argus alone: banned 55.1%, random 2.60%
+trees, the first tool, useless clue: banned -3.83 points, random -0.03
+trees, the first tool, weak but true clue: banned -2.00 points, random -0.15
+trees, the first tool, good clue: banned +6.43 points, random +0.35
+logistic, the second tool, useless clue: banned -0.80 points, random -0.08
+logistic, the second tool, weak but true clue: banned +6.00 points, random +0.08
+logistic, the second tool, good clue: banned +10.16 points, random +0.30
+the second tool works

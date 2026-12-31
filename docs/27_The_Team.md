@@ -539,3 +539,13 @@ Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal m
 - **The goal gets stricter, not softer:** at least 2 points more than the shuffled clue *and* 2 points more than Argus alone, both intervals above zero, at most 0.3 points more random accounts.
 - The first result stays as failed. If the reader passes the second test, it says so openly: passed on the second try, after a broken tool, on the same two months.
 - The first test of the flairs (section above) used the broken tool too. B2 covers them with the new one.
+
+**The test tools, tested with made-up clues** (18:07, `scripts/test_new_clue.py`, seed 5, [output](results/clue_tool_made_up.txt)). November, change in banned accounts found against Argus alone, in points:
+
+| Made-up clue | First tool (trees) | Second tool (logistic) |
+|---|---|---|
+| Useless | **-3.83** | -0.80 |
+| Weak but true (half a standard deviation) | **-2.00** | +6.00 |
+| Good (one standard deviation) | +6.43 | +10.16 |
+
+Random accounts moved by at most 0.35 points. So it's certain now: the first tool made even a true clue look harmful. The second one finds true clues and hardly rewards a useless one, it even costs it 0.8 points. **My mistake:** I should have done this check before the first real test, not after it. From now on every new test tool first has to find a made-up clue and reject an empty one.
