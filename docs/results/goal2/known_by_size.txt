@@ -1,0 +1,5 @@
+January 2026, all comments of known bots by size of the community (from, communities, comments, share):
+100000 388 82602844 0.75
+10000 6039 157963607 0.83
+1000 24199 80007963 1.33
+0 386013 20698258 1.82

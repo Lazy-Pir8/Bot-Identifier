@@ -415,3 +415,54 @@ Section 10 counted comments. But "humans talking to humans" needs two people. So
 - **Careful:** BotBouncer is a program that moderators install. A community without it may look clean only because nobody reports there.
 
 **I expect:** B a bit lower than the share of comments, because bots get fewer answers. P clearly higher than comments, maybe 5 to 10%. C fails its test. Communities differ a lot, by more than ten times.
+
+### First try: all six failed. One repair allowed (written 2027-01-01, before any real number of hidden bots)
+
+[Output](results/goal2/both_ends_test.txt). Replies only just (4.71% true, 3.44% measured, allowed is 1 point off), "large communities" completely (0% true, 10.7% measured). **The reason I see:** a group with fewer than 30 people in the ruler borrows the ruler of *all* accounts. But the busiest people look a bit more like bots than others, so they get measured with a wrong ruler, and they weigh the most. And each empty box gets half an account as a cushion, which pushes small groups towards "no bots".
+
+**The repair:** (1) a group that's too small (under 60) first drops the split by language, then takes the next lower weight groups with it, and never all accounts at once. (2) The cushion is 4 accounts, spread like all accounts of that ruler, not evenly. **Then the same test on new crowds** (seeds 200 to 219), same rule. There's no third try: what fails now stays without a number.
+
+### The repaired test: failed again, so no numbers for the hidden bots here
+
+[Output](results/goal2/both_ends_test_repaired.txt). The repair helped medium and small communities and hurt replies (0% true, 2.3% measured, before it was 0.2%). None of the six keeps the rule. **So I can't say how many replies answer a hidden bot, how many posts they write, or where they sit.** Section 10 isn't touched: it uses the method that passed its own test in section 9, not this "repair". The repaired version failed for plain comments too.
+
+### What I can count directly: the known, banned bots
+
+No mixture here, only counting ([whole output](results/goal2/both_ends_known.txt), [partners and posts](results/goal2/both_ends_partners.txt), [size of communities](results/goal2/known_by_size.txt)). Everything is a **lower limit**, because only banned bots are in it.
+
+| Month | Comments by known bots | Replies by others that answer one | Posts by known bots | Known bots' own replies that answer a known bot |
+|---|---|---|---|---|
+| June 2025 | 0.30% | 0.24% | 1.3% (0.7 to 2.2) | 0.25% |
+| July | 0.38% | 0.30% | 2.8% (1.8 to 4.0) | 0.97% |
+| August | 0.51% | 0.39% | 3.6% (2.4 to 4.8) | 1.94% |
+| September | 0.60% | 0.41% | 4.0% (2.5 to 5.9) | 1.50% |
+| October | 0.52% | 0.49% | 3.3% (2.1 to 4.7) | 2.40% |
+| November | 0.64% | 0.53% | 5.0% (3.6 to 6.8) | 2.06% |
+| December | 0.65% | 0.54% | 7.0% (5.2 to 10.2) | 2.74% |
+| January 2026 | 1.15% | 0.79% | **10.1% (8.0 to 12.4)** | **5.82% (3.4 to 9.4)** |
+
+- **Bots post much more than they comment:** in January 9 times the share. Posts only of accounts with 10 or more comments in the month, so bots that only post aren't in it.
+- **They get fewer answers:** 0.37 per comment in January, others 0.47. In June there was no difference.
+- **They answer each other more often than chance:** in January 7 times as often as others answer them (5.82% against 0.80%), in June not at all. One possible reason: whole networks get banned together.
+- **At least 2.2% of the comments in January stand under a post of a known bot** (June 0.7%). Posts were only looked up for bots with 10 or more comments, so it's more in truth.
+- **This is not proof of growth.** January uses a newer ban list, and it depends on how eagerly people report.
+
+**By community** (January, 6,427 communities with 10,000 or more comments): the middle one has 0.37% known bots, one in ten has 2% or more, 3% have 5% or more, 0.6% have 10% or more, the highest 41%. **Smaller places have more:** 0.75% in the largest, 0.83%, 1.33%, and 1.82% in those under 1,000 comments. In November and January mostly the same ones stand out (rank correlation 0.74, partly because the same bots are still there). In August, September and November the communities' numbers are too low, because bots banned later were kept only 1 in 100 there; June and January are complete.
+
+### So how much is humans talking to humans?
+
+**A calculation, not a measurement:** section 10 says 2.75% hidden (0.06 to 5.43) plus on average 0.59% known, together about 3.3% of the comments. *If* bots get answered as often as others (known ones a bit less), about 3.3% of the answered comments are theirs too. Then **in about 93 to 97 of 100 replies both ends are human**, depending on how much bots talk among themselves. With the ends of the interval: 88 to 99. Only for bots I can recognise. What looks exactly like a person is not in it, and the assumption is unproven, since the test for replies failed.
+
+### Expected, and what came
+
+B a bit lower than the comments: right, for known bots. P 5 to 10%: known ones alone 1.3 to 10.1%. C fails: right, but so did all the others, and I didn't expect that. Communities differ by more than ten times: right.
+
+### Mistakes on the way
+
+1. The first number for posts was 28.6% in January. Wrong! Posts were looked up for only a third of the ordinary accounts, but for nearly all bots. Now each side is scaled by its own part.
+2. After that October and December showed 12.5% and 20.7%, because in those months only a fifth of the ordinary accounts is stored. Fixed too, 3.3% and 7.0%.
+3. The first run of the repaired test stopped at once (a missing argument). Nothing was measured in it.
+
+The names of single communities are left out of the public output on purpose: I don't want to put anyone on display.
+
+**Settings:** test seeds 0 to 19, repaired 200 to 219, 60 redraws per interval; direct counts 300 redraws of accounts, seed 1; ordinary accounts by the hash of the name, 1 in 100, of those a fifth, times five. AutoModerator and deleted authors are left out.

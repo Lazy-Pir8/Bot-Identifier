@@ -1075,3 +1075,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Hidden bots write about 2.75% of the comments (0.06 to 5.43%)**, mean of June 2025 to January 2026, beyond July 2022. Of the accounts 2.3% (1.1 to 3.6%). The known, banned ones come on top with 0.3 to 1.2% of the comments (docs/10, section 10).
 - No trend over the months. All controls near 0. With the harder ruler (bots confirmed twice) 5.5%, up to 12%.
 - Bots that look like nobody I know stay invisible.
+
+### Entry 128: 2027-01-01, both ends of a conversation, posts and communities
+
+- Counting **hidden** bots among answered comments, posts and communities failed its test on made-up crowds twice, six of six. No numbers from it (docs/10, section 11).
+- Counted directly, **known** bots only, January 2026: 1.15% of the comments, 0.79% of the replies answer one, about 10% of the posts, and they answer each other 7 times as often as others answer them. Middle community 0.37%, highest 41%.
+- Calculated, with an unproven assumption: both ends human in about 93 to 97 of 100 replies (88 to 99).
+- Two mistakes with the posts found and fixed before writing them down (28.6%, then 12.5% and 20.7% in single months).
+- New papers: docs/28, section 6.

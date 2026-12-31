@@ -113,3 +113,16 @@ All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and i
 - **From better use of what he already knows: no, there was still something,** and I only found it by accident. That's why I don't write "perfect" here.
 - **From new kinds of data: probably a lot.** Whole networks, and better labels (section 4).
 - **The hole that stays:** old accounts. Of 81 confirmed bots over two years old, 11 are found "almost surely".
+
+## 6. Is there still something? (search of 2027-01-01)
+
+| Found | How closely read | What it means for me |
+|---|---|---|
+| [Li, Kang, De Bie 2026](https://arxiv.org/abs/2612.16595), content-based detection of modern bots | mostly the full text | A judge for AI text (Binoculars) is blind on single short comments (0.48, where 0.5 is guessing), but gets 0.894 when 50 comments of an account are joined into one text. Only on made-up bots of one model, and the authors themselves show that length alone gives 0.71. My GPT-2 surprise (docs/23, section 19) read each comment by itself. **Not tried: joined. The one new thing left for the detector** |
+| [Igiraneza, Fraser, Hinch 2026](https://arxiv.org/abs/2507.06061), Precise Quantifier | sections 1 to 4.1, the rest as a summary | A better way to count, with [code](https://github.com/BDI-pathogens/rPQ). Might narrow my wide intervals (0.06 to 5.43). Nothing special reported for shares under 5%. Not tried |
+| [Tasche 2019](https://arxiv.org/abs/1906.04119), intervals for shares | first half, the rest as a summary | A better detector gives shorter intervals; small shares are hard. Explains why six of my counts failed |
+| [Silva et al. 2026](https://arxiv.org/abs/2610.17533), chance model for coordinated accounts | full text | Compares pairs with what chance would give. Built for retweets, hashtags and links; says nothing about samples. My 1 in 100 breaks most pairs. Needs a whole network month |
+| [La Cava, Aiello, Tagarelli 2025](https://arxiv.org/abs/2510.07226), AI text on Reddit | first half, the rest as a summary | Mean about 2% at the peak, up to 9% in single communities. Texts of 250 tokens or more only, 51 communities, 2022 to 2024 |
+| [Miklian, Katsos 2026](https://arxiv.org/abs/2606.12073), "That's AI Slop, You Bot!" | abstract only | Counts *accusations*, not AI comments. A figure of 24.4% is going around, I couldn't confirm it, so I don't use it |
+| [Orenstein, Birman 2026](https://arxiv.org/abs/2608.15893), attacks on language models as bot judges | first third, the rest as a summary | Bots can talk such a judge out of it (up to 48% less accuracy). One more reason not to let a chat model decide |
+| Compromised accounts by change points (TAAI 2024) | search result only | Bought accounts: near my own test of waking up (docs/27, section 13), which failed |
