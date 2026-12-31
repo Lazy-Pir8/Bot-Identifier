@@ -461,7 +461,7 @@ Basanos passed January, and before I count I want to know if there's anything le
 
 **My mistake (13:04):** I ran the trial and this small test beside the big job, and the processor touched 100 °C for a moment. The rule "one heavy job at a time" also counts for small ones.
 
-### Second round of clues (plan written on 2026-12-31, 13:20, before any number of these)
+### Second round of clues (plan written on 2026-12-31, 13:11, before any number of these)
 
 **What I searched** (three web searches, only the summaries read so far, not the whole papers): [Behavior Change as a Signal for Identifying Social Media Manipulation](https://arxiv.org/html/2603.03128) (2026): an account's life written as symbols and cut into stretches. Real accounts change by a fairly steady amount, bots either hardly or extremely. For readers like mine: [Veit and Lones (2025)](https://arxiv.org/abs/2509.14936) compare language networks for bot detection. I found no published one that reads whole Reddit accounts.
 
