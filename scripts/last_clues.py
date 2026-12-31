@@ -56,7 +56,7 @@ def filled(x):
 
 def people(x, y):
     ready = filled(x[~y])
-    f = IsolationForest(300, max_samples=2048, random_state=0, n_jobs=4).fit(ready(x[~y]))
+    f = IsolationForest(n_estimators=300, max_samples=2048, random_state=0, n_jobs=4).fit(ready(x[~y]))
     return lambda q: -f.score_samples(ready(q))
 
 

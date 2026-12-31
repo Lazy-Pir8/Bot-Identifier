@@ -3,6 +3,7 @@ Which share of the comments comes from bots, without a verdict on any account? P
 
 Usage: python scripts/count_comments.py scores FOLDER NAME MONTH [MONTH ...]    frozen Basanos on the accounts of the exams, writes FOLDER/count_MONTH.npz
        python scripts/count_comments.py test FOLDER                             crowds mixed by hand, where the truth is known
+       python scripts/count_comments.py people FOLDER MONTH                     only the random accounts of MONTH as crowd (docs/27, section 16)
 """
 import hashlib
 import sys
@@ -105,7 +106,11 @@ if __name__ == "__main__":
     c, b = make(6000, 0, 40), make(300, 2.5, 200)
     assert abs(measure(make(4000, 0, 40), make(4000, 2.5, 200), np.r_[c, b]) - b[:, 2].sum() / (b[:, 2].sum() + c[:, 2].sum())) < .04
     assert measure(make(4000, 0, 40), make(4000, 2.5, 200), c) < .02
-    if sys.argv[1:2] == ["scores"] and len(sys.argv) >= 5:
+    if sys.argv[1:2] == ["people"] and len(sys.argv) == 4:       # checked people of today: does the count say about 0%?
+        f = Path(sys.argv[2])
+        ruler, bots, crowd = load(f, "2022-07")[0], load(f, "2026-01")[1], load(f, sys.argv[3])[0]
+        print(f"{len(crowd)} people, {crowd[:, 2].sum():.0f} comments, share measured as bots: {measure(ruler, bots, crowd):.2%}, 95% {' to '.join(f'{q:.2%}' for q in interval(ruler, bots, crowd, np.random.default_rng(2)))}")
+    elif sys.argv[1:2] == ["scores"] and len(sys.argv) >= 5:
         scores(Path(sys.argv[2]), sys.argv[3], sys.argv[4:])
     elif sys.argv[1:2] == ["test"] and len(sys.argv) == 3:
         test(Path(sys.argv[2]))

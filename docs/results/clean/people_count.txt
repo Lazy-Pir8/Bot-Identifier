@@ -1,0 +1,3 @@
+clean: 126 banned, 286 random. With at least one post: 50.8% / 47.6%; median posts of those: 4 / 2
+clean: 126 banned, 286 random, 0 left out
+286 people, 46979 comments, share measured as bots: 0.00%, 95% 0.00% to 0.00%

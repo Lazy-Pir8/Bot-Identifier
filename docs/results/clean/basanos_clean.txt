@@ -1,0 +1,31 @@
+clean: 126 banned, 286 random. With at least one post: 50.8% / 47.6%; median posts of those: 4 / 2
+Basanos on clean: 126 banned and 286 random accounts, 0 not asked, because the detector before has no verdict for them
+                           | banned found (95% interval)  | random flagged (95% interval)
+almost surely              |  28.6% (20.6% to 36.5%) |   0.7% (0.0% to 1.7%)
+maybe                      |  12.7% (7.1% to 19.0%) |   5.9% (3.5% to 8.7%)
+almost surely or maybe     |  41.3% (33.3% to 50.0%) |   6.6% (4.2% to 9.8%)
+Argus alone                |  36.5% (27.8% to 44.4%) |   4.5% (2.1% to 7.0%)
+detector before            |  33.3% (25.4% to 42.1%) |   2.8% (1.0% to 4.9%)
+
+random accounts flagged by crowd: almost surely | Argus | detector before
+  20 or more posts       6 | too few (6) | too few (6) | too few (6)
+  mostly over 18         4 | too few (4) | too few (4) | too few (4)
+  under 30 days          1 | too few (1) | too few (1) | too few (1)
+  under 90 days          1 | too few (1) | too few (1) | too few (1)
+  over two years       283 |   0.7% (0.0% to 1.8%) |   4.6% (2.5% to 7.1%) |   2.8% (1.1% to 4.9%)
+
+banned accounts found: almost surely | almost surely or maybe | detector before
+  reported before that month     40 |  42.5% (27.5% to 57.5%) |  57.5% (42.5% to 72.5%) |  42.5% (27.5% to 57.5%)
+  reported in that month          0 | too few (0) | too few (0) | too few (0)
+  reported later                  0 | too few (0) | too few (0) | too few (0)
+  in none of my older months    126 |  28.6% (20.6% to 36.5%) |  41.3% (32.5% to 50.0%) |  33.3% (25.4% to 42.1%)
+  met in an older month           0 | too few (0) | too few (0) | too few (0)
+  random, in none of my older months 286: almost surely   0.7% (0.0% to 1.7%), Argus   4.5% (2.4% to 7.0%)
+
+The five goals:
+  FAILED  1. almost surely hits at most 1.5% of people: upper end 1.75%
+  PASSED  2. at least 20 times as often banned: 40.9 times
+  FAILED  3. Argus flags 2 to 4% of people: 4.55%
+  FAILED  4. at most 7% of each protected crowd: worst: no crowd is large enough, nan%
+  PASSED  5. finds more than the detector before: +7.9%, lower end +3.2%
+BASANOS DID NOT PASS

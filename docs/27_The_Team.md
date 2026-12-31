@@ -650,3 +650,35 @@ The people in my ruler are from July 2022. But people write differently today, a
 - **Good:** measured at most 2.2% of the comments (the highest that a crowd without any bot gave in the test of docs/10, section 9). Above that the count needs a second ruler with people of today, and I say so beside every number.
 - **I expect** 0 to 2%.
 - **Weak spot:** 286 people from serious places aren't all of Reddit.
+
+### G, the result: I was wrong about the labels (2026-12-31, 18:49, [output](results/clean/basanos_clean.txt), [by age](results/clean/why.txt))
+
+| | 126 confirmed bots found | 286 checked people flagged | January's whole ban list, for comparison |
+|---|---|---|---|
+| Almost surely | **28.6%** (20.6 to 36.5) | **0.7%** (2 people) | 54.1% / 1.2% |
+| With "maybe" | **41.3%** (33.3 to 50.0) | 6.6% (19 people) | 72.9% / 5.8% |
+
+Ouch. I had expected 60 to 75%, and even wrote that Basanos might be better than his numbers, because the ban list could be full of people. **This test doesn't support that at all.** I'm glad I tested it before believing it.
+
+**Why so few?** (`scripts/clean_why.py`, looked at afterwards.) These bots are *old*: 81 of 126 (64%) have an account over two years old, on the ban list it's 24%. And old accounts are his weakest spot:
+
+| Age of the account | Confirmed bots, almost surely / with maybe | Ban list of January, the same |
+|---|---|---|
+| Under 90 days (18) | 50.0% / 77.8% | 70.0% / 85.6% |
+| 90 days to one year (22) | 72.7% / 86.4% | 58.1% / 78.6% |
+| 1 to 2 years (4) | 0 of 4 / 1 of 4 | 36.6% / 61.9% |
+| 2 to 5 years (14) | 14.3% / 14.3% | 32.0% / 56.2% |
+| Over 5 years (67) | **13.4% / 23.9%** | 17.8% / 36.2% |
+
+If January's ban list were as old as these bots, he'd find 34.3% and 53.4% there. So "almost surely" fits (34.3 lies inside 20.6 to 36.5), and with "maybe" he's really a bit worse here (53.4 is above 50.0). They come from only 15 news and politics places, which may be the reason, but I didn't test that.
+
+**What follows:**
+- **People: good.** 2 of 286 checked people "almost surely", as in January. But 19 get a "maybe", so "maybe" stays no verdict.
+- **Old accounts are the real hole,** now also with bots confirmed twice. That some of them are people banned for other reasons is still possible, because a ban by Reddit isn't proof of a program either. This test just gives no sign for it.
+- **For the count:** if the real bots out there are older than the ban list, the count comes out **too low**. So it needs a second ruler with the confirmed bots or with the same mix of ages, and both numbers side by side.
+- The script also prints the five goals of the big proof ("did not pass"). They don't count here: they're made for thousands of accounts, and I had written "no pass or fail" before.
+- My mistake on the way: the last part of `scripts/proof.py` broke off, because no special crowd was large enough. Only that line was changed, no verdict.
+
+### The checked people in the count: 0.00% ([output](results/clean/people_count.txt))
+
+286 people of today with 46,979 comments, measured with the people of July 2022 as ruler: **0.00% bots** (95%: 0.00 to 0.00%). Allowed were 2.2%. So writing in 2026 doesn't make people look like bots by itself. The narrow interval isn't to be taken literally: 286 people from serious places aren't all of Reddit.

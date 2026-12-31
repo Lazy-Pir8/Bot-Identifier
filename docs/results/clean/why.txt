@@ -1,0 +1,11 @@
+clean: 126 banned, 286 random. With at least one post: 50.8% / 47.6%; median posts of those: 4 / 2
+2026-01: 19980 banned, 7341 random. With at least one post: 69.6% / 53.1%; median posts of those: 20 / 3
+median comments: clean 42, ban list of January 26
+age in days | clean bots, share, almost surely, with maybe | ban list of January, share, almost surely, with maybe
+    0 to 90     |  18, 14%, 50.0%, 77.8% |  8912, 45%, 70.0%, 85.6%
+   90 to 365    |  22, 17%, 72.7%, 86.4% |  4965, 25%, 58.1%, 78.6%
+  365 to 730    |   4, 3%, 0.0%, 25.0% |  1373, 7%, 36.6%, 61.9%
+  730 to 1825   |  14, 11%, 14.3%, 14.3% |  2400, 12%, 32.0%, 56.2%
+ 1825 to 1000000000 |  67, 53%, 13.4%, 23.9% |  2325, 12%, 17.8%, 36.2%
+age unknown: clean 1, January 5
+January's ban list, if it were as old as the clean bots: 34.3% almost surely, 53.4% with maybe. Clean bots: 28.6% and 41.3%

@@ -51,7 +51,7 @@ def main(folder: Path, name: str, month: str) -> None:
     print(f"  random, in none of my older months {(r & new).sum()}: almost surely {say(sure, r & new)}, Argus {say(argus, r & new)}")
     high, gain = between(sure[r].astype(float), rng)[1], any_[y].astype(float) - now[y]
     low, ratio = between(gain, rng)[0], sure[y].mean() / max(sure[r].mean(), 1e-9)
-    worst = max((argus[r & crowds[t]].mean(), t) for t in ("20 or more posts", "mostly over 18", "under 90 days") if (r & crowds[t]).sum() >= 30)
+    worst = max(((argus[r & crowds[t]].mean(), t) for t in ("20 or more posts", "mostly over 18", "under 90 days") if (r & crowds[t]).sum() >= 30), default=(np.nan, "no crowd is large enough"))
     goals = (("1. almost surely hits at most 1.5% of people", high <= .015, f"upper end {high:.2%}"), ("2. at least 20 times as often banned", ratio >= 20, f"{ratio:.1f} times"),
              ("3. Argus flags 2 to 4% of people", .02 <= argus[r].mean() <= .04, f"{argus[r].mean():.2%}"), ("4. at most 7% of each protected crowd", worst[0] <= .07, f"worst: {worst[1]}, {worst[0]:.1%}"),
              ("5. finds more than the detector before", low > 0, f"{gain.mean():+.1%}, lower end {low:+.1%}"))
