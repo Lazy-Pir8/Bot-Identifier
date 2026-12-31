@@ -1,0 +1,30 @@
+Basanos on 2026-01: 19980 banned and 7341 random accounts, 0 not asked, because the detector before has no verdict for them
+                           | banned found (95% interval)  | random flagged (95% interval)
+almost surely              |  54.1% (53.4% to 54.8%) |   1.2% (0.9% to 1.4%)
+maybe                      |  18.8% (18.3% to 19.4%) |   4.7% (4.2% to 5.2%)
+almost surely or maybe     |  72.9% (72.3% to 73.6%) |   5.8% (5.3% to 6.3%)
+Argus alone                |  64.8% (64.1% to 65.5%) |   3.3% (2.9% to 3.7%)
+detector before            |  62.3% (61.6% to 62.9%) |   3.7% (3.2% to 4.1%)
+
+random accounts flagged by crowd: almost surely | Argus | detector before
+  20 or more posts     306 |   5.2% (2.9% to 7.8%) |   6.2% (3.6% to 9.2%) |  19.6% (15.4% to 23.9%)
+  mostly over 18       395 |   2.0% (0.8% to 3.3%) |   4.3% (2.3% to 6.3%) |  10.6% (7.8% to 13.7%)
+  under 30 days        350 |   2.3% (0.9% to 4.0%) |   3.1% (1.4% to 5.1%) |   8.9% (6.0% to 12.0%)
+  under 90 days        641 |   3.6% (2.2% to 5.1%) |   4.8% (3.1% to 6.6%) |   8.7% (6.6% to 11.1%)
+  over two years      5073 |   0.5% (0.3% to 0.7%) |   2.5% (2.1% to 2.9%) |   2.4% (2.0% to 2.8%)
+
+banned accounts found: almost surely | almost surely or maybe | detector before
+  reported before that month   7584 |  45.5% (44.4% to 46.6%) |  63.0% (62.0% to 64.1%) |  54.1% (53.0% to 55.2%)
+  reported in that month       9530 |  68.3% (67.4% to 69.2%) |  87.6% (86.9% to 88.2%) |  74.8% (74.0% to 75.7%)
+  reported later               2866 |  29.5% (27.9% to 31.3%) |  50.4% (48.6% to 52.2%) |  42.1% (40.3% to 44.1%)
+  in none of my older months  15686 |  58.2% (57.4% to 58.9%) |  77.4% (76.8% to 78.1%) |  66.1% (65.4% to 66.9%)
+  met in an older month        4294 |  39.2% (37.8% to 40.7%) |  56.6% (55.2% to 58.1%) |  48.1% (46.7% to 49.6%)
+  random, in none of my older months 2454: almost surely   2.1% (1.5% to 2.6%), Argus   4.5% (3.7% to 5.4%)
+
+The five goals:
+  PASSED  1. almost surely hits at most 1.5% of people: upper end 1.40%
+  PASSED  2. at least 20 times as often banned: 46.7 times
+  PASSED  3. Argus flags 2 to 4% of people: 3.31%
+  PASSED  4. at most 7% of each protected crowd: worst: 20 or more posts, 6.2%
+  PASSED  5. finds more than the detector before: +10.7%, lower end +10.3%
+BASANOS PASSED

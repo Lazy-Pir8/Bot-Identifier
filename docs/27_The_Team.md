@@ -123,6 +123,37 @@ A month that no part of the team has ever seen, later than anything it learned f
 
 **What I expect:** "almost surely" 40 to 50% / 1.0%, Argus 55 to 65% / 3.3%, and newcomers will be the tightest one. If a goal fails, it stands here as failed.
 
+### Result: BASANOS PASSED, all five goals (2026-12-31, 12:24)
+
+I waited for this one! A month nobody had looked at, 19,980 banned and 7,341 random accounts of half B, the frozen file (fingerprint checked by the script itself), nothing adjusted. [Output](results/2026-01/basanos.txt), run by `data/external/work/january_exam.sh`, `scripts/proof.py` with seed 1 and 2,000 redraws.
+
+| Goal, fixed before | Result | |
+|---|---|---|
+| 1. "Almost surely" hits at most 1.5% of random accounts, upper end | 1.40% | passed |
+| 2. At least 20 times as often banned | 46.7 times | passed |
+| 3. Argus flags 2 to 4% of random accounts | 3.31% | passed |
+| 4. At most 7% of each protected crowd | worst: heavy posters, 6.2% | passed |
+| 5. Finds more than the detector before, interval above zero | +10.7 points, lower end +10.3 | passed |
+
+| Share flagged (95% interval) | Banned accounts | Random accounts |
+|---|---|---|
+| Almost surely | **54.1%** (53.4 to 54.8) | **1.2%** (0.9 to 1.4) |
+| Maybe | 18.8% (18.3 to 19.4) | 4.7% (4.2 to 5.2) |
+| Both together | **72.9%** (72.3 to 73.6) | 5.8% (5.3 to 6.3) |
+| Argus alone | 64.8% | 3.3% |
+| Detector before | 62.3% | 3.7% |
+
+- **Really new accounts:** 15,686 banned ones were in none of my older months. "Almost surely" finds 58.2% of them, with "maybe" 77.4%. So it's not remembering names.
+- **Fairer to people:** the detector before flags 19.6% of the random heavy posters, "almost surely" 5.2%. Over 18: 10.6 against 2.0%. Under 90 days: 8.7 against 3.6%.
+- **My expectation was** 40 to 50% / 1.0% for "almost surely" and 55 to 65% / 3.3% for Argus, with newcomers as the tightest goal. "Almost surely" came out better, Argus as expected, and the tightest one was the heavy posters.
+
+**What I have to be careful with:**
+- **No easier month than the last ones of 2025:** Deckard with his frozen limits finds 61.9% here, 62.8% in December and 58.7% in November. But all of these are much easier than June, where goal 2 was missed in the rehearsal (18.9 times). The number depends on the month.
+- **Goal 5 isn't equally strict.** Both answers together find 10.7 points more, but also flag 5.8 instead of 3.7% of random accounts. The fair sentence: Basanos sorts his findings into a very sure pile and an unsure one, and the sure pile alone finds 8.2 points less than the detector before with a third of its random hits.
+- **Goal 4 counted the measured value, not the upper end.** Of the 306 heavy posters Argus flags 6.2%, the interval goes up to 9.2%. That's how I wrote the rule, but it's no proof that the true value is below 7%.
+- **Random accounts are not all people.** Some of the 1.2% may be bots nobody reported. And "banned" is what BotBouncer says, not the truth itself.
+- **Old accounts stay the big hole** ([by age](results/2026-01/basanos_by_age.txt), looked at afterwards, `scripts/proof_by_age.py`): under 90 days 70.0% are found "almost surely", over two years only 25.0%. And 69.1% of the random accounts are over two years old. The old banned ones are also the ones where I doubt the ban list most (docs/14).
+
 ## 5. What Basanos can't see (2026-12-29)
 
 I talked it through and decided what to leave open. It stands here so that nobody, me included, forgets it when the big numbers come.

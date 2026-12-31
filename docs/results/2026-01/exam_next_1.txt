@@ -1,0 +1,8 @@
+next_1, sha256 61bc25618edccb667a6affd05c1c2c2f4b62177569c04cc3aa5ed9f0e001adab, exam: 2026-01
+19980 banned, 7341 random accounts of half B
+  now     equally strict 60.1% (single runs 59.2% to 59.7%); with its frozen limits, 3%: 59.4% / 3.0%, 5%: 64.8% / 5.5%
+  habits  equally strict 58.3% (single runs 57.9% to 58.8%); with its frozen limits, 3%: 58.3% / 3.1%, 5%: 64.6% / 5.6%
+  book    equally strict 62.0% (single runs 61.3% to 62.0%); with its frozen limits, 3%: 61.9% / 3.4%, 5%: 67.0% / 5.3%
+  book minus now: 95% interval -0.3% to +4.0%
+  book minus habits: 95% interval +1.7% to +5.0%
+  habits minus now: 95% interval -3.0% to +0.3%
