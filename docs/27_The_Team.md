@@ -549,3 +549,48 @@ Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal m
 | Good (one standard deviation) | +6.43 | +10.16 |
 
 Random accounts moved by at most 0.35 points. So it's certain now: the first tool made even a true clue look harmful. The second one finds true clues and hardly rewards a useless one, it even costs it 0.8 points. **My mistake:** I should have done this check before the first real test, not after it. From now on every new test tool first has to find a made-up clue and reject an empty one.
+
+### What came out: nothing new goes in (2026-12-31, 18:10)
+
+The second tool passed its blind check with real accounts: shuffled answers move Argus by +0.15 (September) and -0.44 points (November), random accounts by at most 0.08 ([output](results/clue_tool_check.txt)). Then the real clues, mean of September and November, in points of banned accounts found, with 95% interval:
+
+| Clue | Against shuffled | Against Argus alone | |
+|---|---|---|---|
+| A. The reader ([output](results/clue_reader_2.txt)) | +0.17 (-0.11 to +0.47) | +0.03 (-0.30 to +0.35) | FAILED |
+| B2. Flairs compared with the place ([output](results/clue_places_2.txt)) | -0.26 (-0.48 to -0.04) | -0.84 (-1.10 to -0.59) | FAILED |
+| C. Cleaner teaching ([output](results/clue_teachers.txt)) | -0.40 (-0.65 to -0.14) | +0.19 (-0.13 to +0.51) | FAILED |
+| D. Behaviour as words ([output](results/clue_words_2.txt), [alone](results/behaviour_words.txt)) | +1.06 (+0.71 to +1.43) | +0.90 (+0.50 to +1.33) | FAILED, but the best single one |
+| E. All together ([output](results/clue_together_2.txt)) | +1.86 (+1.40 to +2.34) | +0.38 (-0.09 to +0.90) | FAILED |
+
+- **Why the reader brings nothing though he's strong alone** (`scripts/why_reader.py`, [output](results/why_reader.txt), looked at afterwards): all his answers arrive, no mistake there. But he sees the same bots as Argus. Among banned accounts their scores go together at 0.82 (September) and 0.74 (November), and with one limit for everybody he finds only 4.1 and 2.7% of the banned accounts that Argus doesn't have. AUC of both together: 0.832 instead of 0.829, and 0.929 instead of 0.929.
+- **That's a result in itself, and I like it:** a network that only reads, without names, times or places, and all my counted habits, styles and phrases arrive at the same bots. Two completely different ways, the same answer. What both miss probably doesn't show in the text at all.
+- **D is a small true gain,** +2.2 points in September but -0.4 in November. One month isn't enough, my rule wants both.
+- **E shows why I added the second condition:** +1.86 against the shuffled clues looks great, but against Argus alone only +0.38 is left. The shuffled columns had made the control worse.
+- My expectation (+1 to +3 points for the reader) was too hopeful.
+- The reader: `reader.pt`, sha256 `f6895072854c7be710f11a1406bfc1c5c2e7f3cff92edbd838f28f586010bcf7`, on New Volume, never on GitHub, because he learned from real comments. Kept, but not used.
+
+**With that my stopping rule is reached for good** (docs/24, point 22): seven ideas in a row (waking up, fitting answers, and the five here) and none brought 2 points. From one account's comments of a single month there's hardly anything left to win. More could come from somewhere else: more months per account, whole networks of accounts with everybody in them, or better labels.
+
+## 15. The final version (2026-12-31)
+
+**Basanos stays exactly as he was frozen.** Nothing passed, so nothing changes, and that has a good side: **the proof of January 2026 belongs to exactly this detector.**
+
+| Part | File | sha256 | State |
+|---|---|---|---|
+| Basanos (Argus who reads, limits, judge for GPT-2 bots) | `best_team.joblib` | `00045a45ce1c545d…` | final, copy checked |
+| Deckard, whose score Argus uses | `next_1.joblib` | `61bc25618edc…` | final |
+| Detector before (hand rules and learned model) | `data/learned_model.json`, `data/batches.json` | `06ecd028d154…`, `cc92b3528426…` | final |
+| Markov judge, only for old times | `markov_judge.joblib` | `d03711e7f0f7…` | final |
+
+**How good is he?**
+
+| | Banned accounts found | Random accounts flagged |
+|---|---|---|
+| January 2026, never seen, "almost surely" | 54.1% (53.4 to 54.8) | 1.2% (0.9 to 1.4) |
+| January 2026, with "maybe" | 72.9% (72.3 to 73.6) | 5.8% (5.3 to 6.3) |
+| Accounts that write little, five months together, "almost surely" | 20.8% | 0.4% |
+| Real GPT-2 bots of 2019 to 2021 | 98% | about 1% |
+| Real Markov bots of 2015 to 2022 | 28 of 28 | 1.5% of 2,000 new people |
+
+**What he can't see:** old accounts that write normally (January, over two years old: 25.0% "almost surely"), Markov bots with a memory of three words (8%), copied comments, AIs nobody taught him, and accounts with fewer than 10 comments.
+

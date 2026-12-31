@@ -1,0 +1,4 @@
+2025-09 answers reach learned/tested 1.0 1.0 | weights Argus, reader [[1.03 0.32]] | corr with Argus, among banned / random 0.82 0.63 | AUC Argus 0.8287 reader 0.8017 Deckard 0.8234 both 0.832
+  banned found at 3%: Argus 0.525 reader 0.436 either-only-reader 0.041 | at 10%: Argus 0.641 both 0.643
+2025-11 answers reach learned/tested 1.0 1.0 | weights Argus, reader [[0.94 0.33]] | corr with Argus, among banned / random 0.74 0.63 | AUC Argus 0.9288 reader 0.8775 Deckard 0.9044 both 0.929
+  banned found at 3%: Argus 0.752 reader 0.585 either-only-reader 0.027 | at 10%: Argus 0.847 both 0.849

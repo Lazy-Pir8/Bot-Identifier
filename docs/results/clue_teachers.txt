@@ -4,3 +4,14 @@
 2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
 2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
 2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
+2025-09 2970 of 23671 banned teachers left out
+2025-11 3317 of 23665 banned teachers left out
+2025-09, all: banned 42.3% before, 42.8% with the clue, 42.9% control | random 3.21%, 3.11%, 3.13% | almost surely 32.6% / 0.98% -> 33.1% / 1.05% | with maybe 52.6% / 5.92% -> 52.7% / 5.74%
+2025-09, over two years: banned 15.8% before, 16.2% with the clue, 16.6% control | random 2.39%, 2.21%, 2.25% | almost surely 10.3% / 0.51% -> 10.7% / 0.51% | with maybe 22.8% / 4.38% -> 22.8% / 4.20%
+2025-09, without the doubtful: banned 49.6% before, 50.2% with the clue, 50.1% control | random 3.21%, 3.11%, 3.13% | almost surely 38.5% / 0.98% -> 39.1% / 1.05% | with maybe 61.1% / 5.92% -> 61.2% / 5.74%
+2025-11, all: banned 61.7% before, 61.6% with the clue, 62.3% control | random 3.03%, 3.05%, 3.10% | almost surely 48.7% / 0.98% -> 49.0% / 1.03% | with maybe 71.4% / 5.68% -> 71.0% / 5.65%
+2025-11, over two years: banned 42.5% before, 41.2% with the clue, 43.3% control | random 2.45%, 2.20%, 2.45% | almost surely 26.8% / 0.54% -> 27.0% / 0.54% | with maybe 50.4% / 4.36% -> 48.9% / 4.11%
+2025-11, without the doubtful: banned 65.1% before, 65.2% with the clue, 65.6% control | random 3.03%, 3.05%, 3.10% | almost surely 52.4% / 0.98% -> 52.7% / 1.03% | with maybe 75.2% / 5.68% -> 75.1% / 5.65%
+mean of September and November against the control: -0.40 points (-0.65 to -0.14)
+mean of September and November against Argus alone: +0.19 points (-0.13 to +0.51)
+FAILED

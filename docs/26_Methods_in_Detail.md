@@ -160,3 +160,9 @@ I went through all 184 scripts and 209 result files of the project. The work its
 | `habits_language.py` | Helper for the habits in other languages |
 | `points_study.py` | Questions about the points model (docs/17) |
 | `style_features.py` | Many small writing habits as numbers (docs/15) |
+
+## The reader and the clue tests (2026-12-31)
+
+- **Reader** (`scripts/reader.py`): LUAR-MUD weights (`other_sets/luar_mud`), distilled RoBERTa with 6 layers, mean over tokens, dropout 0.1, one output. torch 2.11.0+cu128, transformers 5.27.1, 16 bit floats on an RTX 3050 A laptop card with 4 GB. 29,834 accounts of half A (June 9,834 of them 4,834 banned, July and August 10,000 each, half banned), newest 60 comments of at most 800 characters and 200 tokens, 512 tokens per piece. AdamW, 3e-5, weight decay 0.01, gradient clipped at 1, 3 rounds of 3,729 steps with 8 accounts, seeds 1 (torch) and round number (order). Broken off twice (switch-off at 15:28, restart at 16:38), continued from saved steps.
+- **Clue tests** (`scripts/new_clue.py`): logistic regression on Argus's score, group of the account, clue and its square, cut at 5 standard deviations; five parts by name; limits as in the frozen team; 5 shuffles (seeds 10 to 14); 2,000 redraws (seed 1).
+- **Behaviour words** (`scripts/behaviour_words.py`): 2^18 hashed words, pairs and triples, logistic regression by SGD (alpha 1e-5, seed 0).

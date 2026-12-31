@@ -1051,3 +1051,11 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Fair to newcomers:** 2 to 6% of real accounts under 30 days flagged instead of 8 to 14%.
 - **The team:** two answers instead of one, "almost surely" (1.0% of people) and "maybe".
 - Not used: remembering earlier months (-1.8). June as a teacher: +0.4. With that my stopping rule was reached, and the team is frozen.
+
+### Entry 125: 2026-12-31, Basanos passes January, and the final version stands
+
+- **January 2026, never seen, all five goals passed:** "almost surely" finds 54.1% of the banned accounts and hits 1.2% of random ones, with "maybe" 72.9% / 5.8% (docs/27, section 4).
+- Quiet accounts over five months: safe for people, but too few found, no verdicts there. The new Markov judge failed his second exam, the old one stays (docs/27, section 13).
+- **A language network that reads whole accounts** finds 43.6 to 59.4% alone, but the same bots as Argus. Also not in: flairs, cleaner teaching, behaviour as words, all together (docs/27, section 14).
+- **Mistakes:** my first test tool was broken and made even true clues look bad; now test tools are tested with made-up clues first. I called an old idea new. And the laptop switched itself off at 98 °C, the brake is lower now.
+- Final version: Basanos, unchanged (docs/27, section 15).

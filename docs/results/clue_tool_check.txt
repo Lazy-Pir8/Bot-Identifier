@@ -1,0 +1,6 @@
+2025-09 done
+2025-10 done
+2025-11 done
+2025-12 done
+shuffled clue against Argus alone: 2025-09 banned +0.15, random -0.08, 2025-10 banned -0.17, random -0.08, 2025-11 banned -0.44, random +0.02, 2025-12 banned -1.07, random -0.03
+the tool is harmless

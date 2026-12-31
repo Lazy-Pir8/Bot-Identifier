@@ -1,0 +1,9 @@
+2025-07 234454 accounts, usual flair 16.9%, controversial 1.84%
+2025-08 231905 accounts, usual flair 16.1%, controversial 1.81%
+2025-09 202971 accounts, usual flair 16.2%, controversial 1.79%
+2025-11 235343 accounts, usual flair 17.8%, controversial 1.70%
+29834 teachers
+2025-09 AUC alone: book 0.764, mean change 0.355, smallest 0.333, largest 0.420, spread 0.481
+2025-10 AUC alone: book 0.818, mean change 0.339, smallest 0.319, largest 0.418, spread 0.487
+2025-11 AUC alone: book 0.841, mean change 0.304, smallest 0.273, largest 0.399, spread 0.494
+2025-12 AUC alone: book 0.828, mean change 0.299, smallest 0.286, largest 0.380, spread 0.469

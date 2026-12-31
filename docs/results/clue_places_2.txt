@@ -1,0 +1,11 @@
+2025-09 done
+2025-11 done
+2025-09, all: banned 42.8% before, 42.9% with the clue, 42.3% control | random 3.23%, 3.23%, 3.25% | almost surely 32.9% / 1.03% -> 32.8% / 0.98% | with maybe 52.8% / 5.89% -> 53.0% / 5.94%
+2025-09, over two years: banned 16.1% before, 16.6% with the clue, 16.1% control | random 2.35%, 2.39%, 2.39% | almost surely 10.5% / 0.51% -> 10.7% / 0.51% | with maybe 22.9% / 4.35% -> 23.2% / 4.38%
+2025-09, without the doubtful: banned 50.1% before, 50.1% with the clue, 49.5% control | random 3.23%, 3.23%, 3.25% | almost surely 38.9% / 1.03% -> 38.8% / 0.98% | with maybe 61.2% / 5.89% -> 61.4% / 5.94%
+2025-11, all: banned 62.2% before, 60.4% with the clue, 61.5% control | random 3.18%, 2.98%, 3.13% | almost surely 49.0% / 1.03% -> 47.8% / 0.90% | with maybe 71.5% / 5.78% -> 70.9% / 5.70%
+2025-11, over two years: banned 43.1% before, 41.9% with the clue, 42.4% control | random 2.56%, 2.38%, 2.53% | almost surely 27.1% / 0.58% -> 26.7% / 0.50% | with maybe 50.7% / 4.43% -> 49.9% / 4.32%
+2025-11, without the doubtful: banned 65.6% before, 63.6% with the clue, 64.9% control | random 3.18%, 2.98%, 3.13% | almost surely 52.7% / 1.03% -> 51.4% / 0.90% | with maybe 75.4% / 5.78% -> 74.8% / 5.70%
+mean of September and November against the control: -0.26 points (-0.48 to -0.04)
+mean of September and November against Argus alone: -0.84 points (-1.10 to -0.59)
+FAILED

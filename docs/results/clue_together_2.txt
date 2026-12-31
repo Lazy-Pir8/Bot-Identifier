@@ -1,0 +1,19 @@
+2025-09 done
+2025-10 done
+2025-11 done
+2025-12 done
+2025-09, all: banned 39.8% before, 41.2% with the clue, 37.8% control | random 2.91%, 2.81%, 2.38% | almost surely 30.8% / 0.85% -> 31.5% / 0.98% | with maybe 51.8% / 5.74% -> 52.6% / 5.52%
+2025-09, over two years: banned 14.8% before, 16.6% with the clue, 14.0% control | random 2.17%, 2.25%, 1.68% | almost surely 10.0% / 0.43% -> 10.9% / 0.54% | with maybe 22.1% / 4.24% -> 23.0% / 4.20%
+2025-09, without the doubtful: banned 46.7% before, 47.8% with the clue, 44.5% control | random 2.91%, 2.81%, 2.38% | almost surely 36.5% / 0.85% -> 37.2% / 0.98% | with maybe 60.3% / 5.74% -> 60.7% / 5.52%
+2025-10, all: banned 59.8% before, 61.2% with the clue, 61.1% control | random 2.99%, 2.86%, 3.08% | almost surely 48.1% / 1.32% -> 49.4% / 1.39% | with maybe 70.9% / 6.89% -> 70.9% / 6.69%
+2025-10, over two years: banned nan% before, nan% with the clue, nan% control | random nan%, nan%, nan% | almost surely nan% / nan% -> nan% / nan% | with maybe nan% / nan% -> nan% / nan%
+2025-10, without the doubtful: banned 63.7% before, 65.5% with the clue, 65.0% control | random 2.99%, 2.86%, 3.08% | almost surely 52.6% / 1.32% -> 54.1% / 1.39% | with maybe 75.9% / 6.89% -> 76.1% / 6.69%
+2025-11, all: banned 55.1% before, 54.4% with the clue, 54.1% control | random 2.60%, 2.55%, 2.45% | almost surely 44.0% / 0.80% -> 44.1% / 0.88% | with maybe 69.5% / 5.43% -> 68.7% / 5.30%
+2025-11, over two years: banned 38.4% before, 37.4% with the clue, 37.6% control | random 2.16%, 1.98%, 2.03% | almost surely 24.4% / 0.47% -> 24.8% / 0.47% | with maybe 48.7% / 4.14% -> 47.3% / 3.96%
+2025-11, without the doubtful: banned 58.1% before, 57.6% with the clue, 57.1% control | random 2.60%, 2.55%, 2.45% | almost surely 47.4% / 0.80% -> 47.4% / 0.88% | with maybe 73.3% / 5.43% -> 72.7% / 5.30%
+2025-12, all: banned 65.4% before, 68.2% with the clue, 66.8% control | random 2.87%, 3.41%, 3.52% | almost surely 55.6% / 1.14% -> 58.2% / 1.34% | with maybe 77.8% / 5.68% -> 78.0% / 6.02%
+2025-12, over two years: banned nan% before, nan% with the clue, nan% control | random nan%, nan%, nan% | almost surely nan% / nan% -> nan% / nan% | with maybe nan% / nan% -> nan% / nan%
+2025-12, without the doubtful: banned 68.2% before, 71.4% with the clue, 69.6% control | random 2.87%, 3.41%, 3.52% | almost surely 59.0% / 1.14% -> 61.7% / 1.34% | with maybe 81.1% / 5.68% -> 81.5% / 6.02%
+mean of September and November against the control: +1.86 points (+1.40 to +2.34)
+mean of September and November against Argus alone: +0.38 points (-0.09 to +0.90)
+FAILED
