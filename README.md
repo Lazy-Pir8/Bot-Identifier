@@ -17,9 +17,9 @@ It began as a small bot detector with a browser extension, and it has honestly g
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
 - **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
-- **The next one is called Deckard,** and I'm really happy with it so far. In my bot lab it caught 83 of 96 bots that it had never seen, where the learned part of the current version caught 52. But real banned accounts are a lot harder than my own bots, and its real exam, July 2025, is still ahead. ([docs/22](docs/22_Text_Network.md), section 18)
-- **And Argus is already waiting behind it.** Named after the giant with a hundred eyes, because it looks at an account's posts too, not only at its comments. It looked great on August, and then it failed its first exam on September: no gain at all. So back to work on this one, and Deckard stays in front. (docs/22, section 20)
-- **The dead internet question:** no number yet. I need a detector I can trust first.
+- **My best one is called Basanos,** after the touchstone that shows whether gold is real. He's a team of judges: Argus, who reads an account's posts and writing and builds on Deckard, and the older detector beside him. He passed his exam on January 2026, a month he had never seen: he says "almost surely" for 54% of the banned accounts and for 1.2% of random ones. With "maybe" it's 73% and 5.8%. ([docs/27](docs/27_The_Team.md), section 4)
+- **Careful:** Basanos lives in the research scripts, because he's large and knows real accounts' writing. The live scan and the browser extension still use the older detector from the line above.
+- **The dead internet question:** no number yet, but the way of counting passed its test: on mixed crowds where I knew the truth, the real share was inside the range every time. ([docs/10](docs/10_Definition_and_Dead_Internet_Plan.md), section 9) The real count is next.
 
 Everything I try gets written down, including the stuff that failed. **Start with [Where It Stands](docs/STATUS.md)**, or if you just want a good read, take [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md).
 
@@ -58,6 +58,7 @@ The research, where most of the interesting stuff is:
 - [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
 - [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
 - [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 1.4 billion comments read, 584 bots made, and more.
+- [Every Idea](docs/28_Every_Idea.md): all concepts on one page. What Basanos uses, what he doesn't, why, and which paper it comes from.
 - [Methods in Detail](docs/26_Methods_in_Detail.md): every exact setting, version and seed, and what can't be recovered.
 
 How the program itself is built (mostly from V1):

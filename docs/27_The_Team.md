@@ -643,3 +643,10 @@ Up to now every clue only had to help Argus. Now the ruler is **Basanos himself*
 **Goal, for each:** mean of both months and both strengths at least 2 points better than Basanos, than J without the idea, and than the idea shuffled (for L: as many random teachers left out). 99% intervals above zero, because it's seven tries at once, and better in both months. **Tool check first:** a useless made-up clue has to stay within 1 point, a weak true one has to bring at least 2. If not, nothing gets read.
 **If one passes,** it isn't in yet: September and November have been looked at too often. It would need a new month as proof.
 **I expect** +0 to +1.5 each, Z maybe +2.
+
+### One more check for the count: do checked people come out as people? (plan written 18:42, before any number)
+
+The people in my ruler are from July 2022. But people write differently today, and if that alone looked a bit like a bot, the count for 2026 would be too high. The 286 checked people of the clean exam can show it. Ruler: all people of July 2022 and the banned accounts of January 2026, exactly as in the count. Crowd: only the 286, so the truth is about 0%.
+- **Good:** measured at most 2.2% of the comments (the highest that a crowd without any bot gave in the test of docs/10, section 9). Above that the count needs a second ruler with people of today, and I say so beside every number.
+- **I expect** 0 to 2%.
+- **Weak spot:** 286 people from serious places aren't all of Reddit.
