@@ -53,5 +53,7 @@ The 174 GB don't include what was read twice after a stop, the posts, the ban li
 | AI accounts of the CMV experiment, made by strangers, found by my habits | **20 of 23** |
 | Round 5 of the lab, found by the candidate for the next detector | **104 of 120** |
 | Accounts with 10 or more comments a month that are known, banned bots | **about 1 in 200** (docs/10, section 7) |
+| January 2026, never seen before, found "almost surely" by Basanos | **54.1%**, and 1.2% of random accounts |
+| **Comments written by bots I can recognise, known and hidden** | **about 3 of 100** (docs/10, section 10) |
 
 These numbers come from different tests, so they can't be compared with each other. The details are in docs/18, 22 and 23.

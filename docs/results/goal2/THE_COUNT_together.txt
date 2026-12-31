@@ -1,0 +1,7 @@
+mean of the months, hidden bots beyond July 2022, 95% interval
+share of the comments, banned accounts of the same month as ruler: 2.75% (0.06% to 5.43%)
+share of the comments, the same without June: 2.41% (0.00% to 5.43%)
+share of the comments, confirmed bots as ruler: 5.49% (0.00% to 11.89%)
+share of the accounts, banned accounts of the same month as ruler: 2.34% (1.13% to 3.55%)
+share of the accounts, the same without June: 1.77% (0.65% to 2.89%)
+share of the accounts, confirmed bots as ruler: 5.23% (0.93% to 9.53%)

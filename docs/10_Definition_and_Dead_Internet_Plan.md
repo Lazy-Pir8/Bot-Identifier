@@ -345,3 +345,48 @@ Everything before this was only there to make this possible. `python scripts/cou
 - **How to read it, fixed now:** if an interval reaches below 0.1%, it's "maybe none at all", however large the middle looks. A trend over the months only counts if January's interval and that of June don't overlap.
 - **What stays invisible:** accounts with fewer than 10 comments (11.8% of all comments), kinds of bots nobody taught, and AI that writes for a person. For the first there's a "what if" table: they're as full of bots as the others, or twice, or five times.
 - **I expect** 1 to 5% of the comments, with wide intervals, and no clear trend.
+
+### THE ANSWER: about 3 of 100 comments, and surely not half of Reddit (2026-12-31, 23:54, [output](results/goal2/THE_COUNT.txt))
+
+I've been working towards this number the whole time. **Hidden bots beyond July 2022**, that is, bots nobody reported, in accounts with 10 or more comments a month:
+
+| Month | Random accounts | **Share of the comments** (95%) | Lowest to highest ruler | Without the busiest 1% | Share of the accounts (95%) | Control, about 0 |
+|---|---|---|---|---|---|---|
+| June 2025 | 4,000 | 5.1% (1.8 to 8.5) | 0.8 to 5.1% | 5.2% | 6.3% (2.8 to 9.8) | 0.7% |
+| July | 4,000 | 2.0% (0.0 to 5.2) | 0.5 to 4.4% | 2.2% | 1.5% (0.0 to 3.4) | 0.3% |
+| August | 3,992 | 2.8% (0.0 to 8.4) | 0.5 to 6.3% | 3.0% | 2.1% (0.0 to 4.1) | 0.1% |
+| September | 3,988 | 5.8% (0.0 to 11.7) | 0.7 to 7.0% | 4.8% | 3.5% (1.1 to 5.9) | 0.1% |
+| October | 1,436 | 1.0% (0.0 to 6.5) | 0.4 to 6.7% | 1.8% | 1.6% (0.0 to 3.6) | 0.0% |
+| November | 3,998 | 0.9% (0.0 to 2.6) | 0.8 to 5.4% | 1.1% | 0.9% (0.0 to 2.0) | 0.0% |
+| December | 1,496 | 2.8% (0.0 to 8.0) | 1.3 to 7.9% | 1.8% | 1.5% (0.5 to 2.5) | 1.3% |
+| January 2026 | 7,341 | 1.6% (0.0 to 3.9) | 1.1 to 6.1% | 2.2% | 1.4% (0.4 to 2.4) | 0.0% |
+
+**All months together** (`scripts/count_together.py`, [output](results/goal2/THE_COUNT_together.txt); added after I had seen the single months, an account is always redrawn with all its months):
+
+| | Banned accounts of the same month as ruler | Confirmed bots as ruler (older, harder to see) |
+|---|---|---|
+| **Share of the comments** | **2.75% (0.06 to 5.43)** | 5.5% (0.0 to 11.9) |
+| Share of the accounts | **2.3% (1.1 to 3.6)** | 5.2% (0.9 to 9.5) |
+
+**The known ones on top** ([output](results/goal2/known_bots_all_months.txt)): accounts on the ban list write 0.3% (June) to 0.7% (December) of the comments, and 1.2% in January. January's list is newer and longer, so that's no jump.
+
+**So, in one sentence: in 2025 roughly 3 of 100 comments came from bots of the kind I can recognise, known and hidden ones together, and anything from about 0.5 to 6 fits my data.** With the harder ruler it could be up to about 12.
+
+**What my rules from before the numbers say:**
+- Taken alone, only June is surely above zero. For each of the other seven months the rule says "maybe none at all". Only all months together are above zero, and for the comments just barely (0.06%). For the accounts it's clear.
+- **No trend.** June (1.8 to 8.5) and January (0.0 to 3.9) overlap. I can't say that it gets better or worse.
+- **All eight controls passed.** Accounts that were already there in 2022 come out at 0.0 to 1.3%. So it isn't simply that people write differently now. The extra bot-like writing comes from the newer accounts, as in section 8.
+- The 286 checked people of today came out at 0.00% (docs/27, section 16).
+- I had expected 1 to 5% with wide intervals and no trend. That's what came out.
+
+**July 2022 itself,** the rough look with only 286 people as ruler: 0.5% (0.0 to 3.1). So the starting point was probably low, but I can't prove it.
+
+**If the quiet accounts are different** (fewer than 10 comments, 11.8% of all comments): with the mean of 2.75% the hidden share of *all* comments is 2.4% if they hold no bots, 2.75% if as many, 3.1% if twice, 4.0% if five times as many.
+
+**What this number is NOT:**
+- **Not all bots.** An AI that writes like a person and that nobody taught Basanos is invisible here. So this isn't "97% of Reddit is human". It's "about 3% looks like the bots we know".
+- Not the open helper bots like AutoModerator. A company counted 4.5% of the comments for known bots, mostly AutoModerator (docs/13, section 3, not checked by me).
+- Only comments, no posts and no votes. A bot farm that only votes never shows up.
+- On made-up months with the real group sizes the truth was inside the interval 12 of 12 times, but where bots were mixed in, 7 of 8 answers were a little too low, about a tenth on average. My first made-up data was much too low (13.2 instead of 16.2%), because it had hardly any people who write a lot. I changed the made-up data, not the method.
+
+**And the dead internet?** On Reddit, in the comments, by the bots that can be recognised: **no.** The large majority of what I can judge doesn't look like a bot. But the part I can't see stays open, and I won't pretend otherwise.

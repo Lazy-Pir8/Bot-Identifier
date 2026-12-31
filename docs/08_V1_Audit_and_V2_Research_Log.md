@@ -1069,3 +1069,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The surprise:** Argus alone with stricter limits finds 5.9 points more than the team, in 6 of 6 months, without flagging more people. Frozen as a candidate, not proven. The exam would be February 2026.
 - **Mistakes:** a tool check that asked for the impossible, two scripts that broke off on small errors, and the first +10 points were partly an illusion, because the limits came from the tested month.
 - **Correction:** two blogs said Arctic Shift stopped collecting in December 2026. Its own page shows every month from February to November 2026 and no such notice.
+
+### Entry 127: 2026-12-31, 23:54, THE COUNT
+
+- **Hidden bots write about 2.75% of the comments (0.06 to 5.43%)**, mean of June 2025 to January 2026, beyond July 2022. Of the accounts 2.3% (1.1 to 3.6%). The known, banned ones come on top with 0.3 to 1.2% of the comments (docs/10, section 10).
+- No trend over the months. All controls near 0. With the harder ruler (bots confirmed twice) 5.5%, up to 12%.
+- Bots that look like nobody I know stay invisible.

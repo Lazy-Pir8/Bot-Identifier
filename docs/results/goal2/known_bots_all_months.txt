@@ -1,0 +1,8 @@
+2025-06: 46,536 accounts in the 1% sample, 91 banned = 0.20% (+-0.04%), 0.31% of the comments
+2025-07: 48,094 accounts in the 1% sample, 154 banned = 0.32% (+-0.05%), 0.40% of the comments
+2025-08: 46,872 accounts in the 1% sample, 197 banned = 0.42% (+-0.06%), 0.54% of the comments
+2025-09: 45,429 accounts in the 1% sample, 219 banned = 0.48% (+-0.06%), 0.65% of the comments
+2025-10: 45,861 accounts in the 1% sample, 206 banned = 0.45% (+-0.06%), 0.55% of the comments
+2025-11: 44,369 accounts in the 1% sample, 244 banned = 0.55% (+-0.07%), 0.67% of the comments
+2025-12: 46,329 accounts in the 1% sample, 259 banned = 0.56% (+-0.07%), 0.70% of the comments
+2026-01: 48,679 accounts in the 1% sample, 459 banned = 0.94% (+-0.09%), 1.23% of the comments
