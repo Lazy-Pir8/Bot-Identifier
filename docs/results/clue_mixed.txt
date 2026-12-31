@@ -1,0 +1,19 @@
+2025-07: 7686 banned, 7340 random. With at least one post: 76.3% / 54.8%; median posts of those: 10 / 3
+2025-08: 3996 banned, 3992 random. With at least one post: 71.0% / 54.9%; median posts of those: 10 / 3
+2025-09: 3991 banned, 3988 random. With at least one post: 61.6% / 53.3%; median posts of those: 11 / 3
+2025-10: 3996 banned, 1436 random. With at least one post: 73.9% / 54.5%; median posts of those: 16 / 3
+2025-11: 3997 banned, 3998 random. With at least one post: 76.0% / 53.1%; median posts of those: 18 / 3
+2025-12: 3996 banned, 1496 random. With at least one post: 78.2% / 53.1%; median posts of those: 21 / 3
+2025-09, made-up clue, useless: banned +0.55, random -0.03
+2025-09, made-up clue, weak but true: banned +3.63, random -0.05
+2025-11, made-up clue, useless: banned +2.25, random +0.03
+2025-11, made-up clue, weak but true: banned +0.50, random -0.50
+2025-09, all: banned 38.7% before, 39.3% with the clue, 39.5% control | random 2.78%, 3.51%, 2.88% | almost surely 30.2% / 1.03% -> 29.8% / 1.03% | with maybe 51.4% / 5.44% -> 52.4% / 6.17%
+2025-09, over two years: banned 14.6% before, 16.0% with the clue, 15.0% control | random 2.06%, 2.68%, 2.10% | almost surely 9.6% / 0.58% -> 9.6% / 0.62% | with maybe 22.3% / 3.98% -> 23.7% / 4.56%
+2025-09, without the doubtful: banned 45.4% before, 45.6% with the clue, 46.4% control | random 2.78%, 3.51%, 2.88% | almost surely 35.8% / 1.03% -> 35.3% / 1.03% | with maybe 59.6% / 5.44% -> 60.4% / 6.17%
+2025-11, all: banned 53.4% before, 54.6% with the clue, 53.4% control | random 3.20%, 2.90%, 2.98% | almost surely 43.8% / 0.88% -> 44.7% / 0.95% | with maybe 68.0% / 5.95% -> 68.3% / 5.58%
+2025-11, over two years: banned 35.7% before, 37.4% with the clue, 35.5% control | random 2.56%, 2.34%, 2.39% | almost surely 23.4% / 0.47% -> 24.2% / 0.54% | with maybe 47.0% / 4.54% -> 47.9% / 4.25%
+2025-11, without the doubtful: banned 56.4% before, 57.6% with the clue, 56.3% control | random 3.20%, 2.90%, 2.98% | almost surely 47.2% / 0.88% -> 48.2% / 0.95% | with maybe 71.7% / 5.95% -> 72.0% / 5.58%
+mean of September and November against the control: +0.50 points (+0.07 to +0.96)
+mean of September and November against Argus alone: +0.90 points (+0.45 to +1.36)
+FAILED

@@ -619,3 +619,27 @@ I listed every topic of docs/15, 17, 18, 22, 23 and 27 and searched online for w
 - **What I want to know:** does he find clearly more than the 54.1 and 72.9% of January's whole ban list? And how many surely real people does he hit?
 - **No pass or fail,** it's a measurement. These people write in science and news places, so they're not all of Reddit.
 - **I expect** 60 to 75% "almost surely", 80% with "maybe", and at most 1 or 2 of the 286 people "almost surely".
+
+### F, the result: failed, but the measuring was shaky (2026-12-31, 18:29, [output](results/clue_mixed.txt))
+
+Against shuffled +0.50 (+0.07 to +0.96), against Argus alone +0.90 (+0.45 to +1.36). Goal was +2, so **FAILED**. But the tool check in the same run went wrong too: in November a *useless* made-up clue brought +2.25 points and a weak true one only +0.50. The reason: with every new column the limits move a little, and that alone makes 1 or 2 points. So F can't tell me much, in either direction. It gets repeated below with a steadier ruler.
+
+### The last round, straight on Basanos (plan written 18:40, before any number)
+
+Up to now every clue only had to help Argus. Now the ruler is **Basanos himself**, both of his judges together. Teachers: July to December without the tested month. Tested: half B of September and November, as before. `scripts/last_clues.py`.
+
+**The ruler:** Basanos hits a certain share of random accounts, once with "almost surely" and once with "maybe" too. Every candidate may hit exactly as many, and then I count the banned ones he finds. So no limits that move. All candidates give one score per account, made by judges that never saw that account. A logistic regression puts it beside Argus's score and the answers of the detector before.
+
+| | Idea | From |
+|---|---|---|
+| J | One common score of both judges, instead of "both / one of them", with their disagreement as a clue | CSC (Qian et al. 2026) |
+| P | **A judge that only knows people.** He learns what's normal, from random accounts only, and everything strange stands out | One-class detection (isolation forest) |
+| S | **Specialists.** One judge per kind of bot (6 kinds, found by the computer), and the loudest one counts | Sayyadiharikandeh et al. 2020, used in Botometer |
+| R | **The rhythm.** Gaps between comments: two humps, a daily spike, and whether a long gap follows a long one | RSC (Ferraz Costa et al. 2015) |
+| M | The reader and the behaviour words inside Argus's trees: F again | TRACE-Bot 2026 |
+| L | **Doubt your teachers.** Accounts whose label looks wrong to the other judges don't teach (the 5% most doubtful of each side) | Confident learning (Northcutt et al. 2021) |
+| Z | All of them together | |
+
+**Goal, for each:** mean of both months and both strengths at least 2 points better than Basanos, than J without the idea, and than the idea shuffled (for L: as many random teachers left out). 99% intervals above zero, because it's seven tries at once, and better in both months. **Tool check first:** a useless made-up clue has to stay within 1 point, a weak true one has to bring at least 2. If not, nothing gets read.
+**If one passes,** it isn't in yet: September and November have been looked at too often. It would need a new month as proof.
+**I expect** +0 to +1.5 each, Z maybe +2.
