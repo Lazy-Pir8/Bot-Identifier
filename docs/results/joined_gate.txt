@@ -1,0 +1,6 @@
+October 2025: 850 banned, 957 random with 100 or more words
+alone, without Argus:
+  likely, joined 0.499 | unsure, joined 0.425 | likelier than its own choice, joined 0.372 | first choice, joined 0.501 | top 10, joined 0.501 | likely, alone 0.350 | unsure, alone 0.598 | likelier than its own choice, alone 0.377 | first choice, alone 0.379 | top 10, alone 0.360 | gain: likely 0.687 | gain: unsure 0.327 | tokens 0.366
+inside five groups with about the same score of Argus: likely, joined 0.481 | unsure, joined 0.529 | likelier than its own choice, joined 0.477 | first choice, joined 0.479 | top 10, joined 0.489 | likely, alone 0.493 | unsure, alone 0.504 | likelier than its own choice, alone 0.475 | first choice, alone 0.494 | top 10, alone 0.495 | gain: likely 0.500 | gain: unsure 0.526 | tokens 0.511
+best: unsure, joined 0.529; the best of 13 shuffled numbers is at most 0.556 in 95 of 100 tries
+GATE CLOSED

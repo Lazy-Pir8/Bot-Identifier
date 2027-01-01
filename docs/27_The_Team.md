@@ -828,3 +828,13 @@ My bots stand against 347 real people cut in the same way. All 275 together: the
 **By the plan T ends here.** But the card is free while February loads, so I still run step b) on real banned accounts, **as an extra outside the plan** (written down before it runs). If that gate opens, step c) follows with its own rules, and this failure stays written next to it.
 
 **Is the new source of the posts the same as the old one? Yes (2027-01-01, 13:10).** I still have January's posts from the closed archive. Compared over the first hours of January 2026: all 1,903 of my old posts are in the new source, and author, community, title, score, number of comments, link, over 18 and flair are identical in every single one. The new source has 24 posts more of the same accounts (1.3%). The comments come from the same server as January's. They're read with two connections now instead of one (the parts are put back in order, 20 MB checked byte for byte).
+
+### T, step b), the extra look at real accounts: gate closed (2027-01-01, 13:34, [output](results/joined_gate.txt))
+
+850 banned and 957 random accounts of October 2025 with at least 100 words (drawn with seed 1, 1,000 each before that).
+
+- **By themselves** some numbers know something: the gain from knowing the earlier comments gets 0.69 (banned accounts repeat their own pattern more), Fast-DetectGPT alone 0.38, so banned accounts are *less* typical for a language model than others.
+- **Inside groups with about the same score of Argus** nothing is left: the best of 13 numbers gets 0.529, and the best of 13 shuffled ones reaches up to 0.556 by pure luck. The gain falls to exactly 0.500. Argus knows it already, from simpler habits.
+- I had asked for 0.55. **Closed, so step c) doesn't run.** That's idea number 16 in a row that adds nothing from the comments of a single account.
+
+**Settings:** Qwen2.5-1.5B-Instruct `989aa77`, half precision, 48 newest comments, 300 characters each, oldest first, first 1,024 tokens, links cut out, an empty line between comments (not counted). Alone: the same tokens, each comment after a fresh start mark. 200 shuffles inside the groups.
