@@ -17,9 +17,9 @@ It began as a small bot detector with a browser extension, and it has honestly g
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
 - **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
-- **My best one is called Basanos,** after the touchstone that shows whether gold is real. He's a team of judges: Argus, who reads an account's posts and writing and builds on Deckard, and the older detector beside him. He passed his exam on January 2026, a month he had never seen: he says "almost surely" for 54% of the banned accounts and for 1.2% of random ones. With "maybe" it's 73% and 5.8%. ([docs/27](docs/27_The_Team.md), section 4)
-- **New since 2027-01-01, still without a name:** Argus alone, but asked *how* sure he is, with stricter limits. On the same January accounts he says "almost surely" for 60% of the banned ones and 1.2% of random ones, with "maybe" 77% and 6.2%. He replaces Basanos as my best one. ([docs/27](docs/27_The_Team.md), section 17)
-- **Careful:** both live in the research scripts, because they're large and know real accounts' writing. The live scan and the browser extension still use the older detector from the line above.
+- **My best one is called Rhadamanthys,** after the strict judge of the dead in the Greek myths. He looks at how an account behaves, how it writes and what it posts, and he's very careful with the words "almost surely". In January 2026, a month he never learned from, he says them about 60 of 100 banned accounts and about 1.2 of 100 random ones. With "maybe" it's 77 and 6.2. Strangers he's never come across get hit a bit more often, about 2.3 of 100. ([docs/27](docs/27_The_Team.md), sections 17 and 18)
+- **Before him came** Deckard, Argus and Basanos. Their stories and names are in [Where It Stands](docs/STATUS.md).
+- **Careful:** he lives in the research scripts, because he's large and knows real accounts' writing. The live scan and the browser extension still use the older detector (the 45% one).
 - **The dead internet question: my first real answer.** Between June 2025 and January 2026 roughly 2 to 3 of 100 comments came from bots of the kind I can recognise: 1.7 from hidden ones (0.9 to 2.6) and 0.6 from known, banned ones. If the hidden ones are mostly old accounts, it could be up to 10. So no, by that measure Reddit isn't dead. But an AI that writes like a person and that nobody has caught yet is invisible to me, so this isn't "97% human". ([docs/10](docs/10_Definition_and_Dead_Internet_Plan.md), sections 10 and 12) Posts look worse: accounts that are already banned wrote about 10% of the posts in January 2026 (among accounts with 10 or more comments), but only 1.2% of the comments (section 11).
 
 Everything I try gets written down, including the stuff that failed. **Start with [Where It Stands](docs/STATUS.md)**, or if you just want a good read, take [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md).
@@ -48,7 +48,7 @@ The research, where most of the interesting stuff is:
 - [Signals and Weights](docs/12_Signals_and_Weights.md): what gives a bot away, how well each sign works, and every version of every rule.
 - [Datasets and References](docs/13_Datasets_and_References.md): every archive, dataset and bot list used, with credit.
 - [Label Check](docs/14_Label_Check.md): 50 accounts for a person to judge, to check the judge.
-- [Bot Lab](docs/15_Bot_Lab.md): 104 bots made by Claude and Gemini, never posted anywhere, just to learn how they behave. One of my favourite parts.
+- [Bot Lab](docs/15_Bot_Lab.md): 824 bots made by Claude, Gemini and small free models, never posted anywhere, just to learn how they behave. One of my favourite parts.
 - [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): the exact prompts for them.
 - [Learned Model](docs/17_Learned_Model.md): short comments, 36,000 accounts, and a model that learns the weights itself.
 - [Two Months, New Signals](docs/18_Two_Months_New_Signals.md): whole months of Reddit, and the group signal that catches bot factories.
@@ -58,8 +58,8 @@ The research, where most of the interesting stuff is:
 - [Reading Instead of Counting](docs/22_Text_Network.md): a neural network and a simple phrase book against my detector's learned model.
 - [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
 - [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
-- [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 1.4 billion comments read, 584 bots made, and more.
-- [Every Idea](docs/28_Every_Idea.md): all concepts on one page. What Basanos uses, what he doesn't, why, and which paper it comes from.
+- [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 2.8 billion comments read, 824 bots made, and more.
+- [Every Idea](docs/28_Every_Idea.md): all concepts on one page. What my detector uses, what it doesn't, why, and which paper it comes from.
 - [Methods in Detail](docs/26_Methods_in_Detail.md): every exact setting, version and seed, and what can't be recovered.
 
 How the program itself is built (mostly from V1):
@@ -72,6 +72,13 @@ How the program itself is built (mostly from V1):
 - [Browser Extension and DOM Architecture](docs/05_Browser_Extension_and_DOM_Architecture.md)
 - [Benchmark Methodology and Validation](docs/06_Benchmark_Methodology_and_Validation.md)
 - [Dormancy Calibration and Coordination Forensics](docs/07_Dormancy_Calibration_and_Coordination_Forensics.md)
+
+From the very beginning, kept as they were:
+
+- [My First Notes](docs/early/My_First_Notes.md)
+- [What Bots Are Out There](docs/early/Bot_Behaviour_Patterns.md)
+- [The First Technical Report](docs/early/First_Technical_Report.md)
+- [How to Test a Bot Detector Without Fooling Yourself](docs/early/Testing_a_Bot_Detector.md)
 
 ---
 
@@ -92,31 +99,10 @@ reddit-bot-identifier/
 │   └── benchmark_history.json   # Historical benchmark evaluation logs
 ├── docs/                        # The research, written down
 │   ├── STATUS.md                # Current state and next steps
-│   ├── 00_Architecture_and_System_Overview.md
-│   ├── 01_Data_Pipeline_and_Multi_Archive_OSINT.md
-│   ├── 02_Context_Aware_Dynamic_Weighting_Engine.md
-│   ├── 03_Four_Layer_Behavioral_Forensics.md
-│   ├── 04_Three_Tier_Evidence_Hierarchy_and_Latency.md
-│   ├── 05_Browser_Extension_and_DOM_Architecture.md
-│   ├── 06_Benchmark_Methodology_and_Validation.md
-│   ├── 07_Dormancy_Calibration_and_Coordination_Forensics.md
-│   ├── 08_V1_Audit_and_V2_Research_Log.md
-│   ├── 09_Data_Sources_and_Benchmark_V2.md
-│   ├── 10_Definition_and_Dead_Internet_Plan.md
-│   ├── 11_Research_Evidence.md
-│   ├── 12_Signals_and_Weights.md
-│   ├── 13_Datasets_and_References.md
-│   ├── 14_Label_Check.md
-│   ├── 15_Bot_Lab.md
-│   ├── 16_Bot_Lab_Prompts.md
-│   ├── 17_Learned_Model.md
-│   ├── 18_Two_Months_New_Signals.md
-│   ├── 19_Open_Archives_and_Why_They_Matter.md
-│   ├── 20_The_Story_of_the_Open_Record.md
-│   ├── Benchmark Methodology & Real World Validation.md
-│   ├── Bot Behavior Patterns & Indentification.md
-│   ├── Bot Identifer Architecture & Design.md
-│   └── Changes and Improvements.md
+│   ├── 00 to 07                 # How V1 was built
+│   ├── 08 to 28                 # The research, listed above
+│   ├── early/                   # My very first notes and reports
+│   └── results/                 # Raw output of every experiment
 ├── extension/                   # Chromium MV3 browser extension
 │   ├── manifest.json
 │   ├── content.js               # Page scanner, in-memory cache, and badge renderer
@@ -146,13 +132,7 @@ reddit-bot-identifier/
 │   ├── build_archive.py         # Downloads the benchmark's comment histories
 │   ├── benchmark.py             # Evaluation harness for testing classifier accuracy
 │   └── cli.py                   # Command-line interface
-├── scripts/
-│   ├── baselines.py             # Simple rules to compare the detector with
-│   ├── ai_writing_stress.py     # Does AI-like writing alone flag real people?
-│   ├── signal_strength.py       # How well each signal works alone
-│   ├── variety.py               # Subreddit variety of bots, humans and influence accounts
-│   ├── population_2014.py       # Known bots across 12.2 million comments
-│   └── influence_accounts.py    # Runs the detector on Reddit's 2018 list
+├── scripts/                     # Over 200 study scripts. Each says at the top what it does and where its result is
 ├── tests/
 │   ├── __init__.py
 │   ├── conftest.py              # Keeps tests off the real database

@@ -1,7 +1,7 @@
 
 # What Bots Are Out There, and How to Spot Them
 
-> **V1 notes.** The ideas V1 started from. They were guesses at that point, not measurements. What held up and what didn't is in [docs/12](12_Signals_and_Weights.md).
+> **V1 notes.** The ideas V1 started from. They were guesses at that point, not measurements. What held up and what didn't is in [docs/12](../12_Signals_and_Weights.md).
 
 ## In short
 

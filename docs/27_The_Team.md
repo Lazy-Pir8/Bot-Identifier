@@ -1,5 +1,7 @@
 # Basanos: my best detector (started 2026-12-29)
 
+> **In short:** this page is the whole way from Argus to **Basanos** (sections 1 to 4) and on to **Rhadamanthys** (sections 16 to 18), my best detector since 2027-01-01. In between are all the ideas that failed. In sections 16 and 17 he's still called "the candidate" or "stricter Argus", because he had no name yet.
+
 **The name:** the basanos was the Greek touchstone. Rub real gold on it and it leaves its own mark, so nobody can sell you a fake. For a few hours on 2026-12-29 the detector was called Gom Jabbar, after the test in *Dune* (section 9). In this document it's still called "the team" in the older parts, and its file is `best_team.joblib`. Same thing.
 
 All my good judges know different things. The hand rules know the old school, Argus knows the bots of 2025, the GPT-2 judge knows the children of GPT-2. Alone, each of them is blind somewhere. So now they become one team! After that I freeze it, and then it's time to measure the crowd (docs/24, point 23).
@@ -884,3 +886,26 @@ January 2026, 19,980 banned and 7,341 random accounts of half B, both versions o
 ### So, is the detector finished?
 
 **With the data I have: yes.** Sixteen ideas in a row brought nothing new from the comments of a single account, and the one thing that did help was using Argus better. What could still help needs something I don't have: whole networks instead of 1 in 100, better labels (the survey), and new ban lists. "Perfect" it is not: of 100 banned accounts he finds 60 almost surely and 77 with "maybe".
+
+## 18. Rhadamanthys, and a second look at his exam (2027-01-01, afternoon)
+
+**He has a name now: Rhadamanthys.** In the Greek myths he's one of the judges of the dead, and the strict one. It fits so well: one judge, nobody beside him, and he only says "almost surely" when he really means it. The eyes are still those of Argus.
+
+His exam went fast, maybe too fast for something this important. So everything got checked again before I believe it (`scripts/check_strict.py`, [output](results/2026-01/check_strict.txt)). Nothing was adjusted.
+
+| Question | Answer |
+|---|---|
+| Is the calculation right? | **Yes.** Done again with separate code from the scores on: 59.9% / 1.19% and 76.6% / 6.17%, the same numbers |
+| Are the scores the same as before the exam? | Yes. All 27,321 match those saved on 2026-12-31 for the count (difference under 0.000000000000001) |
+| Are the files the frozen ones? | Yes, both fingerprints |
+| Is he judged by trees that know the account? | No. Every account goes to the fifth that never saw it |
+| Did one big bot factory make the result? | No. Without the ten largest groups made in the same hour: 61.5% (Basanos 55.6%). Without the ten most common main communities: 56.7% (50.7%) |
+| Short writers and other languages? | Better than Basanos in all four groups at "almost surely". Short English writers stay hard: "maybe" hits 10.8% of the random ones (before 9.8%) |
+| Surely known accounts (126 bots, 286 checked people) | 30.2% of the bots (Basanos 28.6%) and 1 of the 286 people (2). With "maybe" 42.1% (41.3%) and 22 people (19). **So on these mostly old bots he's hardly better** |
+| People before ChatGPT (July 2022, 7,524 random accounts) | 0.25% "almost surely" (Basanos 0.17%), with "maybe" 3.7% (2.8%) |
+
+**The number that has to stand beside the 1.2%:** of the random accounts of January, 79% were also there in 2025. Among the **1,545 that weren't, 2.3% get an "almost surely"** and 9.9% with "maybe" (Basanos: 2.1% "almost surely"). Is that a leak? Partly it's age, because new faces are often new accounts. With the same mixture of ages it's 1.75 against 1.13%. What's behind the rest I can't tell: they may be harder people, or bots nobody has caught yet. It doesn't touch the comparison, because Basanos has the same gap. But whoever meets a stranger should think of 2 in 100 and not 1.
+
+**And how untouched was January?** Nobody had looked at Rhadamanthys there before the exam. But Basanos's result, the one of Argus alone at his normal limit (64.8% / 3.3%) and the count were known. Section 16 says that only a new month can really prove him. I moved that exam to January for speed, so it's a fair test, but not as clean as a month nobody had opened. February would still be that month.
+
+**Verdict:** made correctly, and better than Basanos wherever there are enough accounts to tell. He stays.

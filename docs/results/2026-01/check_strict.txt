@@ -1,0 +1,51 @@
+2026-01: 19980 banned, 7341 random
+1. calculated again: almost surely 59.9% / 1.19%, with maybe 76.6% / 6.17% | Basanos 54.1% / 1.16%, with maybe 72.9% / 5.82%
+   crowd '20 or more posts': 7273 accounts, posts 20 to 6556, over 18 share 0.00 to 1.00
+   crowd 'mostly over 18': 3295 accounts, posts 1 to 19, over 18 share 0.53 to 1.00
+2. scores saved before the exam (who, y, v, before, n, other): 27321 accounts in both, largest difference 8.9e-16
+3. also in June to December 2025: 6734 banned, 5796 random. Only the others: new 64.5% / 2.27%, with maybe 81.1% / 9.90% | Basanos 57.7% / 2.14%
+4. without the ten largest groups 'made in the same hour' (1257 banned): new 61.5% / 1.36% | Basanos 55.6% / 1.31%
+4. without the ten largest groups 'same main community' (2677 banned): new 56.7% / 1.15% | Basanos 50.7% / 1.15%
+5. Deckard's group 0 (9868 banned, 5076 random): new 66.2% / 0.95%, with maybe 76.7% / 4.83% | Basanos 63.4% / 0.95%, with maybe 74.9% / 4.59%
+5. Deckard's group 1 (9371 banned, 1768 random): new 54.7% / 1.98%, with maybe 77.5% / 10.80% | Basanos 45.6% / 1.70%, with maybe 71.8% / 9.84%
+5. Deckard's group 2 (193 banned, 367 random): new 18.1% / 0.27%, with maybe 40.9% / 2.18% | Basanos 13.0% / 0.82%, with maybe 42.0% / 3.00%
+5. Deckard's group 3 (548 banned, 130 random): new 49.6% / 2.31%, with maybe 70.3% / 6.92% | Basanos 46.2% / 3.08%, with maybe 67.9% / 6.92%
+6. is it a leak, or only other accounts? Random accounts hit, known from 2025 | new in this month, inside the same age
+   under 90 days: 4.74% of 190 | 3.55% of 451
+   90 days to 1 year: 2.54% of 631 | 3.14% of 191
+   1 to 2 years: 0.62% of 648 | 3.21% of 156
+   over 2 years: 0.53% of 4327 | 1.07% of 746
+   same mixture of ages: 1.13% | 1.75%
+
+clean: 126 banned, 286 random
+1. calculated again: almost surely 30.2% / 0.35%, with maybe 42.1% / 7.69% | Basanos 28.6% / 0.70%, with maybe 41.3% / 6.64%
+   crowd '20 or more posts': 14 accounts, posts 21 to 164, over 18 share 0.00 to 1.00
+   crowd 'mostly over 18': 9 accounts, posts 1 to 18, over 18 share 0.75 to 1.00
+2. scores saved before the exam (who, y, v, before, n, other): 412 accounts in both, largest difference 8.9e-16
+3. also in June to December 2025: 87 banned, 283 random. Only the others: new 74.4% / 0.00%, with maybe 82.1% / 0.00% | Basanos 64.1% / 0.00%
+4. without the ten largest groups 'made in the same hour' (55 banned): new 40.8% / 0.00% | Basanos 39.4% / 0.00%
+4. without the ten largest groups 'same main community' (28 banned): new 20.4% / 0.39% | Basanos 20.4% / 0.79%
+5. Deckard's group 0 (97 banned, 277 random): new 32.0% / 0.36%, with maybe 42.3% / 7.58% | Basanos 29.9% / 0.72%, with maybe 39.2% / 6.86%
+6. is it a leak, or only other accounts? Random accounts hit, known from 2025 | new in this month, inside the same age
+   over 2 years: 0.36% of 281 | 0.00% of 2
+   same mixture of ages: 0.35% | 0.00%
+
+2022-07: 1699 banned, 7524 random
+1. calculated again: almost surely 1.2% / 0.25%, with maybe 7.2% / 3.69% | Basanos 1.4% / 0.17%, with maybe 6.1% / 2.83%
+   crowd '20 or more posts': 285 accounts, posts 20 to 3711, over 18 share 0.00 to 1.00
+   crowd 'mostly over 18': 350 accounts, posts 1 to 19, over 18 share 0.57 to 1.00
+2. scores saved before the exam (who, y, v, before, n, other): 5699 accounts in both, largest difference 8.9e-16
+3. also in June to December 2025: 1075 banned, 2180 random. Only the others: new 0.8% / 0.34%, with maybe 5.6% / 4.25% | Basanos 1.0% / 0.24%
+4. without the ten largest groups 'made in the same hour' (870 banned): new 2.3% / 0.35% | Basanos 2.4% / 0.18%
+4. without the ten largest groups 'same main community' (143 banned): new 1.3% / 0.28% | Basanos 1.5% / 0.17%
+5. Deckard's group 0 (1303 banned, 5646 random): new 0.2% / 0.14%, with maybe 4.0% / 3.17% | Basanos 0.2% / 0.12%, with maybe 2.9% / 2.28%
+5. Deckard's group 1 (360 banned, 1591 random): new 4.7% / 0.57%, with maybe 18.1% / 5.59% | Basanos 5.0% / 0.19%, with maybe 16.1% / 4.40%
+5. Deckard's group 2 (21 banned, 203 random): new 0.0% / 0.00%, with maybe 4.8% / 1.97% | Basanos 0.0% / 0.49%, with maybe 4.8% / 1.48%
+5. Deckard's group 3 (15 banned, 84 random): new 13.3% / 2.38%, with maybe 33.3% / 7.14% | Basanos 13.3% / 2.38%, with maybe 40.0% / 13.10%
+6. is it a leak, or only other accounts? Random accounts hit, known from 2025 | new in this month, inside the same age
+   under 90 days: 0.00% of 36 | 0.21% of 484
+   90 days to 1 year: 0.00% of 157 | 0.47% of 850
+   1 to 2 years: 0.00% of 347 | 0.49% of 1223
+   over 2 years: 0.06% of 1640 | 0.25% of 2787
+   same mixture of ages: 0.04% | 0.33%
+

@@ -6,7 +6,9 @@ Written on 2026-12-31, before I start counting the bots. I've tried so many thin
 
 ---
 
-## 1. What Basanos uses
+## 1. What my detector uses
+
+**Since 2027-01-01 that's Rhadamanthys** (docs/27, sections 16 to 18). He's made of everything Basanos was made of, with one change: for comments since ChatGPT the detector before has no say any more, and the words come from *how sure* Argus is. So the rows "hand rules", "batches" and "two judges" now only count for the old times and for the live detector.
 
 | Idea | In plain words | Where it comes from | What it brought | Where |
 |---|---|---|---|---|

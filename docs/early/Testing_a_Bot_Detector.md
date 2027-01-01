@@ -3,7 +3,7 @@
 
 # How to Test a Bot Detector Without Fooling Yourself
 
-> **V1 document.** The ideas here are good, and V2 still follows many of them. V1 just didn't live up to them: its own 100% was exactly the illusion described below. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
+> **V1 document.** The ideas here are good, and V2 still follows many of them. V1 just didn't live up to them: its own 100% was exactly the illusion described below. See [docs/08](../08_V1_Audit_and_V2_Research_Log.md) and [docs/09](../09_Data_Sources_and_Benchmark_V2.md).
 
 **Document ID:** `RBI-REPORT-2026-03`  
 **Date:** October 18, 2026  
@@ -178,13 +178,13 @@ python -m src.cli benchmark
 ╰───────────────────────┴───────────┴──────────┴───────────┴──────────┴────────╯
 ```
 
-Each run is saved in [`data/benchmark_history.json`](../data/benchmark_history.json), so it shows when a change makes things worse.
+Each run is saved in [`data/benchmark_history.json`](../../data/benchmark_history.json), so it shows when a change makes things worse.
 
 ---
 
 ## 6. How to get a better benchmark
 
-15 accounts are far too few. The plan for 100+ (V2 took another road and used lists made by others, [docs/13](13_Datasets_and_References.md)):
+15 accounts are far too few. The plan for 100+ (V2 took another road and used lists made by others, [docs/13](../13_Datasets_and_References.md)):
 
 ```mermaid
 sequenceDiagram

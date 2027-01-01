@@ -378,7 +378,7 @@ Several comments talk about a video ("I've watched this video so many times now"
 
 ---
 
-## 8. Wait, how do we even know who is a bot?
+## 8. Wait, how can anybody even know who is a bot?
 
 I asked this right in the middle of everything, because it's the question the whole study stands on. The honest answer: there is no answer key. Reddit doesn't say which accounts are bots, so every "bot" or "likely person" here is a judgement by the reviewer (Claude), from reading comments.
 
@@ -1211,7 +1211,7 @@ Question numbers continue from docs/10.
 | 14b | How should bursts count, and who labels? | **Comments per time, over the whole history, as a gradient. Old signals may be changed the same way.** The model's labels are accepted for now (2026-12-24) |
 | 15 | What does a bot-like name count for? | **Never enough. A small signal**, because people pick such names, and hidden bots do not (2026-12-24) |
 | 15b | Is 1,000 comments in a week a big deal? | **No.** The burst formula was relaxed, see section 5 |
-| 15c | How do we become certain who is a bot? | **Use lists made by others together with the histories I have, and study behaviour there.** Publish about 50 of the model's labels, so that anyone can check them. I will take part in the labelling, together with Claude |
+| 15c | How can I become certain who is a bot? | **Use lists made by others together with the histories I have, and study behaviour there.** Publish about 50 of the model's labels, so that anyone can check them. I will take part in the labelling, together with Claude |
 | 16 | Should resemblance between comments be the main text signal? | **An important, strong signal with weight, not necessarily the main one. A high score needs another sign** (2026-12-24) |
 | 16b | Which data should be used? | **Also bot lists and any other datasets that can be found**, not only the archives. Every source must be referenced in the reports ([docs/13](13_Datasets_and_References.md)) |
 | 17 | Should very even comment length count on its own? | **Yes, as a medium signal: below resemblance, but enough to catch modern bots.** Better signals will be looked for (2026-12-24) |

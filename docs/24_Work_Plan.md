@@ -1,5 +1,7 @@
 # The Work Plan: How This Gets Better
 
+> **Done on 2027-01-01.** The detector part of this plan is finished: Rhadamanthys is my best one, and sixteen ideas in a row brought nothing new (docs/27, sections 16 to 18). The crowd is measured (docs/10, sections 10 to 12). Still to come from this page: the survey (point 19), the extension that only gives hints (point 21), and the big run over all months (point 15). Nothing starts by itself any more, the last log entry is at the end.
+
 Written on 2026-12-27, from everything tried so far. This is the page to follow while Claude Code works alone for a few days. [STATUS](STATUS.md) says where things stand right now, this page says **how to work, what helped, what didn't, and what to try next.** It gets updated after every round.
 
 **The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit. Let's achieve something really awesome.
@@ -209,6 +211,7 @@ Most of these I learned the hard way.
 
 | When | New idea | New bots | Result | Next |
 |---|---|---|---|---|
+| 2026-12-29 to 2027-01-01 | The team, the reader, behaviour words, seven last clues, joined texts, a sharper count | Old school and bought bots | Basanos passed January, then Rhadamanthys passed it with 5.8 points more. Hidden bots: 1.7% of the comments | Question 2 |
 | 2026-12-28, evening | Posts of several months; Deckard on old bots; hand rules beside it; what others answer | Ministral 3 3B and Qwen 3.5 4B, 40 accounts each | Posts: +5 points, 5 of 5 months, most for old accounts. Ministral 40 of 40 caught, Qwen 3.5 32 of 40, as hard as Claude. Deckard forgot the bots of 2014 (18%), the hand rules get 86%. Answers of others: nothing on top of the posts | The July exams; hand rules with a calendar; July 2022 |
 | 2026-12-28, afternoon | August: the frozen detector, the candidate, the partner rule | Qwen 2.5 1.5B on my own card, 40 accounts | Frozen 46.1%. Phrase book version 5 points better than the trees now, equally strict; two judges only 2. Partner rule passed | Build the next detector, freeze it, July. Ministral and Qwen 3.5 as bots |
 | 2026-12-28, midday | Own limits by account age (no gain), partners with the same style and hour of creation | Round 6: 40 by Claude, 16 of 80 by Gemini (usage limit) | Partner: 1.7 points more on unseen September. Bought accounts of round 6: candidate 23 of 36, trees now 6 | August, then the rest of Gemini. A free local model as a new bot family |

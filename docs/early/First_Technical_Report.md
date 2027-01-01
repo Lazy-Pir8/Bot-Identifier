@@ -1,7 +1,7 @@
 
 # The First Technical Report
 
-> **V1 document.** The very first version, before the weights could move. Much has changed since, see [docs/00](00_Architecture_and_System_Overview.md) for the later V1 and [docs/08](08_V1_Audit_and_V2_Research_Log.md) for what came after.
+> **V1 document.** The very first version, before the weights could move. Much has changed since, see [docs/00](../00_Architecture_and_System_Overview.md) for the later V1 and [docs/08](../08_V1_Audit_and_V2_Research_Log.md) for what came after.
 
 ## 1. The whole thing in one picture
 
@@ -53,18 +53,18 @@ flowchart TD
 
 | Path | Purpose & Responsibilities |
 | :--- | :--- |
-| [`config/settings.py`](../config/settings.py) | Centralized, typed configuration loader. Reads environment variables from `.env` with fallbacks for weights, API thresholds, and DB paths. |
-| [`data/bot_phrases.py`](../data/bot_phrases.py) | Static knowledge base of known bot patterns: 56 exact phrases, 15 fuzzy patterns, and 20 compiled regular expressions for LLM tone and scam vectors. |
-| [`src/collectors/reddit_collector.py`](../src/collectors/reddit_collector.py) | **Dual-engine data ingestor**. Primary: AsyncPRAW (OAuth); Fallback: Arctic Shift REST API. Supplies `fetch_redditor_profile()` and `stream_subreddit_comments()`. |
-| [`src/features/metadata_extractor.py`](../src/features/metadata_extractor.py) | **Layer 1: $S_{\text{meta}}$**. Evaluates username regexes (default auto-names, bot handles), dormancy gaps (sleeper accounts), karma asymmetry, and suspension flags. |
-| [`src/features/temporal_analyzer.py`](../src/features/temporal_analyzer.py) | **Layer 2: $S_{\text{temporal}}$**. Computes Shannon entropy of circadian 24h activity, inter-arrival time (IAT) variance, sliding-window burst posting, and cross-subreddit dispersion velocity. |
-| [`src/features/text_forensics.py`](../src/features/text_forensics.py) | **Layer 3: $S_{\text{linguistic}}$**. Executes substring phrase matching, windowed fuzzy matching (Jaro-Winkler), RLHF/LLM tone marker frequency, Flesch reading ease standard deviation, and generic karma-bait heuristics. |
-| [`src/features/network_mapper.py`](../src/features/network_mapper.py) | **Layer 4: $S_{\text{network}}$**. Queries historical SQLite records for co-occurrence rings (users active in the same threads within seconds), recurring reply pairs, and associations with previously confirmed bots. |
-| [`src/models/bot_classifier.py`](../src/models/bot_classifier.py) | **The Decision Core**. Fuses the 4 layers, dynamically shifts weights when comment histories are hidden, evaluates non-linear "smoking gun" veto overrides, and persists logs. |
-| [`src/db/database.py`](../src/db/database.py) | Async SQLite storage layer with WAL mode. Manages `users`, `comments`, `analysis_log`, and dynamic `bot_phrases` tables with full indexing. |
-| [`src/monitor.py`](../src/monitor.py) | Real-time monitoring loop. Processes live comments, triggers fast-path checks, manages asynchronous worker queues, enforces per-user cooldowns, and renders Rich terminal cards. |
-| [`src/cli.py`](../src/cli.py) | User CLI built with Click and Rich. Provides `scan`, `monitor`, `list-bots`, `stats`, `add-phrase`, and `setup` commands. |
-| [`tests/test_features.py`](../tests/test_features.py) | Comprehensive unit test suite (16 tests) validating metadata scoring, temporal distribution math, and linguistic forensics. |
+| [`config/settings.py`](../../config/settings.py) | Centralized, typed configuration loader. Reads environment variables from `.env` with fallbacks for weights, API thresholds, and DB paths. |
+| [`data/bot_phrases.py`](../../data/bot_phrases.py) | Static knowledge base of known bot patterns: 56 exact phrases, 15 fuzzy patterns, and 20 compiled regular expressions for LLM tone and scam vectors. |
+| [`src/collectors/reddit_collector.py`](../../src/collectors/reddit_collector.py) | **Dual-engine data ingestor**. Primary: AsyncPRAW (OAuth); Fallback: Arctic Shift REST API. Supplies `fetch_redditor_profile()` and `stream_subreddit_comments()`. |
+| [`src/features/metadata_extractor.py`](../../src/features/metadata_extractor.py) | **Layer 1: $S_{\text{meta}}$**. Evaluates username regexes (default auto-names, bot handles), dormancy gaps (sleeper accounts), karma asymmetry, and suspension flags. |
+| [`src/features/temporal_analyzer.py`](../../src/features/temporal_analyzer.py) | **Layer 2: $S_{\text{temporal}}$**. Computes Shannon entropy of circadian 24h activity, inter-arrival time (IAT) variance, sliding-window burst posting, and cross-subreddit dispersion velocity. |
+| [`src/features/text_forensics.py`](../../src/features/text_forensics.py) | **Layer 3: $S_{\text{linguistic}}$**. Executes substring phrase matching, windowed fuzzy matching (Jaro-Winkler), RLHF/LLM tone marker frequency, Flesch reading ease standard deviation, and generic karma-bait heuristics. |
+| [`src/features/network_mapper.py`](../../src/features/network_mapper.py) | **Layer 4: $S_{\text{network}}$**. Queries historical SQLite records for co-occurrence rings (users active in the same threads within seconds), recurring reply pairs, and associations with previously confirmed bots. |
+| [`src/models/bot_classifier.py`](../../src/models/bot_classifier.py) | **The Decision Core**. Fuses the 4 layers, dynamically shifts weights when comment histories are hidden, evaluates non-linear "smoking gun" veto overrides, and persists logs. |
+| [`src/db/database.py`](../../src/db/database.py) | Async SQLite storage layer with WAL mode. Manages `users`, `comments`, `analysis_log`, and dynamic `bot_phrases` tables with full indexing. |
+| [`src/monitor.py`](../../src/monitor.py) | Real-time monitoring loop. Processes live comments, triggers fast-path checks, manages asynchronous worker queues, enforces per-user cooldowns, and renders Rich terminal cards. |
+| [`src/cli.py`](../../src/cli.py) | User CLI built with Click and Rich. Provides `scan`, `monitor`, `list-bots`, `stats`, `add-phrase`, and `setup` commands. |
+| [`tests/test_features.py`](../../tests/test_features.py) | Comprehensive unit test suite (16 tests) validating metadata scoring, temporal distribution math, and linguistic forensics. |
 
 ---
 
@@ -88,13 +88,13 @@ Has Valid Credentials?
 ---
 
 ### 3.2 Layer 1: the account ($S_{\text{meta}}$)
-Implemented in [`metadata_extractor.py`](../src/features/metadata_extractor.py).
+Implemented in [`metadata_extractor.py`](../../src/features/metadata_extractor.py).
 
 $$S_{\text{meta}} = 0.25 U + 0.25 D + 0.20 K + 0.15 A + 0.15 F$$
 
 * **The name ($U$)**:
   * **Says it's a bot** (`_BOT_NAME_RE`): `(?i)(^bot|bot$|[-_]bot|\bbot\b|automod)`. Score = **0.95**.
-  * **Suggested by Reddit** (`_DEFAULT_NAME_RE`): `^[A-Za-z]+[_-][A-Za-z]+[_-]?\d{3,5}$` (e.g., `Cautious_Ad_8492`, `Flat-Mirror-9566`). Score = **0.85**. (Far too harsh, see [docs/07](07_Dormancy_Calibration_and_Coordination_Forensics.md).)
+  * **Suggested by Reddit** (`_DEFAULT_NAME_RE`): `^[A-Za-z]+[_-][A-Za-z]+[_-]?\d{3,5}$` (e.g., `Cautious_Ad_8492`, `Flat-Mirror-9566`). Score = **0.85**. (Far too harsh, see [docs/07](../07_Dormancy_Calibration_and_Coordination_Forensics.md).)
   * **Throwaways** (`_THROWAWAY_RE`): `throwaway\d*`, `burner_99`. Score = **0.50**.
 * **The long sleep ($D$)**:
   * How long until the first comment: $\Delta_{\text{dormant}} = t_{\text{first\_comment}} - t_{\text{account\_created}}$.
@@ -114,7 +114,7 @@ $$S_{\text{meta}} = 0.25 U + 0.25 D + 0.20 K + 0.15 A + 0.15 F$$
 ---
 
 ### 3.3 Layer 2: time ($S_{\text{temporal}}$)
-Implemented in [`temporal_analyzer.py`](../src/features/temporal_analyzer.py).
+Implemented in [`temporal_analyzer.py`](../../src/features/temporal_analyzer.py).
 
 #### The basic score:
 $$S_{\text{base}} = 0.35 C + 0.30 I + 0.20 B + 0.15 D_{\text{sub}}$$
@@ -146,7 +146,7 @@ $$S_{\text{temporal}} = \max\Big(S_{\text{base}},\, B \times 0.90,\, D_{\text{su
 ---
 
 ### 3.4 Layer 3: the text ($S_{\text{linguistic}}$)
-Implemented in [`text_forensics.py`](../src/features/text_forensics.py).
+Implemented in [`text_forensics.py`](../../src/features/text_forensics.py).
 
 $$S_{\text{linguistic}} = 0.40 P + 0.25 L + 0.20 R + 0.15 G$$
 
@@ -162,12 +162,12 @@ $$S_{\text{linguistic}} = 0.40 P + 0.25 L + 0.20 R + 0.15 G$$
   * Flesch Reading Ease of each comment.
   * People vary with mood and place ($\sigma > 20$). Models don't ($\sigma_{\text{FRE}} < 5 \implies R = 0.90$).
 * **Says nothing ($G$)**:
-  * Short comments ($< 80$ characters) without personal words (`I`, `we`, `my`) or reasons (`because`, `however`). Many of those look like karma bait. (V2 measured it: this one points the wrong way! See [docs/12](12_Signals_and_Weights.md).)
+  * Short comments ($< 80$ characters) without personal words (`I`, `we`, `my`) or reasons (`because`, `however`). Many of those look like karma bait. (V2 measured it: this one points the wrong way! See [docs/12](../12_Signals_and_Weights.md).)
 
 ---
 
 ### 3.5 Layer 4: the company ($S_{\text{network}}$)
-Implemented in [`network_mapper.py`](../src/features/network_mapper.py).
+Implemented in [`network_mapper.py`](../../src/features/network_mapper.py).
 
 $$S_{\text{network}} = 0.45 \text{CoOccur} + 0.30 \text{ReplyPairs} + 0.25 \text{KnownBotAssoc}$$
 
@@ -179,7 +179,7 @@ $$S_{\text{network}} = 0.45 \text{CoOccur} + 0.30 \text{ReplyPairs} + 0.25 \text
 
 ## 4. From four scores to one verdict
 
-Implemented in [`bot_classifier.py`](../src/models/bot_classifier.py).
+Implemented in [`bot_classifier.py`](../../src/models/bot_classifier.py).
 
 ### 4.1 The weighted average
 $$\text{RawScore} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
@@ -190,7 +190,7 @@ $$\text{RawScore} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text
 | **Hidden History Fallback** ($<5$ comments) | `0.40` | `0.05` | `0.45` | `0.10` |
 
 ### 4.2 The "smoking gun" rules
-An old account with good karma can hide the most obvious bot in an average. So three signs could overrule it. (These are what caused the "always 0.98" puzzle, see [docs/04](04_Three_Tier_Evidence_Hierarchy_and_Latency.md).)
+An old account with good karma can hide the most obvious bot in an average. So three signs could overrule it. (These are what caused the "always 0.98" puzzle, see [docs/04](../04_Three_Tier_Evidence_Hierarchy_and_Latency.md).)
 
 1. **It says so itself**:
    * A comment with `"I am a bot, and this action was performed automatically"`:
@@ -290,7 +290,7 @@ One part reads, another part judges, with a queue between them:
 
 ## 6. Tests at that time
 
-In [`tests/test_features.py`](../tests/test_features.py):
+In [`tests/test_features.py`](../../tests/test_features.py):
 
 * **`TestMetadataExtractor` (6 tests)**:
   * Default username pattern recognition (`Adjective_Noun_1234`).

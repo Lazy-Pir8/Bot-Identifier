@@ -172,3 +172,24 @@ I went through all 184 scripts and 209 result files of the project. The work its
 - **Candidate** (`scripts/strict_argus.py`): limits from June to December 2025, trees that don't know the account.
 - **Clean exam:** `scripts/clean_month.py 2026-01`, `UNSEEN=clean`, `BOUNCER_LIST=bouncer_list_2026`; accounts of both halves, none of the 412 among the teachers of Argus or the known accounts of Deckard.
 - **The count** (`scripts/count_comments.py count`): frozen Basanos, seed per month is its number (202506 and so on), 200 redraws, 95%, wider side of plain and mirrored; at least 30 accounts in a ruler group, 100 for the control. All months together: `scripts/count_together.py`, seeds 0 to 200. Up to 4,000 random accounts per month (January all 7,341). Whole run about 90 seconds on the economical cores.
+
+## The last day on the detector, and the sharper count (2027-01-01)
+
+- **Rhadamanthys** (`scripts/strict_argus.py`, exam `scripts/february_exam.py`, check `scripts/check_strict.py`): judges and books of `best_team.joblib`, mean of three trees per fifth of the names. 12 crowds: six kinds of account (short writer or not, English or not, 20 or more posts, mostly over 18), each under 90 days or not. A crowd's limit is the quantile of its random accounts of June to December 2025 that Basanos hit there; under 30 people no flags. Exam: 2,000 redraws of accounts, seed 1, 95%. His numbers and limits are in [results/strict_argus_frozen.txt](results/strict_argus_frozen.txt).
+- **The sharper count** (`scripts/count_bayes.py`): 0.5 accounts of cushion in every box (`CUSHION`), no pull towards the common ruler (`PULL` 0), 30 accounts of weight for the common share (`COMMON`), 200 chains with 200 rounds. Chosen on practice crowds, tested once on new ones (docs/10, section 12).
+- **Joined texts** (`scripts/joined.py`): all settings in docs/27, section 17.
+- **Both ends of a conversation** (`scripts/both_ends.py`): docs/10, section 11.
+- **Reading February** (`scripts/stream_month.py`, `CONNECTIONS=2`): two parts of 16 MB at the same time, put back in order. **Posts** (`scripts/stream_posts.py`): pieces of 128 MB unpacked text, 1 GB of memory for DuckDB, known accounts and 1 in 100 others.
+- **Heat, as it is now:** pause at 88 °C of the processor (mean of 5 seconds) or 84 °C of the card, go on at 80 and 78.
+- **A copy of what existed only on the laptop** (bot lab, work scripts, ban lists, frozen files; 180 MB) lies on New Volume since today, compared file by file.
+
+**Scripts and results that no page had named,** found in the check of 2027-01-01:
+
+| File | What it is |
+|---|---|
+| `evaluate.py` | Helper: asks the detector about many accounts at once |
+| `new_signals.py`, `support_study.py`, `account_extra.py` | New signals, text rules as support, age and crowd of accounts (docs/18) |
+| `post_habits.py` | The habits of the posts, the base of Argus (docs/22, section 20) |
+| `argus_curve.py` | Deckard and Argus at several levels of strictness (docs/22, section 29) |
+| `then_and_now.py`, `then_check.py` | The same account in 2022 and 2025 (docs/22, sections 27 and 38) |
+| `results/goal2/count_scores_all.txt` | How many accounts of each month went into the count (docs/10, section 10) |
