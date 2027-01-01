@@ -141,7 +141,7 @@ Run `python scripts/baselines.py`. Balanced accuracy is the average of bots foun
 
 The 30% cut-off was tried on the same accounts, so its figure is slightly optimistic. Cut-offs of 20% and 50% gave 93.6% and 92.2%.
 
-> **What it means:** on these bots, four layers and dynamic weights provide no incremental value over checking whether comments begin the same way. All that work, and one line does the same.
+> **Interpretation:** on these bots, four layers and dynamic weights provide no incremental value over checking whether comments begin the same way. All that work, and one line does the same.
 
 **Correction, same day:** that holds only on the benchmark. On the whole population, only 4 of 60 accounts flagged by the simple rule were clear bots. See [docs/10](10_Definition_and_Dead_Internet_Plan.md), section 4.
 

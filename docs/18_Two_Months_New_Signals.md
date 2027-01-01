@@ -12,7 +12,7 @@ Started 2026-12-26 with October and December 2025 together. November was still d
 
 > **Abstract.** The learned model is extended by 18 signals and trained on complete months of Reddit data. A coordination signal is introduced that groups accounts by hour of creation and similarity of behaviour, and exposes large clusters of related accounts. On September 2025, a month withheld from development, the resulting detector finds 45.1% of banned accounts, compared with 35.2% for its predecessor on the same accounts. Accounts older than two years remain the principal weakness.
 
-**In short**
+### In short
 
 - **18 new signals** went into the learned model. They help in both months.
 - The model now judges accounts **from 10 comments** (before: 15).
@@ -323,7 +323,7 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 
 "Chance": every creation time is moved at random by up to 36 hours, and the batches are counted again (on slightly newer data, so the counts differ a little).
 
-**What it means**
+**Interpretation**
 
 - Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. And the program looked at no text and no label!
 - About three in four are **not** on the list. Hardly any of these batches are chance, so many may be bots nobody reported. **This is not proven:** a viral post can also bring many new people to one place in one hour. Of 357 batches 152 have nobody on the list (r/LivingAlone, r/ExNoContact), 118 have half or more (r/labrador: 11 of 13). The unlisted ones must be read before anybody calls them bots.
@@ -398,7 +398,7 @@ Accounts that share the hour of creation, the places, the number of comments and
 
 "Strangers would give" is counted for all batches of that size.
 
-**What it means**
+**Interpretation**
 
 - **Likeness does what size alone could not.** Alike accounts are on the list 20% to 30% of the time at every size, and not only in large batches.
 - **Small batches become usable.** Chance explains most batches of 3 or 4, but not the very alike ones.
@@ -419,7 +419,7 @@ Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](resu
 | In an alike batch | 5.0% | 0.05% |
 | BOT with both together | **51.3%** | 3.38% |
 
-**What it means**
+**Interpretation**
 
 - **Super precise:** banned accounts are in alike batches about 100 times as often as random ones (7 random accounts, so this is a rough number).
 - **It adds little to the detector: 0.7 points.** I had hoped for more. Of the 1,149 banned accounts in alike batches it already called 989 BOT. Two totally independent methods agree on the same accounts, which is good evidence that both are right, but it isn't many new bots.

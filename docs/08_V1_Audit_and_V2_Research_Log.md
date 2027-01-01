@@ -637,7 +637,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 - **Looked at:** the 57 banned accounts that both Gemini and the learned model take for people (docs/21, section 7).
 - **Result:** they're old, 1,908 days in the median, against 92 days for the ones that are found. Around 10 swap referral links or do something similar. The rest read like ordinary people.
-- **What it means:** some "banned" labels are probably wrong, or the bot part happened outside the comments. The real hit rate may be better than the measured one. That's not proven yet.
+- **Interpretation:** some "banned" labels are probably wrong, or the bot part happened outside the comments. The real hit rate may be better than the measured one. That's not proven yet.
 - **Limits:** 57 accounts, five comments each, one reader (Claude Code). Age is known for two thirds of them.
 - **The label rule stays** (question 25: banned means BOT) until the posts were looked at.
 - **New freedom for the next days:** any model, library, signal or weight may be tried, as long as the test stays fair (docs/STATUS.md).

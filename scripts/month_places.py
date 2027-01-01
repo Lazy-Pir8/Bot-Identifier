@@ -6,7 +6,7 @@ import duckdb
 
 for d in map(Path, sys.argv[1:]):
     files, out = [str(f) for f in sorted(d.glob("crowd_[0-9]*.parquet"))], str(d / "places.parquet")
-    con = duckdb.connect(); con.execute("SET threads=4; SET memory_limit='3GB'")
+    con = duckdb.connect(); con.execute("SET threads=1; SET memory_limit='3GB'; SET max_temp_directory_size='0GB'")  # one thread: the estimate of accounts needs about 1 GB per thread
     con.execute("""COPY (SELECT lower(subreddit) AS s, sum(comments)::BIGINT AS n, approx_count_distinct(who) AS accounts, sum(characters)::BIGINT AS characters,
         sum(short)::BIGINT AS short, sum(answers_posts)::BIGINT AS answers_posts FROM read_parquet(?) GROUP BY 1 ORDER BY n DESC) TO '%s' (FORMAT parquet, COMPRESSION zstd)""" % out.replace("'", "''"), [files])
     a = con.execute("SELECT sum(comments), sum(characters) FROM read_parquet(?)", [files]).fetchone()

@@ -222,7 +222,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 
 **Limits.** The 1% limit rests on only about 43 random accounts of half A, so it moves by chance, and the intervals above don't include that. Habits were measured up to 22 October, conversations on the whole month. Half B has been used before. Conversations could be measured for 66.5% of banned and 86.7% of random accounts.
 
-**What it means.** Reweighting the same measurements has reached the limit of what this method can extract. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of homemade bots.
+**Interpretation.** Reweighting the same measurements has reached the limit of what this method can extract. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of homemade bots.
 
 ## Added later: where an account writes, only as support
 
