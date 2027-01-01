@@ -81,13 +81,13 @@ Real people wrongly flagged, four months where I know the age (July, August, Sep
 | Argus, fair to newcomers too | 2 to 7% | 3 to 5% | **2 to 6%** | **3 to 5%** |
 | Both say BOT | 2 to 6% | 1 to 3% | 2 to 4% | 2 to 3% |
 
-So he finds a bit more than everything I had, hits fewer people, and newcomers and busy people are finally treated like everybody else. The rule for newcomers costs 3.5 points (I expected 2 to 3). "Both" hits 0.8 to 1.3% of people, I wanted under 1% in every month, so nearly. In November it finds 49%, just as I guessed.
+So Argus finds a bit more than everything I had, hits fewer people, and newcomers and busy people are finally treated like everybody else. The rule for newcomers costs 3.5 points (I expected 2 to 3). "Both" hits 0.8 to 1.3% of people, I wanted under 1% in every month, so that goal is narrowly missed. In November it finds 49%, just as I guessed.
 
-**June, the month that is only a look on the side, is worse:** Argus with the newcomer rule 20.9% / 3.0% against 23.9% / 3.2% now, and still 6.9% of the newest accounts flagged. "Both": 15.3% / 0.8%. July to December helped with designing Argus, so the truth for an unknown month may lie between the two.
+**June, the month that is only a look on the side, is worse:** Argus with the newcomer rule 20.9% / 3.0% against 23.9% / 3.2% now, and still 6.9% of the newest accounts flagged. "Both": 15.3% / 0.8%. July to December contributed to the design of Argus, so the truth for an unknown month may lie between the two.
 
 ### D: remembering doesn't help
 
-The mean over earlier months: **-1.8 points** (-2.3 to -1.4), worse in 6 of 6 ([output](results/remember.txt)). I had expected +2. In the same table the *highest* score looked good, but I only had that idea after seeing it, so I checked it strictly (`scripts/remember_highest.py`, [output](results/remember_highest.txt)): +2.7 points of the banned ones, but also +1.4 of the random ones. People seen in four or more months get flagged at 5 to 6% instead of 2 to 3%. The longer I watch somebody, the more often they look strange once. Not used. For the big run over all months it may be worth another try, with own limits for every number of months.
+The mean over earlier months: **-1.8 points** (-2.3 to -1.4), worse in 6 of 6 ([output](results/remember.txt)). I had expected +2. In the same table the *highest* score looked good, but that was a post hoc idea, so I checked it strictly (`scripts/remember_highest.py`, [output](results/remember_highest.txt)): +2.7 points of the banned ones, but also +1.4 of the random ones. People seen in four or more months get flagged at 5 to 6% instead of 2 to 3%. This is a multiple testing effect: the longer I watch somebody, the more often they look strange once. Not used. For the big run over all months it may be worth another try, with own limits for every number of months.
 
 ### A: the memory test catches the Markov bots. All of them!
 
@@ -100,7 +100,7 @@ How much better GPT-2 guesses the next word when it knows everything before it, 
 | Real Markov bots | **+0.07** |
 | My own Markov bots | +0.51 |
 
-A Markov bot has no memory, and you can simply measure it. This one number separates the 28 Markov bots of the exam from the people with an AUC of 0.999. The judge got half of the real GPT-2 and Markov bots as teachers and 1,000 random accounts, limit 1% of the 1,000 others:
+A Markov bot has no memory, and you can simply measure it. On its own this one number separates the 28 Markov bots of the exam from the people with an AUC of 0.999. The judge was trained on half of the real GPT-2 and Markov bots and 1,000 random accounts, limit 1% of the 1,000 others:
 
 | Exam, never seen | Surprise only | Memory only | **Both** |
 |---|:---:|:---:|:---:|
@@ -111,7 +111,7 @@ A Markov bot has no memory, and you can simply measure it. This one number separ
 
 I expected 70 and 95%. Deckard had 0 of both this morning!
 
-**Where I stay careful:** only 28 and 51 accounts, and all real ones come from two subreddits (r/SubredditSimulator and r/SubSimulatorGPT2). My own Markov bots mostly get through: each learned from one small subreddit, so they often repeat long pieces of real sentences, and those do have a memory. The detector of now gets 18 of those 20 by other signs, mostly their times. And I didn't expect that surprise alone gets 96% of the Markov bots once it has seen some.
+**Limitations:** only 28 and 51 accounts, and all real ones come from two subreddits (r/SubredditSimulator and r/SubSimulatorGPT2). My own Markov bots mostly get through: each learned from one small subreddit, so they often repeat long pieces of real sentences, and those do have a memory. The detector of now gets 18 of those 20 by other signs, mostly their times. And I didn't expect that surprise alone gets 96% of the Markov bots once it has seen some.
 
 **The whole team for old times** (`scripts/old_team.py`, [output](results/old_team.txt)): one BOT is enough. Of the real people of July 2022, 2.6% get hit by at least one of the two.
 
@@ -132,11 +132,11 @@ June is used up as an exam, so why not let it teach? Equally strict, limits set 
 
 **It's in one file with one fingerprint** (`python scripts/team.py freeze`, [output](results/best_team_frozen.txt)): Argus with three times five judges and his books, the fair limits, and the three judges for old text bots with their limit. The detector of now stays the frozen one of docs/18. The file never goes to GitHub, because it knows real accounts' writing.
 
-**What it can't do, to be honest:**
-- Short bought accounts still mostly get through.
-- An AI that nobody taught it, and that behaves like a person, may be invisible.
-- "Maybe" is wrong for about 5 of 100 real people, so it's never a verdict.
-- The numbers of July to December come from months that helped to build it. June looked weaker. **The final proof is a month nobody has seen: January 2026** (docs/24, point 16).
+**Known limitations:**
+- **Short bought accounts** still mostly get through.
+- **An unknown AI** that nobody taught it, and that behaves like a person, may be invisible.
+- **"Maybe" is wrong for about 5 of 100 real people,** so it's never a verdict.
+- **The evaluation is not independent yet.** The numbers of July to December come from months that helped to build it. June looked weaker. **The final proof is a month nobody has seen: January 2026** (docs/24, point 16).
 
 ## 4. The big proof: January 2026 (rules fixed on 2026-12-29, before one account of it was read)
 
@@ -181,12 +181,12 @@ I waited for this one! A month nobody had looked at, 19,980 banned and 7,341 ran
 - **Fairer to people:** the detector before flags 19.6% of the random heavy posters, "almost surely" 5.2%. Over 18: 10.6 against 2.0%. Under 90 days: 8.7 against 3.6%.
 - **My expectation was** 40 to 50% / 1.0% for "almost surely" and 55 to 65% / 3.3% for Argus, with newcomers as the tightest goal. "Almost surely" came out better, Argus as expected, and the tightest one was the heavy posters.
 
-**What I have to be careful with:**
-- **No easier month than the last ones of 2025:** Deckard with his frozen limits finds 61.9% here, 62.8% in December and 58.7% in November. But all of these are much easier than June, where goal 2 was missed in the rehearsal (18.9 times). The number depends on the month.
-- **Goal 5 isn't equally strict.** Both answers together find 10.7 points more, but also flag 5.8 instead of 3.7% of random accounts. The fair sentence: Basanos sorts his findings into a very sure pile and an unsure one, and the sure pile alone finds 8.2 points less than the detector before with a third of its random hits.
+**Limitations and how to read this:**
+- **No easier month than the last ones of 2025:** Deckard with the frozen limits finds 61.9% here, 62.8% in December and 58.7% in November. But all of these are much easier than June, where goal 2 was missed in the rehearsal (18.9 times). The number depends on the month.
+- **Goal 5 isn't equally strict.** Both answers together find 10.7 points more, but also flag 5.8 instead of 3.7% of random accounts. The appropriate statement: Basanos sorts the findings into a very sure pile and an unsure one, and the sure pile alone finds 8.2 points less than the detector before with a third of its random hits.
 - **Goal 4 counted the measured value, not the upper end.** Of the 306 heavy posters Argus flags 6.2%, the interval goes up to 9.2%. That's how I wrote the rule, but it's no proof that the true value is below 7%.
 - **Random accounts are not all people.** Some of the 1.2% may be bots nobody reported. And "banned" is what BotBouncer says, not the truth itself.
-- **Old accounts stay the big hole** ([by age](results/2026-01/basanos_by_age.txt), looked at afterwards, `scripts/proof_by_age.py`): under 90 days 70.0% are found "almost surely", over two years only 25.0%. And 69.1% of the random accounts are over two years old. The old banned ones are also the ones where I doubt the ban list most (docs/14).
+- **Old accounts stay the big hole** ([by age](results/2026-01/basanos_by_age.txt), a post hoc analysis, `scripts/proof_by_age.py`): under 90 days 70.0% are found "almost surely", over two years only 25.0%. And 69.1% of the random accounts are over two years old. The old banned ones are also the ones where I doubt the ban list most (docs/14).
 
 ## 5. What Basanos can't see (2026-12-29)
 
@@ -201,7 +201,7 @@ I talked it through and decided what to leave open. It stands here so that nobod
 
 **My idea for the last two: does the comment fit what it answers?** A copied or stitched comment should miss the topic. I tried the simple version on 2026-12-25 already: shared words with the answered comment. It finds nothing on real accounts (AUC 0.51 and 0.50, docs/15). A better version would be possible with the memory test: how much does it help GPT-2 to know the comment that's being answered? For a person it should help, for a copy it shouldn't. Not tested, on the list for later (docs/24).
 
-**So every number of Basanos about "how many bots" is a lower end:** it counts bots that look like the ones somebody noticed.
+> **So every number of Basanos about "how many bots" constitutes a lower bound:** it counts bots that look like the ones somebody noticed.
 
 ## 6. Where everything is
 
@@ -247,7 +247,7 @@ What I still haven't found is the use of a language model's long memory against 
 | 10 or more, mostly under 40 characters | 6.2% | **19.5%** | 5.3% |
 | 10 or more, longer ones | 20.1% | 68.8% | **83.2%** |
 
-**What it means for the big number:** counting *accounts* I'm blind for three of four. Counting *comments* I can judge 88%, and for 69% I can judge well. How many bots hide in the rest, nobody knows. If 5% of what they write came from hidden bots, my result would be 1.6 points of all comments too low. With 10% it would be 3.1, with 20% it would be 6.3.
+**Consequence for the big number:** counting *accounts* I'm blind for three of four. Counting *comments* I can judge 88%, and for 69% I can judge well. The proportion of bots in the rest is unknown, so only scenarios can be given. If 5% of what they write came from hidden bots, my result would be 1.6 points of all comments too low. With 10% it would be 3.1, with 20% it would be 6.3.
 
 **So for the measuring (docs/24, point 23):** the main number is the share of *comments*, not of accounts. And the answer gets three parts: what I measured, what the blind spots could add (as a table like above, not as a guess), and what is simply unknown.
 
@@ -263,13 +263,13 @@ What I still haven't found is the use of a language model's long memory against 
 | New chains, memory of 2 words (30) | 83.3% | **93.3%** |
 | New chains, memory of 3 words (30) | 0% | 23.3% |
 
-Most of the gain comes from the better teachers, a good part from the jumps. I expected nearly 100, 60 and 20%, so two words went much better than I thought. With a memory of three words a chain in a small subreddit repeats real sentences nearly word for word. That's more a copy bot than a Markov bot. (My old 20 come from the same comments of July 2022 as the teachers, other chains though.)
+Most of the gain is attributable to the better teachers, a good part to the jumps. I expected nearly 100, 60 and 20%, so two words went much better than I thought. With a memory of three words a chain in a small subreddit repeats real sentences nearly word for word. That's more a copy bot than a Markov bot. (My old 20 come from the same comments of July 2022 as the teachers, other chains though.)
 
 **The Markov judge joins the team for old times** (`scripts/markov_judge.py`, `markov_judge.joblib`, sha256 `d03711e7f0f7…`, [output](results/markov_judge.txt)). On 383 random accounts of July 2022 that all three judged and that taught nothing: at least one says BOT for 3.1%, without him 2.3%. The frozen file of Basanos and the January exam stay untouched, he only works on the old times.
 
 ### How many Markov bots are there today? Practically none
 
-November 2025, 500 random accounts: the judge flags 2.0% (0.8 to 3.2%), and 1% would be normal. I read a few comments of all ten: people with slang, short scraps, lists of football players. No Markov bot. With a strict sign (long memory helps by less than 0.4 and hurts at over 12% of the words), which catches 26 of the 28 real ones and 15 of my 30 with two words: **0 of 500.** So at most about 0.7% of ordinary accounts (95%), and probably far fewer.
+November 2025, 500 random accounts: the judge flags 2.0% (0.8 to 3.2%), and 1% would be normal. I read a few comments of all ten: people with slang, short scraps, lists of football players. No Markov bot. With a stricter criterion (long memory helps by less than 0.4 and hurts at over 12% of the words), which catches 26 of the 28 real ones and 15 of my 30 with two words: **0 of 500.** So the prevalence is at most about 0.7% of ordinary accounts (95%), and probably far lower.
 
 Of 500 banned accounts five have the strict sign: advertisers with garbled texts, at most one could be a real Markov bot. The detector before has four of the five already.
 
@@ -286,7 +286,7 @@ Of 500 banned accounts five have the strict sign: advertisers with garbled texts
 | Short, over two years old | 20.0% / 0.9% | 46.1% / 6.3% |
 | **Longer, over two years old** | **13.1%** / 0.4% | **24.8%** / 3.7% |
 
-So short writers get found like the others, but real people among them get hit twice as often. **The real hole are old accounts that write normally.** That's where the bought accounts sit, and also some people whom the ban list calls bots by mistake (docs/14).
+So short writers get found like the others, but the false positive rate among real people there is twice as high. **The real hole are old accounts that write normally.** That's where the bought accounts sit, and also some people whom the ban list calls bots by mistake (docs/14).
 
 **The new try** (`scripts/markov_more.py`), fixed before the numbers. A chain with a memory of three words jumps only now and then, so I need more text and other signs:
 - **More text:** 48 comments instead of 24, up to 1,600 words instead of 400.
@@ -302,7 +302,7 @@ So short writers get found like the others, but real people among them get hit t
 | Lost brackets or quotes, share of comments | 8.3% (0.974) | 10.4% (0.980) | 6.2% (0.879) | 2.1% (0.706) | 4.3% (0.897) | 0% |
 | Repeats itself | AUC 0.398 | 0.374 | 0.632 | 0.526 | 0.436 | - |
 
-**Wow, counting brackets nearly does it!** Alone it finds 64.3% of the real Markov bots with 1% of people hit. A bot that forgets can't close what it opened. Repeating itself brings nothing: people repeat themselves just as much. I had expected that one to help my own chains, and it didn't even do that.
+**Wow, counting brackets nearly does it!** As a single feature it finds 64.3% of the real Markov bots with 1% of people hit. A bot that forgets can't close what it opened. Repeating itself has no discriminative value: people repeat themselves just as much. I had expected that one to help my own chains, and it didn't even do that.
 
 **The rule for letting it in, fixed shortly after 17:08, before I saw any number with more text.** I've looked at the exam above several times now, so it isn't fresh any more. The final word gets a new one (`scripts/markov_fresh.py`):
 - **One candidate only:** more text + lost brackets. Without the own repeats, they bring nothing. Teachers and limit come from the old data and don't get touched again.
@@ -331,8 +331,8 @@ In section 7 one copied comment was 19 times as common among banned accounts. Do
 | Old accounts, longer comments, anybody | 3.99% / 0.37% | 24.8 -> 25.3% (+0.56) | +0.33 |
 
 I wanted +1 point and got +0.18, for just as many people hit. Two things learned:
-- The trap was real. In all six months together the clue is 10 times as common among banned accounts, but only 4 times if they aren't allowed to copy each other. So the 19 times of section 7 (November, only accounts with 10 or more long comments) looked better than it is.
-- Most accounts that copy get found by the team anyway. The old accounts that write normally stay the biggest hole. With all comments of a month in hand, instead of 3%, the clue could be worth another look in the big run.
+- **The trap was real.** In all six months together the clue is 10 times as common among banned accounts, but only 4 times if they aren't allowed to copy each other. So the 19 times of section 7 (November, only accounts with 10 or more long comments) was an overestimate.
+- **Redundancy.** Most accounts that copy get found by the team anyway. The old accounts that write normally stay the biggest hole. With all comments of a month in hand, instead of 3%, the clue could be worth another look in the big run.
 
 ## 9. The name, once more (2026-12-29, evening)
 
@@ -349,7 +349,7 @@ Gom Jabbar doesn't convince me any more: it doesn't sound good, and I want a nam
 
 **How much is it?** Accounts over two years old, 10 or more comments, mostly 40 characters or longer: 14.9% of the random accounts of November 2025, but **49.2% of all comments**. So the hole is important for the big number. That does *not* mean half of it is bots, only that a small mistake here counts a lot.
 
-**Is the hole as deep as it looks?** Maybe not. I find 24.8% of the banned ones, but the ban list is at its weakest here: none of the 22 old banned ones I checked by hand looked like a bot (docs/14; the pile had 32 accounts, 10 of them random people). And those that Deckard misses still write like in 2022: only 2.4% look like a stranger to themselves, against 3.0% of random people (docs/22, section 38). The reading alone is no proof, I only spot 5 of 10 sure bots.
+**Is the hole as deep as it looks?** Maybe not. I find 24.8% of the banned ones, but the reliability of the ban list is lowest exactly here: none of the 22 old banned ones I checked by hand looked like a bot (docs/14; the pile had 32 accounts, 10 of them random people). And those that Deckard misses still write like in 2022: only 2.4% look like a stranger to themselves, against 3.0% of random people (docs/22, section 38). The reading alone is no proof, I only spot 5 of 10 sure bots.
 
 **Tried already, no help:** the account against its own past (docs/18, section 26), copied comments (section 8), remembering earlier months (section 2). Posts helped, they are in.
 
@@ -380,13 +380,13 @@ My worry: old accounts that were human once and got sold, or whose owners let an
 | September 2025 | 4.1% (2.0% of these accounts' comments) | 7.6% |
 | November 2025 | 5.9% (3.7% of these accounts' comments) | **25.6%** |
 
-Normal people take breaks too, so waking up proves nothing. But it's an upper end: old accounts write 58.4% of all comments (49.2% with longer comments, 9.2% with short ones, section 7). **Even if every single one that woke up were a bought bot, that would be 1.2 to 2.2% of all comments.**
+Normal people take breaks too, so waking up proves nothing. But it provides an upper bound: old accounts write 58.4% of all comments (49.2% with longer comments, 9.2% with short ones, section 7). **Even if every single one that woke up were a bought bot, that would be 1.2 to 2.2% of all comments.**
 
-**My answer: no, it isn't a huge space.** A few percent of the old accounts at the very most, probably much less. It's big enough to matter for the count, not big enough to turn it around.
+**Conclusion: no, it isn't a huge space.** A few percent of the old accounts at the very most, probably much less. It's big enough to matter for the count, not big enough to turn it around.
 
-**What stays open:**
-- The first way only covers accounts that wrote enough in both years. An AI that imitates the old style well slips through, and so does an account that never slept.
-- Why is November so much higher than September? I don't know. A small check with only the accounts that every month keeps gives 24.5% of 53 for November, but 2.2% of 46 for September.
+**Open questions and a mistake:**
+- **Coverage.** The first way only covers accounts that wrote enough in both years. An AI that imitates the old style well slips through, and so does an account that never slept.
+- **Unexplained.** Why is November so much higher than September? I don't know. A small check with only the accounts that every month keeps gives 24.5% of 53 for November, but 2.2% of 46 for September.
 - **A mistake on the way:** my first run used October and December too. Their random sample is five times smaller and has no account numbers, so the numbers were wrong. Those months are out.
 
 **Can a survey help here? No.** Whoever took over in 2025 can write with a modern AI, and that's what people can't see. The old comments say nothing about the new owner. So there's no second survey. The sealed one stays as it is, for its own question: can people recognise modern bots?
@@ -410,7 +410,7 @@ Normal people take breaks too, so waking up proves nothing. But it's an upper en
 
 I don't judge them with the weaker old trees. A bad guess about them would be worse than an honest gap.
 
-What stays open: many accounts with one or two comments each could be one operator's army. One by one nobody sees that, only as a group (same creation hour, same place, docs/18, section 14).
+What stays open: many accounts with one or two comments each could be one operator's army. Individually they are undetectable, only as a group does something show (same creation hour, same place, docs/18, section 14).
 
 ## 13. The final run (started 2026-12-29, about 20:40)
 
@@ -430,9 +430,9 @@ What stays open: many accounts with one or two comments each could be one operat
 | Without the protected crowds, with the clue | +0.71 / +0.15 | -0.80 / +0.15 |
 | Without the protected crowds, control | +0.33 / +0.23 | -0.66 / +0.21 |
 
-- The first line passed my rule. The control, added afterwards because I didn't trust it, shows that a *shuffled* mark is just as good. So the gain has nothing to do with waking up.
-- Where it came from: my test took away the own, stricter limit of the protected crowds (20 or more posts, mostly over 18). One limit for all would flag 16.9 and 21.2% of the real people there instead of 1.5 and 0.0%. The same mistake as in docs/22 with the "+17 points" of Argus. A shuffled control belongs in every test like this.
-- Why it doesn't help: of the banned ones that woke up Argus already finds 70 to 83%. He sees them without the clue.
+- **The control decided it.** The first line passed my rule. The control, added afterwards because I didn't trust it, shows that a *shuffled* mark is just as good. So the gain has nothing to do with waking up.
+- **Where it came from:** my test took away the own, stricter limit of the protected crowds (20 or more posts, mostly over 18). One limit for all would flag 16.9 and 21.2% of the real people there instead of 1.5 and 0.0%. The same mistake as in docs/22 with the "+17 points" of Argus. A shuffled control belongs in every test like this.
+- **Why it doesn't help:** of the banned ones that woke up Argus already finds 70 to 83%, without the clue.
 - **Changed after seeing the first numbers, for the record:** the limits were meant to come from the learned half. That can't work, those accounts were chosen because they wrote in other months, so nobody there ever wakes up. So the tested accounts were cut into two halves, 20 times, one half sets the limit and the other tests it.
 
 **January got stuck once** (20:37 to 20:41): the download had shrunk to about 7 kB/s without breaking, while fresh connections made 2.5 MB/s. `scripts/stream_month.py` now connects again below 200 kB/s. Tested with a local server that trickles, the bytes are the same. The reader went on from piece 650, nothing lost.
@@ -446,8 +446,8 @@ What stays open: many accounts with one or two comments each could be one operat
 - A judge learns on one half from Argus's score plus these numbers, and gets tested on the other half, 20 cuts. **Compared with the same judge without the numbers and with shuffled numbers,** as learned from the clue that failed. Without the protected crowds, their limit doesn't move.
 - Goal as fixed: 2 points more in both months, also without the doubtful accounts (those that already wrote in July 2022), and now also at least 1 point better than shuffled.
 
-**Result: "does a comment fit what it answers" FAILED, it doesn't go in** ([output](results/fits_parent.txt)). 400 banned and 400 random old accounts per month. The real parent helps GPT-2 just as much for banned accounts as for people: AUC 0.503 in September, 0.527 in November. Change in points of banned accounts found, with the numbers against shuffled numbers: +0.57 / +0.45 in September, -2.09 / -2.04 in November. Only half of the accounts had 8 or more usable answers, and the parents were cut at 150 characters. So whoever sits in these accounts answers what was said, like everybody else.
-- 222 of the 400 banned ones in September and 185 of 400 in November are "doubtful", they already wrote in July 2022. About half of the biggest hole may be people whom the ban list calls bots.
+**Result: "does a comment fit what it answers" FAILED, it doesn't go in** ([output](results/fits_parent.txt)). 400 banned and 400 random old accounts per month. The real parent helps GPT-2 just as much for banned accounts as for people: AUC 0.503 in September, 0.527 in November, so practically chance level. Change in points of banned accounts found, with the numbers against shuffled numbers: +0.57 / +0.45 in September, -2.09 / -2.04 in November. Only half of the accounts had 8 or more usable answers, and the parents were cut at 150 characters. So whoever sits in these accounts answers what was said, like everybody else.
+- **Label quality.** 222 of the 400 banned ones in September and 185 of 400 in November are "doubtful", they already wrote in July 2022. About half of the biggest hole may be people whom the ban list calls bots.
 
 **More text and lost brackets, on the exam I already knew** ([output](results/markov_more.txt)), 1% of people hit: real Markov bots 100%, my old 20 90% (75% before), memory of one word 93.3% (96.7%), two words 93.3% (93.3%), **three words 26.7% (23.3%)**. More text alone gives only 10.0% for three words. The fresh exam decides (section 8).
 
@@ -463,7 +463,7 @@ What stays open: many accounts with one or two comments each could be one operat
 | 700 new people of July 2022 | 1.6% | **1.6%** (11 of 700; 10 would have passed) |
 | 500 new people of November 2025 | 1.8% | 1.4% |
 
-Three of four goals passed. The new one finds more of every kind and hits exactly as many people of 2022 as the old one. But my rule said at most 1.5%, it was written before the numbers, and I don't bend it afterwards. My mistake was the rule: with a limit made for 1%, 700 people land above 1.5% now and then by pure luck, and the old judge would have failed it too. If it gets another chance, then only in a new exam with new people, more of them, new chains, and a rule against the old judge.
+Three of four goals passed. The new one finds more of every kind and hits exactly as many people of 2022 as the old one. But my rule said at most 1.5%, it was written before the numbers, and I don't bend it afterwards. The mistake was in the rule itself: with a limit made for 1%, 700 people exceed 1.5% now and then by pure sampling variation, and the old judge would have failed it too. If it gets another chance, then only in a new exam with new people, more of them, new chains, and a rule against the old judge.
 
 **What I think about it:** to me the new Markov judge looks good, he does his work. The measure stays as it is, so he gets that second, fair exam (docs/24, point 25, step 3b).
 
@@ -480,10 +480,10 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 | Banned, "almost surely or maybe" | 48.4% (46.7 to 50.1) | 72.4% | two thirds of it: 66.9%, held by a hair |
 
 - **My rule had a hole:** it said "at least two thirds as many banned ones", but not with which of the two answers. With one it fails clearly, with the other it holds by 0.2 points. I don't pick the nicer reading afterwards, so it counts as not passed.
-- **The good side:** people are safer here than anywhere else, and the detector before finds only 25.6% of these banned accounts. So Basanos isn't blind for quiet accounts, he's careful.
-- The five goals that the script prints belong to January. Here only the rule above counts.
-- **What it means for the count:** a single quiet account gets no verdict. A crowd of them could still be measured, because that only needs the right ruler: quiet banned and quiet random accounts instead of the normal ones. That has to pass its own test on mixed crowds first (docs/24, point 23). Otherwise their 6.2% of the comments stay openly unknown.
-- All of these banned accounts were reported before this pretend month ended, so the comparison isn't perfectly even: in November, those reported in the month itself are the easy ones. Against November's accounts reported earlier (38.7 and 56.4%) quiet ones look less bad. Seen afterwards, changes nothing.
+- **The good side:** the false positive rate is lower here than anywhere else, and the detector before finds only 25.6% of these banned accounts. So Basanos isn't blind for quiet accounts, it's conservative.
+- **Scope.** The five goals that the script prints belong to January. Here only the rule above counts.
+- **Consequence for the count:** a single quiet account gets no verdict. A crowd of them could still be measured, because that only needs the right ruler: quiet banned and quiet random accounts instead of the normal ones. That has to pass its own test on mixed crowds first (docs/24, point 23). Otherwise their 6.2% of the comments stay openly unknown.
+- **A limitation of the comparison:** all of these banned accounts were reported before this pretend month ended, so it isn't perfectly even. In November, those reported in the month itself are the easy ones. Against November's accounts reported earlier (38.7 and 56.4%) quiet ones look less bad. Seen afterwards, changes nothing.
 
 **Result: the second Markov exam FAILED too, the old judge stays for good** (2026-12-31, 14:37, [output](results/markov_second.txt)). Bigger and fairer than the first one, and clearer:
 
@@ -498,9 +498,9 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 | All 2,000 people | 1.50% | 2.00% |
 
 - **Two of four goals missed:** three words +9 points instead of 10, and 0.5 points more people hit instead of at most 0.3.
-- He does find more of every kind. But he's also less strict, and part of the gain may be just that. I liked him, and he had his fair second chance. No third exam, otherwise I'd be repeating it until luck says yes.
+- **Interpretation.** The new judge does find more of every kind, but it is also less strict, and part of the gain may be just that. I liked it, and it had its fair second chance. No third exam, otherwise I'd be repeating it until luck says yes.
 - **What stays open:** Markov bots with a memory of three words are nearly invisible to both (8 and 17%). They hardly matter for today's numbers: the strict sign fired for 0 of 500 random accounts (section 7).
-- For the count: the old judge hits 1.5% of these 2,000 people, so his 1% limit is a bit too kind on paper.
+- **For the count:** the old judge hits 1.5% of these 2,000 people, so the nominal 1% limit is slightly optimistic.
 
 ## 14. New clues before the count (plan written on 2026-12-31, 13:05, before any number)
 
@@ -532,7 +532,7 @@ Basanos passed January, and before I count I want to know if there's anything le
 
 **What I searched** (three web searches, only the summaries read so far, not the whole papers): [Behavior Change as a Signal for Identifying Social Media Manipulation](https://arxiv.org/html/2603.03128) (2026): an account's life written as symbols and cut into stretches. Real accounts change by a fairly steady amount, bots either hardly or extremely. For readers like mine: [Veit and Lones (2025)](https://arxiv.org/abs/2509.14936) compare language networks for bot detection. I found no published one that reads whole Reddit accounts.
 
-**Is +0.32 for the flairs a good gain?** I hoped so, and it's worth a second look. But +0.32 is the distance to the *shuffled* marks. Against Basanos as he is, September got +0.3 and November -0.5 points, with slightly fewer random accounts hit. So in practice about nothing. Raw shares have an obvious weakness: in some subreddits everybody wears a flair, in others nobody can.
+**Is +0.32 for the flairs a good gain?** I hoped so, and it's worth a second look. But +0.32 is the distance to the *shuffled* marks. Against Basanos itself, September got +0.3 and November -0.5 points, with slightly fewer random accounts hit. So the practical effect is about zero. Raw shares also have an obvious confounder: in some subreddits everybody wears a flair, in others nobody can.
 
 **B2. Flair and controversial, compared with the place:** the share of an account minus the share that's normal in exactly the subreddits where it writes. What's normal comes from random accounts of half A, subreddits with under 20 of their comments get the overall mean.
 
@@ -567,7 +567,7 @@ Basanos passed January, and before I count I want to know if there's anything le
 
 Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal missed.
 
-**But the test itself is broken.** With *shuffled* answers the judge is worse than Argus alone: September -1.2, November -3.6, December -14.1 points. An empty column must not do any harm. Likely reason (not proven): the judge is made of small trees with at least 40 accounts per leaf. The limits sit at the top 3 to 5%, and up there such trees give many accounts the same value and throw away Argus's fine order. A tool like that also swallows a good clue.
+**But the test itself is broken.** With *shuffled* answers the judge is worse than Argus alone: September -1.2, November -3.6, December -14.1 points. An uninformative column must not do any harm. Likely reason (not proven): the judge is made of small trees with at least 40 accounts per leaf. The limits sit at the top 3 to 5%, and up there such trees give many accounts the same value and throw away Argus's fine order. A tool like that also swallows a good clue.
 
 **The second tool, fixed at 18:10 before any number with it:** a logistic regression. Argus's score keeps its order, the clue (and its square, for "very low or very high") only shifts it. First it's checked **blind, with shuffled answers only:** in September and November it may be at most 1 point away from Argus alone for banned accounts and 0.3 for random ones. If it isn't harmless, no test is done with it. The rest of the clues (B2, D, E) use it too.
 - **The goal gets stricter, not softer:** at least 2 points more than the shuffled clue *and* 2 points more than Argus alone, both intervals above zero, at most 0.3 points more random accounts.
@@ -582,7 +582,9 @@ Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal m
 | Weak but true (half a standard deviation) | **-2.00** | +6.00 |
 | Good (one standard deviation) | +6.43 | +10.16 |
 
-Random accounts moved by at most 0.35 points. So it's certain now: the first tool made even a true clue look harmful. The second one finds true clues and hardly rewards a useless one, it even costs it 0.8 points. **My mistake:** I should have done this check before the first real test, not after it. From now on every new test tool first has to find a made-up clue and reject an empty one.
+Random accounts moved by at most 0.35 points. So it's certain now: the first tool made even a true clue look harmful. The second one recovers true clues and hardly rewards a useless one, it even costs it 0.8 points. **My mistake:** this validation should have been done before the first real test, not after it.
+
+> **Lesson:** every new test tool first has to find a made-up clue and reject an empty one.
 
 ### What came out: nothing new goes in (2026-12-31, 18:10)
 
@@ -596,14 +598,14 @@ The second tool passed its blind check with real accounts: shuffled answers move
 | D. Behaviour as words ([output](results/clue_words_2.txt), [alone](results/behaviour_words.txt)) | +1.06 (+0.71 to +1.43) | +0.90 (+0.50 to +1.33) | FAILED, but the best single one |
 | E. All together ([output](results/clue_together_2.txt)) | +1.86 (+1.40 to +2.34) | +0.38 (-0.09 to +0.90) | FAILED |
 
-- **Why the reader brings nothing though he's strong alone** (`scripts/why_reader.py`, [output](results/why_reader.txt), looked at afterwards): all his answers arrive, no mistake there. But he sees the same bots as Argus. Among banned accounts their scores go together at 0.82 (September) and 0.74 (November), and with one limit for everybody he finds only 4.1 and 2.7% of the banned accounts that Argus doesn't have. AUC of both together: 0.832 instead of 0.829, and 0.929 instead of 0.929.
-- **That's a result in itself, and I like it:** a network that only reads, without names, times or places, and all my counted habits, styles and phrases arrive at the same bots. Two completely different ways, the same answer. What both miss probably doesn't show in the text at all.
+- **Why the reader brings nothing though it's strong alone** (`scripts/why_reader.py`, [output](results/why_reader.txt), a post hoc analysis): all its answers arrive, no mistake there. But it sees the same bots as Argus. Among banned accounts their scores correlate at 0.82 (September) and 0.74 (November), and with one limit for everybody it finds only 4.1 and 2.7% of the banned accounts that Argus doesn't have. AUC of both together: 0.832 instead of 0.829, and 0.929 instead of 0.929.
+- **That's a result in itself, and I like it:** a network that only reads, without names, times or places, and all my counted habits, styles and phrases converge on the same bots. Two completely different ways, the same answer. What both miss probably doesn't show in the text at all.
 - **D is a small true gain,** +2.2 points in September but -0.4 in November. One month isn't enough, my rule wants both.
 - **E shows why I added the second condition:** +1.86 against the shuffled clues looks great, but against Argus alone only +0.38 is left. The shuffled columns had made the control worse.
-- My expectation (+1 to +3 points for the reader) was too hopeful.
-- The reader: `reader.pt`, sha256 `f6895072854c7be710f11a1406bfc1c5c2e7f3cff92edbd838f28f586010bcf7`, on New Volume, never on GitHub, because he learned from real comments. Kept, but not used.
+- **Prediction.** My expectation (+1 to +3 points for the reader) was too hopeful.
+- **The file:** `reader.pt`, sha256 `f6895072854c7be710f11a1406bfc1c5c2e7f3cff92edbd838f28f586010bcf7`, on New Volume, never on GitHub, because it learned from real comments. Kept, but not used.
 
-**With that my stopping rule is reached for good** (docs/24, point 22): seven ideas in a row (waking up, fitting answers, and the five here) and none brought 2 points. From one account's comments of a single month there's hardly anything left to win. More could come from somewhere else: more months per account, whole networks of accounts with everybody in them, or better labels.
+**With that my stopping rule is reached for good** (docs/24, point 22): seven ideas in a row (waking up, fitting answers, and the five here) and none brought 2 points. The information in one account's comments of a single month is practically exhausted. More could come from somewhere else: more months per account, whole networks of accounts with everybody in them, or better labels.
 
 ## 15. The final version (2026-12-31)
 
@@ -629,7 +631,7 @@ The second tool passed its blind check with real accounts: shuffled answers move
 **What he can't see:** old accounts that write normally (January, over two years old: 25.0% "almost surely"), Markov bots with a memory of three words (8%), copied comments, AIs nobody taught him, and accounts with fewer than 10 comments.
 
 
-**A fairer comparison of the reader and Argus** (18:20, corrects what I said in the evening before the test): I had put the reader's 43.6% beside Argus's 42.8%. But Argus had his limits that protect people, the reader had none. Measured alike, one limit for all, 3% of random accounts: Argus 52.5% and 75.2% (September, November), the reader 43.6% and 58.5%. So the reader is clearly weaker, not equal. He sees a part of the same bots.
+**A fairer comparison of the reader and Argus** (18:20, corrects what I said in the evening before the test): I had put the reader's 43.6% beside Argus's 42.8%. But Argus had limits that protect people, the reader had none. Under identical conditions, one limit for all, 3% of random accounts: Argus 52.5% and 75.2% (September, November), the reader 43.6% and 58.5%. So the reader is clearly weaker, not equal. It sees a part of the same bots.
 
 ## 16. What did I miss? A search through everything (2026-12-31, 18:25)
 
@@ -656,7 +658,7 @@ I listed every topic of docs/15, 17, 18, 22, 23 and 27 and searched online for w
 
 ### F, the result: failed, but the measuring was shaky (2026-12-31, 18:29, [output](results/clue_mixed.txt))
 
-Against shuffled +0.50 (+0.07 to +0.96), against Argus alone +0.90 (+0.45 to +1.36). Goal was +2, so **FAILED**. But the tool check in the same run went wrong too: in November a *useless* made-up clue brought +2.25 points and a weak true one only +0.50. The reason: with every new column the limits move a little, and that alone makes 1 or 2 points. So F can't tell me much, in either direction. It gets repeated below with a steadier ruler.
+Against shuffled +0.50 (+0.07 to +0.96), against Argus alone +0.90 (+0.45 to +1.36). Goal was +2, so **FAILED**. But the tool check in the same run went wrong too: in November a *useless* made-up clue brought +2.25 points and a weak true one only +0.50. The reason: with every new column the limits move a little, and that alone makes 1 or 2 points. So F is inconclusive, in either direction. It gets repeated below with a steadier ruler.
 
 ### The last round, straight on Basanos (plan written 18:40, before any number)
 
@@ -692,9 +694,9 @@ The people in my ruler are from July 2022. But people write differently today, a
 | Almost surely | **28.6%** (20.6 to 36.5) | **0.7%** (2 people) | 54.1% / 1.2% |
 | With "maybe" | **41.3%** (33.3 to 50.0) | 6.6% (19 people) | 72.9% / 5.8% |
 
-I had expected 60 to 75%, and even wrote that Basanos might be better than his numbers, because the ban list could be full of people. **This test doesn't support that at all.** I'm glad I tested it before believing it.
+I had expected 60 to 75%, and even wrote that Basanos might be better than the numbers, because the ban list could be full of people. **The data do not support that hypothesis at all.** I'm glad I tested it before believing it.
 
-**Why so few?** (`scripts/clean_why.py`, looked at afterwards.) These bots are *old*: 81 of 126 (64%) have an account over two years old, on the ban list it's 24%. And old accounts are his weakest spot:
+**Why so few?** (`scripts/clean_why.py`, a post hoc analysis.) These bots are *old*: 81 of 126 (64%) have an account over two years old, on the ban list it's 24%. And old accounts are where sensitivity is lowest:
 
 | Age of the account | Confirmed bots, almost surely / with maybe | Ban list of January, the same |
 |---|:---:|:---:|
@@ -704,18 +706,18 @@ I had expected 60 to 75%, and even wrote that Basanos might be better than his n
 | 2 to 5 years (14) | 14.3% / 14.3% | 32.0% / 56.2% |
 | Over 5 years (67) | **13.4% / 23.9%** | 17.8% / 36.2% |
 
-If January's ban list were as old as these bots, he'd find 34.3% and 53.4% there. So "almost surely" fits (34.3 lies inside 20.6 to 36.5), and with "maybe" he's really a bit worse here (53.4 is above 50.0). They come from only 15 news and politics places, which may be the reason, but I didn't test that.
+If January's ban list had the same age distribution as these bots, Basanos would find 34.3% and 53.4% there. So "almost surely" fits (34.3 lies inside 20.6 to 36.5), and with "maybe" it's really a bit worse here (53.4 is above 50.0). They come from only 15 news and politics places, which may be the reason, but I didn't test that.
 
-**What follows:**
+**Consequences:**
 - **People: good.** 2 of 286 checked people "almost surely", as in January. But 19 get a "maybe", so "maybe" stays no verdict.
-- **Old accounts are the real hole,** now also with bots confirmed twice. That some of them are people banned for other reasons is still possible, because a ban by Reddit isn't proof of a program either. This test just gives no sign for it.
-- **For the count:** if the real bots out there are older than the ban list, the count comes out **too low**. So it needs a second ruler with the confirmed bots or with the same mix of ages, and both numbers side by side.
-- The script also prints the five goals of the big proof ("did not pass"). They don't count here: they're made for thousands of accounts, and I had written "no pass or fail" before.
-- My mistake on the way: the last part of `scripts/proof.py` broke off, because no special crowd was large enough. Only that line was changed, no verdict.
+- **Old accounts are the real hole,** now also with bots confirmed twice. That some of them are people banned for other reasons is still possible, because a ban by Reddit isn't proof of a program either. This test just provides no evidence for it.
+- **For the count:** if the real bots out there are older than the ban list, the count is biased **downwards**. So it needs a second ruler with the confirmed bots or with the same mix of ages, and both numbers side by side.
+- **The five goals** of the big proof, which the script also prints ("did not pass"), don't count here: they're made for thousands of accounts, and I had written "no pass or fail" before.
+- **My mistake on the way:** the last part of `scripts/proof.py` broke off, because no special crowd was large enough. Only that line was changed, no verdict.
 
 ### The checked people in the count: 0.00% ([output](results/clean/people_count.txt))
 
-286 people of today with 46,979 comments, measured with the people of July 2022 as ruler: **0.00% bots** (95%: 0.00 to 0.00%). Allowed were 2.2%. So writing in 2026 doesn't make people look like bots by itself. The narrow interval isn't to be taken literally: 286 people from serious places aren't all of Reddit.
+286 people of today with 46,979 comments, measured with the people of July 2022 as ruler: **0.00% bots** (95%: 0.00 to 0.00%). Allowed were 2.2%. So writing in 2026 doesn't make people look like bots by itself. The narrow interval isn't to be taken literally: 286 people from serious places are not a representative sample of Reddit.
 
 ### The last round: my tool check asked for the impossible (written 18:57, before any gain of the seven ideas was shown)
 
@@ -730,7 +732,7 @@ So: is the ruler blind, or is such a clue worth so little? With made-up clues I 
 | 1 | +4.14 | +4.81 |
 | 1.5 | +9.72 | +10.49 |
 
-**The ruler is fine, my requirement was wrong.** Even used perfectly, the weak clue can't reach 2 points beside a detector that's already this good. The new check: the useless clue within 1 point, and the clue with distance 1 at least 2 points. The goal for the ideas stays exactly as it was. For very weak clues the ruler gives away up to 0.7 points, so an idea that ends just under 2 would deserve a second look.
+**The ruler is fine, my requirement was wrong.** Even under optimal use, the weak clue can't reach 2 points beside a detector that's already this good. The new check: the useless clue within 1 point, and the clue with distance 1 at least 2 points. The goal for the ideas stays exactly as it was. For very weak clues the ruler gives away up to 0.7 points, so an idea that ends just under 2 would deserve a second look.
 
 ### The last round, the result: all seven failed, but something else turned up (2026-12-31, 19:05, [output](results/last_clues.txt))
 
@@ -746,7 +748,7 @@ The tool check passed this time: useless -0.02, true +3.96 points. Mean of Septe
 | L. Doubt your teachers | +0.24 (-0.48 to +0.34) | +0.15 | FAILED |
 | Z. All together | +0.09 (-1.41 to +1.49) | +0.25 | FAILED |
 
-None comes near 2 points, not even as a "second look". The judge that only knows people is interesting all the same: without having seen one single bot he gets an AUC of 0.680 and 0.810. But Argus knows it all already.
+None comes near 2 points, not even as a "second look". The judge that only knows people is interesting all the same: without having seen one single bot it reaches an AUC of 0.680 and 0.810. But that information is redundant, Argus has it all already.
 
 **And now the strange part.** The common score *without* any new idea, just both judges added up instead of "both / one of them", finds **10.05 points more** than Basanos (7.12 to 11.79) at the same share of random accounts. That's too good. And I know this trap (docs/22, section 42): Basanos has limits that protect heavy posters, over 18 posters and newcomers, and the common score had one limit for all. So these 10 points may be paid by real people in exactly those crowds.
 
@@ -788,11 +790,13 @@ Limits only from the other five months, as strict in every crowd as Basanos was 
 
 With "maybe" N1 finds 4.27 points more, and flags 0.35 points fewer random accounts. Goal reached: at least 2 points, 6 of 6 months. So about 4 of the 10 points were an illusion, and 6 are real.
 
-**Why?** "Almost surely" was a yes from Argus *and* a yes from the detector before. A bot that Argus is completely sure about dropped out as soon as the older one said no, and the older one says no a lot. It's better to ask Argus *how* sure he is. In these months the older detector adds nothing to that. So the answer to "what's the better combination" is: **no combination. One judge less.**
+**Why?** "Almost surely" was a yes from Argus *and* a yes from the detector before. A bot that Argus is completely sure about dropped out as soon as the older one said no, and the older one says no a lot. So the conjunction discarded information, and it's better to ask Argus *how* sure it is. In these months the older detector adds nothing to that. So the answer to "what's the better combination" is:
+
+> **No combination. One judge less.**
 
 **June, looked at afterwards** ([output](results/strict_argus_june.txt)), always Argus's hardest month: "almost surely" 15.3 to 16.6% (+1.27, 99%: +0.40 to +2.05), but random accounts 0.80 to 0.92%. With "maybe" 29.6 to 33.1% (+3.52) at the same 5.4%. It holds, but small. So the gain isn't the same everywhere.
 
-**Careful:** N came up by accident, as the comparison line of another test, on months I've looked at many times. It's **better on 2025, not proven.**
+**Limitation:** N came up by accident, as the comparison line of another test, on months I've looked at many times. It's **better on 2025, not proven.**
 
 **Frozen before any new month is read** (19:35, `scripts/strict_argus.py`, [output](results/strict_argus_frozen.txt)): `strict_argus.joblib`, sha256 `f8ba495ba1fe06a7806bd6424b4268febb8e063ad2eb79db1be56ae618db7b68`. It holds only limits, two for each of 12 crowds. The judges are those of the frozen Basanos. On its teachers: 38.1 to 44.1% "almost surely", both 0.97% random. **Basanos stays the official detector** until a new month has decided.
 
@@ -856,8 +860,8 @@ AUC of "how likely the words are" (1 = always likelier for bots, 0.5 = guessing,
 
 My bots stand against 347 real people cut in the same way. All 275 together: the best joined number gets 0.66 ("how unsure the model is"), Fast-DetectGPT 0.60 turned around. I had asked for 0.70. **Failed.**
 
-- **On the paper's own set, single comments work as well as joined ones** (0.94 and 0.95). So the jump from 0.48 to 0.89 came from their judge Binoculars, which breaks on short texts, and not from joining.
-- **It doesn't recognise AI, it recognises relatives and weak writers.** The newest Claude and Gemini models, told to write like a person, are *less* predictable than people. A score that points up for one bot and down for the next can't be one rule.
+- **On the paper's own set, single comments work as well as joined ones** (0.94 and 0.95). So the jump from 0.48 to 0.89 is attributable to their judge Binoculars, which breaks on short texts, and not to joining.
+- **It doesn't recognise AI, it recognises relatives and weak writers.** The newest Claude and Gemini models, told to write like a person, are *less* predictable than people. A score whose direction reverses between one bot and the next can't be one rule.
 
 **By the plan T ends here.** But the card is free while February loads, so I still run step b) on real banned accounts, **as an extra outside the plan** (written down before it runs). If that gate opens, step c) follows with its own rules, and this failure stays written next to it.
 
@@ -867,9 +871,9 @@ My bots stand against 347 real people cut in the same way. All 275 together: the
 
 850 banned and 957 random accounts of October 2025 with at least 100 words (drawn with seed 1, 1,000 each before that).
 
-- **By themselves** some numbers know something: the gain from knowing the earlier comments gets 0.69 (banned accounts repeat their own pattern more), Fast-DetectGPT alone 0.38, so banned accounts are *less* typical for a language model than others.
-- **Inside groups with about the same score of Argus** nothing is left: the best of 13 numbers gets 0.529, and the best of 13 shuffled ones reaches up to 0.556 by pure luck. The gain falls to exactly 0.500. Argus knows it already, from simpler habits.
-- I had asked for 0.55. **Closed, so step c) doesn't run.** That's idea number 16 in a row that adds nothing from the comments of a single account.
+- **By themselves** some numbers are informative: the gain from knowing the earlier comments gets 0.69 (banned accounts repeat their own pattern more), Fast-DetectGPT alone 0.38, so banned accounts are *less* typical for a language model than others.
+- **Conditional on the score of Argus,** so inside groups where it is about the same, nothing is left: the best of 13 numbers gets 0.529, and the best of 13 shuffled ones reaches up to 0.556 by pure luck. The gain falls to exactly 0.500. Argus knows it already, from simpler habits.
+- **The criterion was 0.55. Closed, so step c) doesn't run.** That's idea number 16 in a row that adds nothing from the comments of a single account.
 
 **Settings:** Qwen2.5-1.5B-Instruct `989aa77`, half precision, 48 newest comments, 300 characters each, oldest first, first 1,024 tokens, links cut out, an empty line between comments (not counted). Alone: the same tokens, each comment after a fresh start mark. 200 shuffles inside the groups.
 
@@ -905,8 +909,8 @@ January 2026, 19,980 banned and 7,341 random accounts of half B, both versions o
 | 3. With "maybe" not fewer, at most 0.5 points more random | +3.64, random +0.35 | passed |
 | 4. No protected crowd over 2 points worse | worst: over 18, +1.27 | passed |
 
-- **Almost exactly what 2025 had promised** (+5.91 there, +5.80 here). So it was no luck of the months I had looked at so often.
-- **What it is:** Argus alone, asked *how* sure he is, with two limits for each of 12 crowds. The older detector has no say any more for modern accounts. One judge less, and better.
+- **Almost exactly what 2025 had promised** (+5.91 there, +5.80 here). So the effect replicates, and it was no luck of the months I had looked at so often.
+- **What it is:** Argus alone, asked *how* sure it is, with two limits for each of 12 crowds. The older detector has no say any more for modern accounts. One judge less, and better.
 - **Who pays:** over 18 posters get hit a bit more often (3.3 instead of 2.0%), and "maybe" flags 0.35 points more random accounts. Both inside my rules, but not nothing.
 - **Old accounts stay the biggest hole:** seven of ten banned accounts over two years old still aren't "almost surely".
 - **How clean is it?** The rule that January belongs to Basanos alone was changed the same day, before the number was seen (above). A second look at a whole new month would still be nice. But the archive with the ban lists is closed, so months after February 2026 have no labels for me at the moment.
@@ -917,7 +921,7 @@ January 2026, 19,980 banned and 7,341 random accounts of half B, both versions o
 
 ### So, is the detector finished?
 
-**With the data I have: yes.** Sixteen ideas in a row brought nothing new from the comments of a single account, and the one thing that did help was using Argus better. What could still help needs something I don't have: whole networks instead of 1 in 100, better labels (the survey), and new ban lists. "Perfect" it is not: of 100 banned accounts he finds 60 almost surely and 77 with "maybe".
+**With the data I have: yes.** Sixteen ideas in a row yielded nothing new from the comments of a single account, and the one thing that did help was using Argus better. Further improvement would require something I don't have: whole networks instead of 1 in 100, better labels (the survey), and new ban lists. "Perfect" it is not: of 100 banned accounts it finds 60 almost surely and 77 with "maybe".
 
 ## 18. Rhadamanthys, and a second look at his exam (2027-01-01, afternoon)
 
@@ -936,11 +940,11 @@ His exam went fast, maybe too fast for something this important. So everything g
 | Surely known accounts (126 bots, 286 checked people) | 30.2% of the bots (Basanos 28.6%) and 1 of the 286 people (2). With "maybe" 42.1% (41.3%) and 22 people (19). **So on these mostly old bots he's hardly better** |
 | People before ChatGPT (July 2022, 7,524 random accounts) | 0.25% "almost surely" (Basanos 0.17%), with "maybe" 3.7% (2.8%) |
 
-**The number that has to stand beside the 1.2%:** of the random accounts of January, 79% were also there in 2025. Among the **1,545 that weren't, 2.3% get an "almost surely"** and 9.9% with "maybe" (Basanos: 2.1% "almost surely"). Is that a leak? Partly it's age, because new faces are often new accounts. With the same mixture of ages it's 1.75 against 1.13%. What's behind the rest I can't tell: they may be harder people, or bots nobody has caught yet. It doesn't touch the comparison, because Basanos has the same gap. But whoever meets a stranger should think of 2 in 100 and not 1.
+**The number that has to stand beside the 1.2%:** of the random accounts of January, 79% were also there in 2025. Among the **1,545 that weren't, 2.3% get an "almost surely"** and 9.9% with "maybe" (Basanos: 2.1% "almost surely"). Is that a leak? Partly it's age, because new faces are often new accounts. Standardised to the same mixture of ages it's 1.75 against 1.13%. The remaining difference is unexplained: they may be harder people, or bots nobody has caught yet. It doesn't affect the comparison, because Basanos has the same gap. But whoever meets a stranger should think of 2 in 100 and not 1.
 
-**And how untouched was January?** Nobody had looked at Rhadamanthys there before the exam. But Basanos's result, the one of Argus alone at his normal limit (64.8% / 3.3%) and the count were known. Section 16 says that only a new month can really prove him. I moved that exam to January for speed, so it's a fair test, but not as clean as a month nobody had opened. February would still be that month.
+**And how untouched was January?** Nobody had looked at Rhadamanthys there before the exam. But Basanos's result, the one of Argus alone at the normal limit (64.8% / 3.3%) and the count were known. Section 16 says that only a new month can really prove it. I moved that exam to January for speed, so it's a fair test, but it does not meet the standard of a month nobody had opened. February would still be that month.
 
-**Verdict:** made correctly, and better than Basanos wherever there are enough accounts to tell. He stays.
+**Verdict:** made correctly, and better than Basanos wherever there are enough accounts to tell. Rhadamanthys stays.
 
 ---
 

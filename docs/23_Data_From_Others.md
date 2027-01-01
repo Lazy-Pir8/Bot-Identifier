@@ -53,11 +53,11 @@ One number per account: how many of its words are on the list. December, half B,
 | slop-score | 0.477 | 2.7% | 2 |
 | antislop | 0.479 | 5.1% | 13 |
 
-0.5 would be pure guessing. The reason is easy to see once you open the lists: "Elara", "gaze", "whispered", "voice barely whisper". They were made from AI **stories and essays**. On Reddit nobody writes like that, not even a bot.
+0.5 would be pure guessing. The cause is apparent once you open the lists: "Elara", "gaze", "whispered", "voice barely whisper". They were derived from AI **stories and essays**. On Reddit nobody writes like that, not even a bot.
 
 ## 3. AI Reddit texts by five models: great at home, bad here
 
-The same kind of model as my phrase book, but trained on 53,949 Reddit texts of AIGTBench, all cut to 300 characters so that the length can't give the answer.
+The same kind of model as my phrase book, but trained on 53,949 Reddit texts of AIGTBench, all truncated to 300 characters so that the length can't give the answer.
 
 | | AUC |
 |---|:---:|
@@ -66,13 +66,15 @@ The same kind of model as my phrase book, but trained on 53,949 Reddit texts of 
 
 At 3% of random accounts it finds 7.6% of the banned ones, and 1 of the 120 lab bots of round 4. My own phrase book finds 66.4% in December (docs/22, section 4, all accounts of half B).
 
-**That's a lesson about other people's numbers too:** 97.5% sounds like the problem is solved. But the model mostly learned what these five AIs do with that one prompt. A different AI with a different job, and nearly everything is gone.
+> **Lesson about other people's numbers too:** performance within a dataset says little about transfer.
+
+97.5% sounds like the problem is solved. But the model mostly learned what these five AIs do with that one prompt. Change the AI and its job, and nearly everything is gone.
 
 A new paper says the same about the whole field (Li, Kang and De Bie 2026, <https://arxiv.org/html/2612.16595>): in many bot datasets, people and bots were collected in different ways, and a detector then learns the way of collecting. In my months, banned and random accounts come out of the same stream of Reddit.
 
 ## 4. Real AI accounts, made by others
 
-This is the test I'm most curious about, because I had nothing to do with these bots, and the 33 of the CMV experiment really fooled people on Reddit. Both sets lack exact times or places, so everything about time, place and age counts as unknown, for the real people in the comparison too.
+This is the test I'm most curious about, because I had nothing to do with these bots, and the 33 of the CMV experiment really fooled people on Reddit. Both sets lack exact times or places, so everything about time, place and age is treated as unknown, for the real people in the comparison too.
 
 **Judged by** the trees with all habits that work without time and place, trained on half A and round 1 of my bot lab, and by the phrase book, trained on half A and rounds 1 to 3 ([output](results/text_net/outside_bots.txt)). The limit is 3% of random accounts of half B whose comments are about as long.
 
@@ -84,18 +86,18 @@ This is the test I'm most curious about, because I had nothing to do with these 
 
 **Wow.** These 23 accounts wrote on r/changemyview for four months, and its people argued with them without knowing. My trees never saw them, don't know what AI wrote them, and don't even get their times. And still they catch 20 of 23.
 
-**Is it just the place, or the long arguments?** That was my first worry, because I've been happy too early before. So I took 134 real people (random accounts of half B, and the people of BotSim-24 and BotBouncer 2026) and looked only at their comments on r/changemyview, r/AskHistorians, r/PoliticalDiscussion and 12 similar places. One of them is flagged. So no.
+**Is it just the place, or the long arguments?** Topic is the obvious confounder here, and that was my first worry, because I've been happy too early before. So I took 134 real people as a control group (random accounts of half B, and the people of BotSim-24 and BotBouncer 2026) and looked only at their comments on r/changemyview, r/AskHistorians, r/PoliticalDiscussion and 12 similar places. One of them is flagged. So no.
 
-**Habits against words, once more:** the phrase book finds only 2 of these 23. It's the same picture as with the unknown Claude bots (docs/22, section 11), but this time with bots made by strangers. Words belong to one AI and one job. Habits carry over.
+**Habits against words, once more:** the phrase book finds only 2 of these 23. This replicates the result with the unknown Claude bots (docs/22, section 11), but this time with bots made by strangers. Lexical features are specific to one AI and one job. Habits carry over.
 
-**Moltbook** is harder to read. Its agents talk about being agents, which nobody does on Reddit, and people may steer some of them. By length of the comments, the trees find 12% (under 40 characters), 58%, 81% and 57% (over 400).
+**Moltbook** is harder to interpret. Its agents talk about being agents, which nobody does on Reddit, and people may steer some of them. By length of the comments, the trees find 12% (under 40 characters), 58%, 81% and 57% (over 400).
 
-**What to be careful about**
+**Limitations**
 
-- 23 accounts are few. The 95% interval for 87% goes from 68% to 95%. Ten more of the 33 had too few comments to judge.
-- Only 180 random accounts write comments this long, so the 3% limit there rests on about five people. The 134 debaters are the better check.
-- It's the trees without time and place, not the frozen detector as it runs in the extension.
-- One lab, one kind of bot: long, polite, persuasive arguments. It says nothing about "lol same".
+- **Sample size.** 23 accounts are few. The 95% interval for 87% goes from 68% to 95%. Ten more of the 33 had too few comments to judge.
+- **The limit is imprecise.** Only 180 random accounts write comments this long, so the 3% limit there rests on about five people. The 134 debaters are the better check.
+- **Not the frozen detector.** It's the trees without time and place, not the version that runs in the extension.
+- **One lab, one kind of bot:** long, polite, persuasive arguments. It says nothing about "lol same".
 
 ## 5. What happens with it
 
@@ -105,7 +107,7 @@ This is the test I'm most curious about, because I had nothing to do with these 
 
 ## 6. Do thousands of AI agents help against an unknown AI? No
 
-My hope: with 3,000 agents from Moltbook in the training, the trees would learn what AIs have in common, and an AI they never met would be easier to catch. Agents that mostly repeat themselves are left out (Moltbook has real spam too). What Moltbook can't tell (time, place, age) is borrowed from random accounts of half A.
+My hypothesis: with 3,000 agents from Moltbook in the training, the trees would learn what AIs have in common, and an AI they never met would be easier to catch. Agents that mostly repeat themselves are left out (Moltbook has real spam too). What Moltbook can't tell (time, place, age) is imputed from random accounts of half A.
 
 One family is completely missing from the training and plays the unknown AI. Rounds 2 and 3 choose the weight, round 4 confirms it ([output](results/text_net/many_ais.txt)).
 
@@ -116,21 +118,21 @@ One family is completely missing from the training and plays the unknown AI. Rou
 | 1 | 47 | 16 | 129 | 60 | 59.0% |
 | 3 | 45 | 14 | 128 | 60 | 58.1% |
 
-A few more here, a few fewer there. That's chance. **A guess why:** the agents talk about being agents, in long and enthusiastic comments. A bot on Reddit is told to look like a person, and that's a different job.
+A few more here, a few fewer there. That's within random variation. **A possible explanation:** the agents talk about being agents, in long and enthusiastic comments. A bot on Reddit is told to look like a person, and that's a different job.
 
 This is only about the trees. I didn't try Moltbook in the phrase book, which learns words, and these are the wrong words.
 
 ## 7. How much of a result is luck?
 
-The table above jumps around by a point, so I wanted to know how much of that means nothing. I trained the same trees 8 times. Same data, same settings, only the random number at the start is different ([output](results/text_net/many_trees.txt)).
+The table above jumps around by a point, so I wanted to quantify how much of that means nothing. The same trees were trained 8 times. Same data, same settings, only the random number at the start is different ([output](results/text_net/many_trees.txt)).
 
 | | Banned found, mean of three months | Round 4, of 120 |
 |---|:---:|:---:|
 | Single models | **54.4% to 56.3%**, mean 55.5% | 84 to 89 |
 | Average of all 8 | 55.6% | 87 |
 
-- **The average isn't surely better** (95% interval of the difference: -0.4 to +1.0 points). It only makes the result steadier.
-- **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. The gains in docs/22 stand better than that: the text network was trained twice (+1.5 and +1.9%), each time with an interval above zero, and the phrase book brings +3.2%. But all of them were measured against the same single set of trees, so the luck of the trees isn't in those intervals.
+- **The average isn't demonstrably better** (95% interval of the difference: -0.4 to +1.0 points). It only reduces the variance.
+- **The lesson for me:** nearly 2 points between two runs can be pure luck. A gain of one point from a single run proves nothing. The gains in docs/22 stand better than that: the text network was trained twice (+1.5 and +1.9%), each time with an interval above zero, and the phrase book brings +3.2%. But all of them were measured against the same single set of trees, so the luck of the trees isn't included in those intervals.
 - **From now on** I compare versions over several runs before I believe a small gain.
 
 ## 8. Too steady or too sudden: a real signal that my trees already know
@@ -139,7 +141,7 @@ My sudden change test (docs/15, section 15) asks whether somebody suddenly write
 
 So I built it for Reddit (`scripts/steady_or_sudden.py`, [output](results/text_net/steady_or_sudden.txt)). Every comment becomes a few signs (post or reply, pause, length, emoji, small start and so on). The history is cut into sets of 4, and each set is compared with the one before and with everything before.
 
-**The idea holds on Reddit.** Neighbouring sets that are nearly the same (lowest of 10 steps), half B:
+**The hypothesis holds on Reddit.** Neighbouring sets that are nearly the same (lowest of 10 steps), half B:
 
 | | Banned | Random |
 |---|:---:|:---:|
@@ -156,9 +158,9 @@ So I built it for Reddit (`scripts/steady_or_sudden.py`, [output](results/text_n
 | **65 habits and the 40 new ones** | 55.5% | 87.0 | 11.8 |
 | Only the 40 new ones (one run) | 21.8% | 64 | 10 |
 
-The habits I have already measure how much an account varies, in length, hours, gaps and so on. This is the same thing in other clothes, so it stays out.
+The habits I have already measure how much an account varies, in length, hours, gaps and so on. So this is the same information in other clothes, and it stays out.
 
-**What I take from sections 6 to 8:** three different ideas, and none moves the trees. It looks like they've squeezed out nearly everything that the counted habits of one single account can tell. What did help was information of a new kind: words (docs/22), accounts together (batches, docs/18) and new bots in the training. That's where I should dig.
+**Interpretation of sections 6 to 8:** three different ideas, and none moves the trees. Apparently they've extracted nearly everything that the counted habits of one single account can tell. What did help was information of a new kind: words (docs/22), accounts together (batches, docs/18) and new bots in the training. That's where I should dig.
 
 ## 9. Do the ideas for the next detector hold on an unseen month?
 
@@ -170,7 +172,7 @@ The phrase book and the two judges (docs/22) were only tested on half B of the m
 | Phrase book inside | 54.1 / 3.2% | 57.8 / 3.0% | 62.8 / 3.0% | **41.4 / 3.6%** | 40.9 to 42.3% |
 | Two judges | 53.0 / 3.3% | 57.1 / 2.9% | 62.5 / 2.9% | **40.4 / 3.3%** | 40.0 to 41.0% |
 
-- **The limits carry over.** 3% were planned, 3.3 to 3.6% came out. Good, because that's what decides how many real people get flagged.
+- **The limits generalise.** 3% were planned, 3.3 to 3.6% came out. Good, because that's what decides how many real people get flagged.
 - **The phrase book still helps, but less:** about 2 points instead of 3. With limits from September itself it's 2.4.
 - **The two judges cost a point here** against the phrase book alone. Their strength is the unknown AI (docs/22, section 11), and banned accounts can't show that.
 - **September is harder than it should be** (docs/18, section 24), for all three alike. August will be the fair comparison.
@@ -190,7 +192,7 @@ Trokhymovych et al. (2026) published their trained model: a multilingual BERT th
 | Gemini 4 Hydrogen, rounds 3 and 4 | 75% and 79% |
 | Claude, rounds 3 and 4 | 11% and 36% |
 
-That's impressive for a stranger! Two completely different detectors now agree on the CMV accounts. It's weak where the text is short (AUC 0.68 under 40 characters, 0.85 over 150), and Claude mostly gets past it.
+That's impressive for a stranger! Two independently developed detectors now agree on the CMV accounts. It's weak where the text is short (AUC 0.68 under 40 characters, 0.85 over 150), and Claude mostly gets past it.
 
 **Inside my trees** (`scripts/ready_habit.py`, [output](results/text_net/ready_habit.txt)): four new habits from its scores, three runs each, 14,537 accounts to learn from.
 
@@ -199,9 +201,9 @@ That's impressive for a stranger! Two completely different detectors now agree o
 | Habits | 51.6% | 35.7% (34.7 to 36.3) | 33.0 of 40 | 68.7 of 80 |
 | **With the ready detector** | 51.6% | 35.7% (33.2 to 37.5) | 32.0 of 40 | 68.7 of 80 |
 
-**No gain.** Without Claude in the training it looks a little better in September (33.9 to 35.9%), but the runs overlap. My habits find the same accounts. A small letdown, but also good news: the 65 simple habits hold up next to a large language model that had far more to learn from.
+**No gain.** Without Claude in the training it looks a little better in September (33.9 to 35.9%), but the runs overlap. My habits find the same accounts. A small letdown, but also good news: the 65 simple habits are competitive with a large language model that had far more to learn from.
 
-**It stays useful as a second opinion,** because it knows nothing about my data and can't share my mistakes.
+**It stays useful as a second opinion,** because it was developed without my data and can't share my mistakes.
 
 ## 11. How an account writes, seen by a model that knows a million Reddit users
 
@@ -218,14 +220,14 @@ Every account gives its newest 48 comments in parts of 8, and each part becomes 
 | Habits | 51.4% (51.0 to 52.0) | 35.7% (34.0 to 36.9) | 22.3 | **15.0 flagged** |
 | **And the writing style** | 53.3% (53.1 to 53.6) | 35.1% (34.6 to 35.4) | **29.0** | **7.7 flagged** |
 
-- About 2 points more in known months, nothing in September.
-- More bought accounts found **and** fewer real people flagged. But 15 of 60 real people flagged by the habits alone is a bad sign for the high weight of my lab bots (docs/22, section 12).
+- **Effect:** about 2 points more in known months, nothing in September.
+- **More bought accounts found and fewer real people flagged.** But 15 of 60 real people flagged by the habits alone is a bad sign for the high weight of my lab bots (docs/22, section 12).
 - **An AI it never met gets worse,** like with the phrase book: without any Claude in the training, 18 instead of 28 of the 40 Claude bots.
-- I expected that a jump in style gives away bought accounts. It's the other way round: banned accounts are **more** alike in themselves than people (AUC 0.39 to 0.47).
+- **Contrary to my expectation,** a jump in style does not give away bought accounts. It's the other way round: banned accounts are **more** alike in themselves than people (AUC 0.39 to 0.47).
 
 ## 12. Written by the same hand: the first idea that holds on an unseen month
 
-If LUAR recognises a person again, it should also recognise a **bot operator** again. So: how close is the style of an account to its nearest known banned accounts, and how close to the nearest random ones? (`scripts/same_hand.py`, [output](results/text_net/same_hand.txt)) Known are only accounts of half A, up to 5,000 of each kind. The account itself never counts, not in another month either.
+If LUAR recognises a person again, it should also recognise a **bot operator** again. So two distances are compared: how close is the style of an account to its nearest known banned accounts, and how close to the nearest random ones? (`scripts/same_hand.py`, [output](results/text_net/same_hand.txt)) Known are only accounts of half A, up to 5,000 of each kind. The account itself never counts, not in another month either.
 
 **Alone,** the difference between both has an AUC of 0.85 to 0.88 in the known months, and 0.79 in September.
 
@@ -237,7 +239,7 @@ If LUAR recognises a person again, it should also recognise a **bot operator** a
 | **And closeness to known accounts** | **54.6% (54.4 to 54.9)** | **41.9% (41.5 to 42.1)** | 29.7 | 78.0 | 31.7 |
 | Closeness and style (section 11) | 55.7% (55.6 to 55.9) | 40.8% (40.0 to 41.3) | 32.3 | 80.0 | 33.0 |
 
-**Six points more on a month it has never seen,** and the runs don't even touch. Nothing before did that: the phrase book brought about 2 there.
+**Six points more on a month it has never seen,** and the ranges of the runs don't even touch. Nothing before did that: the phrase book brought about 2 there.
 
 **It looked too good, so I tried to break it** (`scripts/same_hand_check.py`, [output](results/text_net/same_hand_check.txt)):
 
@@ -256,12 +258,12 @@ If LUAR recognises a person again, it should also recognise a **bot operator** a
 - **It works forward in time too,** as in real life, but there it's only about 3 points, and the runs nearly touch.
 - **200 known bots already bring half of it.** More are better.
 
-**What to be careful about**
+**Limitations**
 
-- For September, the known bots come from the months after it. In real life I only know the past. The December row is the fair one for that.
-- "The same hand" is my explanation. It could also be the same AI with the same kind of instruction. The model can't tell me which.
+- **Time order.** For September, the known bots come from the months after it. In real life I only know the past. The December row is the fair one for that.
+- **Interpretation.** "The same hand" is my explanation. It could also be the same AI with the same kind of instruction, and the model can't tell me which.
 - **Claude never met:** 16 instead of 28 of 40. An unknown AI is close to nobody known. So the habits alone have to stay as a second judge (docs/22, section 11).
-- It was trained on a sample of the accounts, not on all of them, and it isn't in the detector. That's frozen until August is tested. Then August can confirm this too.
+- **Status.** It was trained on a sample of the accounts, not on all of them, and it isn't in the detector. That's frozen until August is tested. Then August can confirm this too.
 
 ## 13. Is it really the same hand? (2026-12-28)
 
@@ -279,7 +281,7 @@ Section 12 left a question open: "the same hand" is only my explanation. It coul
 | over 0.9 | **12 times** | 3.3 | **9.8 times** | 2.1 | 1.9 / 1.2 times |
 | **over 0.95** | **165 times** | **25** | **93 times** | **12** | 4 pairs / 1 pair |
 
-- **Yes, a good part of it really is the same hand.** Two banned accounts that write nearly alike and never meet in a subreddit were made in the same hour about 100 times as often as chance says. The style model has never seen a creation time.
+- **Yes, a good part of it really is the same hand.** Two banned accounts that write nearly alike and never meet in a subreddit were made in the same hour about 100 times as often as chance says. The style model has never seen a creation time, so the two pieces of evidence are independent.
 - **My expectation was only half right.** Over 0.95 it's far more than 5 times, but over 0.9 only 2 to 3 times for the same day. So below about 0.9 it's mostly something else, such as the same AI or the same subject.
 - **It doesn't mean every close pair is one operator.** Even over 0.95, about 9 in 10 pairs without a shared subreddit were not made on the same day.
 
@@ -293,11 +295,11 @@ Section 12 left a question open: "the same hand" is only my explanation. It coul
 
 November shows nearly the same (0.9: 21.3% / 0.22%, 1.6 points more found). There are hundreds of small groups, so it isn't one factory.
 
-**What to be careful about**
+**Limitations**
 
-- **My accounts aren't all of Reddit.** I have nearly all banned accounts, but only a sample of the random ones. A real person has fewer possible partners here than in real life, so the flags on random accounts are too low. With everybody in it, more chance partners appear. The same hour keeps them rare, the same day wouldn't.
-- An account needs a partner among the accounts I look at. It can't be used for one account alone, just like the batches.
-- The candidate already finds most of these accounts. The gain is small, but it's of a new kind.
+- **My accounts aren't all of Reddit.** I have nearly all banned accounts, but only a sample of the random ones. A real person has fewer possible partners here than in real life, so the false positive rate is underestimated. With everybody in it, more chance partners appear. The same hour keeps them rare, the same day wouldn't.
+- **Applicability.** An account needs a partner among the accounts I look at. It can't be used for one account alone, just like the batches.
+- **Size.** The candidate already finds most of these accounts. The gain is small, but it's of a new kind.
 
 **Fixed now, before August is looked at:** the rule is "a partner made within one hour, likeness over 0.9". Its test on August comes after the frozen detector and the candidate. If it brings at least 1 point there for at most 0.3 points more random accounts flagged, it goes in as a rule beside the two judges.
 
@@ -346,10 +348,10 @@ I was wondering: bots from before November 2022 had no ChatGPT, so they should b
 | People: BotBouncer 2026 | 0 of 290 | 1 of 229 |
 | **Random accounts of June 2014** | not run | **0.9%** of 1,496 |
 
-- **18 of 101. Ouch!** So my question was a really good one. Old bots *are* easy, my simple hand rules catch most of them. But Deckard learned only from 2025, where hardly anybody runs a bot that says the same sentence all day, so it has no idea what that is. If I had just swapped the old detector for Deckard, I'd have lost them all without noticing.
+- **18 of 101. Ouch!** So my question was a really good one. Old bots *are* easy, my simple hand rules catch most of them. But Deckard learned only from 2025, where hardly anybody runs a bot that says the same sentence all day, so this behaviour is absent from the training data. If I had just swapped the old detector for Deckard, I'd have lost them all without noticing.
 - **On real modern accounts Deckard is far ahead:** 58.9 against 40.6%. That's the best number I've ever seen on BotBouncer 2026. (These accounts are from the same ban list that Deckard learned from, only different accounts.)
 - **And it's really gentle with people from before ChatGPT.** Of 1,496 random accounts of 2014 it flags 13, that's 0.9%. I had expected 3 to 6%. That's the first taste of the 2022 idea, and it tastes good.
-- My other guesses: old bots 70 to 85%, totally wrong. BotSim under 30%, wrong too, both detectors catch those now. BotBouncer around 50%, close.
+- **The other predictions:** old bots 70 to 85%, totally wrong. BotSim under 30%, wrong too, both detectors catch those now. BotBouncer around 50%, close.
 
 ### So let them work together
 
@@ -388,10 +390,10 @@ The old detector is two things in one: my hand rules and its learned trees. I sw
 | *People: experts 2014, Palmer, BotBouncer 2026* | 441 | 0.5% | 0.5% | 0.9% |
 | *People: BotSim-24* | 402 | 4.2% | 0.7% | 5.0% |
 
-That's the picture I was hoping for. **My simple old rules, no learning at all, still catch 86% of the bots of 2014, and only 0.8% of the random people of that time.** And you can watch the world change in one column: 86% in 2014, 72% up to 2020, 17% in 2025. That's the whole story of the bots in three numbers. (Careful, the old bots come from public lists, mostly declared ones, and the ones from 2025 are banned ones. It's not the same kind of list.)
+That's the picture I was hoping for. **My simple old rules, no learning at all, still catch 86% of the bots of 2014, and only 0.8% of the random people of that time.** And you can watch the world change in one column: 86% in 2014, 72% up to 2020, 17% in 2025. That's the whole story of the bots in three numbers. (The samples are not strictly comparable: the old bots come from public lists, mostly declared ones, and the ones from 2025 are banned ones.)
 
 - **My guess was close:** 80 and 65% expected, 86 and 72% it was. On 2025 I expected 2 to 4 points more, it's 2. The price is 1.0 point more random accounts in August and 1.4 in September, a bit more than I wanted.
-- **For 2025 alone it's hardly a bargain.** 2 points more bots for 1 to 1.4 points more people. Before that goes in, I'll check which of the rules bring the bots and which only bring the people. A rule like "posts the same comment for a week" is probably worth keeping, others maybe not.
+- **For 2025 alone the trade-off is unfavourable.** 2 points more bots for 1 to 1.4 points more people. Before that goes in, I'll check which of the rules bring the bots and which only bring the people. A rule like "posts the same comment for a week" is probably worth keeping, others maybe not.
 - **For old bots there's no way around them.** So the plan stays: Deckard and the hand rules, side by side.
 
 ### Which of my old rules still earn their place?
@@ -408,7 +410,7 @@ I let the test note the reason behind every verdict ([output](results/hand_rules
 | Same comment everywhere | 2 | 1 |
 | Says it is a bot, never sleeps, batch, agreeable and even | 0 | 0 |
 
-"Even length" was my star once! Alone it finds 71 of Palmer's 306 bots that Deckard misses. In 2025 it's a coin toss: 12 bots, 14 random accounts. **The world has moved on, and the rule hasn't.**
+"Even length" was my star once! Alone it finds 71 of Palmer's 306 bots that Deckard misses. In 2025 it no longer discriminates, a coin toss: 12 bots, 14 random accounts. **The world has moved on, and the rule hasn't.**
 
 **So here's my idea, simple as can be: look at the calendar.** The rules about the text (even length, plain and even, agreeable and even, never answers anyone, sum of weaker signs) were made for the time before ChatGPT. So they only count for accounts whose newest comment is older than 30 November 2022, the day ChatGPT came out. The rules about facts (says it is a bot, never sleeps, same comment everywhere, batch, bot place) always count.
 
@@ -422,7 +424,7 @@ I let the test note the reason behind every verdict ([output](results/hand_rules
 | With all the hand rules | 36.8% | 2.9% |
 | **With the hand rules and the calendar** | **35.7%** | **2.1%** |
 
-One point more bots for 0.1 points more random accounts. My goal was at least 0.5 for at most 0.3. The full set of rules finds one more point, but pays 0.9 for it, that's the bad bargain from before. Nearly all of the gain comes from "bot place". The second half of the exam, at most 2% of the random accounts of July 2022, comes when that month is read.
+One point more bots for 0.1 points more random accounts. My goal was at least 0.5 for at most 0.3, so the criterion is met. The full set of rules finds one more point, but pays 0.9 for it, that's the bad bargain from before. Nearly all of the gain is attributable to "bot place". The second half of the exam, at most 2% of the random accounts of July 2022, comes when that month is read.
 
 ---
 
@@ -442,7 +444,7 @@ Until now I had old bots from 2014 and new ones from 2025, and nothing in betwee
 
 A bot needs 20 readable comments to be tested. The detector doesn't get to see the names, because they say "bot".
 
-**Not a perfect test, and I know why:** they only write in one place, to each other, by a timetable. That's easy to notice without reading a word. So the honest number is the one without times and places. And nobody here wanted to fool anybody.
+**Not a perfect test, and I know why:** they only write in one place, to each other, by a timetable. That's easy to notice without reading a word. So the meaningful number is the one without times and places. And nobody here wanted to fool anybody.
 
 **What I expect, written before the first look:** without times and places Deckard finds about 40% of the GPT-2 bots and 50% of the Markov bots. The detector as it is now finds under 30% of both, because they never repeat themselves.
 
@@ -454,17 +456,17 @@ A bot needs 20 readable comments to be tested. The detector doesn't get to see t
 
 I expected 40%. It's **zero of 108**. ([output](results/simulator_bots.txt). The Markov bots in it are only the first 8, their exam comes when all 60 are there.)
 
-A round zero smells like a mistake, so I checked the ruler first: 50 accounts of the August exam, measured again in the same way, come out nearly the same (median difference 0.08, largest 0.33, on a scale from about -2 to 5). So it's true. And it's even crazier than zero: the typical GPT-2 bot gets -1.14, the typical random person of August 2025 gets -0.47. **For Deckard, 91% of the random real people look more like a bot than the typical GPT-2 bot does.**
+A round zero smells like a mistake, so I validated the ruler first: 50 accounts of the August exam, measured again in the same way, come out nearly the same (median difference 0.08, largest 0.33, on a scale from about -2 to 5). So it's true. And it's even crazier than zero: the typical GPT-2 bot gets -1.14, the typical random person of August 2025 gets -0.47. **For Deckard, 91% of the random real people look more like a bot than the typical GPT-2 bot does.**
 
-Why? Every GPT-2 bot was taught with up to 500,000 real comments of one subreddit. It's rude, messy, short, off topic. Deckard learned that a bot is smooth and friendly and always in form, because that's what bots of 2025 are. GPT-2 is the exact opposite. It just makes no sense, and Deckard doesn't check for sense!
+Why? Every GPT-2 bot was fine-tuned with up to 500,000 real comments of one subreddit. It's rude, messy, short, off topic. Deckard learned that a bot is smooth and friendly and always in form, because that's what bots of 2025 are. GPT-2 is the exact opposite. Its output just makes no sense, and semantic coherence is something Deckard doesn't measure at all!
 
-**What it means for counting bots (docs/24, point 18):** Deckard's numbers may only be used for the kinds of bots he knows. For the years before ChatGPT a small number would say nothing at all.
+**Consequence for counting bots (docs/24, point 18):** Deckard's numbers are only valid for the kinds of bots it knows. For the years before ChatGPT a small number would say nothing at all.
 
 ---
 
 ## 17. Is it one person at all? The zipper test (2026-12-29)
 
-A bot that copies other people's comments has the perfect disguise: every single comment *was* written by a human. But not by the *same* human! So my idea: split the comments of an account like a zipper, first, third, fifth ... into one half, second, fourth, sixth ... into the other. Then the writing style model (LUAR, section 11) looks at both halves.
+A bot that copies other people's comments has the perfect disguise: every single comment *was* written by a human. But not by the *same* human! So my idea is a split-half test, like a zipper: first, third, fifth ... comment of an account into one half, second, fourth, sixth ... into the other. Then the writing style model (LUAR, section 11) looks at both halves.
 
 - **A real person** is special in some way, and special in the *same* way in both halves.
 - **A copy bot** is a crowd. Both halves look like the average of everybody.
@@ -485,9 +487,9 @@ A bot that copies other people's comments has the perfect disguise: every single
 | November | 0.396 | 67.8% | 68.0% |
 | December | 0.362 | 65.9% | 66.1% |
 
-**Mean gain +0.09 points (95% interval -0.21 to +0.39). That's nothing, so it doesn't go into Deckard** ([output](results/one_person.txt), all at 3% of the random accounts). As expected.
+**Mean gain +0.09 points (95% interval -0.21 to +0.39). That's not distinguishable from zero, so it doesn't go into Deckard** ([output](results/one_person.txt), all at 3% of the random accounts). As expected.
 
-But look at the first column. Under 0.5 means that banned accounts are **more** one person than real people are! And it grows from month to month. Real people are messy: they joke here, rant there and answer with one word somewhere else. A bot stays in its role. Deckard knows that already from his other clues, that's why nothing is added. (These found rates aren't comparable with the ones of the exams: only accounts with 20 or more comments, and small trees on top that learned from other accounts of the same month.)
+But look at the first column. Under 0.5 means that banned accounts are **more** one person than real people are! And the effect grows from month to month. Real people are messy: they joke here, rant there and answer with one word somewhere else. A bot stays in its role. Deckard knows that already from its other clues, that's why nothing is added. (These found rates aren't comparable with the ones of the exams: only accounts with 20 or more comments, and small trees on top that learned from other accounts of the same month.)
 
 ---
 
@@ -522,11 +524,11 @@ The zipper test mixed all places, so it couldn't see one thing. A real person is
 
 **Mean gain +0.19 points (95% interval +0.02 to +0.36).** By my own rules that counts: three months gain, and the interval is above zero. But 0.19 is tiny, and a dry run with pure random numbers in August had already "gained" 0.10. So a counter-test runs: the same numbers, shuffled between the accounts, three times. If nonsense gains as much, the clue is worth nothing.
 
-The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **change less** from place to place (0.41 to 0.46). They really are less of a chameleon! But only 14 to 34% of the accounts write enough in a place where I know the tone, and only 2 to 10% in two of them. There's too little to see it in.
+The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **change less** from place to place (0.41 to 0.46). They really are less of a chameleon! But coverage is low: only 14 to 34% of the accounts write enough in a place where I know the tone, and only 2 to 10% in two of them. There's too little to see it in.
 
-**The first shuffle is back, and wow, that's a lesson.** Pure nonsense "changed" the result by **-0.19 points, 95% interval -0.35 to -0.03.** So nonsense was "significant" too! My interval only asks what happens with other banned accounts. It doesn't know that the trees and the 3% line wobble as well. For gains of 4 or 5 points that doesn't matter, but for 0.2 it's everything.
+**The first shuffle is back, and wow, that's a lesson.** Pure nonsense "changed" the result by **-0.19 points, 95% interval -0.35 to -0.03.** So nonsense was "significant" too! The interval accounts only for the sampling of banned accounts. It doesn't include that the trees and the 3% line wobble as well. For gains of 4 or 5 points that is negligible, but for 0.2 it's everything.
 
-**New rule from today on:** a gain under one point only counts if it also beats the same numbers shuffled between the accounts.
+> **New rule from today on:** a gain under one point only counts if it also beats the same numbers shuffled between the accounts.
 
 ---
 
@@ -563,7 +565,7 @@ June isn't touched.
 | outside of its top 1,000 | 1.7% | 7.6% |
 | likelier than its own choice would be | +0.31 | -0.14 |
 
-That's a big gap for something Deckard is completely blind to. "The quick brown fox" surprises the model little (-1.94 per word), and word salad a lot (-7.54), as it should be. The real tests of questions A and B come next.
+That's a big gap for something Deckard is completely blind to. A plausibility check agrees: "The quick brown fox" surprises the model little (-1.94 per word), and word salad a lot (-7.54), as it should be. The real tests of questions A and B come next.
 
 ### Question B: the old bots are caught!
 
@@ -579,9 +581,9 @@ Limit: 1% of the random accounts of July 2022 ([output](results/surprise_old.txt
 
 Deckard: 0 of 108. One number alone, "likelier than its own choice", separates the GPT-2 bots of the exam from people with an AUC of 0.999. I expected over 70% and about half of my own ones.
 
-**Don't trust the other two columns of the output.** "Habits only" gets 100% of the real GPT-2 bots, but 0% of mine. All real ones write in one single subreddit, and that's most likely what the trees learned. A shortcut! With "both" they take it too. So only the text alone counts.
+**The other two columns of the output are not to be trusted.** "Habits only" gets 100% of the real GPT-2 bots, but 0% of mine. All real ones write in one single subreddit, and that's most likely what the trees learned. This is shortcut learning! With "both" they take it too. So only the text alone counts.
 
-**Does it leave people of 2025 alone?** ([output](results/old_judge_2025.txt)) It flags 0.94% of the random accounts in August and 1.25% in September, as strict as in 2022. But only 0.90 and 0.57% of the banned ones, so for modern bots it's useless. **A judge for the years of GPT-2, not for today.** And the test is a friendly one: I ask GPT-2 about texts of GPT-2. Other models of that time are not tested.
+**Does it leave people of 2025 alone?** ([output](results/old_judge_2025.txt)) It flags 0.94% of the random accounts in August and 1.25% in September, as strict as in 2022. But only 0.90 and 0.57% of the banned ones, so for modern bots it has no sensitivity. **A judge for the years of GPT-2, not for today.** And the test is a friendly one: I ask GPT-2 about texts of GPT-2. Generalisation to other models of that time is not tested.
 
 The last line of the output says `nan`, because 19 accounts have too little text for a number. Without them the AUCs are fine.
 
@@ -589,11 +591,11 @@ The last line of the output says `nan`, because 19 accounts have too little text
 
 **All 62 Markov bots** (section 16, [output](results/simulator_bots.txt)): detector now 64.5% (17.7% more are SUSPECT), Deckard 0%. With only 8 of them it was 50%.
 
-**The other two shuffles of the chameleon test** (section 18): +0.08 (-0.09 to +0.23) and +0.10 (-0.06 to +0.27). So nonsense gives between -0.19 and +0.10, and the real clue +0.19. Hardly above luck, so it's not used.
+**The other two shuffles of the chameleon test** (section 18): +0.08 (-0.09 to +0.23) and +0.10 (-0.06 to +0.27). So nonsense gives between -0.19 and +0.10, and the real clue +0.19. The effect is hardly above the noise, so it's not used.
 
 ### Question A: nothing for the bots of 2025
 
-[Output](results/surprise_2025.txt), found beside Deckard at 3% of the random accounts: August +0.0, September +0.8, October -0.4, November -0.8, December -0.3. **Mean -0.16 points (-0.49 to +0.17).** I expected 1 to 2. Only one month gains, so the clue is not used for modern bots. It stays what it is: a very good judge for GPT-2 bots.
+[Output](results/surprise_2025.txt), found beside Deckard at 3% of the random accounts: August +0.0, September +0.8, October -0.4, November -0.8, December -0.3. **Mean -0.16 points (-0.49 to +0.17).** I expected 1 to 2. Only one month gains, so the criterion is not met and the clue is not used for modern bots. It stays what it is: a very good judge for GPT-2 bots.
 
 ### The detector of now and the GPT-2 judge as a team
 
