@@ -1,6 +1,6 @@
 # Methods in Detail
 
-<img src="images/26.svg" alt="Methods in Detail: every exact setting, so you can do it again" width="100%">
+$\color{#ff66ac}{\textsf{every exact setting, so you can do it again}}$
 
 This is the boring page, and it has to be. The other pages tell what I tried and what came out, this one has **the exact settings**, so that somebody else (or I, in a year) can do the same thing again.
 

@@ -1,6 +1,6 @@
 # 07: My Own Account Was a Bot
 
-<img src="images/07.svg" alt="when my own account was a bot" width="100%">
+$\color{#7a8096}{\textsf{when my own account was a bot}}$
 
 > **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 

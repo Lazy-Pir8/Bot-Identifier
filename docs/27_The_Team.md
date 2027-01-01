@@ -1,6 +1,6 @@
 # From Argus to Rhadamanthys: My Best Detector
 
-<img src="images/27.svg" alt="From Argus to Rhadamanthys: one strict judge, and nobody beside him" width="100%">
+$\color{#a06bff}{\textsf{one strict judge, and nobody beside him}}$
 
 So this page is the whole way to my best detector. First there were many judges who all know different things: the hand rules know the old school bots, Argus knows the bots of 2025, and another one knows the bots made with GPT-2. I put them together as a team, that was **Basanos** (sections 1 to 4). Then came a lot of ideas that failed, one after the other. And in the end it turned out that one judge alone is better than the team, if you just ask him *how* sure he is. That one is **Rhadamanthys** (sections 16 to 18).
 
@@ -9,6 +9,10 @@ Started 2026-12-29. In sections 16 and 17 Rhadamanthys is still called "the cand
 **The names:** the basanos was the Greek touchstone. Rub real gold on it and it leaves its own mark, so nobody can sell you a fake. For a few hours on 2026-12-29 that detector was called Gom Jabbar, after the test in *Dune* (section 9). In the older parts it's still called "the team", and its file is `best_team.joblib`. Rhadamanthys was one of the judges of the dead in the Greek myths, the strict one.
 
 **Published first.** [Sayyadiharikandeh et al. (2020)](https://arxiv.org/abs/2006.06867), the people behind Botometer, did this for Twitter: one judge per kind of bot, and the most suspicious one decides. On accounts from unknown collections their F1 was 56% better on average. What they warn about, and I saw it myself in docs/22, section 41: the wrong alarms of all judges add up. The count of the crowd is planned in docs/24, point 23.
+
+| $\color{#2aa84a}{\Large\textbf{59.9\%}}$ | $\color{#ff4500}{\Large\textbf{1.19\%}}$ | $\color{#24a0ed}{\Large\textbf{76.6\%}}$ |
+|:---:|:---:|:---:|
+| $\color{#7a8096}{\textsf{banned accounts, almost surely}}$ | $\color{#7a8096}{\textsf{random accounts hit}}$ | $\color{#7a8096}{\textsf{banned accounts, with maybe}}$ |
 
 > [!NOTE]
 > **Abstract.** An ensemble detector, Basanos, and its successor, Rhadamanthys, are developed and evaluated under criteria fixed in advance. On January 2026 (19,980 banned and 7,341 random accounts) Rhadamanthys identifies 59.9% of banned accounts at a false positive rate of 1.19%, and 76.6% at 6.17% when the weaker verdict is included; Basanos attains 54.1% at 1.16% and 72.9% at 5.82%. Among random accounts that do not occur in the 2025 data the false positive rate is 2.27%. Sixteen further ideas yielded no reliable improvement, which suggests that the information contained in the comments of a single account is largely exhausted.

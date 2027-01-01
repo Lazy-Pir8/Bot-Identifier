@@ -1,6 +1,6 @@
 # Datasets and References
 
-<img src="images/13.svg" alt="Datasets and References: who collected all of this before me" width="100%">
+$\color{#a06bff}{\textsf{who collected all of this before me}}$
 
 Nothing here would work without the people who collected all this data before me and just shared it for free. So this page lists every archive, dataset and bot list that I used or checked, where it's from, which version, and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. A new source goes in here *before* it gets used.
 

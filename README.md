@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/images/banner.svg" alt="Reddit Bot Identifier. What if we are just talking to bots?" width="100%"></p>
+# Reddit Bot Identifier
+
+$\color{#ff4500}{\textsf{What if we are just talking to bots?}}$
 
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-ff4500?style=for-the-badge)](LICENSE)
@@ -31,6 +33,10 @@ So basically it's three things:
 It's written in Python, the detector is mostly many small decision trees, and everything runs on my laptop. You don't need any API keys, it can use the public archives (Arctic Shift and PullPush) when they're up.
 
 ## Where it stands
+
+| $\color{#2aa84a}{\Large\textbf{60 of 100}}$ | $\color{#ff4500}{\Large\textbf{1.2 of 100}}$ | $\color{#a06bff}{\Large\textbf{1.7\%}}$ | $\color{#24a0ed}{\Large\textbf{2.8 billion}}$ |
+|:---:|:---:|:---:|:---:|
+| $\color{#7a8096}{\textsf{banned bots found, almost surely}}$ | $\color{#7a8096}{\textsf{random accounts hit}}$ | $\color{#7a8096}{\textsf{of comments by hidden bots}}$ | $\color{#7a8096}{\textsf{comments read}}$ |
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
 - **Modern bots:** Really hard, when I first tried it on accounts banned in 2025, it found only 8.9%. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)

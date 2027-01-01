@@ -1,6 +1,6 @@
 # Research Evidence
 
-<img src="images/11.svg" alt="Research Evidence: what did others find before me" width="100%">
+$\color{#2aa84a}{\textsf{what did others find before me}}$
 
 If this becomes a real research paper one day, then everything a paper needs has to be somewhere. So it's collected here from the beginning: datasets, experiments, earlier studies, news about the platform, and the gaps I know about.
 

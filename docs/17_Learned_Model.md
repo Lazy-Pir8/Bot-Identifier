@@ -1,6 +1,6 @@
 # Short Comments and the Learned Model
 
-<img src="images/17.svg" alt="The Learned Model: let the computer find out what counts" width="100%">
+$\color{#2aa84a}{\textsf{let the computer find out what counts}}$
 
 So many banned accounts write really short comments, like "lol same", and I thought maybe they are easy to catch. They are a massive part, that was right, but easy they are not. And while looking at them came the better idea: instead of me deciding how much every sign counts, let the computer learn it from thousands of real accounts. That changed everything after it.
 

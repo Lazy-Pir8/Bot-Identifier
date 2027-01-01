@@ -1,6 +1,6 @@
 # Signals and Weights
 
-<img src="images/12.svg" alt="Signals and Weights: what gives a bot away" width="100%">
+$\color{#24a0ed}{\textsf{what gives a bot away}}$
 
 What gives a bot away? Like does it never sleep, does it say the same thing again and again, does it never answer anybody. This page goes through every sign one by one, and for each one the question is the same: does it really work, or does it only sound good? Some that sounded really good were totally useless.
 

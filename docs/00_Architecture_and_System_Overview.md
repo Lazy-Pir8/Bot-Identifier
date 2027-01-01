@@ -1,6 +1,6 @@
 # How V1 Was Built: the Overview
 
-<img src="images/00.svg" alt="how V1 was built" width="100%">
+$\color{#7a8096}{\textsf{how V1 was built}}$
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 

@@ -1,6 +1,6 @@
 # The Story of the Open Record
 
-<img src="images/20.svg" alt="The Story of the Open Record: from 1980 to now" width="100%">
+$\color{#a06bff}{\textsf{from 1980 to now}}$
 
 This one is not about my detector at all. It's the story of people who saved the internet while everybody else was just using it, from 1980 till now, and how close a lot of it came to being lost. It's long and made to be read from beginning to end. The short one with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
 

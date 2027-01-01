@@ -1,6 +1,6 @@
 # Bot Lab, Appendix: Exact Prompts and Procedure
 
-<img src="images/16.svg" alt="The Bot Lab: Prompts: if you want to make your own" width="100%">
+$\color{#c98a00}{\textsf{if you want to make your own}}$
 
 If you want to make your own lab bots, here is everything for it. The prompts stand here exactly as they were used, also where they could have been better. They were written by Claude Code from my ideas, and only the folder names are shortened, to `<lab>` and `<repository>`.
 

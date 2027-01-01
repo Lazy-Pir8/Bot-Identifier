@@ -1,6 +1,6 @@
 # Reading Instead of Counting: a Neural Network, a Phrase Book, and Argus
 
-<img src="images/22.svg" alt="Reading Instead of Counting: how Deckard and Argus were born" width="100%">
+$\color{#e86f00}{\textsf{how Deckard and Argus were born}}$
 
 My learned model never reads, so I tried the opposite: a small neural network that gets the comments themselves, letter by letter, and has to find out alone what a bot looks like. It helped a little. Then a much simpler thing, just a book of phrases that bots use more often, helped twice as much. And from there it went on and on: this page is where Deckard and Argus come from, and where July, June and July 2022 were opened.
 

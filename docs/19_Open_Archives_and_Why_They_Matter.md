@@ -1,6 +1,6 @@
 # Open Archives, and Why This Project Needs Them
 
-<img src="images/19.svg" alt="Open Archives: what if nobody can check anymore" width="100%">
+$\color{#ff66ac}{\textsf{what if nobody can check anymore}}$
 
 The only thing that really works against good bots is looking at the history of an account. And exactly that history is getting locked away, one door after the other. So what happens when nobody from outside can check anymore who is a human and who is not? Then we just have to believe the platform. That's why I really respect projects like the Internet Archive, Arctic Shift and Hugging Face, and I want that something comes out of this project for that cause.
 

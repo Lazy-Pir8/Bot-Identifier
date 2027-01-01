@@ -1,6 +1,6 @@
 # Data Sources and Benchmark V2
 
-<img src="images/09.svg" alt="Data and Benchmark: where do you even get the history of an account" width="100%">
+$\color{#c98a00}{\textsf{where do you even get the history of an account}}$
 
 To say if an account is a bot you need its history, like hundreds of comments and not just one. And getting that turned out to be really hard, because most of the doors are closed or closing. So this page is about where history can still be found, and how the first proper benchmark was made out of it.
 

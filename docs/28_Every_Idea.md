@@ -1,6 +1,6 @@
 # Every Idea: What's In, What's Out, and Why
 
-<img src="images/28.svg" alt="Every Idea: all of it on one page" width="100%">
+$\color{#ff4500}{\textsf{all of it on one page}}$
 
 I tried so many things in such a short time that I lost the overview myself. So here is all of it on one page: **each concept, where it comes from, whether my detector uses it, and why or why not.**
 

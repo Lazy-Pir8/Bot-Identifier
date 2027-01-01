@@ -1,8 +1,12 @@
 # The Project in Numbers
 
-<img src="images/25.svg" alt="The Project in Numbers: 2.8 billion comments" width="100%">
+$\color{#24a0ed}{\textsf{2.8 billion comments}}$
 
 Sometimes it's just nice to stop and look at how much this already is. So here are all the big numbers in one place, counted on 2027-01-01 from the logs, the files and Git.
+
+| $\color{#24a0ed}{\Large\textbf{2.8 billion}}$ | $\color{#e86f00}{\Large\textbf{342 GB}}$ | $\color{#a06bff}{\Large\textbf{824}}$ |
+|:---:|:---:|:---:|
+| $\color{#7a8096}{\textsf{comments read}}$ | $\color{#7a8096}{\textsf{downloaded}}$ | $\color{#7a8096}{\textsf{bots made}}$ |
 
 > [!NOTE]
 > **Abstract.** The scale of the study is summarised: data processed, synthetic accounts generated, software written and principal results. The results stem from different test sets and are not directly comparable with one another.

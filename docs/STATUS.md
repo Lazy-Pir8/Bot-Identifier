@@ -1,6 +1,6 @@
 # Where It Stands
 
-<img src="images/STATUS.svg" alt="Where It Stands: where am I right now, and what comes next" width="100%">
+$\color{#ff4500}{\textsf{where am I right now, and what comes next}}$
 
 So this is the page to start with. If I come back after a few days and forgot everything, I read this one and I know where I am, what is done, what is still bugging me and what comes next.
 
@@ -12,6 +12,10 @@ Last updated: 2027-01-01. The old plans that used to stand here are in the diary
 ---
 
 ## The two questions
+
+| $\color{#2aa84a}{\Large\textbf{60 of 100}}$ | $\color{#ff4500}{\Large\textbf{1.2 of 100}}$ | $\color{#a06bff}{\Large\textbf{1.7\%}}$ |
+|:---:|:---:|:---:|
+| $\color{#7a8096}{\textsf{banned bots found}}$ | $\color{#7a8096}{\textsf{random accounts hit}}$ | $\color{#7a8096}{\textsf{of comments by hidden bots}}$ |
 
 | | Answer so far | Where |
 |---|---|---|
