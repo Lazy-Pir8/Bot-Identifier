@@ -1089,3 +1089,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **A sharper count, passed:** hidden bots write 1.7% of the comments (0.9 to 2.6) instead of 2.75% (0.06 to 5.43). My own version of the Precise Quantifier with groups and weights, chosen on practice crowds, one exam on new crowds (docs/10, section 12).
 - **All comments of an account as one text, failed** at its first step: it recognises relatives of the reading model and weak writers, not AI (docs/27, section 17).
 - **The archive on Hugging Face that gave me posts and ban lists is closed** (asks for a login). I have the lists up to the end of February 2026. Comments and posts of 2026 still come from the server named in the torrents of Arctic Shift.
+
+### Entry 130: 2027-01-01, a new best detector
+
+- **The stricter Argus replaces Basanos.** January 2026, same accounts: "almost surely" 59.9% of the banned and 1.19% of the random ones (before 54.1 / 1.16), with "maybe" 76.6 / 6.17%. All four rules passed (docs/27, section 17).
+- The exam moved from February to January, because February means 60 GB. Written down and pushed before the number was seen.
+- Joined texts on real accounts: nothing that Argus doesn't know.

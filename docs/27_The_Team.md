@@ -850,3 +850,37 @@ February is 60 GB, and it takes the whole day. I wanted it faster. January 2026 
 **The rules are the four of section 16, word for word,** same script, same seed, run once. All four hold: the candidate replaces Basanos. One fails: Basanos stays. Whatever comes out, nothing gets adjusted afterwards, and January is used up for the candidate too.
 
 **I expect** +4 to +7 points, and about 1.2% random accounts.
+
+### THE RESULT: PASSED. The candidate replaces Basanos (2027-01-01, [output](results/2026-01/candidate.txt))
+
+January 2026, 19,980 banned and 7,341 random accounts of half B, both versions on the same accounts, nothing adjusted:
+
+| Share flagged | Basanos: banned / random | **The new one: banned / random** |
+|---|---|---|
+| Almost surely | 54.1% / 1.16% | **59.9% / 1.19%** |
+| Almost surely or maybe | 72.9% / 5.82% | **76.6% / 6.17%** |
+| Almost surely, accounts over two years old | 25.0% / 0.53% | 30.4% / 0.61% |
+| Almost surely, mostly over 18 | 42.9% / 2.03% | 58.3% / 3.29% |
+| Almost surely, 20 or more posts | 56.6% / 5.23% | 64.0% / 5.88% |
+| Almost surely, under 90 days | 70.0% / 3.59% | 74.3% / 3.90% |
+
+| Rule, fixed on 2026-12-31 | Result | |
+|---|---|---|
+| 1. At least 2 points more "almost surely" | +5.80 (5.36 to 6.25) | passed |
+| 2. At most 1.5% of random accounts, upper end | 1.19%, upper end 1.44% | passed |
+| 3. With "maybe" not fewer, at most 0.5 points more random | +3.64, random +0.35 | passed |
+| 4. No protected crowd over 2 points worse | worst: over 18, +1.27 | passed |
+
+- **Almost exactly what 2025 had promised** (+5.91 there, +5.80 here). So it was no luck of the months I had looked at so often.
+- **What it is:** Argus alone, asked *how* sure he is, with two limits for each of 12 crowds. The older detector has no say any more for modern accounts. One judge less, and better.
+- **Who pays:** over 18 posters get hit a bit more often (3.3 instead of 2.0%), and "maybe" flags 0.35 points more random accounts. Both inside my rules, but not nothing.
+- **Old accounts stay the biggest hole:** seven of ten banned accounts over two years old still aren't "almost surely".
+- **How clean is it?** The rule that January belongs to Basanos alone was changed the same day, before the number was seen (above). A second look at a whole new month would still be nice. But the archive with the ban lists is closed, so months after February 2026 have no labels for me at the moment.
+
+**In force from now on:** `strict_argus.joblib` (`f8ba495b…`) on top of the judges in `best_team.joblib` (`00045a45…`, it needs both files). For comments before 30 November 2022 nothing changes: the judge for old text bots and the detector before. Basanos stays frozen as the one before. **The count of docs/10 doesn't change,** it never used the limits.
+
+**February stopped on purpose** at 6.9 GB of 42.5 (comments, saved point 225) and about 2.6 GB of 17.8 (posts, would have to start over). Kept in `months/stream_2026-02` and `months/posts_2026-02`. To go on: `CONNECTIONS=2 BOUNCER_LIST=bouncer_list_2026 BIG_DISK=... sh scripts/read_months.sh 2026-02`.
+
+### So, is the detector finished?
+
+**With the data I have: yes.** Sixteen ideas in a row brought nothing new from the comments of a single account, and the one thing that did help was using Argus better. What could still help needs something I don't have: whole networks instead of 1 in 100, better labels (the survey), and new ban lists. "Perfect" it is not: of 100 banned accounts he finds 60 almost surely and 77 with "maybe".

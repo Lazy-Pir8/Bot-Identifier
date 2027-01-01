@@ -1,0 +1,16 @@
+2026-01: 19980 banned, 7341 random. With at least one post: 69.6% / 53.1%; median posts of those: 20 / 3
+2026-01: 19980 banned and 7341 random accounts, 0 not asked, because the detector before has no verdict for them
+                           | Basanos: banned / random | candidate: banned / random
+almost surely              | 54.1% / 1.16% | 59.9% / 1.19%
+almost surely or maybe     | 72.9% / 5.82% | 76.6% / 6.17%
+  almost surely, 20 or more posts (6967 banned, 306 random): 56.6% / 5.23% -> 64.0% / 5.88%
+  almost surely, mostly over 18 (2900 banned, 395 random): 42.9% / 2.03% -> 58.3% / 3.29%
+  almost surely, under 90 days (8912 banned, 641 random): 70.0% / 3.59% -> 74.3% / 3.90%
+  almost surely, over two years (4725 banned, 5073 random): 25.0% / 0.53% -> 30.4% / 0.61%
+
+The four rules:
+  PASSED  1. almost surely finds at least 2 points more: +5.80 (+5.36 to +6.25)
+  PASSED  2. almost surely hits at most 1.5% of random accounts, upper end: 1.19%, upper end 1.44% (Basanos 1.16%)
+  PASSED  3. with maybe not fewer, at most 0.5 points more random: banned +3.64 (+3.25 to +4.04), random +0.35
+  PASSED  4. no protected crowd over 2 points worse: 20 or more posts +0.65, mostly over 18 +1.27, under 90 days +0.31
+THE CANDIDATE REPLACES BASANOS

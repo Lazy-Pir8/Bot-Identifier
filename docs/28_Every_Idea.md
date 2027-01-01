@@ -106,7 +106,7 @@ All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and i
 | M. The reader and behaviour words among the habits | +0.34 | out |
 | L. Doubt your teachers | +0.24 | out |
 | Z. All together | +0.09 | out |
-| **N. Argus alone, with stricter limits, instead of "both must agree"** | **+5.91, in 6 of 6 months** | **frozen, waits for a new month as proof** |
+| **N. Argus alone, with stricter limits, instead of "both must agree"** | **+5.91, in 6 of 6 months** | **passed January 2026 with +5.80, in use since 2027-01-01** |
 
 **So can I say that nothing more can be added?** Almost, and I want to say it exactly:
 - **From the comments and posts of one account in one month: yes, I've reached the end.** Fifteen new ideas since the evening of 2026-12-29 (waking up, fitting answers, the reader, flairs, cleaner teachers, behaviour words, all of those together, the reader mixed in, and the seven here) and not one brought 2 points. A language network that only reads, and habits that are only counted, end up at the same bots.
