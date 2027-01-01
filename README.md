@@ -1,19 +1,38 @@
-# Reddit Bot Identifier
+<p align="center"><img src="docs/images/banner.svg" alt="Reddit Bot Identifier. What if we are just talking to bots?" width="100%"></p>
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-blue.svg)](LICENSE) [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](docs/LICENSE)
-[![Tests: Pytest](https://img.shields.io/badge/tests-pytest-green.svg)](tests/)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-ff4500?style=for-the-badge)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-a06bff?style=for-the-badge)](docs/LICENSE)
+[![Comments read: 2.8 billion](https://img.shields.io/badge/Comments_read-2.8_billion-24a0ed?style=for-the-badge)](docs/25_The_Project_in_Numbers.md)
+[![Built with: Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-ff8717?style=for-the-badge)](https://claude.com/claude-code)
 
-You know that feeling when you're reading a Reddit thread and suddenly wonder: is there even a person behind this comment? I kept having it, so I started this project to find out.
+## 💭 How it started
 
-Two questions drive everything here:
+So I always wondered, there are so many people discussing stuff on Reddit, and what if the person they are debating is not even a human but just a bot, who is there to farm engagement or for any other motive? That would be quite bad and surprising.
 
-1. **Can you tell a bot from a human on Reddit, and how accurately?**
-2. **How much of Reddit is still humans talking to humans?** Yes, the dead internet theory. I want to actually measure it instead of just feeling it.
+Then came the idea that there surely are bots on Reddit, but how many are there? Is this platform even human to human, or what if we are just talking to bots?
 
-It began as a small bot detector with a browser extension, and it has honestly grown into a full research study. I build it together with [Claude Code](https://claude.com/claude-code). I bring the ideas, the definitions and the decisions, and Claude Code does most of the coding, the number crunching and the first drafts of these docs. No reason to hide that, and it's a big part of what makes this fun.
+So I wanted to research on it, and make something which could identify whether a person is human or bot. Then it evolved into things, and now there are two questions:
 
-## Where it stands
+> ### 🤖 1. Can you tell a bot from a human on Reddit, and how accurately?
+> ### 🌍 2. How much of Reddit is still humans talking to humans?
+> Yeah, the dead internet theory. I want to actually measure it and not just feel it.
+
+I build this together with [Claude Code](https://claude.com/claude-code). The ideas, the definitions and the decisions are mine, and Claude Code does most of the coding, the number crunching and the first drafts of the texts.
+
+## ⚙️ What this project is
+
+So basically it's three things:
+
+| | What | How it works |
+|---|---|---|
+| 🔍 | **A detector** | It looks at how an account behaves: when it posts, how it writes, does it ever answer anybody, what it posts and where. Then it says how much that looks like the bots I already know |
+| 📊 | **A research study** | I read whole months of Reddit from open archives, 2.8 billion comments till now, and test the detector on accounts that got banned as bots and on random ones. The best one gets tested on a month it never learned from. For the second question I don't judge single accounts, I measure the whole crowd |
+| 🧩 | **A browser extension** | It puts a score next to every username, right on Reddit. It still uses an older and smaller detector |
+
+It's written in Python, the detector is mostly many small decision trees, and everything runs on my laptop. You don't need any API keys, it can use the public archives (Arctic Shift and PullPush) when they're up.
+
+## 📍 Where it stands
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
 - **Modern bots:** hard! When I first tried it on accounts banned in 2025, it found only 8.9%. That hurt. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
@@ -26,17 +45,7 @@ Everything I try gets written down, including the stuff that failed. **Start wit
 
 > **Heads up (last checked 2026-12-23):** all three free live sources (Reddit public JSON, Arctic Shift, PullPush) were down, so live scans mostly come back as UNKNOWN. The offline benchmark works fine. More in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
----
-
-## What it does
-
-It looks at how an account behaves (when it posts, how it writes, whether it ever answers anybody, who it hangs around with) and gives it a score from 0 to 100. The higher, the more it smells like a bot. You can scan one account, watch whole subreddits live, or see the scores right on Reddit pages with the browser extension.
-
-It doesn't need any API keys, because it can fall back on public archives (Arctic Shift and PullPush), when they're up.
-
----
-
-## Documentation
+## 📚 Read more
 
 The research, where most of the interesting stuff is:
 
@@ -59,8 +68,12 @@ The research, where most of the interesting stuff is:
 - [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
 - [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
 - [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 2.8 billion comments read, 824 bots made, and more.
+- [The Team](docs/27_The_Team.md): the whole way to Basanos and Rhadamanthys, with everything that failed in between.
 - [Every Idea](docs/28_Every_Idea.md): all concepts on one page. What my detector uses, what it doesn't, why, and which paper it comes from.
 - [Methods in Detail](docs/26_Methods_in_Detail.md): every exact setting, version and seed, and what can't be recovered.
+
+<details>
+<summary><b>How V1 was built, and my very first notes</b></summary>
 
 How the program itself is built (mostly from V1):
 
@@ -80,9 +93,115 @@ From the very beginning, kept as they were:
 - [The First Technical Report](docs/early/First_Technical_Report.md)
 - [How to Test a Bot Detector Without Fooling Yourself](docs/early/Testing_a_Bot_Detector.md)
 
----
+</details>
 
-## What's in the box
+## 🔧 The technical part
+
+Click on what you want to know, it's all in here. This is the detector in the program and the extension, not Rhadamanthys.
+
+<details>
+<summary><b>🧮 How the score works, and what the labels mean</b></summary>
+
+Four layers each look at an account from a different angle, and their scores are added up:
+
+$$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
+
+| Layer | Standard Weight | What It Evaluates |
+| :--- | :---: | :--- |
+| **$S_{\text{meta}}$** | `0.25` | Auto-generated username patterns (`Adjective-Noun-1234`), sleeper dormancy periods (aged accounts suddenly posting), extreme karma asymmetry, and account age. |
+| **$S_{\text{temporal}}$** | `0.25` | Longest time without a real break (a hard rule at 48 hours without 3 hours off, or 96 without 5), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
+| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
+| **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
+
+Next to the layers sits a **learned model**: 300 small decision trees that look at an account's habits (`data/learned_model.json`). It can lift an account to SUSPECT or just over the BOT line. It learned from accounts banned by BotBouncer compared with random ones. The first version used 64 habits, and on accounts from October and December 2025 that it had never seen, the detector called 51.7% of the banned and 3.3% of the random ones BOT ([docs/17](docs/17_Learned_Model.md), [docs/18](docs/18_Two_Months_New_Signals.md)).
+
+#### What the labels mean
+
+- **BOT**: score of 0.65 or more.
+- **SUSPECT**: 0.40 up to 0.65. Something is off.
+- **HUMAN**: below 0.40, *and* it shows signs of a person: its comments don't all resemble each other, and it answers people who reply to it. This needs whole threads.
+- **UNSURE**: below 0.40 without those signs. Not looking like a bot doesn't prove you're a person, and I'd rather say "not sure" than make something up.
+- **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. That's not a verdict.
+
+People who spam are still HUMAN. Annoying, but human. The full definition is in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).
+
+</details>
+
+<details>
+<summary><b>⚖️ Why the weights move</b></summary>
+
+Fixed weights have a nasty hole. A bot that writes with a good language model has perfect, natural text, so its writing score is close to zero ($S_{\text{linguistic}} \approx 0.05$). In a plain average that clean text waters down the signs that really matter ($S_{\text{temporal}} = 0.90, S_{\text{meta}} = 0.85$) to $0.45$, and the bot walks free. So the weights shift with the situation:
+
+1. **Nice writing is no alibi.** If the text looks clean ($S_{\text{linguistic}} < 0.25$) but timing or profile look suspicious ($\max \ge 0.50$), $w_{\text{linguistic}}$ drops to `0.08`, while $w_{\text{temporal}}$ goes up to `0.45` and $w_{\text{meta}}$ to `0.32`.
+2. **Only one topic, ever.** Accounts with over 80% of their activity in one community or in heated political talk get more weight on timing and profile.
+3. **Jumping around like crazy.** Hopping between unrelated subreddits within seconds puts more weight on timing.
+4. **Never sleeping.** No natural sleep gap, more weight on timing.
+5. **The sum stays 1.** After every change the weights are scaled back ($\sum w_i = 1.000$), so the score stays honest.
+
+</details>
+
+<details>
+<summary><b>⚡ Keeping it fast</b></summary>
+
+Nobody wants to wait while scrolling, so easy cases are answered at once and only the rest get the full treatment:
+
+```
+[Target Account]
+       │
+       ├── Tier 1: Deterministic Ground Truth (<1ms)
+       │     Direct matches for official bot disclaimers on-page.
+       │
+       ├── Tier 2: Community Consensus & Watchlists (<1ms)
+       │     In-memory cache of verified bots and recognized human accounts.
+       │
+       └── Tier 3: Probabilistic Forensics (Dynamic Evaluation)
+             Full four-layer dynamic evaluation for uncataloged accounts.
+```
+
+#### Strong evidence pushes, it doesn't slam
+
+Really strong signs don't set every bot to the same fixed number. They push the score part of the way that is left to 1:
+
+$$\text{Score}_{\text{final}} = \text{Score}_{\text{raw}} + (1.0 - \text{Score}_{\text{raw}}) \times \beta$$
+
+An account that openly says it's a bot gets $\beta=0.85$, superhuman bursts $\beta=0.80$, the same template over and over $\beta=0.70$. So you can still see who has more evidence against them.
+
+</details>
+
+<details>
+<summary><b>🙈 When an account hides its history</b></summary>
+
+Reddit lets people hide their profile, which is fair for people and very handy for bots. Here is what the program does then:
+
+1. **Ask around.** Reddit's public API first, then the archives of Arctic Shift and PullPush.
+2. **Look at posts too, not only comments.** Some bots only ever post links.
+3. **Use what's on the page.** If there is no history anywhere, the extension passes on the comment you can see.
+4. **Be careful with little data.** With fewer than 5 comments the weights change to Metadata 40%, Linguistic 45%, Temporal 5%, Network 10%.
+
+</details>
+
+<details>
+<summary><b>🎯 Benchmark results</b></summary>
+
+305 accounts from June 2014 (96 bots, 209 humans), with the list of known accounts switched off:
+
+| | Normal | Usernames and "bot" lines hidden |
+| :--- | :---: | :---: |
+| Bots found (BOT) | 87.5% | 84.0% |
+| Humans wrongly called BOT | 0.0% | 0.0% |
+
+Before you get too excited (I did):
+
+- These are openly automated bots from public lists, the easy kind. **It doesn't carry over to modern bots.** Of accounts banned in 2025 and 2026 the detector found 168 of 429 (39%), and in the first look at a larger, newer sample only 8.9% of 2,392.
+- One dumb little rule (30% of comments start with the same 3 tokens) finds as many here (87.5%). That was humbling. But let it loose on all of Reddit and most accounts it flags are people.
+- V1 claimed 100% accuracy. That wasn't real: every test account was already on the watchlist. My mistake, and a good lesson.
+
+Method, confidence intervals and limits are in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
+
+</details>
+
+<details>
+<summary><b>📦 What's in the box</b></summary>
 
 ```
 reddit-bot-identifier/
@@ -147,105 +266,9 @@ reddit-bot-identifier/
 └── README.md
 ```
 
----
+</details>
 
-## How the score works
-
-Four layers each look at an account from a different angle, and their scores are added up:
-
-$$\text{Score}_{\text{bot}} = w_1 S_{\text{meta}} + w_2 S_{\text{temporal}} + w_3 S_{\text{linguistic}} + w_4 S_{\text{network}}$$
-
-| Layer | Standard Weight | What It Evaluates |
-| :--- | :---: | :--- |
-| **$S_{\text{meta}}$** | `0.25` | Auto-generated username patterns (`Adjective-Noun-1234`), sleeper dormancy periods (aged accounts suddenly posting), extreme karma asymmetry, and account age. |
-| **$S_{\text{temporal}}$** | `0.25` | Longest time without a real break (a hard rule at 48 hours without 3 hours off, or 96 without 5), timing consistency ($CV < 0.15$), burst posting, and single-subreddit concentration. |
-| **$S_{\text{linguistic}}$** | `0.30` | Bot phrase matching (exact, fuzzy, and regex patterns), LLM diplomatic hedging and formality patterns, readability score uniformity, how much comments resemble each other, very even comment length, agreeing far more than disagreeing, and never answering anyone. |
-| **$S_{\text{network}}$** | `0.20` | Co-occurrence patterns across identical threads within short windows, reciprocal reply chains, and interactions with confirmed automated accounts. |
-
-Next to the layers sits a **learned model**: 300 small decision trees that look at an account's habits (`data/learned_model.json`). It can lift an account to SUSPECT or just over the BOT line. It learned from accounts banned by BotBouncer compared with random ones. The first version used 64 habits, and on accounts from October and December 2025 that it had never seen, the detector called 51.7% of the banned and 3.3% of the random ones BOT ([docs/17](docs/17_Learned_Model.md), [docs/18](docs/18_Two_Months_New_Signals.md)).
-
-### What the labels mean
-
-- **BOT**: score of 0.65 or more.
-- **SUSPECT**: 0.40 up to 0.65. Something is off.
-- **HUMAN**: below 0.40, *and* it shows signs of a person: its comments don't all resemble each other, and it answers people who reply to it. This needs whole threads.
-- **UNSURE**: below 0.40 without those signs. Not looking like a bot doesn't prove you're a person, and I'd rather say "not sure" than make something up.
-- **UNKNOWN**: fewer than 5 comments or posts found (`MIN_EVIDENCE_ITEMS`), or the scan failed. That's not a verdict.
-
-People who spam are still HUMAN. Annoying, but human. The full definition is in [docs/10](docs/10_Definition_and_Dead_Internet_Plan.md).
-
----
-
-## Why the weights move
-
-Fixed weights have a nasty hole. A bot that writes with a good language model has perfect, natural text, so its writing score is close to zero ($S_{\text{linguistic}} \approx 0.05$). In a plain average that clean text waters down the signs that really matter ($S_{\text{temporal}} = 0.90, S_{\text{meta}} = 0.85$) to $0.45$, and the bot walks free. So the weights shift with the situation:
-
-1. **Nice writing is no alibi.** If the text looks clean ($S_{\text{linguistic}} < 0.25$) but timing or profile look suspicious ($\max \ge 0.50$), $w_{\text{linguistic}}$ drops to `0.08`, while $w_{\text{temporal}}$ goes up to `0.45` and $w_{\text{meta}}$ to `0.32`.
-2. **Only one topic, ever.** Accounts with over 80% of their activity in one community or in heated political talk get more weight on timing and profile.
-3. **Jumping around like crazy.** Hopping between unrelated subreddits within seconds puts more weight on timing.
-4. **Never sleeping.** No natural sleep gap, more weight on timing.
-5. **The sum stays 1.** After every change the weights are scaled back ($\sum w_i = 1.000$), so the score stays honest.
-
----
-
-## Keeping it fast
-
-Nobody wants to wait while scrolling, so easy cases are answered at once and only the rest get the full treatment:
-
-```
-[Target Account]
-       │
-       ├── Tier 1: Deterministic Ground Truth (<1ms)
-       │     Direct matches for official bot disclaimers on-page.
-       │
-       ├── Tier 2: Community Consensus & Watchlists (<1ms)
-       │     In-memory cache of verified bots and recognized human accounts.
-       │
-       └── Tier 3: Probabilistic Forensics (Dynamic Evaluation)
-             Full four-layer dynamic evaluation for uncataloged accounts.
-```
-
-### Strong evidence pushes, it doesn't slam
-
-Really strong signs don't set every bot to the same fixed number. They push the score part of the way that is left to 1:
-
-$$\text{Score}_{\text{final}} = \text{Score}_{\text{raw}} + (1.0 - \text{Score}_{\text{raw}}) \times \beta$$
-
-An account that openly says it's a bot gets $\beta=0.85$, superhuman bursts $\beta=0.80$, the same template over and over $\beta=0.70$. So you can still see who has more evidence against them.
-
----
-
-## When an account hides its history
-
-Reddit lets people hide their profile, which is fair for people and very handy for bots. Here is what the program does then:
-
-1. **Ask around.** Reddit's public API first, then the archives of Arctic Shift and PullPush.
-2. **Look at posts too, not only comments.** Some bots only ever post links.
-3. **Use what's on the page.** If there is no history anywhere, the extension passes on the comment you can see.
-4. **Be careful with little data.** With fewer than 5 comments the weights change to Metadata 40%, Linguistic 45%, Temporal 5%, Network 10%.
-
----
-
-## Benchmark results
-
-305 accounts from June 2014 (96 bots, 209 humans), with the list of known accounts switched off:
-
-| | Normal | Usernames and "bot" lines hidden |
-| :--- | :---: | :---: |
-| Bots found (BOT) | 87.5% | 84.0% |
-| Humans wrongly called BOT | 0.0% | 0.0% |
-
-Before you get too excited (I did):
-
-- These are openly automated bots from public lists, the easy kind. **It doesn't carry over to modern bots.** Of accounts banned in 2025 and 2026 the detector found 168 of 429 (39%), and in the first look at a larger, newer sample only 8.9% of 2,392.
-- One dumb little rule (30% of comments start with the same 3 tokens) finds as many here (87.5%). That was humbling. But let it loose on all of Reddit and most accounts it flags are people.
-- V1 claimed 100% accuracy. That wasn't real: every test account was already on the watchlist. My mistake, and a good lesson.
-
-Method, confidence intervals and limits are in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
-
----
-
-## Try it
+## 🚀 Try it
 
 ### 1. Install
 
@@ -275,13 +298,12 @@ cp .env.example .env
 python -m pytest tests/ -v
 ```
 
----
-
-## Command line
+<details>
+<summary><b>⌨️ All commands</b></summary>
 
 Use `python -m src.cli`, or `botid` once it's installed.
 
-### Scan an account
+#### Scan an account
 
 ```bash
 # Scan any Reddit account
@@ -294,14 +316,14 @@ python -m src.cli scan AutoModerator --json-out
 python -m src.cli scan AutoModerator --no-watchlist
 ```
 
-### See the full reasoning
+#### See the full reasoning
 
 ```bash
 # Detailed inspection showing sleep gaps, topical focus, and dynamic weights
 python -m src.cli audit tippr
 ```
 
-### Run the benchmark
+#### Run the benchmark
 
 ```bash
 # Once: download the comment histories (about 1.2 GB of traffic, 10 MB kept)
@@ -313,14 +335,14 @@ python -m src.cli benchmark --split dev    # the half to tune on
 python -m src.cli benchmark --blind        # hide usernames and lines that mention a bot
 ```
 
-### Start the local server
+#### Start the local server
 
 ```bash
 # Starts the backend server for the browser extension on http://127.0.0.1:8000
 python -m src.cli serve
 ```
 
-### Watch Reddit live
+#### Watch Reddit live
 
 ```bash
 # Stream and analyze comments from r/all
@@ -330,7 +352,7 @@ python -m src.cli monitor
 python -m src.cli monitor --subreddits "AskReddit,technology,science"
 ```
 
-### Look into the database
+#### Look into the database
 
 ```bash
 # List accounts stored in the local database
@@ -343,16 +365,16 @@ python -m src.cli list-bots --label BOT --limit 25
 python -m src.cli stats
 ```
 
-### Add your own bot phrases
+#### Add your own bot phrases
 
 ```bash
 python -m src.cli add-phrase "contact me on telegram" --type exact
 python -m src.cli add-phrase "check out my bio for more" --type fuzzy
 ```
 
----
+</details>
 
-## Browser extension
+## 🧩 Browser extension
 
 This is the fun part to look at: a score next to every username, right on Reddit. It lives in [`extension/`](extension/).
 
@@ -381,13 +403,11 @@ This is the fun part to look at: a score next to every username, right on Reddit
 - **Hover over a badge** and a card tells you why: the verdict and its main reason, what was noticed (sleep, timing, subreddits, templates), and how the four layers were weighted.
 - **It remembers** accounts it has already checked, so scrolling stays smooth.
 
----
-
-## Thank you
+## 🧡 Thank you
 
 None of this would exist without the people who keep the open record alive: Arctic Shift, Pushshift, the Internet Archive, everyone sharing datasets on Hugging Face and GitHub, and the BotBouncer team. I have huge respect for them. Their story is in [docs/20](docs/20_The_Story_of_the_Open_Record.md).
 
-## License
+## 📄 License
 
 Copyright (C) 2026 Lazy-Pir8
 
