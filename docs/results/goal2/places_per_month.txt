@@ -1,1 +1,8 @@
 stream_2022-07: 812 files, 219,903,632 comments, 314,058 communities, 3.9 MB
+stream_2025-06: 1383 files, 309,928,575 comments, 359,756 communities, 4.7 MB
+stream_2025-07: 1440 files, 323,246,791 comments, 376,453 communities, 4.9 MB
+stream_2025-08: 1421 files, 318,596,690 comments, 381,811 communities, 5.0 MB
+stream_2025-09: 1382 files, 309,437,989 comments, 371,102 communities, 4.9 MB
+stream_2025-11: 1338 files, 299,964,033 comments, 390,222 communities, 5.1 MB
+stream_2026-01: 1526 files, 341,272,672 comments, 416,639 communities, 5.5 MB
+stream_2026-02: 232 files, 47,796,749 comments, 194,807 communities, 2.5 MB
