@@ -23,6 +23,7 @@ Needs: pip install -e ".[research]", and the decoder, built once in data/externa
        zstddeclib.c from the source of zstd 1.5.7 (build/single_file_libs/create_single_file_decoder.sh), then
        gcc -O3 -fno-pie -no-pie -I data/external/tools -o data/external/tools/resumable_zstd scripts/resumable_zstd.c
 """
+import os
 import shutil
 import socket
 import struct
@@ -32,6 +33,8 @@ import tempfile
 import threading
 import time
 import urllib.request
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import duckdb
@@ -105,6 +108,52 @@ def download(url: str, sink, state: dict, done: int = 0) -> None:
             pass
 
 
+def part(url: str, a: int, b: int) -> bytes:
+    """bytes a to b (without b), tried again until they are complete"""
+    for failures in range(1, 32):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Range": f"bytes={a}-{b - 1}", "User-Agent": "research-script"}), timeout=60) as r:
+                if r.status != 206:
+                    raise RuntimeError(f"no part of the file, but answer {r.status}")
+                got, begun = bytearray(), time.monotonic()
+                while block := r.read1(2**20):
+                    got += block
+                    if (waited := time.monotonic() - begun) > 60 and len(got) < waited * SLOW:
+                        raise RuntimeError("only a trickle, connecting again")
+                if len(got) != b - a:
+                    raise RuntimeError(f"{len(got)} instead of {b - a} bytes")
+                return bytes(got)
+        except Exception as e:
+            print(f"connection problem at {a / 1e9:.2f} GB: {e}", flush=True)
+            time.sleep(min(10 * failures, 120))
+    raise RuntimeError("the server doesn't answer any more")
+
+
+def download_side_by_side(url: str, sink, state: dict, done: int, lines: int, size: int = 16 * 2**20, end: int | None = None) -> None:
+    """the same as download(), with several connections; the parts are written in their order"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"Range": f"bytes={done}-{done}", "User-Agent": "research-script"}), timeout=60) as r:
+            total = end or int(r.headers["Content-Range"].split("/")[1])
+        with ThreadPoolExecutor(lines) as pool:
+            waiting, at = deque(), done
+            while waiting or at < total:
+                while at < total and len(waiting) < lines + 1:
+                    waiting.append(pool.submit(part, url, at, min(at + size, total)))
+                    at += size
+                block = waiting.popleft().result()
+                sink.write(block)
+                done += len(block)
+                state["done"] = done
+        state["complete"] = True
+    except (BrokenPipeError, RuntimeError) as e:
+        print(f"the download ended: {e!r}", flush=True)
+    finally:
+        try:
+            sink.close()
+        except BrokenPipeError:
+            pass
+
+
 def saved(out: Path) -> tuple[int, Path | None]:
     """(first piece still to do, the decoder's state for it) of an unfinished month. Pieces after that state are thrown away and done again"""
     done = {int(f.stem[-5:]) for f in out.glob("crowd_[0-9]*.parquet")}      # the last file of every piece
@@ -149,7 +198,9 @@ def run(month: str, out: Path, days: float) -> None:
     zstd = subprocess.Popen([DECODER, slim, str(PIECE), str(SAVE_EVERY), *([at] if at else [])], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     offset = int(zstd.stdout.readline().split()[1])
     state = {"done": offset, "complete": False}
-    threading.Thread(target=download, args=((NEWER if month >= "2026" else URL).format(month), zstd.stdin, state, offset), daemon=True).start()
+    lines = int(os.environ.get("CONNECTIONS", 1))
+    args = ((NEWER if month >= "2026" else URL).format(month), zstd.stdin, state, offset)
+    threading.Thread(target=download_side_by_side if lines > 1 else download, args=(*args, lines) if lines > 1 else args, daemon=True).start()
     while True:
         size = 0
         with open(raw, "wb") as f:

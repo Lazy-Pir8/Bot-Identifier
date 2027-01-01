@@ -121,13 +121,19 @@ def tool(ask, folder: Path) -> None:
     d = np.load(folder / "team_2025-10.npz")
     random = [a for a in d["tested who"][~d["tested y"].astype(bool)]][:300]
     twins = json.loads((ROOT / "data" / "external" / "bot_lab" / "twins_text.json").read_text(encoding="utf-8"))
-    sets = {"BotSim-24": sim, "random": texts("2025-10", random), "own bots": {str(i): clean(t[:COMMENTS][::-1]) for i, t in enumerate(twins) if i % 5 == 0 and len(t) >= 20}}
+    from next_detector import lab_accounts
+    lab = {f"{w} | {k} | {no} | {i}": clean([x["body"] for x in c][:COMMENTS][::-1]) for i, (no, k, w, c) in enumerate(lab_accounts()) if not w.startswith("real") and i % 3 == 0}
+    sets = {"BotSim-24": sim, "random": texts("2025-10", random), "twins": {str(i): clean(t[:COMMENTS][::-1]) for i, t in enumerate(twins) if i % 5 == 0 and len(t) >= 20}, "lab": lab}
     v = {k: measured(ask, t, folder / f"joined_tool_{k.split()[0]}.npz") for k, t in sets.items()}
     y = np.array([a.startswith("BOT") for a in v["BotSim-24"]])
     print(f"BotSim-24: {y.sum()} bots, {(~y).sum()} people, AUC (over 0.5 = higher for bots)\n  {line(np.array(list(v['BotSim-24'].values())), y)}")
-    both = np.array([*v["own bots"].values(), *v["random"].values()])
-    y = np.arange(len(both)) < len(v["own bots"])
-    print(f"own bots and their twins: {y.sum()}, random accounts of October 2025: {(~y).sum()}\n  {line(both, y)}")
+    writer = np.array([a.split(" | ")[0].split("_")[0] for a in v["lab"]])
+    bots = np.array(list(v["lab"].values()))
+    for people, text in (("twins", "real people cut like my bots"), ("random", "random accounts of October 2025")):
+        for w in ("all", *sorted(set(writer))):
+            b = bots[(writer == w) | (w == "all")]
+            both = np.array([*b, *v[people].values()])
+            print(f"my own AI bots, {w}: {len(b)}, against {len(v[people])} {text}\n  {line(both, np.arange(len(both)) < len(b))}")
 
 
 def gate(ask, folder: Path) -> None:

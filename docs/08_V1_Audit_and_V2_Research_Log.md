@@ -1083,3 +1083,9 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - Calculated, with an unproven assumption: both ends human in about 93 to 97 of 100 replies (88 to 99).
 - Two mistakes with the posts found and fixed before writing them down (28.6%, then 12.5% and 20.7% in single months).
 - New papers: docs/28, section 6.
+
+### Entry 129: 2027-01-01, the last open ideas
+
+- **A sharper count, passed:** hidden bots write 1.7% of the comments (0.9 to 2.6) instead of 2.75% (0.06 to 5.43). My own version of the Precise Quantifier with groups and weights, chosen on practice crowds, one exam on new crowds (docs/10, section 12).
+- **All comments of an account as one text, failed** at its first step: it recognises relatives of the reading model and weak writers, not AI (docs/27, section 17).
+- **The archive on Hugging Face that gave me posts and ban lists is closed** (asks for a login). I have the lists up to the end of February 2026. Comments and posts of 2026 still come from the server named in the torrents of Arctic Shift.

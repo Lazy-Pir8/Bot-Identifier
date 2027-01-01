@@ -801,3 +801,28 @@ The four rules of section 16 stay word for word. Added, before one account of Fe
 - **c) The real test:** all accounts of September to December, like the reader of section 14 (`scripts/new_clue.py`): at least 2 points more in the mean of September and November against shuffled, both months better.
 
 **I expect:** a) yes. b) just about, the gain more than the rest. c) under 2 points, like 15 ideas before it.
+
+**The exam script, tried out on months with known answers (2027-01-01, 12:08):** it runs, and its self-checks fail a made-up bad candidate in all four rules. On September 2025: +3.76 points, but 1.18% random with an upper end of 1.53%, so it would *fail* rule 2 by a hair. On June 2025: +1.53, so it would fail rule 1. Both months helped to teach the judges, so this is a rehearsal and proves nothing. But it shows that the exam isn't a gift.
+
+**Tool check a), two mistakes of mine first:** the "own bots" in my first run were the *twins*, real people cut like my bots (0.645 meant people against people). And the right list also holds 200 real accounts as controls. Both fixed, then run again.
+
+### T, step a): failed, and the paper's jump isn't about joining (2027-01-01, 12:51, [output](results/joined_tool.txt))
+
+AUC of "how likely the words are" (1 = always likelier for bots, 0.5 = guessing, under 0.5 = upside down):
+
+| Writer | Accounts | Joined | Alone |
+|---|---|---|---|
+| GPT-4o-mini (BotSim-24, against its people) | 129 | 0.95 | 0.94 |
+| Qwen 2.5 1.5B (the reader itself) | 13 | 0.93 | 0.99 |
+| Qwen 3.5 4B | 14 | 0.73 | 0.76 |
+| Ministral 3B | 13 | 0.41 | 0.63 |
+| Claude Opus 5.6 | 67 | 0.37 | 0.51 |
+| Gemini 4 | 66 | 0.33 | 0.41 |
+| Gemini Helium | 67 | 0.22 | 0.33 |
+
+My bots stand against 347 real people cut in the same way. All 275 together: the best joined number gets 0.66 ("how unsure the model is"), Fast-DetectGPT 0.60 turned around. I had asked for 0.70. **Failed.**
+
+- **On the paper's own set, single comments work as well as joined ones** (0.94 and 0.95). So the jump from 0.48 to 0.89 came from their judge Binoculars, which breaks on short texts, and not from joining.
+- **It doesn't recognise AI, it recognises relatives and weak writers.** The newest Claude and Gemini models, told to write like a person, are *less* predictable than people. A score that points up for one bot and down for the next can't be one rule.
+
+**By the plan T ends here.** But the card is free while February loads, so I still run step b) on real banned accounts, **as an extra outside the plan** (written down before it runs). If that gate opens, step c) follows with its own rules, and this failure stays written next to it.
