@@ -466,3 +466,29 @@ B a bit lower than the comments: right, for known bots. P 5 to 10%: known ones a
 The names of single communities are left out of the public output on purpose: I don't want to put anyone on display.
 
 **Settings:** test seeds 0 to 19, repaired 200 to 219, 60 redraws per interval; direct counts 300 redraws of accounts, seed 1; ordinary accounts by the hash of the name, 1 in 100, of those a fifth, times five. AutoModerator and deleted authors are left out.
+
+## 12. A sharper way to count (plan written on 2027-01-01, 12:40, before any number)
+
+"0.06 to 5.43%" is honest, but wide. In the test of section 9 the intervals held the truth in 100 of 100 mixtures. 95 would be enough, so they're wider than they have to be.
+
+**Published first:** the Precise Quantifier ([Igiraneza, Fraser, Hinch 2026](https://arxiv.org/abs/2507.06061), sections 1 to 4.1 read). Instead of redrawing accounts it asks: which shares of bots fit the boxes, if the rulers themselves are only known roughly? Their program needs R and Stan, which I don't have, and it knows no groups and no weights. So I wrote the same model myself (`scripts/count_bayes.py`):
+
+- **The same boxes, groups and rulers** as in section 9. Nothing about Basanos changes, no account gets a verdict.
+- **In each group:** rulers of people and bots are unknown shares over the boxes (Dirichlet), pulled a little towards the ruler of all groups, so a small group doesn't go crazy. The share of bots in a group is pulled towards a common one, which itself can be anything from 0 to 100%.
+- **Solved by Gibbs sampling:** guess which accounts in each box are bots, then the shares, then again. 300 chains, 300 steps, the last one counts. Every guess gives a share of the comments.
+- **Interval:** the shortest one that holds 95% of the guesses. If it begins below 0.1%, it begins at 0 (that's my old rule "maybe none at all").
+- **How hard it pulls** may be tuned, but only on practice crowds (seeds 300 to 319).
+
+**The exam, once, on new crowds** (seeds 1000 to 1039, 40 for each step instead of 20, old and new method on the same crowds). It may replace the old one if:
+1. The mean is at most 1 point beside the truth (1.5 at 10%), as in section 9.
+2. The interval holds the truth in at least 36 of 40 at every step.
+3. It's at least a quarter narrower than the old one, on average over the five steps.
+4. With the ruler of November and bots of January it still holds the truth in at least 34 of 40 at every step.
+
+**For the real months** there's one more problem: the same accounts show up in several months, so the months aren't independent. There the accounts get redrawn first, with all their months, and then the model runs (known as "BayesBag", [Huggins and Miller 2019](https://arxiv.org/abs/1912.07104), only from memory, not read). That makes it a bit wider, on purpose.
+
+**The old answer stays in section 10 whatever happens.** If this passes, the new one stands beside it, and I say that it came later.
+
+**I expect** it a third narrower, and passed up to 5%. The hard one is rule 4.
+
+**Practice (13:00, [all settings](results/goal2/count_bayes_practice.txt)):** the first version was up to 4 points too high. My first guess (pull the rulers of small groups less) made it worse. The real reason was empty boxes: if nobody in the ruler ever landed in a box, the model believes that no person can, and calls everybody there a bot. The paper puts one account into every box first, I had left that out. Half an account, like in my old method, was best. **Fixed for the exam:** cushion 0.5, no pull on the rulers, common share 30, 200 chains, 200 steps (not 300 as planned, for speed).

@@ -93,7 +93,7 @@ def apply(file: Path, folder: Path, name: str, month: str) -> dict:
     b, at = read(folder, name, month, False)[1], ages(month)
     age = np.array([at.get(a, np.nan) for a in b["who"]], float)
     v = judged(d["judges"], table(b, d["books"], d["names"]), part(b["who"]))
-    return {"who": b["who"], "y": b["y"].astype(bool), "argus": v > limit_of(b["cell"], age, d["limits"], d["new"]), "cell": b["cell"], "age": age}
+    return {"who": b["who"], "y": b["y"].astype(bool), "argus": v > limit_of(b["cell"], age, d["limits"], d["new"]), "cell": b["cell"], "age": age, "v": v}
 
 
 def test(folder: Path, source: str = "team") -> None:
