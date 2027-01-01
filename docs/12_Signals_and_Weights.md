@@ -1,8 +1,13 @@
 # Signals and Weights
 
-Started 2026-12-23. What gives a bot away? This is the heart of the whole study. The definition is in [docs/10](10_Definition_and_Dead_Internet_Plan.md); this page is about what gets measured and how much each part counts.
+<img src="images/12.svg" alt="Signals and Weights: what gives a bot away" width="100%">
 
-It's also the longest page here, because every idea, every test and every change of mind is in it. I changed the sleep limit three times in one day, and yes, that's all recorded. The way it worked: Claude Code tested something and showed me the numbers, I decided, and it went into the code. In the code so far: the "never sleeps" rule, the sleep gradient, the burst gradient (section 5) and everything marked as such below. The weights of the four layers haven't changed.
+What gives a bot away? Like does it never sleep, does it say the same thing again and again, does it never answer anybody. This page goes through every sign one by one, and for each one the question is the same: does it really work, or does it only sound good? Some that sounded really good were totally useless.
+
+Started 2026-12-23. It's one of the longest pages, because every version of every rule is in it, also the sleep limit that I changed three times in one day. Claude Code tested something and showed me the numbers, I decided, and it went into the code. In the code so far: the "never sleeps" rule, the sleep gradient, the burst gradient (section 5) and everything marked as such below. The weights of the four layers haven't changed. The definition of a bot is in [docs/10](10_Definition_and_Dead_Internet_Plan.md).
+
+> [!NOTE]
+> **Abstract.** Each candidate signal is evaluated in isolation by its area under the ROC curve (AUC) before it is admitted to the detector. On the 2014 benchmark, repeated templates (0.86) and the absence of a daily rest period (0.76) are informative, whereas political focus (0.51) is not, and short generic comments (0.12) point in the opposite direction: they are more typical of people. All revisions of every rule, and the decisions behind them, are documented.
 
 ---
 
@@ -199,7 +204,7 @@ I wanted the best fit, not a guess: shorter and longer breaks, more and fewer ho
 | 48 hours / 3-hour break | 56 | 0 | 1 |
 | **Both parts of the new rule** | **68** | **0** | **1** |
 
-- **Under 36 hours is never safe,** whatever the break. Someone kept going for 35 hours without even a 1-hour break. Go to bed!
+- **Under 36 hours is never safe,** whatever the break. Someone kept going for 35 hours without even a 1-hour break.
 - **72 hours became 96** for the 5-hour break, because two likely people reached 86 and 93 hours.
 - **Check on unused accounts:** limits chosen on a random half were tested on the other half, 200 times. With no safety margin, the 3-hour break flagged 0.58 likely people on average. With 15% added it flagged none. For the 5-hour break it was 0.87, and 0.46 with 15% added.
 - **So the margins are thin.** Both limits sit only 3 hours above the longest likely person. On a bigger dataset someone will probably pass them, the 96-hour one first. Fit them again on newer data.
@@ -641,7 +646,7 @@ Finally something! Bots write comments that are all about the same length. Peopl
 
 **Test** (`python scripts/word_analysis.py`): 3,473 words, word pairs and symbols, counted per 100 words so that long comments get no advantage. Links are left out. A sign had to point the same way in both modern sets, on half A of the accounts. Half B then checked it.
 
-- **230 signs point to people, only 5 to bots.** On half B, 228 and 5 point the same way. What a result!
+- **230 signs point to people, only 5 to bots.** On half B, 228 and 5 point the same way.
 - So words can recognise a person much better than a bot. The idea to use them only as protection fits perfectly.
 - The five of bots are "this", "just", "real", "how" and the curly apostrophe. They are not used.
 
@@ -808,7 +813,7 @@ The 14 people score 0.20 or less on everything else.
 
 **My idea (2026-12-26):** treat them like erased comments. Even better, make a dataset of these common comments, the ones that look automated but only exist because of some function on Reddit, and use it to clear people of bot signs. And find unknown ones on the fly, also by looking at what the account does elsewhere. Surely a gamer uses Reddit for other things too.
 
-- **How to recognise them:** names, links and numbers are taken out of each text. Game messages come from many accounts in very few subreddits. Common phrases such as "Happy birthday!" also come from many accounts, but from as many subreddits. No text was in between. So clean.
+- **How to recognise them:** names, links and numbers are taken out of each text. Game messages come from many accounts in very few subreddits. Common phrases such as "Happy birthday!" also come from many accounts, but from as many subreddits. No text was in between.
 - **The list:** `data/platform_messages.csv`, made by `python scripts/platform_messages.py FOLDER`. A text is listed when 8 or more accounts of the sample of 1 in 100 use it in at most 3 subreddits. First version: 13 texts, 11 in use. Two were switched off by hand, because people type them themselves.
 - **Unknown messages:** a text that an account repeats in one subreddit only is left out when its other comments, 10 or more, read like a person's (0.6 or more human words, little resemblance).
 - **A first version of this was too generous.** It also left out the messages of real bots with several templates, and lost one bot. The condition on the other comments repaired it.
@@ -918,7 +923,7 @@ Even one group alone is good enough to clean the random accounts. The final test
 | The first rule, and human words 0.8+ | 18.5% | 35.7% | 58.8% |
 | The first rule, and 40%+ of its answers continue a conversation | 8.0% | 19.2% | 29.9% |
 
-- **Nope! Variety alone doesn't show a human.** Banned accounts write in 8 subreddits (median), random ones in 7. Nearly all their messages are different too (99%). I really didn't expect that.
+- **Nope! Variety alone doesn't show a human.** Banned accounts write in 8 subreddits (median), random ones in 7. Nearly all their messages are different too (99%).
 - The opposite is still useful: the same message again and again is a sign of a bot.
 - **Best simple rule:** the comments don't resemble each other (under 0.33), and the account answers 20% or more of the people who reply to it. Chosen on half A. On half B 4.3% of banned, 15.9% of random and 18.2% of checked people pass. A looser one (0.36) lets 8.0%, 25.6% and 27.3% pass.
 - All signals together do a little better: 6.0% of banned at 25% of random accounts.

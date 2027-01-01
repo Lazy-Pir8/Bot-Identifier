@@ -1,8 +1,11 @@
 # Datasets and References
 
-Everything this project stands on was collected by somebody else first, and shared for free. That still amazes me. So here is every archive, dataset and bot list that was used or checked, with its source, version, licence and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. House rule: a new source goes in here *before* it gets used.
+<img src="images/13.svg" alt="Datasets and References: who collected all of this before me" width="100%">
 
-Versions are the Git commits seen on 2026-12-24, unless noted. "No licence" means the authors published none, so I link to the data and don't copy it.
+Nothing here would work without the people who collected all this data before me and just shared it for free. So this page lists every archive, dataset and bot list that I used or checked, where it's from, which version, and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. A new source goes in here *before* it gets used.
+
+> [!NOTE]
+> **Abstract.** All external resources are listed with source, version, licence and labelling procedure. Versions refer to the Git commits seen on 2026-12-24 unless stated otherwise. "No licence" indicates that the authors published none; such data are referenced but not redistributed.
 
 ---
 
@@ -139,6 +142,21 @@ The data itself stays out of this repository, because it holds real people's nam
 The repository links to the months from `data/external`, so all scripts work as before: `BIG_DISK=<folder>/months sh scripts/read_months.sh MONTH ...`. October and December 2025 were read before this and hold only a fifth of the random accounts. They have to be read again to be complete.
 
 **Plan:** upload the collection to Kaggle, so it never gets lost and can be used any time. Then the copy on the disk can go. Nothing has been uploaded yet.
+
+### How much there is, and what I really need (measured on 2027-01-01)
+
+63 GB lie on the second disk, and I can't keep that forever. So what of it would really be lost?
+
+| What | Size | Can I get it back? | Plan |
+|---|---|---|---|
+| The months (comments, posts, ban labels) | 40 GB | **Hardly.** About 342 GB would have to be read again, and the archive with the ban lists is closed | Keep, this is the treasure |
+| Scores, writing styles and frozen detectors (`pytorch/net`) | 3.5 GB | Only from the months, with days of computing | Keep |
+| Bot lab, ban lists, work scripts (copy of the laptop) | 0.2 GB | No | Keep |
+| Free language models for the lab and for tests (Qwen twice, Ministral, llama.cpp, a ready-made detector) | about 10 GB | Yes, any time | Can go |
+| PyTorch | 6.7 GB | Yes, any time | Can go after question 2, new months need it |
+| GPT-2, LUAR and small sets by others | about 2.5 GB | Mostly | Keep as long as the detector is used |
+
+So about 44 GB have to be saved somewhere. Kaggle allows 200 GB of private datasets for free ([docs](https://www.kaggle.com/docs/datasets), seen only as a search result on 2027-01-01, so to be checked again on the day of the upload).
 
 ### Before an upload
 

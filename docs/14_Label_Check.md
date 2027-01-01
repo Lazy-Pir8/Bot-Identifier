@@ -1,15 +1,20 @@
-# Label Check: 50 Accounts
+# Label Check: Can a Person See the Bots?
 
-Here's an uncomfortable truth: many labels in this project were not made by a person. They were made by a language model, **Claude Opus 5.6**, which read comments with the names hidden. I decided to trust its reading for now, because otherwise nothing would move forward. But an AI deciding who is a bot really needs somebody checking it, so this page lets a person do exactly that.
+<img src="images/14.svg" alt="Can a Person See the Bots?: I tried to spot them myself, and I couldn't" width="100%">
 
-**Status:** prepared 2026-12-24. No person has labelled them yet. That job is mine, and it's coming before the weights are final.
+Many labels in this project were not made by a person. They were made by a language model, **Claude Opus 5.6**, which read comments with the names hidden. So an AI decides who is a bot, and somebody should check that. Then I did something else too, I sat down and tried to spot the bots myself, just by reading. The weak ones I could see, the good ones not at all.
+
+**Status:** the first list of 50 accounts was prepared on 2026-12-24, and no person has labelled it yet. The second check is done. The survey for other people is ready, its lists are sealed.
+
+> [!NOTE]
+> **Abstract.** The reliability of the labels is examined. In a blinded reading test a human rater, the author, recognised 5 of 10 language-model bots from the laboratory; all of these were produced by weaker models, and none by the stronger ones. The same rater called 5 of 10 recently created banned accounts a bot, but 0 of 22 old ones, which suggests that the two groups differ in kind. A survey with independent readers, whose evaluation rules were fixed in advance, is prepared but not yet conducted.
 
 ## How it works
 
 1. Make the page: `python scripts/own_labels.py FOLDER sheet` (FOLDER is made by `scripts/build_june.py`).
 2. Open `data/external/label_check.html` in a browser. It shows 50 accounts in random order, eight random comments each, without names.
 3. Pick **Bot**, **Person** or **Cannot tell** for each, and press Save. You get `my_labels.csv`.
-4. **Only then** open `data/label_check_answers.csv` with the model's labels. No peeking!
+4. **Only then** open `data/label_check_answers.csv` with the model's labels.
 5. Report how often the two agree, and Cohen's kappa, which corrects for agreeing by luck.
 
 ## What is in it
@@ -55,7 +60,7 @@ All 32 were already writing in July 2022, and all are from half B. Each one show
 | Banned, **found** by Deckard | 8 | **0** | 7 | 1 | 0 |
 | Random people | 10 | 0 | 9 | 0 | 1 |
 
-Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. That fits. But I also expected at most 3 persons among the 8 that Deckard *found*, and it's all 8! I called nobody a bot at all, in the whole pile of 32.
+Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. But I also expected at most 3 persons among the 8 that Deckard *found*, and it's all 8! I called nobody a bot at all, in the whole pile of 32.
 
 **So two things are possible, and this check alone can't tell them apart:**
 

@@ -1,8 +1,13 @@
 # What Others Already Published, and What It's Worth Here
 
-2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`, `scripts/writing_style.py`, `scripts/same_hand.py`, `scripts/same_hand_check.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+<img src="images/23.svg" alt="What Others Published: why make everything myself" width="100%">
 
-Every AI has its own way of talking, and my bot lab only knows Claude and Gemini (docs/22, section 11). So why not take what others have already collected, instead of making everything myself? I searched for lists of typical AI words, for AI-written Reddit texts, and for real AI accounts. **Everything gets tested before I trust it.**
+Why should I make everything myself if others already collected so much? So I searched for lists of typical AI words, AI-written Reddit texts, real AI accounts and ready-made detectors, and tried all of it on my own accounts. A lot of it works great at home and is useless here. But one thing was really good: a model that knows how a person writes, like handwriting.
+
+Started 2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`, `scripts/writing_style.py`, `scripts/same_hand.py`, `scripts/same_hand_check.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
+
+> [!NOTE]
+> **Abstract.** Published resources are assessed for their transfer to the present data. Lexical lists of AI-typical words carry no usable signal, and a classifier trained on published AI-generated text falls from an AUC of 0.975 on its own data to 0.606 here. In contrast, behavioural features generalise: 20 of 23 accounts of an independent AI experiment are detected, against 1 of 134 genuine participants. Stylometric similarity to known bots (LUAR) raises recall on an unseen month from 35.7% to 41.9%.
 
 ## 1. What I found
 
@@ -39,7 +44,7 @@ At 3% of random accounts it finds 7.6% of the banned ones, and 1 of the 120 lab 
 
 **That's a lesson about other people's numbers too:** 97.5% sounds like the problem is solved. But the model mostly learned what these five AIs do with that one prompt. A different AI with a different job, and nearly everything is gone.
 
-A new paper says the same about the whole field (Li, Kang and De Bie 2026, <https://arxiv.org/html/2612.16595>): in many bot datasets, people and bots were collected in different ways, and a detector then learns the way of collecting. In my months, banned and random accounts come out of the same stream of Reddit. That was a good decision.
+A new paper says the same about the whole field (Li, Kang and De Bie 2026, <https://arxiv.org/html/2612.16595>): in many bot datasets, people and bots were collected in different ways, and a detector then learns the way of collecting. In my months, banned and random accounts come out of the same stream of Reddit.
 
 ## 4. Real AI accounts, made by others
 
@@ -176,7 +181,7 @@ That's impressive for a stranger! Two completely different detectors now agree o
 
 ## 11. How an account writes, seen by a model that knows a million Reddit users
 
-LUAR (Rivera-Soto et al. 2021) is a ready language model, trained on the comments of a million Reddit users for one job: recognise the same author again. My own check with 60 real people, first against last 24 comments: **it picks the right person out of 60 in 72% of the cases,** and one person's two halves are more alike than two strangers in 99.4% of the comparisons. Wow.
+LUAR (Rivera-Soto et al. 2021) is a ready language model, trained on the comments of a million Reddit users for one job: recognise the same author again. My own check with 60 real people, first against last 24 comments: **it picks the right person out of 60 in 72% of the cases,** and one person's two halves are more alike than two strangers in 99.4% of the comparisons.
 
 It brings its own program code. I read it, it's harmless, but I wrote those few lines again myself and load only the weights.
 
@@ -250,7 +255,7 @@ Section 12 left a question open: "the same hand" is only my explanation. It coul
 | over 0.9 | **12 times** | 3.3 | **9.8 times** | 2.1 | 1.9 / 1.2 times |
 | **over 0.95** | **165 times** | **25** | **93 times** | **12** | 4 pairs / 1 pair |
 
-- **Yes, a good part of it really is the same hand.** Two banned accounts that write nearly alike and never meet in a subreddit were made in the same hour about 100 times as often as chance says. The style model has never seen a creation time. I love this one.
+- **Yes, a good part of it really is the same hand.** Two banned accounts that write nearly alike and never meet in a subreddit were made in the same hour about 100 times as often as chance says. The style model has never seen a creation time.
 - **My expectation was only half right.** Over 0.95 it's far more than 5 times, but over 0.9 only 2 to 3 times for the same day. So below about 0.9 it's mostly something else, such as the same AI or the same subject.
 - **It doesn't mean every close pair is one operator.** Even over 0.95, about 9 in 10 pairs without a shared subreddit were not made on the same day.
 
@@ -409,7 +414,7 @@ Until now I had old bots from 2014 and new ones from 2025, and nothing in betwee
 
 **Markov** (`scripts/simulator_bots.py fetch`): one look into the place every two months, 2015 to 2020, gave 268 bots. PullPush soon answered "too many requests" (429), so a fixed random order (SHA-256 of the name) picks 60 of them, up to 100 comments each, one request a minute. Three more had been loaded before that.
 
-**GPT-2:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) had already collected them all ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on their Google Drive). `dataset.json`, 274,001,243 bytes, SHA-256 `ccadcd98…`, holds 400,283 comments of 108 bots with their exact times, June 2019 to January 2020. What a gift! The second file, `dataset.pkl`, stays out, because opening such a file can run foreign code. I take the last 30 days of each bot (246 to 868 comments). Which comment they answer isn't recorded.
+**GPT-2:** [Diwan et al. (2021), Fingerprinting Fine-tuned Language Models in the Wild](https://aclanthology.org/2021.findings-acl.409/) had already collected them all ([code](https://github.com/LCS2-IIITD/ACL-FFLM), MIT license, data on their Google Drive). `dataset.json`, 274,001,243 bytes, SHA-256 `ccadcd98…`, holds 400,283 comments of 108 bots with their exact times, June 2019 to January 2020. The second file, `dataset.pkl`, stays out, because opening such a file can run foreign code. I take the last 30 days of each bot (246 to 868 comments). Which comment they answer isn't recorded.
 
 A bot needs 20 readable comments to be tested. The detector doesn't get to see the names, because they say "bot".
 
@@ -503,7 +508,7 @@ The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **chang
 
 ## 19. How surprised is GPT-2? (2026-12-29)
 
-Deckard gets 0 of 108 GPT-2 bots. So why not ask GPT-2 itself? It reads every comment word by word and says before each word how likely it is. Its own children shouldn't surprise it much, and a real person should, all the time. "How predictable is the next word" stands in one of my oldest documents as an idea, and nobody ever measured it. Oops!
+Deckard gets 0 of 108 GPT-2 bots. So why not ask GPT-2 itself? It reads every comment word by word and says before each word how likely it is. Its own children shouldn't surprise it much, and a real person should, all the time. "How predictable is the next word" stands in one of my oldest documents as an idea, and nobody ever measured it.
 
 **Published first:** [GLTR, Gehrmann et al. 2019](https://arxiv.org/abs/1906.04043) counts how high each word was on the model's own list. With that help, people recognised 72% instead of 54% of generated texts. Fast-DetectGPT (Bao et al. 2024) compares how likely a text is with how likely the model's own choice would have been on average. I found nothing about short Reddit comments or whole accounts, and short texts are known to be the weak spot. But I have up to 48 comments of each account. Together they aren't short any more.
 
@@ -548,7 +553,7 @@ Limit: 1% of the random accounts of July 2022 ([output](results/surprise_old.txt
 | Same sentence | 20 | 25% |
 | Real Markov bots, and all other old kinds | 62 and 120 | 0% |
 
-Deckard: 0 of 108. One number alone, "likelier than its own choice", separates the GPT-2 bots of the exam from people with an AUC of 0.999. I expected over 70% and about half of my own ones. Wow!
+Deckard: 0 of 108. One number alone, "likelier than its own choice", separates the GPT-2 bots of the exam from people with an AUC of 0.999. I expected over 70% and about half of my own ones.
 
 **Don't trust the other two columns of the output.** "Habits only" gets 100% of the real GPT-2 bots, but 0% of mine. All real ones write in one single subreddit, and that's most likely what the trees learned. A shortcut! With "both" they take it too. So only the text alone counts.
 

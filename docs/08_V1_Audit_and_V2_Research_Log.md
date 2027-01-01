@@ -1,6 +1,11 @@
 # V1 Audit and V2 Research Diary
 
-This is where V1 ends and V2 begins. Everything up to commit `1c59998` is V1. From here on every experiment, decision and result gets written down in `docs/`, including the ones that fail. Recording everything felt like a good workflow on day one, and I'm so glad I stuck with it.
+<img src="images/08.svg" alt="Audit and Diary: everything that was wrong, and everything I tried after" width="100%">
+
+So this is where V1 ends and V2 begins. Everything up to commit `1c59998` is V1, and from there on every experiment, decision and result is written down here, also the ones that totally failed. It's a diary, so it's long, and some older entries say things that later turned out to be wrong. I left them like that, because that's how it really went.
+
+> [!NOTE]
+> **Abstract.** This document comprises (i) a systematic audit of the first version of the detector and (ii) a chronological log of all subsequent experiments. Its central finding is that the accuracy of 100% reported for V1 was invalid, since every benchmark account was already contained in the watchlist. Entries are preserved in their original form; where they conflict with later documents, the later documents take precedence.
 
 ---
 
@@ -16,7 +21,7 @@ It's a study, and the tool is just how the question gets tested. I'll keep impro
 
 V1 is a four-layer weighted scorer (metadata, temporal, linguistic, network) with a watchlist, a local API server, a CLI and a browser extension. Docs 00 to 07 describe how it was meant to work.
 
-Before building on it, I asked Claude Code to go through all of it and tell me honestly whether it does what it says. It did not hold back.
+Before building on it, I asked Claude Code to go through all of it and tell me honestly whether it does what it says.
 
 **Conclusion of the audit:** the structure is good, but V1 doesn't answer the question. Its proud 100% accuracy didn't measure the detector at all, and the scoring had faults in both directions: humans flagged as bots, and bots passed as humans.
 
@@ -28,7 +33,7 @@ Before building on it, I asked Claude Code to go through all of it and tell me h
 
 - Date: 2026-12-23. Commit: `1c59998`. Python 3.14.7, Linux.
 - All source, tests and extension code were read.
-- The test suite was run: 31 passed. But no test calls `analyze_user`, the function that produces the final score. Oops.
+- The test suite was run: 31 passed. But no test calls `analyze_user`, the function that produces the final score.
 - Made-up accounts were sent through the full `analyze_user` pipeline, with the profile fetch replaced by fixed data.
 - The benchmark accounts were run again with `bypass_watchlist=True`.
 - Each public data source was asked directly, twice, with a control site.
@@ -319,7 +324,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Done:** all of June 2014 was read (84 files, 3.8 GB) for listed bots and approved experts. A public dataset from 2020 with comments of 366 bots and 114 people was added.
 - **Result:** 0 of 120 experts and 0 of 109 Palmer people were called BOT or SUSPECT. Of bots not in the benchmark, 57% (June) and 60% (Palmer) are found with names visible, 39% and 49% with names hidden.
 - **Lesson:** the benchmark (77%) was too kind. The public lists also hold a few ordinary people.
-- **Best behaviour found:** how much comments resemble each other, measured by compression. AUC 0.985 and 0.938. Wow. Not in the code yet.
+- **Best behaviour found:** how much comments resemble each other, measured by compression. AUC 0.985 and 0.938. Not in the code yet.
 - **Code:** burst formula relaxed, the rule "bot-like name plus odd timing or text" removed. Benchmark: 74 of 96 and 0 of 209, names hidden 70 of 94 and 0 of 209. 96 tests pass.
 - **Mistake found and fixed:** the first run of `known_behaviour.py` gave sleep and burst the same value for everyone, because the times were in the wrong order. The detector was not affected.
 
@@ -586,7 +591,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 
 ### Entry 48: 2026-12-27, open archives
 
-- **New report:** docs/19, why finding bots needs open history, how access is closing, how the number of bots can be measured, and what I want to leave behind. This one is close to my heart.
+- **New report:** docs/19, why finding bots needs open history, how access is closing, how the number of bots can be measured, and what I want to leave behind.
 - **News that matters here:** Arctic Shift has received no new data since 2026-12-17. The files up to November 2026 are published.
 - **Checked before use:** "24% AI text on Reddit" from a search summary was wrong. That study measures accusations.
 - **The long story added** (docs/19, section 2): how bots came, how they became hard to recognise, how the public record was closed, with sources and how far each was checked. Many are search summaries and must be opened before the paper cites them.
@@ -954,7 +959,7 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 ### Entry 107: 2026-12-28, Deckard is built in, but not switched on
 
 - **Deckard is in `src/models/deckard.py`** and says exactly the same as in his exam (300 of 300 verdicts). His file stays private.
-- **In the complete detector he alone brings hardly anything:** 34.5% / 3.1% instead of 33.5% / 3.3%, with fair limits 28.7% / 2.7% (docs/22, section 32). So he waits for Argus and June.
+- **In the complete detector he alone brings hardly anything:** 34.5% / 3.1% instead of 33.5% / 3.3%, with fair limits 28.7% / 2.7% (docs/22, section 32).
 - **Found on the way:** the old detector calls 14 of 55 real heavy posters BOT. That's bad, and it's the best reason for Argus.
 
 ### Entry 108: 2026-12-28, Argus learns to read

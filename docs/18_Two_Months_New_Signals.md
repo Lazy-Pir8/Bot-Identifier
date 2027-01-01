@@ -1,12 +1,19 @@
 # Whole Months of Reddit: New Signals, a New Model, and Bot Factories
 
-Started 2026-12-26 with October and December 2025 together. November was still downloading and nobody looked at it, so it could be the fair test of everything here. Since then this page has grown into the diary of the most exciting days so far.
+<img src="images/18.svg" alt="Whole Months of Reddit: 300 million comments a month" width="100%">
+
+Till here I only had small pieces of Reddit. Now whole months came in, around 300 million comments each, and with so much data you suddenly see things you can't see in one account. Like hundreds of accounts that were all made in the same hour and all behave the same, so basically a bot factory.
+
+Started 2026-12-26 with October and December 2025 together. November was still downloading and nobody looked at it, so it could be the fair test of everything here.
+
+> [!NOTE]
+> **Abstract.** The learned model is extended by 18 signals and trained on complete months of Reddit data. A coordination signal is introduced that groups accounts by hour of creation and similarity of behaviour, and exposes large clusters of related accounts. On September 2025, a month withheld from development, the resulting detector finds 45.1% of banned accounts, compared with 35.2% for its predecessor on the same accounts. Accounts older than two years remain the principal weakness.
 
 **In short**
 
 - **18 new signals** went into the learned model. They help in both months.
 - The model now judges accounts **from 10 comments** (before: 15).
-- **Other languages:** 4.7% of random accounts were called BOT, now 1.4% (half B, 215 accounts). Finally fairer.
+- **Other languages:** 4.7% of random accounts were called BOT, now 1.4% (half B, 215 accounts).
 - **Whole detector, half B of both months:** banned accounts found 42.5% → **51.7%**, random accounts flagged 2.8% → **3.3%**.
 - The older test sets stay where they were. They caught a serious mistake, which got repaired (section 6).
 - **And then: whole bot factories became visible,** just from the hour their accounts were made (sections 14 to 18). I really like this signal.
@@ -185,7 +192,7 @@ I asked for the calculations to be checked properly, because remarkable results 
 
 It started with a question about a field called author fullname. Reddit numbers accounts in the order they are made (`author_fullname`, such as `t2_abc123`), and the reader had been throwing this field away in every month!
 
-**The number is a date.** The first minutes of 31 months from July 2018 to December 2025 were read, and the newest number in each was taken (`scripts/account_dates.py`). The numbers rise in every single month, so a number gives the date by reading between two months (`src/features/account_number.py`). So simple, so beautiful. Accounts older than July 2018 only get "older".
+**The number is a date.** The first minutes of 31 months from July 2018 to December 2025 were read, and the newest number in each was taken (`scripts/account_dates.py`). The numbers rise in every single month, so a number gives the date by reading between two months (`src/features/account_number.py`). Accounts older than July 2018 only get "older".
 
 **First test**, accounts of October and December whose number is known from the first hours of November: 12% of the banned, 16% of the random ones.
 
@@ -262,7 +269,7 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 
 ## 14. Batches: catching a factory without reading a single word
 
-**The idea.** A factory makes its accounts one after the other and sends them to the same places. So look for subreddits where many accounts were made **within the same hour**. That's it. Counted over everybody who wrote on 1 to 3 November 2025, without names (4.2 million accounts made since July 2018).
+**The idea.** A factory makes its accounts one after the other and sends them to the same places. So look for subreddits where many accounts were made **within the same hour**. Counted over everybody who wrote on 1 to 3 November 2025, without names (4.2 million accounts made since July 2018).
 
 **A batch** is at least N accounts of one hour in one subreddit, and at least 10 times what you'd expect. "Expected" is the larger of two: what the ages of all Reddit accounts give, and the 72 hours before and after in the same subreddit. So a place that just attracts new people is not a batch. Scripts: `scripts/batches.py FOLDER [chance]`, `scripts/batch_test.py`. Output: [against the list](results/2025-11/batches_against_list.txt), [chance](results/2025-11/batches_chance.txt).
 
@@ -280,7 +287,7 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 
 **What it means**
 
-- Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. And the program looked at no text and no label! I was amazed.
+- Accounts in batches of 5 are on the list **60 times as often** as others, and 13 times as often as other new accounts. And the program looked at no text and no label!
 - About three in four are **not** on the list. Hardly any of these batches are chance, so many may be bots nobody reported. **This is not proven:** a viral post can also bring many new people to one place in one hour. Of 357 batches 152 have nobody on the list (r/LivingAlone, r/ExNoContact), 118 have half or more (r/labrador: 11 of 13). The unlisted ones must be read before anybody calls them bots.
 - **It works with one comment per account.** Of 268 listed accounts in batches, 209 have fewer than 10 comments in these days, too few for the learned model. Of the other 59 the model calls 56 BOT (some may have been in its training). So the two fit together: the model for long histories, batches for short ones.
 

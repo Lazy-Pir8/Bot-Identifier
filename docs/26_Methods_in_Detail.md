@@ -1,8 +1,13 @@
 # Methods in Detail
 
-Written on 2026-12-28. Fair warning: this is the boring page, and it's boring on purpose. The other pages tell what I tried and what came out. This one holds **the exact settings**, so that somebody else (or I, in a year) can do the same thing again. Until today many of them stood only in the code. From now on, every new experiment gets its table when it's done, and what's shared by many of them stands here.
+<img src="images/26.svg" alt="Methods in Detail: every exact setting, so you can do it again" width="100%">
 
-Everything was read from the code, the files and the saved work sessions, not from memory. **What can't be recovered is listed in section 9.**
+This is the boring page, and it has to be. The other pages tell what I tried and what came out, this one has **the exact settings**, so that somebody else (or I, in a year) can do the same thing again.
+
+Started on 2026-12-28. Everything was read from the code, the files and the saved work sessions, not from memory. **What can't be recovered is listed in section 9.**
+
+> [!NOTE]
+> **Abstract.** Hardware, software versions, hyperparameters, random seeds and procedures are specified in full to permit replication. Information that could not be reconstructed is stated explicitly in section 9.
 
 ---
 

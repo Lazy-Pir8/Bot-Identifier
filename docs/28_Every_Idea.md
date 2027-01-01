@@ -1,8 +1,13 @@
 # Every Idea: What's In, What's Out, and Why
 
-Written on 2026-12-31, before I start counting the bots. I've tried so many things in one week that I lost the overview myself, so here is all of it on one page: **each concept, where it comes from, whether Basanos uses it, and why or why not.** The numbers are explained in the sections named beside them. How to read "checked": *read* means the page itself was read, at least in large parts, *abstract* only the short summary, *found* only a search result.
+<img src="images/28.svg" alt="Every Idea: all of it on one page" width="100%">
 
-"Points" means: how many more of 100 banned accounts are found, at the same share of random accounts flagged.
+I tried so many things in such a short time that I lost the overview myself. So here is all of it on one page: **each concept, where it comes from, whether my detector uses it, and why or why not.**
+
+Written on 2026-12-31. How to read "checked": *read* means the page itself was read, at least in large parts, *abstract* only the short summary, *found* only a search result. "Points" means: how many more of 100 banned accounts are found, at the same share of random accounts flagged. The numbers are explained in the sections named beside them.
+
+> [!NOTE]
+> **Abstract.** All concepts considered in this study are catalogued with their origin in the literature, their measured contribution and the reason for their adoption or rejection. Gains are reported in percentage points of recall at a constant false positive rate.
 
 ---
 

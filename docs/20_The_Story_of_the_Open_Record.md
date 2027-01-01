@@ -1,8 +1,15 @@
 # The Story of the Open Record
 
-Written 2026-12-27. The long version, made to be read from beginning to end, maybe with a cup of tea. The short one with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
+<img src="images/20.svg" alt="The Story of the Open Record: from 1980 to now" width="100%">
+
+This one is not about my detector at all. It's the story of people who saved the internet while everybody else was just using it, from 1980 till now, and how close a lot of it came to being lost. It's long and made to be read from beginning to end. The short one with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
+
+Written 2026-12-27.
 
 **How to read the sources:** links with ● were opened and the sentence was found there. Links with ○ are known only from search results and must be opened before the paper cites them. Wikipedia is fine for reading, but the paper should cite what stands behind it.
+
+> [!NOTE]
+> **Abstract.** A narrative history of the preservation of online conversation is given, from Usenet to the restriction of platform interfaces between 2023 and 2026. It provides the historical background for the argument in docs/19 that independent verification of online discourse requires archives outside the control of the platforms.
 
 ---
 
@@ -26,7 +33,7 @@ Claude Code dug up these stories, checked the sources and wrote them down for th
 
 **One man who thought ahead.** In May 1996 Brewster Kahle founded the **Internet Archive**, a library for a thing that most people did not yet think worth keeping. The web was a few years old. In 2001 the collection was opened to all as the Wayback Machine ([● Wikipedia](https://en.wikipedia.org/wiki/Internet_Archive)). Without that decision, made early, much of the web of the 1990s would be gone.
 
-**Reddit, and a small irony.** Steve Huffman and Alexis Ohanian started Reddit in June 2005. The site looked empty, **so the founders made hundreds of fake users to make it look alive** ([● Wikipedia: Reddit](https://en.wikipedia.org/wiki/Reddit)). So the question of this study, who here is real, is as old as Reddit itself! Fascinating.
+**Reddit, and a small irony.** Steve Huffman and Alexis Ohanian started Reddit in June 2005. The site looked empty, **so the founders made hundreds of fake users to make it look alive** ([● Wikipedia: Reddit](https://en.wikipedia.org/wiki/Reddit)). So the question of this study, who here is real, is as old as Reddit itself!
 
 **Aaron Swartz.** In the winter of 2005 his company was merged with Reddit, and he helped to rewrite its code. His other software later carried the **Open Library** of the Internet Archive. So one person stood at the beginning of both: the place where people talk, and a library that is open to all. He believed that knowledge paid for by the public should be free to the public. In 2011 he was arrested for downloading a great number of scientific articles from the JSTOR database. The charges carried up to 35 years in prison. He died by suicide in January 2013, aged 26, before a trial ([● Wikipedia](https://en.wikipedia.org/wiki/Aaron_Swartz)). People still disagree about what he did. Hardly anybody who cares about open knowledge has forgotten him.
 
@@ -56,7 +63,7 @@ So far this was mostly carelessness, which almost makes it sadder. The words had
 
 **2018: people as bots.** Reddit published 944 accounts tied to a Russian influence operation. They were not programs. They were workers pretending to be ordinary people (docs/11, section 5). It is why my definition of a bot includes a faked presence (docs/10).
 
-**2020: a week in r/AskReddit.** An account called itself thegentlemetre and answered hundreds of questions, at times one a minute. Its words came from GPT-3. Many people took it for a person, and some answers got hundreds of votes. A software engineer, Philip Winston, became suspicious. How did he find out? In his words to The Register: **"I looked at the history and saw they were posting once per minute"** ([● The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/)). Not the words gave the bot away, but its history. That is my whole project in one sentence, six years earlier. Amazing.
+**2020: a week in r/AskReddit.** An account called itself thegentlemetre and answered hundreds of questions, at times one a minute. Its words came from GPT-3. Many people took it for a person, and some answers got hundreds of votes. A software engineer, Philip Winston, became suspicious. How did he find out? In his words to The Register: **"I looked at the history and saw they were posting once per minute"** ([● The Register](https://www.theregister.com/2020/10/09/reddit_gpt3_bot/)). Not the words gave the bot away, but its history. That is my whole project in one sentence, six years earlier.
 
 **2021: the theory gets a name.** In a small forum somebody wrote that most of the internet is fake, that it had "died" around 2016. The Atlantic carried the "dead internet theory" to a wide public ([○ Wikipedia](https://en.wikipedia.org/wiki/Dead_Internet_theory)). Much of it was, and is, a conspiracy theory. But the simple question inside it is a fair one: how much is still people? Nobody had measured it.
 

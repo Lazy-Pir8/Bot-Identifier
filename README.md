@@ -6,7 +6,7 @@
 [![Comments read: 2.8 billion](https://img.shields.io/badge/Comments_read-2.8_billion-24a0ed?style=for-the-badge)](docs/25_The_Project_in_Numbers.md)
 [![Built with: Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-ff8717?style=for-the-badge)](https://claude.com/claude-code)
 
-## 💭 How it started
+## How it started
 
 So I always wondered, there are so many people discussing stuff on Reddit, and what if the person they are debating is not even a human but just a bot, who is there to farm engagement or for any other motive? That would be quite bad and surprising.
 
@@ -14,26 +14,26 @@ Then came the idea that there surely are bots on Reddit, but how many are there?
 
 So I wanted to research on it, and make something which could identify whether a person is human or bot. Then it evolved into things, and now there are two questions:
 
-> ### 🤖 1. Can you tell a bot from a human on Reddit, and how accurately?
-> ### 🌍 2. How much of Reddit is still humans talking to humans?
+> ### 1. Can you tell a bot from a human on Reddit, and how accurately?
+> ### 2. How much of Reddit is still humans talking to humans?
 > (Dead Internet Theory On Reddit)
 
-## ⚙️ What this project is
+## What this project is
 
 So basically it's three things:
 
-| | What | How it works |
-|---|---|---|
-| 🔍 | **A detector** | It looks at how an account behaves: when it posts, how it writes, does it ever answer anybody, what it posts and where. Then it says how much that looks like the bots I already know |
-| 📊 | **A research study** | Reading whole months of Reddit from open archives, 2.8 billion comments till now, and test the detector on accounts that got banned as bots and on random ones. The best one gets tested on a month it never learned from. For the second question insteading of judging single accounts, I measure the whole crowd, so like how many comments are Bot-written, |
-| 🧩 | **A browser extension** | It puts a score next to every username, right on Reddit. It still uses an older and smaller detector(Might Discontinue This) |
+| What | How it works |
+|---|---|
+| **A detector** | It looks at how an account behaves: when it posts, how it writes, does it ever answer anybody, what it posts and where. Then it says how much that looks like the bots I already know |
+| **A research study** | Reading whole months of Reddit from open archives, 2.8 billion comments till now, and testing the detector on accounts that got banned as bots and on random ones. The best one gets tested on a month it never learned from. For the second question instead of judging single accounts, I measure the whole crowd, so like how many comments are bot-written |
+| **A browser extension** | It puts a score next to every username, right on Reddit. It still uses an older and smaller detector (might discontinue this) |
 
 It's written in Python, the detector is mostly many small decision trees, and everything runs on my laptop. You don't need any API keys, it can use the public archives (Arctic Shift and PullPush) when they're up.
 
-## 📍 Where it stands
+## Where it stands
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
-- **Modern bots:** Really hard, When I first tried it on accounts banned in 2025, it found only 8.9%. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
+- **Modern bots:** Really hard, when I first tried it on accounts banned in 2025, it found only 8.9%. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
 - **My best one is called Rhadamanthys,** after the strict judge of the dead in the Greek myths. He looks at how an account behaves, how it writes and what it posts, and he's very careful with the words "almost surely". In January 2026, a month he never learned from, he says them about 60 of 100 banned accounts and about 1.2 of 100 random ones. With "maybe" it's 77 and 6.2. Strangers he's never come across get hit a bit more often, about 2.3 of 100. ([docs/27](docs/27_The_Team.md), sections 17 and 18)
 - **Before him came** Deckard, Argus and Basanos. Their stories and names are in [Where It Stands](docs/STATUS.md).
 - **Careful:** he lives in the research scripts, because he's large and knows real accounts' writing. The live scan and the browser extension still use the older detector (the 45% one).
@@ -43,7 +43,7 @@ Everything I try gets written down, including the stuff that failed. **Start wit
 
 > **Heads up (last checked 2026-12-23):** all three free live sources (Reddit public JSON, Arctic Shift, PullPush) were down, so live scans mostly come back as UNKNOWN. The offline benchmark works fine. More in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
-## 📚 Read more
+## Read more
 
 The research, where most of the interesting and crazy stuff is:
 
@@ -93,12 +93,12 @@ From the very beginning, kept as they were:
 
 </details>
 
-## 🔧 The technical part
+## The technical part
 
 Click on what you want to know, it's all in here. This is the detector in the program and the extension, not Rhadamanthys.
 
 <details>
-<summary><b>🧮 How the score works, and what the labels mean</b></summary>
+<summary><b>How the score works, and what the labels mean</b></summary>
 
 Four layers each look at an account from a different angle, and their scores are added up:
 
@@ -126,7 +126,7 @@ People who spam are still HUMAN. Annoying, but human. The full definition is in 
 </details>
 
 <details>
-<summary><b>⚖️ Why the weights move</b></summary>
+<summary><b>Why the weights move</b></summary>
 
 Fixed weights have a nasty hole. A bot that writes with a good language model has perfect, natural text, so its writing score is close to zero ($S_{\text{linguistic}} \approx 0.05$). In a plain average that clean text waters down the signs that really matter ($S_{\text{temporal}} = 0.90, S_{\text{meta}} = 0.85$) to $0.45$, and the bot walks free. So the weights shift with the situation:
 
@@ -139,7 +139,7 @@ Fixed weights have a nasty hole. A bot that writes with a good language model ha
 </details>
 
 <details>
-<summary><b>⚡ Keeping it fast</b></summary>
+<summary><b>Keeping it fast</b></summary>
 
 Nobody wants to wait while scrolling, so easy cases are answered at once and only the rest get the full treatment:
 
@@ -167,7 +167,7 @@ An account that openly says it's a bot gets $\beta=0.85$, superhuman bursts $\be
 </details>
 
 <details>
-<summary><b>🙈 When an account hides its history</b></summary>
+<summary><b>When an account hides its history</b></summary>
 
 Reddit lets people hide their profile, which is fair for people and very handy for bots. Here is what the program does then:
 
@@ -179,7 +179,7 @@ Reddit lets people hide their profile, which is fair for people and very handy f
 </details>
 
 <details>
-<summary><b>🎯 Benchmark results</b></summary>
+<summary><b>Benchmark results</b></summary>
 
 305 accounts from June 2014 (96 bots, 209 humans), with the list of known accounts switched off:
 
@@ -192,14 +192,14 @@ Before you get too excited (I did):
 
 - These are openly automated bots from public lists, the easy kind. **It doesn't carry over to modern bots.** Of accounts banned in 2025 and 2026 the detector found 168 of 429 (39%), and in the first look at a larger, newer sample only 8.9% of 2,392.
 - One dumb little rule (30% of comments start with the same 3 tokens) finds as many here (87.5%). That was humbling. But let it loose on all of Reddit and most accounts it flags are people.
-- V1 claimed 100% accuracy. That was totally wrong: every test account was already on the watchlist. a good lesson atleast.
+- V1 claimed 100% accuracy. That was totally wrong: every test account was already on the watchlist. a good lesson at least.
 
 Method, confidence intervals and limits are in [docs/09](docs/09_Data_Sources_and_Benchmark_V2.md).
 
 </details>
 
 <details>
-<summary><b>📦 What's in the box</b></summary>
+<summary><b>What's in the box</b></summary>
 
 ```
 reddit-bot-identifier/
@@ -266,7 +266,7 @@ reddit-bot-identifier/
 
 </details>
 
-## 🚀 Try it
+## Try it
 
 ### 1. Install
 
@@ -297,7 +297,7 @@ python -m pytest tests/ -v
 ```
 
 <details>
-<summary><b>⌨️ All commands</b></summary>
+<summary><b>All commands</b></summary>
 
 Use `python -m src.cli`, or `botid` once it's installed.
 
@@ -372,7 +372,7 @@ python -m src.cli add-phrase "check out my bio for more" --type fuzzy
 
 </details>
 
-## 🧩 Browser extension
+## Browser extension
 
 This is the fun part to look at: a score next to every username, right on Reddit. It lives in [`extension/`](extension/).
 
@@ -401,11 +401,11 @@ This is the fun part to look at: a score next to every username, right on Reddit
 - **Hover over a badge** and a card tells you why: the verdict and its main reason, what was noticed (sleep, timing, subreddits, templates), and how the four layers were weighted.
 - **It remembers** accounts it has already checked, so scrolling stays smooth.
 
-## 🧡 Thank you
+## Thank you
 
 None of this would exist without the people who keep the open record alive: Arctic Shift, Pushshift, the Internet Archive, everyone sharing datasets on Hugging Face and GitHub, and the BotBouncer team. I have huge respect for them. Their story is in [docs/20](docs/20_The_Story_of_the_Open_Record.md).
 
-## 📄 License
+## License
 
 Copyright (C) 2026 Lazy-Pir8
 

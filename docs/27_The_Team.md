@@ -1,12 +1,17 @@
-# Basanos: my best detector (started 2026-12-29)
+# From Argus to Rhadamanthys: My Best Detector
 
-> **In short:** this page is the whole way from Argus to **Basanos** (sections 1 to 4) and on to **Rhadamanthys** (sections 16 to 18), my best detector since 2027-01-01. In between are all the ideas that failed. In sections 16 and 17 he's still called "the candidate" or "stricter Argus", because he had no name yet.
+<img src="images/27.svg" alt="From Argus to Rhadamanthys: one strict judge, and nobody beside him" width="100%">
 
-**The name:** the basanos was the Greek touchstone. Rub real gold on it and it leaves its own mark, so nobody can sell you a fake. For a few hours on 2026-12-29 the detector was called Gom Jabbar, after the test in *Dune* (section 9). In this document it's still called "the team" in the older parts, and its file is `best_team.joblib`. Same thing.
+So this page is the whole way to my best detector. First there were many judges who all know different things: the hand rules know the old school bots, Argus knows the bots of 2025, and another one knows the bots made with GPT-2. I put them together as a team, that was **Basanos** (sections 1 to 4). Then came a lot of ideas that failed, one after the other. And in the end it turned out that one judge alone is better than the team, if you just ask him *how* sure he is. That one is **Rhadamanthys** (sections 16 to 18).
 
-All my good judges know different things. The hand rules know the old school, Argus knows the bots of 2025, the GPT-2 judge knows the children of GPT-2. Alone, each of them is blind somewhere. So now they become one team! After that I freeze it, and then it's time to measure the crowd (docs/24, point 23).
+Started 2026-12-29. In sections 16 and 17 Rhadamanthys is still called "the candidate" or "stricter Argus", because he had no name yet.
 
-**Published first.** [Sayyadiharikandeh et al. (2020)](https://arxiv.org/abs/2006.06867), the people behind Botometer, did just this for Twitter: one judge per kind of bot, and the most suspicious one decides. On accounts from unknown collections their F1 was 56% better on average. What they warn about, and I saw it myself in docs/22, section 41: the wrong alarms of all judges add up. So every judge has to be strict.
+**The names:** the basanos was the Greek touchstone. Rub real gold on it and it leaves its own mark, so nobody can sell you a fake. For a few hours on 2026-12-29 that detector was called Gom Jabbar, after the test in *Dune* (section 9). In the older parts it's still called "the team", and its file is `best_team.joblib`. Rhadamanthys was one of the judges of the dead in the Greek myths, the strict one.
+
+**Published first.** [Sayyadiharikandeh et al. (2020)](https://arxiv.org/abs/2006.06867), the people behind Botometer, did this for Twitter: one judge per kind of bot, and the most suspicious one decides. On accounts from unknown collections their F1 was 56% better on average. What they warn about, and I saw it myself in docs/22, section 41: the wrong alarms of all judges add up. The count of the crowd is planned in docs/24, point 23.
+
+> [!NOTE]
+> **Abstract.** An ensemble detector, Basanos, and its successor, Rhadamanthys, are developed and evaluated under criteria fixed in advance. On January 2026 (19,980 banned and 7,341 random accounts) Rhadamanthys identifies 59.9% of banned accounts at a false positive rate of 1.19%, and 76.6% at 6.17% when the weaker verdict is included; Basanos attains 54.1% at 1.16% and 72.9% at 5.82%. Among random accounts that do not occur in the 2025 data the false positive rate is 2.27%. Sixteen further ideas yielded no reliable improvement, which suggests that the information contained in the comments of a single account is largely exhausted.
 
 ## 1. The plan, fixed before any number (2026-12-29)
 
@@ -660,7 +665,7 @@ The people in my ruler are from July 2022. But people write differently today, a
 | Almost surely | **28.6%** (20.6 to 36.5) | **0.7%** (2 people) | 54.1% / 1.2% |
 | With "maybe" | **41.3%** (33.3 to 50.0) | 6.6% (19 people) | 72.9% / 5.8% |
 
-Ouch. I had expected 60 to 75%, and even wrote that Basanos might be better than his numbers, because the ban list could be full of people. **This test doesn't support that at all.** I'm glad I tested it before believing it.
+I had expected 60 to 75%, and even wrote that Basanos might be better than his numbers, because the ban list could be full of people. **This test doesn't support that at all.** I'm glad I tested it before believing it.
 
 **Why so few?** (`scripts/clean_why.py`, looked at afterwards.) These bots are *old*: 81 of 126 (64%) have an account over two years old, on the ban list it's 24%. And old accounts are his weakest spot:
 
@@ -756,7 +761,7 @@ Limits only from the other five months, as strict in every crowd as Basanos was 
 
 With "maybe" N1 finds 4.27 points more, and flags 0.35 points fewer random accounts. Goal reached: at least 2 points, 6 of 6 months. So about 4 of the 10 points were an illusion, and 6 are real.
 
-**Why?** "Almost surely" was a yes from Argus *and* a yes from the detector before. A bot that Argus is completely sure about dropped out as soon as the older one said no, and the older one says no a lot. It's better to ask Argus *how* sure he is. In these months the older detector adds nothing to that. So the answer to "what's the better combination" is: **no combination. One judge less.** I like that.
+**Why?** "Almost surely" was a yes from Argus *and* a yes from the detector before. A bot that Argus is completely sure about dropped out as soon as the older one said no, and the older one says no a lot. It's better to ask Argus *how* sure he is. In these months the older detector adds nothing to that. So the answer to "what's the better combination" is: **no combination. One judge less.**
 
 **June, looked at afterwards** ([output](results/strict_argus_june.txt)), always Argus's hardest month: "almost surely" 15.3 to 16.6% (+1.27, 99%: +0.40 to +2.05), but random accounts 0.80 to 0.92%. With "maybe" 29.6 to 33.1% (+3.52) at the same 5.4%. It holds, but small. So the gain isn't the same everywhere.
 

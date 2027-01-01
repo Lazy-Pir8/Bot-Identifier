@@ -1,6 +1,13 @@
 # Research Evidence
 
-Started 2026-12-23. Who knows, maybe this ends up as a real research paper one day. So everything a paper would need to cite or repeat gets collected here from the very beginning: datasets, experiments, earlier studies, platform news, and the gaps I know about. It grows with every piece of work.
+<img src="images/11.svg" alt="Research Evidence: what did others find before me" width="100%">
+
+If this becomes a real research paper one day, then everything a paper needs has to be somewhere. So it's collected here from the beginning: datasets, experiments, earlier studies, news about the platform, and the gaps I know about.
+
+Started 2026-12-23.
+
+> [!NOTE]
+> **Abstract.** This document collects the evidence required for a scholarly publication: datasets, experiments, related work, platform events and anticipated objections by reviewers. For each source the depth of verification is stated, since citing from summaries is a common origin of error.
 
 **How far was each source checked?** It says so every time, because citing something from a summary is how wrong facts spread:
 
@@ -180,7 +187,7 @@ This is the closest thing to my dead internet question that anybody has done, so
 - **Method:** a statistical detector of machine-made text, set to be careful. It works better on longer text.
 - **Amount:** the monthly average peaked at about 2%, and the highest values reached 3%. Some communities reached up to 9% in some months.
 - **By community:** `askscience` peaked at 6.33% (July 2023), `malefashionadvice` at 7.69% (July 2023), `teenagers` at 8.46%, `funny` at 3.13% (May 2023), `politics` at no more than 1.28% (September 2023).
-- **Who:** about 2% of active users produced all of it. So few!
+- **Who:** about 2% of active users produced all of it.
 - **Engagement:** similar to human text, and sometimes higher.
 - **How mine is different:** they measure AI-written *text*, not bots. A person who pastes AI text counts, and a template bot may not. They also don't measure humans replying to humans.
 

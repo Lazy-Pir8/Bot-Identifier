@@ -1,6 +1,11 @@
 # The Project in Numbers
 
-Counted on 2027-01-01 from the logs, the files and Git. Because sometimes it's just nice to stop and look at how much this already is.
+<img src="images/25.svg" alt="The Project in Numbers: 2.8 billion comments" width="100%">
+
+Sometimes it's just nice to stop and look at how much this already is. So here are all the big numbers in one place, counted on 2027-01-01 from the logs, the files and Git.
+
+> [!NOTE]
+> **Abstract.** The scale of the study is summarised: data processed, synthetic accounts generated, software written and principal results. The results stem from different test sets and are not directly comparable with one another.
 
 ## The data
 

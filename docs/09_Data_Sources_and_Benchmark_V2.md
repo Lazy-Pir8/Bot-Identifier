@@ -1,6 +1,13 @@
 # Data Sources and Benchmark V2
 
-Date: 2026-12-23. To study an account you need its history, and that turned out to be the first big fight of this project. This page tells where history can still be found, how the V2 benchmark was built, what it shows, and what it can't show.
+<img src="images/09.svg" alt="Data and Benchmark: where do you even get the history of an account" width="100%">
+
+To say if an account is a bot you need its history, like hundreds of comments and not just one. And getting that turned out to be really hard, because most of the doors are closed or closing. So this page is about where history can still be found, and how the first proper benchmark was made out of it.
+
+Date: 2026-12-23.
+
+> [!NOTE]
+> **Abstract.** Publicly accessible sources of Reddit history are surveyed, and an offline benchmark of 305 accounts (96 automated, 209 human) from eleven days of June 2014 is constructed. The detector attains a recall of 87.5% (84.0% with usernames and self-disclosures masked) without misclassifying a human. A trivial baseline, which flags accounts that begin 30% of their comments with the same three tokens, attains the same recall. The benchmark therefore covers openly automated accounts only and does not generalise to contemporary bots.
 
 ---
 
@@ -11,7 +18,7 @@ Date: 2026-12-23. To study an account you need its history, and that turned out 
 - **The benchmark has 305 accounts:** 96 bots and 209 humans, all from the same 11 days.
 - **Update, 2026-12-24:** the archive now holds full histories (116,443 comments), the sleep rule was added, and later that day the timing signals were rebuilt. The detector finds 87.5% (84.0% with names hidden), with 0% of humans called BOT. Details in [docs/12](12_Signals_and_Weights.md), section 5. The figures below are from 2026-12-23, with 100 comments per account.
 - **The detector finds 87.5% of these bots and wrongly calls 1.0% of humans BOT.** With usernames and "bot" lines hidden, it finds 61.7%.
-- **One dumb simple rule does as well as the whole detector** (section 5). Humbling, and the most important result up to that day.
+- **One dumb simple rule does as well as the whole detector** (section 5).
 - **All of this is about openly automated bots from 2014.** It says nothing about bots that hide or use language models.
 
 ---
@@ -121,7 +128,7 @@ Run `python scripts/baselines.py`. Balanced accuracy is the average of bots foun
 
 The 30% cut-off was tried on the same accounts, so its figure is slightly optimistic. Cut-offs of 20% and 50% gave 93.6% and 92.2%.
 
-**What it means:** on these bots, four layers and dynamic weights add nothing over checking whether comments begin the same way. Ouch.
+**What it means:** on these bots, four layers and dynamic weights add nothing over checking whether comments begin the same way.
 
 **Correction, same day:** that holds only on the benchmark. On the whole population, only 4 of 60 accounts flagged by the simple rule were clear bots. See [docs/10](10_Definition_and_Dead_Internet_Plan.md), section 4.
 

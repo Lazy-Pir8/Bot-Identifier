@@ -1,6 +1,13 @@
 # Where It Stands
 
-Last updated: 2027-01-01. **Start here.** One page to jump back in, for me and for Claude Code. The old plans that used to stand here are in the diary now ([docs/08](08_V1_Audit_and_V2_Research_Log.md), section 8).
+<img src="images/STATUS.svg" alt="Where It Stands: where am I right now, and what comes next" width="100%">
+
+So this is the page to start with. If I come back after a few days and forgot everything, I read this one and I know where I am, what is done, what is still bugging me and what comes next.
+
+Last updated: 2027-01-01. The old plans that used to stand here are in the diary now ([docs/08](08_V1_Audit_and_V2_Research_Log.md), section 8).
+
+> [!NOTE]
+> **Abstract.** This document summarises the current state of the study. The detection problem is considered closed for the data at hand: the best detector, Rhadamanthys, identifies 59.9% of banned accounts at a false positive rate of 1.19% on a month outside its training period. The prevalence of automated accounts has been estimated once and remains the subject of ongoing work.
 
 ---
 
@@ -37,10 +44,10 @@ Different months are differently hard, so only lines with the same month can be 
 
 ## What's next
 
-1. **Reading all the texts together,** one page at a time, so that my own words get in.
+1. **Knowing all of this by heart.** Going through the project page by page, until I can answer any question on it, and my own words get into the texts on the way.
 2. **Question 2:** go on with the dead internet, when I say so.
 3. **The survey:** three sealed lists are ready ([docs/14](14_Label_Check.md)). I give them to people myself. Answers go into `data/external/survey/answers`, then `scripts/survey.py read`. Under 20 readers there's no conclusion.
-4. **Later:** the big run over all months, a light version for the extension that only gives hints, whole networks instead of 1 in 100 accounts, and the private copy of the data on Kaggle.
+4. **Later:** the big run over all months, maybe a light version for the extension that only gives hints (or I discontinue it), whole networks instead of 1 in 100 accounts, and the private copy of the data on Kaggle.
 
 **Open ends, on purpose:** February 2026 is read up to 6.9 of 42.5 GB and can go on (docs/27, section 17). The archive with the ban lists now asks for a login, so I have no labels for months after February 2026.
 

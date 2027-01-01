@@ -1,15 +1,20 @@
 # Short Comments and the Learned Model
 
-> This is the first version of the model (October only, 46 habits). The one in force is in [docs/18](18_Two_Months_New_Signals.md).
+<img src="images/17.svg" alt="The Learned Model: let the computer find out what counts" width="100%">
 
-Date: 2026-12-26. My hunch was that banned accounts who write short comments might be a massive chunk, and maybe easy to catch. The first part was spot on. The second... not so much. But studying them led to the first weights learned from data, and that changed everything.
+So many banned accounts write really short comments, like "lol same", and I thought maybe they are easy to catch. They are a massive part, that was right, but easy they are not. And while looking at them came the better idea: instead of me deciding how much every sign counts, let the computer learn it from thousands of real accounts. That changed everything after it.
+
+Date: 2026-12-26. This is the first version of the model (October only, 46 habits). The later one is in [docs/18](18_Two_Months_New_Signals.md).
+
+> [!NOTE]
+> **Abstract.** The manually weighted rules are supplemented by a model that learns the weights from 36,000 real accounts. Recall on banned accounts unseen during training rises from 16.9% to 32.1%, while the share of random accounts flagged rises from 1.9% to 2.9%. Accounts with very short comments constitute 54% of the banned accounts as against 22% of the random ones, and remain difficult to classify individually.
 
 **In short**
 
 - **Over half of the banned accounts write very short comments:** 54%, against 22% of random accounts.
 - **They are not easy to catch one by one.** The rules found 9.5% of them. Now 28.3% are found.
 - **Weights learned from 36,000 real accounts doubled what the detector finds!** Banned accounts it never saw: 16.9% before, **32.1%** now. Random accounts called BOT: 1.9% before, 2.9% now. **With the looser limits of question 31, measured on another sample of October: 42.7% and 3.3%** (section "Added later: how loose").
-- **Homemade bots really help.** With them in the training, the model finds 31 of 64 Claude bots of kinds it never saw, instead of 4, and loses nothing on real accounts. So happy with this one, the crazy idea worked.
+- **Homemade bots really help.** With them in the training, the model finds 31 of 64 Claude bots of kinds it never saw, instead of 4, and loses nothing on real accounts.
 - **More data helps too,** and isn't used up yet.
 
 ## 1. Who writes short comments
@@ -151,7 +156,7 @@ Random accounts flagged, half B:
 | Mainly in adult subreddits | 708 | 6.4% | 2.4% |
 | Other subreddits | 11,778 | 1.6% | 0.8% |
 
-- **The old rules were unfair to people who don't write English,** because the "human words" are English. That one stung a bit. The agreeing rule and the plain rule now leave accounts in other languages alone. The rule "never answers anyone" uses the same words and hasn't been changed yet. Even length still counts in every language.
+- **The old rules were unfair to people who don't write English,** because the "human words" are English. The agreeing rule and the plain rule now leave accounts in other languages alone. The rule "never answers anyone" uses the same words and hasn't been changed yet. Even length still counts in every language.
 - **Adult subreddits are still flagged more often,** but some of those accounts are unreported spam.
 
 **Wrongly flagged?** 34 random accounts that an earlier version flagged were read. About ten look like spam or bots, for example one that repeats the same request about a website and one with an advertising link in most comments. So the true error is lower than the numbers say, but nobody can say by how much.
@@ -245,7 +250,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 - **SUSPECT: 5%.** It passes. 8% would also pass, but more than one random account in 20 would then carry a mark.
 - **Chance:** with other draws of half A, the 3% limit finds 42.9% to 46.5% of banned accounts, and flags 3.56% to 3.99% of random ones.
 
-**Another way was tested and rejected: one score for everybody.** Today short writers and others have their own limit. One common limit finds more: 54.0% instead of 44.4% at 3%, for 4.32% instead of 3.72% of random accounts. Tempting! But it flags 11.1% of random people who write short comments, against 2.1% of others. It mostly learns "short writers are often banned". It also finds fewer bots of every other dataset (BotBouncer 2026: 23.1% instead of 33.6%). So it's unfair, and worse on new kinds of bots.
+**Another way was tested and rejected: one score for everybody.** Today short writers and others have their own limit. One common limit finds more: 54.0% instead of 44.4% at 3%, for 4.32% instead of 3.72% of random accounts. But it flags 11.1% of random people who write short comments, against 2.1% of others. It mostly learns "short writers are often banned". It also finds fewer bots of every other dataset (BotBouncer 2026: 23.1% instead of 33.6%). So it's unfair, and worse on new kinds of bots.
 
 **The whole detector, before and after.** Run again on accounts of half B that the trees were not trained on: 1,500 banned ones and a fair sample of 1,440 random ones. With the old limits it gives exactly the old answers for all 2,940, so the difference comes only from the limits. Output: [results/2025-10/limits_detector.txt](results/2025-10/limits_detector.txt).
 
@@ -255,7 +260,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 | SUSPECT | 7.2% | 6.5% | 1.5% | 2.0% |
 | HUMAN | 1.7% | 1.7% | 11.0% | 11.0% |
 
-7.5 points more banned accounts for 0.9 points more random ones. I'll take that deal.
+7.5 points more banned accounts for 0.9 points more random ones.
 
 **All other test sets, called BOT:**
 

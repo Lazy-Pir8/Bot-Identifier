@@ -1,6 +1,11 @@
 # Bot Lab, Appendix: Exact Prompts and Procedure
 
-Want to make your own lab bots? Here is everything needed to repeat the experiment of docs/15. The prompts are copied word for word from the session, written by Claude Code from my ideas, and nothing in them was polished later. Only folder names are shortened, to `<lab>` and `<repository>`.
+<img src="images/16.svg" alt="The Bot Lab: Prompts: if you want to make your own" width="100%">
+
+If you want to make your own lab bots, here is everything for it. The prompts stand here exactly as they were used, also where they could have been better. They were written by Claude Code from my ideas, and only the folder names are shortened, to `<lab>` and `<repository>`.
+
+> [!NOTE]
+> **Abstract.** This appendix provides the complete experimental procedure and the verbatim prompts for the corpus described in docs/15, so that the experiment can be replicated. No prompt was edited after use.
 
 ## 1. Procedure, step by step
 

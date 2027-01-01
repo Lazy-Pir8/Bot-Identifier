@@ -1,5 +1,7 @@
 # How V1 Was Built: the Overview
 
+<img src="images/00.svg" alt="how V1 was built" width="100%">
+
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
 > **Reddit Bot Identifier, the V1 docs**  
@@ -11,7 +13,7 @@
 
 ## 1. The idea
 
-The **Reddit Bot Identifier** looks at Reddit accounts while you browse and tries to tell bots, organised fake crowds and propaganda accounts from real people. This is how V1 was meant to work. Big ambitions! Not all of it worked out, and docs/08 tells that part honestly.
+The **Reddit Bot Identifier** looks at Reddit accounts while you browse and tries to tell bots, organised fake crowds and propaganda accounts from real people. This is how V1 was meant to work. Not all of it worked out, and docs/08 tells that part honestly.
 
 The simple script bots that post a hundred times an hour are the easy ones. These are the scary ones:
 1. **Language model bots:** they write fluent, polite comments that fit the conversation. Looking for keywords or mood gets you nowhere.

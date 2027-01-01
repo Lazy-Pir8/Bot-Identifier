@@ -1,5 +1,7 @@
 # How Strong Is the Evidence, and How It Got Fast
 
+<img src="images/04.svg" alt="how strong is the evidence" width="100%">
+
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
 > **Reddit Bot Identifier, the V1 docs**  

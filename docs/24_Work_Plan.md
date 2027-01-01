@@ -1,10 +1,12 @@
 # The Work Plan: How This Gets Better
 
+<img src="images/24.svg" alt="The Work Plan: how one round of work goes" width="100%">
+
 > **Done on 2027-01-01.** The detector part of this plan is finished: Rhadamanthys is my best one, and sixteen ideas in a row brought nothing new (docs/27, sections 16 to 18). The crowd is measured (docs/10, sections 10 to 12). Still to come from this page: the survey (point 19), the extension that only gives hints (point 21), and the big run over all months (point 15). Nothing starts by itself any more, the last log entry is at the end.
 
 Written on 2026-12-27, from everything tried so far. This is the page to follow while Claude Code works alone for a few days. [STATUS](STATUS.md) says where things stand right now, this page says **how to work, what helped, what didn't, and what to try next.** It gets updated after every round.
 
-**The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit. Let's achieve something really awesome.
+**The goal:** find as many bots as possible on months nobody has looked at, flag few real people, and in the end give an open, honest number of how many bots are on Reddit.
 
 **Research comes first, the extension second.** I decided this on 2026-12-28. The best detector may be as large and slow as it needs to be, as long as it runs on my laptop over data I already have. The browser extension is still the nicest way to look at an account live, and it will come, maybe with a smaller version. But no idea gets dropped or made smaller just because the extension has to be light. It's fine if the extension is a bit less accurate than the best model.
 
@@ -13,6 +15,9 @@ Written on 2026-12-27, from everything tried so far. This is the page to follow 
 **The next detector becomes the main one** as soon as it has passed the test on August (docs/22, sections 14 and 15).
 
 **What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. Then I get a notification on the desktop. The rest goes into the docs.
+
+> [!NOTE]
+> **Abstract.** This document specifies the experimental protocol: the stages of one development cycle, the conditions of a fair test, and a register of successful, unsuccessful and open ideas. The part concerning the detector was completed on 2027-01-01.
 
 ---
 

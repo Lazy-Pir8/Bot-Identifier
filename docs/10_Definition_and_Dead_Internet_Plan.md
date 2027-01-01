@@ -1,8 +1,13 @@
 # What Is a Bot, Really? Definition and Dead Internet Plan
 
-Started 2026-12-23. I thought this would be the easy part. Bot is bot, human is human, right? It took six questions and quite some thinking, and a few of the answers surprised me. The definition in section 2 was finished the same day. The next discussion, about signals and weights, is in [docs/12](12_Signals_and_Weights.md).
+<img src="images/10.svg" alt="What Is a Bot, Really?: is it even humans talking to humans" width="100%">
 
-The way it worked: Claude Code asked me one tricky case at a time, I decided, and it got written down.
+What is a bot? I thought that's easy, a bot is a bot and a human is a human. But what about a person who runs ten accounts, or an account that was human and then got sold, or somebody who lets ChatGPT fix their English? So first I had to decide what counts, question by question, and only then the real thing could start: how much of Reddit is written by bots, so the dead internet theory on Reddit.
+
+Started 2026-12-23. The definition is in section 2, the count is in sections 10 to 12. Signals and weights are discussed in [docs/12](12_Signals_and_Weights.md). Claude Code asked me one tricky case at a time, I decided, and it got written down.
+
+> [!NOTE]
+> **Abstract.** An operational definition of a bot is established, covering automated accounts and groups of accounts operated under a single will. On this basis the prevalence of bots is estimated by quantification, that is, without classifying individual accounts. Hidden bots are estimated to author 1.7% of comments (95% interval 0.9 to 2.6) between June 2025 and January 2026, in addition to roughly 0.6% by accounts already known and banned. If hidden bots resemble predominantly old accounts, the estimate rises to 5.7% (2.6 to 10.0). Language-model accounts that no list or laboratory sample represents are not covered by this estimate.
 
 ---
 

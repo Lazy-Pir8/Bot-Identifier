@@ -1,5 +1,7 @@
 # The Browser Extension
 
+<img src="images/05.svg" alt="a score next to every name" width="100%">
+
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
 > **Reddit Bot Identifier, the V1 docs**  
@@ -102,7 +104,7 @@ What's left is **exactly one badge**, next to the real author.
 
 The first design was too much:
 - One badge on the profile picture, which glitched and sat on top of Reddit's own flairs.
-- A second one with words like `[BOT: 98%]` or `[HUMAN: 4%]`. Noise.
+- A second one with words like `[BOT: 98%]` or `[HUMAN: 4%]`.
 
 ### Now
 Just **one small percentage**:

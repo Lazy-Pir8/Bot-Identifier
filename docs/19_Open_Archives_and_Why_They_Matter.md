@@ -1,8 +1,13 @@
 # Open Archives, and Why This Project Needs Them
 
-Written 2026-12-27. **The long version, to be read as a story: [docs/20](20_The_Story_of_the_Open_Record.md).** This is the short one with tables, and the paper can use sections 1 to 6 for its introduction and discussion. Each source says how far it was checked.
+<img src="images/19.svg" alt="Open Archives: what if nobody can check anymore" width="100%">
 
-This page exists because something started to bother me. Judging an account by its history is about the only thing that works against LLM bots, and exactly that history is getting locked away. I have huge respect for projects like the Internet Archive, Arctic Shift and Hugging Face, and I want something to come out of this project for that cause.
+The only thing that really works against good bots is looking at the history of an account. And exactly that history is getting locked away, one door after the other. So what happens when nobody from outside can check anymore who is a human and who is not? Then we just have to believe the platform. That's why I really respect projects like the Internet Archive, Arctic Shift and Hugging Face, and I want that something comes out of this project for that cause.
+
+Written 2026-12-27. The long version, as a story, is [docs/20](20_The_Story_of_the_Open_Record.md).
+
+> [!NOTE]
+> **Abstract.** It is argued that the detection of contemporary bots depends on long public account histories, and that access to these histories is being progressively restricted. Three developments are traced: the growing fluency of automated text, the declining ability of readers and classifiers to recognise it, and the closure of public archives. Sections 1 to 6 are intended to support the introduction and discussion of a paper. For each source the depth of verification is stated.
 
 ## 1. The point
 

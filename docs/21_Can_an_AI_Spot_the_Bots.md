@@ -1,8 +1,13 @@
 # Can Another AI Spot the Bots Just by Reading?
 
+<img src="images/21.svg" alt="Can an AI Spot the Bots?: Gemini against my detector" width="100%">
+
+My detector never really reads, it counts: gaps, lengths, places, words. So what if I just give the comments to a strong AI and ask it, is this a bot? Does it see something that the counting misses? I was really curious about this one, and it ended almost in a tie.
+
 2026-12-27. Script: `scripts/judge_accounts.py`. Raw output: [judge_gemini.txt](results/2025-12/judge_gemini.txt).
 
-My detector counts things: gaps, lengths, places, words. But what if you simply give the comments to a strong language model and ask "is this a bot"? Does it see something the counting misses? I was really curious about this one.
+> [!NOTE]
+> **Abstract.** A large language model (Gemini) is compared with the learned model on 304 identical accounts. Reading alone attains an AUC of 0.849, the learned model 0.877, and their combination 0.886. The differences are not statistically distinguishable at this sample size. Both approaches detect, and miss, largely the same accounts.
 
 ## 1. What was done
 
@@ -19,7 +24,7 @@ My detector counts things: gaps, lengths, places, words. But what if you simply 
 | Gemini, just reading | 0.849 | 53% / 60% / 68% |
 | Both together | **0.886** | **62% / 68% / 78%** |
 
-Gemini was never trained on a single one of these accounts, and still it comes this close. Amazing. And on the other side: a small model of 300 trees that runs on my laptop in no time keeps up with a huge language model.
+Gemini was never trained on a single one of these accounts, and still it comes this close. And on the other side: a small model of 300 trees that runs on my laptop in no time keeps up with a huge language model.
 
 **But careful:** with 304 accounts these differences are too small to be sure. Learned model against Gemini: between -0.015 and +0.068. Both together against the learned model alone: between -0.013 and +0.033. Zero is inside both, so nobody has won yet.
 
