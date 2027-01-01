@@ -1,0 +1,19 @@
+bots of January in ruler and crowd
+bots among the accounts | true share, mean | measured, mean (lowest to highest) | holds the truth | width || old method: measured | holds the truth | width
+  0% |  0.00% |  0.12% (0.00% to 1.08%) | 40 of 40 | 1.50% || 0.88% | 40 of 40 | 3.54%
+  1% |  1.16% |  1.08% (0.35% to 2.65%) | 40 of 40 | 3.46% || 1.52% | 40 of 40 | 5.26%
+  2% |  2.39% |  2.69% (1.09% to 5.30%) | 39 of 40 | 4.81% || 2.82% | 40 of 40 | 6.19%
+  5% |  6.35% |  6.56% (3.68% to 9.41%) | 37 of 40 | 6.53% || 6.25% | 38 of 40 | 9.19%
+ 10% | 11.91% | 11.95% (9.72% to 15.55%) | 37 of 40 | 7.27% || 11.03% | 39 of 40 | 10.36%
+ruler of November, bots of January
+bots among the accounts | true share, mean | measured, mean (lowest to highest) | holds the truth | width
+  0% |  0.00% |  0.04% (0.00% to 0.71%) | 40 of 40 | 1.07%
+  1% |  1.28% |  0.92% (0.08% to 2.60%) | 36 of 40 | 3.03%
+  2% |  2.38% |  1.91% (0.32% to 3.50%) | 39 of 40 | 3.98%
+  5% |  6.32% |  5.43% (2.95% to 8.60%) | 37 of 40 | 5.79%
+ 10% | 11.26% | 10.25% (6.68% to 18.01%) | 35 of 40 | 6.63%
+PASSED  1. at most 1 point beside the truth (1.5 at 10%)
+PASSED  2. holds the truth in at least 36 of 40
+PASSED  3. at least a quarter narrower
+PASSED  4. wrong month as ruler: at least 34 of 40
+THE NEW METHOD MAY BE USED

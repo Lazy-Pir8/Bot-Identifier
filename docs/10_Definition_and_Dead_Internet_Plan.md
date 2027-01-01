@@ -467,7 +467,7 @@ The names of single communities are left out of the public output on purpose: I 
 
 **Settings:** test seeds 0 to 19, repaired 200 to 219, 60 redraws per interval; direct counts 300 redraws of accounts, seed 1; ordinary accounts by the hash of the name, 1 in 100, of those a fifth, times five. AutoModerator and deleted authors are left out.
 
-## 12. A sharper way to count (plan written on 2027-01-01, 12:40, before any number)
+## 12. A sharper way to count (plan written on 2027-01-01, about 12:10, before any number)
 
 "0.06 to 5.43%" is honest, but wide. In the test of section 9 the intervals held the truth in 100 of 100 mixtures. 95 would be enough, so they're wider than they have to be.
 
@@ -491,4 +491,40 @@ The names of single communities are left out of the public output on purpose: I 
 
 **I expect** it a third narrower, and passed up to 5%. The hard one is rule 4.
 
-**Practice (13:00, [all settings](results/goal2/count_bayes_practice.txt)):** the first version was up to 4 points too high. My first guess (pull the rulers of small groups less) made it worse. The real reason was empty boxes: if nobody in the ruler ever landed in a box, the model believes that no person can, and calls everybody there a bot. The paper puts one account into every box first, I had left that out. Half an account, like in my old method, was best. **Fixed for the exam:** cushion 0.5, no pull on the rulers, common share 30, 200 chains, 200 steps (not 300 as planned, for speed).
+**Practice (12:28, [all settings](results/goal2/count_bayes_practice.txt)):** the first version was up to 4 points too high. My first guess (pull the rulers of small groups less) made it worse. The real reason was empty boxes: if nobody in the ruler ever landed in a box, the model believes that no person can, and calls everybody there a bot. The paper puts one account into every box first, I had left that out. Half an account, like in my old method, was best. **Fixed for the exam:** cushion 0.5, no pull on the rulers, common share 30, 200 chains, 200 steps (not 300 as planned, for speed).
+
+### The exam: PASSED, all four rules (2027-01-01, 12:32, [output](results/goal2/count_bayes_exam.txt))
+
+40 new crowds for each step, run once, both methods on the same crowds:
+
+| Bots among the accounts | True share of the comments | New method | Holds the truth | Width | Old method | Holds the truth | Width |
+|---|---|---|---|---|---|---|---|
+| 0% | 0.00% | 0.12% | 40 of 40 | 1.5 | 0.88% | 40 of 40 | 3.5 |
+| 1% | 1.16% | 1.08% | 40 of 40 | 3.5 | 1.52% | 40 of 40 | 5.3 |
+| 2% | 2.39% | 2.69% | 39 of 40 | 4.8 | 2.82% | 40 of 40 | 6.2 |
+| 5% | 6.35% | 6.56% | 37 of 40 | 6.5 | 6.25% | 38 of 40 | 9.2 |
+| 10% | 11.91% | 11.95% | 37 of 40 | 7.3 | 11.03% | 39 of 40 | 10.4 |
+
+The intervals are 32% narrower, and still hold the truth 193 times of 200 (96.5%). With the ruler of the wrong month 187 of 200, and a bit too low on average (10.25 instead of 11.26%). The biggest win is at zero: a crowd without bots now gives 0.12 instead of 0.88%. My expectation (a third narrower, passes up to 5%, rule 4 is the hard one) was about right, only it also passes at 10%.
+
+**Careful:** the crowds are mixed from the same pool of accounts as the practice crowds, so "new" means new mixtures, not new people.
+
+### The sharper answer (2027-01-01, 12:37, [output](results/goal2/THE_COUNT_bayes.txt))
+
+Hidden bots beyond July 2022, mean of June 2025 to January 2026, accounts with 10 or more comments a month:
+
+| | Sharper method (this section) | Old method (section 10) |
+|---|---|---|
+| **Share of the comments** | **1.7% (0.9 to 2.6)** | 2.75% (0.06 to 5.43) |
+| Share of the accounts | **1.6% (1.1 to 2.3)** | 2.3% (1.1 to 3.6) |
+| Comments, without June | 1.5% (0.7 to 2.4) | 2.4% (0.0 to 5.4) |
+| Comments, with the older confirmed bots as ruler | 5.7% (2.6 to 10.0) | 5.5% (0.0 to 11.9) |
+
+By month, comments: June 3.5% (0.9 to 6.3), July 1.2 (0.0 to 2.5), August 1.5 (0.0 to 4.1), September 2.9 (0.6 to 5.9), October 0.9 (0.0 to 3.6), November 0.6 (0.0 to 1.6), December 1.3 (0.0 to 4.2), January 0.8% (0.0 to 1.9).
+
+- **Now it's clearly more than zero.** The old interval only just left it. 200 redraws of the accounts with all their months, 10 chains each, 200 steps, seeds [7, 0 to 199].
+- **Lower than before,** and that fits the exam: on crowds with few or no bots the old method was about 0.4 to 0.9 points too high.
+- **The bigger doubt is not the statistics, it's the ruler.** If the hidden ones look like today's banned accounts, it's about 1.7%. If they look like the 126 older ones that Reddit banned too, it's about 5.7%. Nobody can tell me which, and no better formula will. So, in honest words: **1 to 3% of the kind BotBouncer finds, and up to 10% if the hidden ones are mostly old accounts.** The ruler of the confirmed bots wasn't part of the exam.
+- **Still no trend:** June and January overlap.
+- With the known ones on top (0.6% on average) it's about **2.3% of the comments.** The calculation of section 11 then gives: in about 95 to 98 of 100 replies both ends are human, under the same unproven assumption.
+- Section 10 stays as it was. This came later, and I had seen its answer before I built it. But the method was chosen only on made-up crowds, and the real months ran once.
