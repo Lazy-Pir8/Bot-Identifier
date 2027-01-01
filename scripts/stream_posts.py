@@ -18,7 +18,7 @@ from labelled_sets import load
 from stream_month import download
 
 URL = "https://seed.pullpush.io/file/RaiderB/reddit/submissions/RS_{}.zst"
-PIECE = 400 * 2 ** 20
+PIECE = 128 * 2 ** 20
 COLUMNS = "{id: 'VARCHAR', author: 'VARCHAR', subreddit: 'VARCHAR', title: 'VARCHAR', score: 'BIGINT', created_utc: 'BIGINT', num_comments: 'BIGINT', url: 'VARCHAR', over_18: 'BOOLEAN', link_flair_text: 'VARCHAR'}"
 
 
@@ -37,7 +37,7 @@ def run(month: str, out: Path) -> None:
     parts = out / "posts_all"
     parts.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("SET threads = 2; SET memory_limit = '1500MB'")
+    con.execute("SET threads = 2; SET memory_limit = '1GB'")
     con.execute("CREATE TABLE known AS SELECT DISTINCT unnest(?) AS author", [list({a for g in load().values() for u in g.values() for a in u} | set(bouncer_list.names()))])
     zstd = subprocess.Popen(["zstd", "-dc", "--long=31"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     state, begun, raw, total = {"done": 0, "complete": False}, time.time(), parts / "piece.jsonl", 0
