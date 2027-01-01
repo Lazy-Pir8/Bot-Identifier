@@ -116,7 +116,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 | Before | 16.9% | 1.9% | 3.3% |
 | **Now** | **32.1%** | 2.9% | 2.9% |
 
-"Before" was measured with fewer days and a slightly different choice of accounts.
+**Limitation:** "before" was measured with fewer days and a slightly different choice of accounts.
 
 **Accounts that came later** (`python scripts/later_accounts.py FOLDER`). None of them was in the training data, and only comments of 22 to 24 October were read:
 
@@ -125,7 +125,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 | Banned | 282 | **43.3%** | 27.7% | 45.7% |
 | Random | 223 | **1.3%** | 5.8% | 5.8% |
 
-These accounts wrote 15 or more comments in two days, so they aren't typical.
+These accounts wrote 15 or more comments in two days, so they are not a representative sample.
 
 **Nothing old got worse:** benchmark 84 of 96 bots and 0 of 209 people, June 2014 0 of 120 experts, 2014 threads 104 of 117 bots and 0 of 531 people. One of 47 people with a verified tag is called BOT in the October data.
 
@@ -176,7 +176,7 @@ Random accounts flagged, half B:
 | Other subreddits | 11,778 | 1.6% | 0.8% |
 
 - **The old rules were unfair to people who don't write English,** because the "human words" are English. The agreeing rule and the plain rule now leave accounts in other languages alone. The rule "never answers anyone" uses the same words and hasn't been changed yet. Even length still counts in every language.
-- **Adult subreddits are still flagged more often,** but some of those accounts are unreported spam.
+- **Adult subreddits still have a higher false positive rate,** but some of those accounts are unreported spam.
 
 **Wrongly flagged?** 34 random accounts that an earlier version flagged were read. About ten look like spam or bots, for example one that repeats the same request about a website and one with an advertising link in most comments. So the reported rate is an upper bound on the true error, but nobody can say by how much.
 
@@ -300,9 +300,9 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 
 **Limits**
 
-- "Random" is not "human". Some of the 3.3% are bots nobody reported, so the share of wrongly flagged people is lower, but unknown.
-- **On all of Reddit most flagged accounts would not be known bots.** Banned accounts are a small part of all accounts, so 3.3% of everybody is far more accounts than 42.7% of the banned ones. For the dead internet question the share of flagged accounts must never be read as the share of bots.
-- People who write in other languages: 4.0% over the BOT limit, against 2.6% for English. Only 124 accounts, so not certain. To be watched in December.
+- **"Random" is not "human".** Some of the 3.3% are bots nobody reported, so the share of wrongly flagged people is lower, but unknown.
+- **The base rate: on all of Reddit most flagged accounts would not be known bots.** Banned accounts are a small part of all accounts, so 3.3% of everybody is far more accounts than 42.7% of the banned ones. For the dead internet question the share of flagged accounts must never be read as the share of bots.
+- **Other languages:** 4.0% over the BOT limit, against 2.6% for English. Only 124 accounts, so the difference is not certain. To be watched in December.
 
 **The December test stays fair.** The new limits were chosen before any result of December was seen. `month_signals.py` now also saves the label with the old limits ("label before" in `habits.parquet`), so both can be compared.
 
@@ -332,12 +332,12 @@ The detector was frozen: trees from October half A, limits 3% and 5% chosen befo
 | Mostly English | 51.8% | 3.3% of 1,572 |
 | **Other language** | 57.9% | **9.4%** (10 of 106) |
 
-**What is not good:**
+**What is not good**
 
 - **Other languages are flagged about three times as often** (Fisher's exact test, one-sided, p = 0.004). 8 of the 10 come only from the text rules, 2 from the learned model. Few accounts, but October pointed the same way. The rules are the first thing to repair.
 - **Very active people:** 11.1% are flagged, in spite of their stricter limit.
 - **Accounts reported and found organic:** 8 of 65 called BOT (October: 3 of 70). People of BotBouncer 2026: 2 of 128.
-- A random account called BOT isn't always a mistake, because some are bots nobody reported.
+- **Interpretation.** A random account called BOT isn't always a false positive, because some are bots nobody reported.
 
 **Place as support, with the list made on October half A.** Random: the fair fifth, 1,868 accounts.
 

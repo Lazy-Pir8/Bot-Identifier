@@ -24,10 +24,10 @@ Many labels in this project were not made by a person. They were made by a langu
 | Looks like a person | 25 |
 | Unclear | 5 |
 
-- They come from the 304 labelled accounts in `data/review_*.csv` that have 20 or more comments. These are the **hard cases**, picked because they post fast or hardly sleep, so expect less agreement than on ordinary accounts.
-- The page itself isn't in the repository, because it quotes real people. The accounts are identified by hash, so anyone with the public archive can rebuild it.
-- The model sometimes saw five comments, sometimes more with the replies around them. The page shows eight, so both sides didn't see exactly the same.
-- For a paper, two or more people should label them.
+- **Selection.** They come from the 304 labelled accounts in `data/review_*.csv` that have 20 or more comments. These are the **hard cases**, picked because they post fast or hardly sleep, so expect less agreement than on ordinary accounts.
+- **Availability.** The page itself isn't in the repository, because it quotes real people. The accounts are identified by hash, so anyone with the public archive can rebuild it.
+- **A limitation.** The model sometimes saw five comments, sometimes more with the replies around them. The page shows eight, so the two raters did not receive identical information.
+- **For a paper,** two or more people should label them.
 
 ---
 
@@ -97,7 +97,7 @@ Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. But I
 | **Qwen 3.5 4B** | **0 of 2** |
 | **Claude Opus 5.6** | **0 of 3** |
 
-My eyes see the weak AIs, all of them, and the good ones not at all. It's the same order as in the detector as it is now (24, 24, 13 and 13 of 40, docs/15, section 20)! Only that Deckard finds every kind of these four much more often than I do. 
+My eyes see the weak AIs, all of them, and the good ones not at all. The ranking is the same as in the detector as it is now (24, 24, 13 and 13 of 40, docs/15, section 20)! Only that Deckard finds every kind of these four much more often than I do.
 
 > **A good modern bot can't be recognised by reading nine comments.** Not by me anyway.
 
@@ -105,9 +105,9 @@ And I called 2 of 10 random accounts a bot who were never reported.
 
 **What it says about the old accounts** ([output](results/without_doubtful.txt)), looked at afterwards, so it's a strong hint and no proof:
 
-- With the same eyes I called 5 of 10 young banned accounts a bot, and 0 of 22 old ones. By chance that happens about once in 800 times. **The old banned accounts are clearly another kind than the young ones.**
-- If I see half of all bots, then at most 25% of those old ones are bots. If my eyes are worse than that, at most 53%.
-- One way out remains: if all of them were run by an AI as good as Claude, I wouldn't see any. But then the change since 2022 should show in the style, and it doesn't (docs/22, section 38). Two different ways of looking say the same.
+- **The difference is unlikely to be chance.** With the same eyes I called 5 of 10 young banned accounts a bot, and 0 of 22 old ones. By chance that happens about once in 800 times. **The old banned accounts are clearly another kind than the young ones.**
+- **An upper bound.** If I see half of all bots, then at most 25% of those old ones are bots. If my eyes are worse than that, at most 53%.
+- **One alternative explanation remains:** if all of them were run by an AI as good as Claude, I wouldn't see any. But then the change since 2022 should show in the style, and it doesn't (docs/22, section 38). Two independent methods lead to the same conclusion.
 
 **What I do with it, and what I don't:**
 
@@ -125,7 +125,7 @@ And I called 2 of 10 random accounts a bot who were never reported.
 
 So it's 2 to 4 points, no revolution. Both numbers will always be reported side by side, since the exclusion of difficult cases inflates the apparent performance of any detector.
 
-(One reader, 62 accounts. For a paper others have to read them too.)
+**Limitation:** one reader, 62 accounts. For a paper others have to read them too.
 
 ### This is the scary part (2026-12-29)
 
@@ -156,7 +156,7 @@ So what does it mean?
 - **It goes wrong the other way as well:** I called 2 of 10 random accounts bots that nobody ever reported.
 - **A program sees what I can't.** It doesn't read better than I do. Its advantage is statistical: it compares hundreds of comments with thousands of other accounts, and no human can do that.
 
-(One reader, ten bots, nine comments each. It's a small test, and a bigger one with more readers would be worth doing.)
+**Limitation:** one reader, ten bots, nine comments each. It's a small test, and a bigger one with more readers would be worth doing.
 
 ---
 
