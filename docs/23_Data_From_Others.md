@@ -1,13 +1,37 @@
 # What Others Already Published, and What It's Worth Here
 
-$`\color{#c98a00}{\large\mathsf{why\ make\ everything\ myself}}`$
+<samp>why make everything myself</samp>
 
 Why should I make everything myself if others already collected so much? So I searched for lists of typical AI words, AI-written Reddit texts, real AI accounts and ready-made detectors, and tried all of it on my own accounts. A lot of it works great at home and is useless here. But one thing was really good: a model that knows how a person writes, like handwriting.
 
 Started 2026-12-27. Scripts: `scripts/outside_words.py`, `scripts/outside_bots.py`, `scripts/many_ais.py`, `scripts/many_trees.py`, `scripts/steady_or_sudden.py`, `scripts/unseen_month.py`, `scripts/ready_detector.py`, `scripts/ready_habit.py`, `scripts/writing_style.py`, `scripts/same_hand.py`, `scripts/same_hand_check.py`. Raw output: [outside_words.txt](results/text_net/outside_words.txt). Sources and licenses: [docs/13](13_Datasets_and_References.md), section 2.
 
-> [!NOTE]
 > **Abstract.** Published resources are assessed for their transfer to the present data. Lexical lists of AI-typical words carry no usable signal, and a classifier trained on published AI-generated text falls from an AUC of 0.975 on its own data to 0.606 here. In contrast, behavioural features generalise: 20 of 23 accounts of an independent AI experiment are detected, against 1 of 134 genuine participants. Stylometric similarity to known bots (LUAR) raises recall on an unseen month from 35.7% to 41.9%.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. What I found](#1-what-i-found)
+- [2. Lists of AI words: useless here](#2-lists-of-ai-words-useless-here)
+- [3. AI Reddit texts by five models: great at home, bad here](#3-ai-reddit-texts-by-five-models-great-at-home-bad-here)
+- [4. Real AI accounts, made by others](#4-real-ai-accounts-made-by-others)
+- [5. What happens with it](#5-what-happens-with-it)
+- [6. Do thousands of AI agents help against an unknown AI? No](#6-do-thousands-of-ai-agents-help-against-an-unknown-ai-no)
+- [7. How much of a result is luck?](#7-how-much-of-a-result-is-luck)
+- [8. Too steady or too sudden: a real signal that my trees already know](#8-too-steady-or-too-sudden-a-real-signal-that-my-trees-already-know)
+- [9. Do the ideas for the next detector hold on an unseen month?](#9-do-the-ideas-for-the-next-detector-hold-on-an-unseen-month)
+- [10. A ready-made detector by other researchers](#10-a-ready-made-detector-by-other-researchers)
+- [11. How an account writes, seen by a model that knows a million Reddit users](#11-how-an-account-writes-seen-by-a-model-that-knows-a-million-reddit-users)
+- [12. Written by the same hand: the first idea that holds on an unseen month](#12-written-by-the-same-hand-the-first-idea-that-holds-on-an-unseen-month)
+- [13. Is it really the same hand? (2026-12-28)](#13-is-it-really-the-same-hand-2026-12-28)
+- [14. Does Deckard still know the old bots? (2026-12-28)](#14-does-deckard-still-know-the-old-bots-2026-12-28)
+- [15. Only the hand rules, beside Deckard (2026-12-28)](#15-only-the-hand-rules-beside-deckard-2026-12-28)
+- [16. Real bots from the years between: Markov and GPT-2 (2026-12-29)](#16-real-bots-from-the-years-between-markov-and-gpt-2-2026-12-29)
+- [17. Is it one person at all? The zipper test (2026-12-29)](#17-is-it-one-person-at-all-the-zipper-test-2026-12-29)
+- [18. The chameleon test: does the tone change with the place? (2026-12-29)](#18-the-chameleon-test-does-the-tone-change-with-the-place-2026-12-29)
+- [19. How surprised is GPT-2? (2026-12-29)](#19-how-surprised-is-gpt-2-2026-12-29)
+
+</details>
 
 ## 1. What I found
 
@@ -574,3 +598,7 @@ The last line of the output says `nan`, because 19 accounts have too little text
 ### The detector of now and the GPT-2 judge as a team
 
 What if both look at an account from the old times, and one BOT is enough? 970 random accounts of July 2022 that both judged and that taught nothing ([output](results/old_team.txt)): the detector of now flags 2.7%, the GPT-2 judge 0.8%, **at least one of them 3.4%.** Of the old bots, that team gets 86% of the ones of 2014 (hand rules alone, section 14), at least 64.5% of the 62 Markov bots, and 98% of the 51 GPT-2 bots of the exam. So the hole of the old times is mostly closed. The Markov bots are the weakest spot left.
+
+---
+
+<sub>← [Reading Instead of Counting](22_Text_Network.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [The Work Plan](24_Work_Plan.md) →</sub>

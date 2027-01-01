@@ -1,12 +1,12 @@
 # Reddit Bot Identifier
 
-$`\color{#ff4500}{\large\mathsf{What\ if\ we\ are\ just\ talking\ to\ bots?}}`$
+<samp>What if we are just talking to bots?</samp>
 
-[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-ff4500?style=for-the-badge)](LICENSE)
-[![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-a06bff?style=for-the-badge)](docs/LICENSE)
-[![Comments read: 2.8 billion](https://img.shields.io/badge/Comments_read-2.8_billion-24a0ed?style=for-the-badge)](docs/25_The_Project_in_Numbers.md)
-[![Built with: Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-ff8717?style=for-the-badge)](https://claude.com/claude-code)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-555?style=flat-square&labelColor=222&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Code: AGPL v3](https://img.shields.io/badge/Code-AGPL_v3-555?style=flat-square&labelColor=222)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-555?style=flat-square&labelColor=222)](docs/LICENSE)
+[![Comments read: 2.8 billion](https://img.shields.io/badge/Comments_read-2.8_billion-555?style=flat-square&labelColor=222)](docs/25_The_Project_in_Numbers.md)
+[![Built with: Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-555?style=flat-square&labelColor=222)](https://claude.com/claude-code)
 
 ## How it started
 
@@ -34,9 +34,23 @@ It's written in Python, the detector is mostly many small decision trees, and ev
 
 ## Where it stands
 
-| $`\color{#2aa84a}{\Huge\mathbf{60\ of\ 100}}`$ | $`\color{#ff4500}{\Huge\mathbf{1.2\ of\ 100}}`$ | $`\color{#a06bff}{\Huge\mathbf{1.7\%}}`$ | $`\color{#24a0ed}{\Huge\mathbf{2.8\ billion}}`$ |
+| $`\Huge\mathbf{60\ of\ 100}`$ | $`\Huge\mathbf{1.2\ of\ 100}`$ | $`\Huge\mathbf{1.7\%}`$ | $`\Huge\mathbf{2.8\ billion}`$ |
 |:---:|:---:|:---:|:---:|
-| $`\color{#7a8096}{\large\mathsf{banned\ bots\ found,\ almost\ surely}}`$ | $`\color{#7a8096}{\large\mathsf{random\ accounts\ hit}}`$ | $`\color{#7a8096}{\large\mathsf{of\ comments\ by\ hidden\ bots}}`$ | $`\color{#7a8096}{\large\mathsf{comments\ read}}`$ |
+| banned bots found, almost surely | random accounts hit | of comments by hidden bots | comments read |
+
+```text
+BANNED ACCOUNTS FOUND, "ALMOST SURELY"             January 2026, a month no detector learned from
+
+Basanos        ██████████████████████░░░░░░░░░░░░░░░░░░   54.1%
+Rhadamanthys   ████████████████████████░░░░░░░░░░░░░░░░   59.9%
+  with maybe   ███████████████████████████████░░░░░░░░░   76.6%
+
+RANDOM ACCOUNTS HIT, WHICH SHOULD STAY SHORT
+
+Basanos        ▏                                           1.2%
+Rhadamanthys   ▏                                           1.2%
+  with maybe   ██                                          6.2%
+```
 
 - **Old school bots:** mostly caught. On a benchmark from June 2014 the detector finds 87.5% of them and doesn't call a single one of 209 humans a bot. I'm really happy with this one.
 - **Modern bots:** Really hard, when I first tried it on accounts banned in 2025, it found only 8.9%. After a lot of work, the current version finds 45% of the banned accounts of September 2025, a month it had never seen (the version before: 35%, and that test was harder than it should be), and wrongly flags about 4% of random accounts (6.9% of those that show up in no other month). In the months it learned from it looks better, up to 68%, but that isn't the honest number. ([docs/18](docs/18_Two_Months_New_Signals.md), sections 23 and 24)
@@ -53,28 +67,55 @@ Everything I try gets written down, including the stuff that failed. **Start wit
 
 The research, where most of the interesting and crazy stuff is:
 
-- **[Where It Stands](docs/STATUS.md): the current state, decisions and next steps. Start here.**
-- [V1 Audit and V2 Research Log](docs/08_V1_Audit_and_V2_Research_Log.md): everything that was wrong with V1, and a diary of every V2 experiment. If it disagrees with docs 00 to 07, this one is right.
-- [Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md): where to get Reddit history when every door is closing, and how the benchmark was built.
-- [Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md): what is a bot, really? Harder than it sounds.
-- [Research Evidence](docs/11_Research_Evidence.md): earlier studies, experiments and news, kept for a future paper.
-- [Signals and Weights](docs/12_Signals_and_Weights.md): what gives a bot away, how well each sign works, and every version of every rule.
-- [Datasets and References](docs/13_Datasets_and_References.md): every archive, dataset and bot list used, with credit.
-- [Label Check](docs/14_Label_Check.md): 50 accounts for a person to judge, to check the judge.
-- [Bot Lab](docs/15_Bot_Lab.md): 824 bots made by Claude, Gemini and small free models, never posted anywhere, just to learn how they behave. One of my favourite parts.
-- [Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md): the exact prompts for them.
-- [Learned Model](docs/17_Learned_Model.md): short comments, 36,000 accounts, and a model that learns the weights itself.
-- [Two Months, New Signals](docs/18_Two_Months_New_Signals.md): whole months of Reddit, and the group signal that catches bot factories.
-- [Open Archives and Why They Matter](docs/19_Open_Archives_and_Why_They_Matter.md): why I care, and what this project should leave behind.
-- [The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md): the history of saving the internet, from 1980 to now.
-- [Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md): Gemini against my detector, on the same accounts.
-- [Reading Instead of Counting](docs/22_Text_Network.md): a neural network and a simple phrase book against my detector's learned model.
-- [What Others Already Published](docs/23_Data_From_Others.md): word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them.
-- [The Work Plan](docs/24_Work_Plan.md): how one round of work goes, what helped, what didn't, and what comes next.
-- [The Project in Numbers](docs/25_The_Project_in_Numbers.md): 2.8 billion comments read, 824 bots made, and more.
-- [The Team](docs/27_The_Team.md): the whole way to Basanos and Rhadamanthys, with everything that failed in between.
-- [Every Idea](docs/28_Every_Idea.md): all concepts on one page. What my detector uses, what it doesn't, why, and which paper it comes from.
-- [Methods in Detail](docs/26_Methods_in_Detail.md): every exact setting, version and seed, and what can't be recovered.
+### Start here
+
+<samp>if you only read a few, read these</samp>
+
+| | Page | What's in it |
+|:---:|---|---|
+| `★` | **[Where It Stands](docs/STATUS.md)** | The current state, decisions and next steps. Start here. |
+| `27` | **[The Team](docs/27_The_Team.md)** | The whole way to Basanos and Rhadamanthys, with everything that failed in between. |
+| `10` | **[Bot Definition and Dead Internet Plan](docs/10_Definition_and_Dead_Internet_Plan.md)** | What is a bot, really? Harder than it sounds. |
+| `20` | **[The Story of the Open Record](docs/20_The_Story_of_the_Open_Record.md)** | The history of saving the internet, from 1980 to now. |
+
+### The bots
+
+<samp>what they are, how they behave, and the ones I made myself</samp>
+
+| | Page | What's in it |
+|:---:|---|---|
+| `12` | **[Signals and Weights](docs/12_Signals_and_Weights.md)** | What gives a bot away, how well each sign works, and every version of every rule. |
+| `15` | **[Bot Lab](docs/15_Bot_Lab.md)** | 824 bots made by Claude, Gemini and small free models, never posted anywhere, just to learn how they behave. One of my favourite parts. |
+| `16` | **[Bot Lab Prompts](docs/16_Bot_Lab_Prompts.md)** | The exact prompts for them. |
+| `14` | **[Label Check](docs/14_Label_Check.md)** | 50 accounts for a person to judge, to check the judge. |
+| `21` | **[Can Another AI Spot the Bots Just by Reading?](docs/21_Can_an_AI_Spot_the_Bots.md)** | Gemini against my detector, on the same accounts. |
+
+### The detectors
+
+<samp>from a few rules to Rhadamanthys</samp>
+
+| | Page | What's in it |
+|:---:|---|---|
+| `17` | **[Learned Model](docs/17_Learned_Model.md)** | Short comments, 36,000 accounts, and a model that learns the weights itself. |
+| `18` | **[Two Months, New Signals](docs/18_Two_Months_New_Signals.md)** | Whole months of Reddit, and the group signal that catches bot factories. |
+| `22` | **[Reading Instead of Counting](docs/22_Text_Network.md)** | A neural network and a simple phrase book against my detector's learned model. |
+| `23` | **[What Others Already Published](docs/23_Data_From_Others.md)** | Word lists that don't help, and 23 real AI accounts from r/changemyview. My model catches 20 of them. |
+| `28` | **[Every Idea](docs/28_Every_Idea.md)** | All concepts on one page. What my detector uses, what it doesn't, why, and which paper it comes from. |
+
+### The record
+
+<samp>for whoever wants to check every single thing</samp>
+
+| | Page | What's in it |
+|:---:|---|---|
+| `08` | **[V1 Audit and V2 Research Log](docs/08_V1_Audit_and_V2_Research_Log.md)** | Everything that was wrong with V1, and a diary of every V2 experiment. If it disagrees with docs 00 to 07, this one is right. |
+| `09` | **[Data Sources and Benchmark V2](docs/09_Data_Sources_and_Benchmark_V2.md)** | Where to get Reddit history when every door is closing, and how the benchmark was built. |
+| `11` | **[Research Evidence](docs/11_Research_Evidence.md)** | Earlier studies, experiments and news, kept for a future paper. |
+| `13` | **[Datasets and References](docs/13_Datasets_and_References.md)** | Every archive, dataset and bot list used, with credit. |
+| `19` | **[Open Archives and Why They Matter](docs/19_Open_Archives_and_Why_They_Matter.md)** | Why I care, and what this project should leave behind. |
+| `24` | **[The Work Plan](docs/24_Work_Plan.md)** | How one round of work goes, what helped, what didn't, and what comes next. |
+| `25` | **[The Project in Numbers](docs/25_The_Project_in_Numbers.md)** | 2.8 billion comments read, 824 bots made, and more. |
+| `26` | **[Methods in Detail](docs/26_Methods_in_Detail.md)** | Every exact setting, version and seed, and what can't be recovered. |
 
 <details>
 <summary><b>How V1 was built, and my very first notes</b></summary>

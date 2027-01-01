@@ -1,6 +1,6 @@
 # How Strong Is the Evidence, and How It Got Fast
 
-$`\color{#7a8096}{\large\mathsf{how\ strong\ is\ the\ evidence}}`$
+<samp>how strong is the evidence</samp>
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 

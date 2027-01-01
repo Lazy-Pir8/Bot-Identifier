@@ -1,6 +1,6 @@
 # The Work Plan: How This Gets Better
 
-$`\color{#2aa84a}{\large\mathsf{how\ one\ round\ of\ work\ goes}}`$
+<samp>how one round of work goes</samp>
 
 > **Done on 2027-01-01.** The detector part of this plan is finished: Rhadamanthys is my best one, and sixteen ideas in a row brought nothing new (docs/27, sections 16 to 18). The crowd is measured (docs/10, sections 10 to 12). Still to come from this page: the survey (point 19), the extension that only gives hints (point 21), and the big run over all months (point 15). Nothing starts by itself any more, the last log entry is at the end.
 
@@ -16,8 +16,20 @@ Written on 2026-12-27, from everything tried so far. This is the page to follow 
 
 **What I want to hear about:** only major news. A clear gain on an unseen month, a new kind of bot nobody has described, a serious mistake, or a decision only I can make. Then I get a notification on the desktop. The rest goes into the docs.
 
-> [!NOTE]
 > **Abstract.** This document specifies the experimental protocol: the stages of one development cycle, the conditions of a fair test, and a register of successful, unsuccessful and open ideas. The part concerning the detector was completed on 2027-01-01.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. One round of the loop](#1-one-round-of-the-loop)
+- [2. The rules of a fair test](#2-the-rules-of-a-fair-test)
+- [3. What helped, by size](#3-what-helped-by-size)
+- [4. What didn't help, so nobody tries it twice](#4-what-didnt-help-so-nobody-tries-it-twice)
+- [5. Ideas still open, best first](#5-ideas-still-open-best-first)
+- [6. Limits that stay](#6-limits-that-stay)
+- [7. Log of the rounds](#7-log-of-the-rounds)
+
+</details>
 
 ---
 
@@ -222,3 +234,7 @@ Most of these I learned the hard way.
 | 2026-12-28, midday | Own limits by account age (no gain), partners with the same style and hour of creation | Round 6: 40 by Claude, 16 of 80 by Gemini (usage limit) | Partner: 1.7 points more on unseen September. Bought accounts of round 6: candidate 23 of 36, trees now 6 | August, then the rest of Gemini. A free local model as a new bot family |
 | 2026-12-28, night | A detector by others, own past, writing style, same hand, twins | Round 5: the frozen detector finds 82, the candidate 104 of 120 | **Same hand: 35.7 to 41.9% on unseen September.** Twins: fewer busy people flagged. The higher weight of my bots was mostly false | August: first the frozen detector, then the candidate. Round 6 |
 | 2026-12-27, evening | Published data, Moltbook, average of models, steady or sudden, company | Round 5 designed | CMV: 20 of 23. September: 45%. The other ideas: no gain | Write round 5, test the ready-made detector, then August |
+
+---
+
+<sub>← [What Others Already Published, and What It's Worth Here](23_Data_From_Others.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [The Project in Numbers](25_The_Project_in_Numbers.md) →</sub>

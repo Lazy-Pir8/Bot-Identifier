@@ -1,16 +1,15 @@
 # Whole Months of Reddit: New Signals, a New Model, and Bot Factories
 
-$`\color{#24a0ed}{\large\mathsf{300\ million\ comments\ a\ month}}`$
+<samp>300 million comments a month</samp>
 
 Till here I only had small pieces of Reddit. Now whole months came in, around 300 million comments each, and with so much data you suddenly see things you can't see in one account. Like hundreds of accounts that were all made in the same hour and all behave the same, so basically a bot factory.
 
 Started 2026-12-26 with October and December 2025 together. November was still downloading and nobody looked at it, so it could be the fair test of everything here.
 
-| $`\color{#ff4500}{\Huge\mathbf{35.2\%}}`$ | $`\color{#2aa84a}{\Huge\mathbf{45.1\%}}`$ |
+| $`\Huge\mathbf{35.2\%}`$ | $`\Huge\mathbf{45.1\%}`$ |
 |:---:|:---:|
-| $`\color{#7a8096}{\large\mathsf{found\ before}}`$ | $`\color{#7a8096}{\large\mathsf{found\ after}}`$ |
+| found before | found after |
 
-> [!NOTE]
 > **Abstract.** The learned model is extended by 18 signals and trained on complete months of Reddit data. A coordination signal is introduced that groups accounts by hour of creation and similarity of behaviour, and exposes large clusters of related accounts. On September 2025, a month withheld from development, the resulting detector finds 45.1% of banned accounts, compared with 35.2% for its predecessor on the same accounts. Accounts older than two years remain the principal weakness.
 
 **In short**
@@ -21,6 +20,41 @@ Started 2026-12-26 with October and December 2025 together. November was still d
 - **Whole detector, half B of both months:** banned accounts found 42.5% → **51.7%**, random accounts flagged 2.8% → **3.3%**.
 - The older test sets stay where they were. They caught a serious mistake, which got repaired (section 6).
 - **And then: whole bot factories became visible,** just from the hour their accounts were made (sections 14 to 18). I really like this signal.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Data](#1-data)
+- [2. Why other languages were flagged](#2-why-other-languages-were-flagged)
+- [3. New signals](#3-new-signals)
+- [4. The new model](#4-the-new-model)
+- [5. Text rules and places](#5-text-rules-and-places)
+- [6. A mistake, found by the older test sets](#6-a-mistake-found-by-the-older-test-sets)
+- [7. The older test sets](#7-the-older-test-sets)
+- [8. Limits](#8-limits)
+- [9. The test on November: better in general, and one factory lost](#9-the-test-on-november-better-in-general-and-one-factory-lost)
+- [10. Double checking the numbers (2026-12-26)](#10-double-checking-the-numbers-2026-12-26)
+- [11. The age of an account: a strong new signal that was there all along](#11-the-age-of-an-account-a-strong-new-signal-that-was-there-all-along)
+- [12. The crowd in a place: a first group signal](#12-the-crowd-in-a-place-a-first-group-signal)
+- [13. What age is really worth, with every age known](#13-what-age-is-really-worth-with-every-age-known)
+- [14. Batches: catching a factory without reading a single word](#14-batches-catching-a-factory-without-reading-a-single-word)
+- [15. Is this the right way, and what can I expect? (2026-12-26)](#15-is-this-the-right-way-and-what-can-i-expect-2026-12-26)
+- [16. Batches after ten days: whole factories become visible](#16-batches-after-ten-days-whole-factories-become-visible)
+- [17. Are the accounts of a batch alike? (2026-12-27)](#17-are-the-accounts-of-a-batch-alike-2026-12-27)
+- [18. Batches on the whole of November, and what they add (2026-12-27)](#18-batches-on-the-whole-of-november-and-what-they-add-2026-12-27)
+- [19. Training on three months: the model learned the month (2026-12-27)](#19-training-on-three-months-the-model-learned-the-month-2026-12-27)
+- [20. What helps, and what being fair costs (2026-12-27)](#20-what-helps-and-what-being-fair-costs-2026-12-27)
+- [21. The new detector: three months, new limits, batches (2026-12-27)](#21-the-new-detector-three-months-new-limits-batches-2026-12-27)
+- [22. With everything in it, and then frozen (2026-12-27)](#22-with-everything-in-it-and-then-frozen-2026-12-27)
+- [23. September: the honest test (2026-12-27)](#23-september-the-honest-test-2026-12-27)
+- [24. A mistake in my September test (2026-12-27)](#24-a-mistake-in-my-september-test-2026-12-27)
+- [25. The company an account keeps (2026-12-27)](#25-the-company-an-account-keeps-2026-12-27)
+- [26. An account against its own past (2026-12-28)](#26-an-account-against-its-own-past-2026-12-28)
+- [27. Own limits by account age (2026-12-28)](#27-own-limits-by-account-age-2026-12-28)
+- [28. August: the second honest test (2026-12-28)](#28-august-the-second-honest-test-2026-12-28)
+- [29. Old accounts are the hole (2026-12-28)](#29-old-accounts-are-the-hole-2026-12-28)
+
+</details>
 
 ## 1. Data
 
@@ -708,3 +742,6 @@ I thought I was hunting a wave in August, and found something much more useful. 
 
 **And that fits with my idea from this afternoon** (random months from other years, docs/24, point 17). An account banned in 2025 that was already there in 2022 has a past, and there I could see who it used to be. Comparing with the month before brought nothing (section 26), but maybe a month is just too short and the account had changed hands long before. Three years back could be a different story.
 
+---
+
+<sub>← [Short Comments and the Learned Model](17_Learned_Model.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Open Archives, and Why This Project Needs Them](19_Open_Archives_and_Why_They_Matter.md) →</sub>

@@ -1,13 +1,24 @@
 # Every Idea: What's In, What's Out, and Why
 
-$`\color{#ff4500}{\large\mathsf{all\ of\ it\ on\ one\ page}}`$
+<samp>all of it on one page</samp>
 
 I tried so many things in such a short time that I lost the overview myself. So here is all of it on one page: **each concept, where it comes from, whether my detector uses it, and why or why not.**
 
 Written on 2026-12-31. How to read "checked": *read* means the page itself was read, at least in large parts, *abstract* only the short summary, *found* only a search result. "Points" means: how many more of 100 banned accounts are found, at the same share of random accounts flagged. The numbers are explained in the sections named beside them.
 
-> [!NOTE]
 > **Abstract.** All concepts considered in this study are catalogued with their origin in the literature, their measured contribution and the reason for their adoption or rejection. Gains are reported in percentage points of recall at a constant false positive rate.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. What my detector uses](#1-what-my-detector-uses)
+- [2. What I tried and left out](#2-what-i-tried-and-left-out)
+- [3. Ideas from research, explained](#3-ideas-from-research-explained)
+- [4. Not tried, and what each would need](#4-not-tried-and-what-each-would-need)
+- [5. The last round, and the answer](#5-the-last-round-and-the-answer)
+- [6. Is there still something? (search of 2027-01-01)](#6-is-there-still-something-search-of-2027-01-01)
+
+</details>
 
 ---
 
@@ -133,3 +144,7 @@ All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and i
 | [Miklian, Katsos 2026](https://arxiv.org/abs/2606.12073), "That's AI Slop, You Bot!" | abstract only | Counts *accusations*, not AI comments. A figure of 24.4% is going around, I couldn't confirm it, so I don't use it |
 | [Orenstein, Birman 2026](https://arxiv.org/abs/2608.15893), attacks on language models as bot judges | first third, the rest as a summary | Bots can talk such a judge out of it (up to 48% less accuracy). One more reason not to let a chat model decide |
 | Compromised accounts by change points (TAAI 2024) | search result only | Bought accounts: near my own test of waking up (docs/27, section 13), which failed |
+
+---
+
+<sub>← [From Argus to Rhadamanthys](27_The_Team.md) &nbsp;·&nbsp; [All pages](../README.md#read-more)</sub>

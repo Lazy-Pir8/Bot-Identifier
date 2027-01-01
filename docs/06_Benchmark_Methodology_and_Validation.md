@@ -1,6 +1,6 @@
 # The V1 Benchmark, and Its 100% That Wasn't
 
-$`\color{#7a8096}{\large\mathsf{the\ 100\%\ that\ wasn\textsf{'}t}}`$
+<samp>the 100% that wasn't</samp>
 
 > **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
@@ -186,7 +186,6 @@ pytest tests/
 
 ---
 
-> [!NOTE]
 > Every run is added to `data/benchmark_history.json`, so you can see how things changed. (V1 called that "tamper-proof". It's a plain file, anybody can edit it.)
 
 ---

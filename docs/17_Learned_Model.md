@@ -1,12 +1,11 @@
 # Short Comments and the Learned Model
 
-$`\color{#2aa84a}{\large\mathsf{let\ the\ computer\ find\ out\ what\ counts}}`$
+<samp>let the computer find out what counts</samp>
 
 So many banned accounts write really short comments, like "lol same", and I thought maybe they are easy to catch. They are a massive part, that was right, but easy they are not. And while looking at them came the better idea: instead of me deciding how much every sign counts, let the computer learn it from thousands of real accounts. That changed everything after it.
 
 Date: 2026-12-26. This is the first version of the model (October only, 46 habits). The later one is in [docs/18](18_Two_Months_New_Signals.md).
 
-> [!NOTE]
 > **Abstract.** The manually weighted rules are supplemented by a model that learns the weights from 36,000 real accounts. Recall on banned accounts unseen during training rises from 16.9% to 32.1%, while the share of random accounts flagged rises from 1.9% to 2.9%. Accounts with very short comments constitute 54% of the banned accounts as against 22% of the random ones, and remain difficult to classify individually.
 
 **In short**
@@ -16,6 +15,24 @@ Date: 2026-12-26. This is the first version of the model (October only, 46 habit
 - **Weights learned from 36,000 real accounts doubled what the detector finds!** Banned accounts it never saw: 16.9% before, **32.1%** now. Random accounts called BOT: 1.9% before, 2.9% now. **With the looser limits of question 31, measured on another sample of October: 42.7% and 3.3%** (section "Added later: how loose").
 - **Homemade bots really help.** With them in the training, the model finds 31 of 64 Claude bots of kinds it never saw, instead of 4, and loses nothing on real accounts.
 - **More data helps too,** and isn't used up yet.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Who writes short comments](#1-who-writes-short-comments)
+- [2. What separates them](#2-what-separates-them)
+- [3. The learned model](#3-the-learned-model)
+- [4. Results](#4-results)
+- [5. My questions, tested](#5-my-questions-tested)
+- [6. Mistakes and repairs](#6-mistakes-and-repairs)
+- [7. Limits](#7-limits)
+- [8. What comes next](#8-what-comes-next)
+- [Added later: do conversations make the model better?](#added-later-do-conversations-make-the-model-better)
+- [Added later: where an account writes, only as support](#added-later-where-an-account-writes-only-as-support)
+- [Added later: how loose should the limits be?](#added-later-how-loose-should-the-limits-be)
+- [Added later: the big test on December 2025](#added-later-the-big-test-on-december-2025)
+
+</details>
 
 ## 1. Who writes short comments
 
@@ -331,3 +348,7 @@ The detector was frozen: trees from October half A, limits 3% and 5% chosen befo
 It holds, but the gain is smaller than in October (3.0 points), because the looser limits already find part of these accounts. Per extra random account it's still better than a looser limit. It is not in the detector yet.
 
 **What this test doesn't show.** "Banned" means banned by BotBouncer, in the places where it works. December is two months after the training month, so ageing over a longer time is unknown.
+
+---
+
+<sub>← [Bot Lab, Appendix](16_Bot_Lab_Prompts.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Whole Months of Reddit](18_Two_Months_New_Signals.md) →</sub>

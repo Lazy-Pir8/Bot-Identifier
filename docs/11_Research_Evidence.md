@@ -1,12 +1,11 @@
 # Research Evidence
 
-$`\color{#2aa84a}{\large\mathsf{what\ did\ others\ find\ before\ me}}`$
+<samp>what did others find before me</samp>
 
 If this becomes a real research paper one day, then everything a paper needs has to be somewhere. So it's collected here from the beginning: datasets, experiments, earlier studies, news about the platform, and the gaps I know about.
 
 Started 2026-12-23.
 
-> [!NOTE]
 > **Abstract.** This document collects the evidence required for a scholarly publication: datasets, experiments, related work, platform events and anticipated objections by reviewers. For each source the depth of verification is stated, since citing from summaries is a common origin of error.
 
 **How far was each source checked?** It says so every time, because citing something from a summary is how wrong facts spread:
@@ -15,6 +14,18 @@ Started 2026-12-23.
 - **Abstract:** only the abstract was read.
 - **Record:** only confirmed that it exists, its authors and its DOI.
 - **News summary:** only search summaries were seen, not the article.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Where each part of the paper is recorded](#1-where-each-part-of-the-paper-is-recorded)
+- [2. Datasets](#2-datasets)
+- [3. Experiments](#3-experiments)
+- [4. Earlier studies](#4-earlier-studies)
+- [5. Platform news and events](#5-platform-news-and-events)
+- [6. Points a reviewer will raise](#6-points-a-reviewer-will-raise)
+
+</details>
 
 ---
 
@@ -223,3 +234,7 @@ Better to say them myself first.
 5. **The archive misses deleted accounts.** 12.7% of comments in the window have a deleted author. Removed bots may be over-represented among them.
 6. **Privacy and ethics.** This studies public posts of real people without asking them. Names of humans are not published, but the hashes can be matched to known names. The ethics rules of an institution have to be checked before publishing.
 7. **AI assistance.** This is my project, and I built it along with Claude Code, Anthropic's AI. In these notes "I" means me. The questions were discussed one at a time, and the final decisions were mine. Claude Code wrote the code, labelled accounts, and wrote these notes in my voice, based on my own messages. Claude also wrote 64 of the 104 lab bots and then analysed them, so it judged its own text. Gemini Helium (High) wrote the other 40. Many venues want this disclosed, and I don't see any reason to hide it.
+
+---
+
+<sub>← [What Is a Bot, Really? Definition and Dead Internet Plan](10_Definition_and_Dead_Internet_Plan.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Signals and Weights](12_Signals_and_Weights.md) →</sub>

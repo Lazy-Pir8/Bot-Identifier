@@ -1,6 +1,6 @@
 # The Four Layers
 
-$`\color{#7a8096}{\large\mathsf{four\ ways\ to\ look\ at\ an\ account}}`$
+<samp>four ways to look at an account</samp>
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
@@ -186,7 +186,6 @@ detail.final_score = (
 
 ---
 
-> [!NOTE]
 > This layer is careful on purpose. If nothing is known about an account's company, $S_{\text{network}} = 0.0$ and its weight goes to the other layers. Nobody is punished for being unknown.
 
 ---

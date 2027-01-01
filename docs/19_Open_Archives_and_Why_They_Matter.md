@@ -1,13 +1,24 @@
 # Open Archives, and Why This Project Needs Them
 
-$`\color{#ff66ac}{\large\mathsf{what\ if\ nobody\ can\ check\ anymore}}`$
+<samp>what if nobody can check anymore</samp>
 
 The only thing that really works against good bots is looking at the history of an account. And exactly that history is getting locked away, one door after the other. So what happens when nobody from outside can check anymore who is a human and who is not? Then we just have to believe the platform. That's why I really respect projects like the Internet Archive, Arctic Shift and Hugging Face, and I want that something comes out of this project for that cause.
 
 Written 2026-12-27. The long version, as a story, is [docs/20](20_The_Story_of_the_Open_Record.md).
 
-> [!NOTE]
 > **Abstract.** It is argued that the detection of contemporary bots depends on long public account histories, and that access to these histories is being progressively restricted. Three developments are traced: the growing fluency of automated text, the declining ability of readers and classifiers to recognise it, and the closure of public archives. Sections 1 to 6 are intended to support the introduction and discussion of a paper. For each source the depth of verification is stated.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. The point](#1-the-point)
+- [2. The long story: three lines that meet](#2-the-long-story-three-lines-that-meet)
+- [3. What has happened to access on Reddit](#3-what-has-happened-to-access-on-reddit)
+- [4. How many bots are on Reddit? Nobody outside knows](#4-how-many-bots-are-on-reddit-nobody-outside-knows)
+- [5. Thank you: the people who keep the record](#5-thank-you-the-people-who-keep-the-record)
+- [6. What I want this project to leave behind](#6-what-i-want-this-project-to-leave-behind)
+
+</details>
 
 ## 1. The point
 
@@ -174,3 +185,7 @@ I don't like things getting monopolised and capitalised by corporations. The int
 2. **From October 2026 on the files miss about 5 to 10% of comments.** Comparisons with earlier months must allow for it.
 3. The table of account creation dates (`src/features/account_number.py`) should be extended while new accounts can still be seen in the data.
 4. A detector that needs live access may stop working in 2027. The study must not depend on it. The browser extension should be able to work with what is visible on the page.
+
+---
+
+<sub>← [Whole Months of Reddit](18_Two_Months_New_Signals.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [The Story of the Open Record](20_The_Story_of_the_Open_Record.md) →</sub>

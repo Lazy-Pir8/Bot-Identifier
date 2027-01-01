@@ -1,11 +1,23 @@
 # Bot Lab, Appendix: Exact Prompts and Procedure
 
-$`\color{#c98a00}{\large\mathsf{if\ you\ want\ to\ make\ your\ own}}`$
+<samp>if you want to make your own</samp>
 
 If you want to make your own lab bots, here is everything for it. The prompts stand here exactly as they were used, also where they could have been better. They were written by Claude Code from my ideas, and only the folder names are shortened, to `<lab>` and `<repository>`.
 
-> [!NOTE]
 > **Abstract.** This appendix provides the complete experimental procedure and the verbatim prompts for the corpus described in docs/15, so that the experiment can be replicated. No prompt was edited after use.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Procedure, step by step](#1-procedure-step-by-step)
+- [2. Rules for the ten Claude kinds (`RULES.md`)](#2-rules-for-the-ten-claude-kinds-rulesmd)
+- [3. Instructions for the ten Claude kinds](#3-instructions-for-the-ten-claude-kinds)
+- [4. Second wave, Claude only](#4-second-wave-claude-only)
+- [5. Prompt for the other model, Gemini Helium (High)](#5-prompt-for-the-other-model-gemini-helium-high)
+- [6. First small try (docs/12, section 9)](#6-first-small-try-docs12-section-9)
+- [7. Round 2, prompt for Gemini (written 2026-12-26)](#7-round-2-prompt-for-gemini-written-2026-12-26)
+
+</details>
 
 ## 1. Procedure, step by step
 
@@ -261,3 +273,7 @@ New behaviours and own times (docs/15, section 12). To be pasted into Antigravit
 > - answers/about.json, updated after each account: {"model": "your exact name and version", "accounts": {"00": "who it is, how it is run, and why these waits", ...}}
 >
 > After each account, check that every slot has an answer (12-15: every slot of the second half) and that no text is empty. When all 40 are done, say so and mention anything that went wrong.
+
+---
+
+<sub>← [Bot Lab](15_Bot_Lab.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Short Comments and the Learned Model](17_Learned_Model.md) →</sub>

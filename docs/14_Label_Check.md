@@ -1,12 +1,11 @@
 # Label Check: Can a Person See the Bots?
 
-$`\color{#ff4500}{\large\mathsf{I\ tried\ to\ spot\ them\ myself,\ and\ I\ couldn\textsf{'}t}}`$
+<samp>I tried to spot them myself, and I couldn't</samp>
 
 Many labels in this project were not made by a person. They were made by a language model, **Claude Opus 5.6**, which read comments with the names hidden. So an AI decides who is a bot, and somebody should check that. Then I did something else too, I sat down and tried to spot the bots myself, just by reading. The weak ones I could see, the good ones not at all.
 
 **Status:** the first list of 50 accounts was prepared on 2026-12-24, and no person has labelled it yet. The second check is done. The survey for other people is ready, its lists are sealed.
 
-> [!NOTE]
 > **Abstract.** The reliability of the labels is examined. In a blinded reading test a human rater, the author, recognised 5 of 10 language-model bots from the laboratory; all of these were produced by weaker models, and none by the stronger ones. The same rater called 5 of 10 recently created banned accounts a bot, but 0 of 22 old ones, which suggests that the two groups differ in kind. A survey with independent readers, whose evaluation rules were fixed in advance, is prepared but not yet conducted.
 
 ## How it works
@@ -231,3 +230,7 @@ The sealed survey above stays exactly as it is. It answers "can people see moder
 **How it could look:** about 40 old banned accounts that Basanos misses, 15 random people of 2022, 15 sure bots of that time (GPT-2, Markov, copiers). Ten comments each, only from July 2022, no names or dates. I can read them all myself, because I won't know which is which, and friends read parts of it.
 
 **What it's good for:** if people see a human in 2022 and the style is still the same, the ban is probably wrong or was for something else. Then I know how much of my biggest hole (docs/27, section 10) is really a hole. It doesn't teach the detector anything, and it says nothing about accounts that weren't there in July 2022.
+
+---
+
+<sub>← [Datasets and References](13_Datasets_and_References.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Bot Lab](15_Bot_Lab.md) →</sub>

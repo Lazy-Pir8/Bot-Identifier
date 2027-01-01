@@ -1,13 +1,31 @@
 # Methods in Detail
 
-$`\color{#ff66ac}{\large\mathsf{every\ exact\ setting,\ so\ you\ can\ do\ it\ again}}`$
+<samp>every exact setting, so you can do it again</samp>
 
 This is the boring page, and it has to be. The other pages tell what I tried and what came out, this one has **the exact settings**, so that somebody else (or I, in a year) can do the same thing again.
 
 Started on 2026-12-28. Everything was read from the code, the files and the saved work sessions, not from memory. **What can't be recovered is listed in section 9.**
 
-> [!NOTE]
 > **Abstract.** Hardware, software versions, hyperparameters, random seeds and procedures are specified in full to permit replication. Information that could not be reconstructed is stated explicitly in section 9.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. The computer and the programs](#1-the-computer-and-the-programs)
+- [2. The data](#2-the-data)
+- [3. The learned model inside the frozen detector](#3-the-learned-model-inside-the-frozen-detector)
+- [4. The phrase book](#4-the-phrase-book)
+- [5. The same hand](#5-the-same-hand)
+- [6. The candidate for the next detector](#6-the-candidate-for-the-next-detector)
+- [7. How a result is measured](#7-how-a-result-is-measured)
+- [8. The bot lab: who wrote what, and how](#8-the-bot-lab-who-wrote-what-and-how)
+- [9. What I can't recover](#9-what-i-cant-recover)
+- [Keeping the laptop cool (2026-12-29)](#keeping-the-laptop-cool-2026-12-29)
+- [An index of what no document pointed to (2026-12-29)](#an-index-of-what-no-document-pointed-to-2026-12-29)
+- [The reader and the clue tests (2026-12-31)](#the-reader-and-the-clue-tests-2026-12-31)
+- [The last day on the detector, and the sharper count (2027-01-01)](#the-last-day-on-the-detector-and-the-sharper-count-2027-01-01)
+
+</details>
 
 ---
 
@@ -198,3 +216,7 @@ I went through all 184 scripts and 209 result files of the project. The work its
 | `argus_curve.py` | Deckard and Argus at several levels of strictness (docs/22, section 29) |
 | `then_and_now.py`, `then_check.py` | The same account in 2022 and 2025 (docs/22, sections 27 and 38) |
 | `results/goal2/count_scores_all.txt` | How many accounts of each month went into the count (docs/10, section 10) |
+
+---
+
+<sub>← [The Project in Numbers](25_The_Project_in_Numbers.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [From Argus to Rhadamanthys](27_The_Team.md) →</sub>

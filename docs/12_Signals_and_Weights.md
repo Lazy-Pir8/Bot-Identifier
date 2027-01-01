@@ -1,13 +1,29 @@
 # Signals and Weights
 
-$`\color{#24a0ed}{\large\mathsf{what\ gives\ a\ bot\ away}}`$
+<samp>what gives a bot away</samp>
 
 What gives a bot away? Like does it never sleep, does it say the same thing again and again, does it never answer anybody. This page goes through every sign one by one, and for each one the question is the same: does it really work, or does it only sound good? Some that sounded really good were totally useless.
 
 Started 2026-12-23. It's one of the longest pages, because every version of every rule is in it, also the sleep limit that I changed three times in one day. Claude Code tested something and showed me the numbers, I decided, and it went into the code. In the code so far: the "never sleeps" rule, the sleep gradient, the burst gradient (section 5) and everything marked as such below. The weights of the four layers haven't changed. The definition of a bot is in [docs/10](10_Definition_and_Dead_Internet_Plan.md).
 
-> [!NOTE]
 > **Abstract.** Each candidate signal is evaluated in isolation by its area under the ROC curve (AUC) before it is admitted to the detector. On the 2014 benchmark, repeated templates (0.86) and the absence of a daily rest period (0.76) are informative, whereas political focus (0.51) is not, and short generic comments (0.12) point in the opposite direction: they are more typical of people. All revisions of every rule, and the decisions behind them, are documented.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. The principles](#1-the-principles)
+- [2. How well each old signal works alone](#2-how-well-each-old-signal-works-alone)
+- [3. Signal: repeated comments](#3-signal-repeated-comments)
+- [4. Erased comments](#4-erased-comments)
+- [5. Signal: never sleeps](#5-signal-never-sleeps)
+- [6. Four hidden bots](#6-four-hidden-bots)
+- [7. Signal: comments that follow a template](#7-signal-comments-that-follow-a-template)
+- [8. Wait, how can anybody even know who is a bot?](#8-wait-how-can-anybody-even-know-who-is-a-bot)
+- [9. Labels made by other people](#9-labels-made-by-other-people)
+- [10. How each rule changed](#10-how-each-rule-changed)
+- [11. The questions, and what I decided](#11-the-questions-and-what-i-decided)
+
+</details>
 
 ---
 
@@ -1236,3 +1252,7 @@ Question numbers continue from docs/10.
 | 29 | Study the banned accounts with very short comments first? And can homemade bots help? | **Yes, study all of them and improve the system. More data is planned anyway. New signals or better weights are wanted** (2026-12-26). Result: docs/17 |
 | 30 | May the detector count where an account writes, such as r/BossFights? | **Yes, as extra support. Never BOT by itself, that would flag many humans** (2026-12-26). Tested: 3.0 points more banned accounts for 0.13 points more random ones (docs/17, "Added later"). Goes in after the December test |
 | 31 | How many ordinary accounts may be flagged to catch more bots? | **Test each case and choose the best. Two limits, one for BOT and one for SUSPECT** (2026-12-26). Chosen by tests: 3% for BOT, 5% for SUSPECT. Banned accounts found 35.2% to 42.7%, random 2.4% to 3.3% (docs/17, "Added later: how loose") |
+
+---
+
+<sub>← [Research Evidence](11_Research_Evidence.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Datasets and References](13_Datasets_and_References.md) →</sub>

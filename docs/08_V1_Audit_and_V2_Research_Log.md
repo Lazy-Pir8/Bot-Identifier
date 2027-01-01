@@ -1,11 +1,24 @@
 # V1 Audit and V2 Research Diary
 
-$`\color{#e86f00}{\large\mathsf{everything\ that\ was\ wrong,\ and\ everything\ I\ tried\ after}}`$
+<samp>everything that was wrong, and everything I tried after</samp>
 
 So this is where V1 ends and V2 begins. Everything up to commit `1c59998` is V1, and from there on every experiment, decision and result is written down here, also the ones that totally failed. It's a diary, so it's long, and some older entries say things that later turned out to be wrong. I left them like that, because that's how it really went.
 
-> [!NOTE]
 > **Abstract.** This document comprises (i) a systematic audit of the first version of the detector and (ii) a chronological log of all subsequent experiments. Its central finding is that the accuracy of 100% reported for V1 was invalid, since every benchmark account was already contained in the watchlist. Entries are preserved in their original form; where they conflict with later documents, the later documents take precedence.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. What I want to know](#1-what-i-want-to-know)
+- [2. Where V1 stood](#2-where-v1-stood)
+- [3. How the audit was done](#3-how-the-audit-was-done)
+- [4. What was found](#4-what-was-found)
+- [5. What to fix first](#5-what-to-fix-first)
+- [6. Open questions at that point](#6-open-questions-at-that-point)
+- [7. The diary](#7-the-diary)
+- [8. Old notes from the status page (moved here on 2027-01-01)](#8-old-notes-from-the-status-page-moved-here-on-2027-01-01)
+
+</details>
 
 ---
 
@@ -1215,3 +1228,7 @@ The older plan, and how much of it is done:
 - The benchmark labels come from one reviewer, Claude. A second pair of eyes should check them.
 - The benchmark is old, short, and only has easy bots.
 - The live sources were down when last checked on 2026-12-23.
+
+---
+
+<sub>← [Where It Stands](STATUS.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Data Sources and Benchmark V2](09_Data_Sources_and_Benchmark_V2.md) →</sub>

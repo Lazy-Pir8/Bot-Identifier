@@ -1,13 +1,60 @@
 # Reading Instead of Counting: a Neural Network, a Phrase Book, and Argus
 
-$`\color{#e86f00}{\large\mathsf{how\ Deckard\ and\ Argus\ were\ born}}`$
+<samp>how Deckard and Argus were born</samp>
 
 My learned model never reads, so I tried the opposite: a small neural network that gets the comments themselves, letter by letter, and has to find out alone what a bot looks like. It helped a little. Then a much simpler thing, just a book of phrases that bots use more often, helped twice as much. And from there it went on and on: this page is where Deckard and Argus come from, and where July, June and July 2022 were opened.
 
 Started 2026-12-27. Scripts: `scripts/text_net.py` and `scripts/phrase_book.py`. Raw output: [results/text_net](results/text_net). The network was trained on my own laptop, on an RTX 3050 with 4 GB.
 
-> [!NOTE]
 > **Abstract.** Text-based models are evaluated as a complement to behavioural features. A character-level neural network yields a small gain, whereas a linear model over word pieces yields about twice as much and performs best as a feature within the decision trees (section 8). Against language models absent from training it helps only if many other synthetic accounts were seen (section 10). Two detectors result: Deckard, based on comments, and Argus, which adds submissions and their titles. On July 2025, unseen during development, Deckard finds 40.3% of banned accounts compared with 35.5% for the detector before, and Argus 42.8% compared with 37.1% at equal strictness.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. How it's built](#1-how-its-built)
+- [2. The result: it loses alone, but it helps](#2-the-result-it-loses-alone-but-it-helps)
+- [3. What this taught me](#3-what-this-taught-me)
+- [4. The phrase book: simpler, and better](#4-the-phrase-book-simpler-and-better)
+- [5. What happens with it](#5-what-happens-with-it)
+- [6. All three together?](#6-all-three-together)
+- [7. And my own bots?](#7-and-my-own-bots)
+- [8. The phrase book inside the trees: much better than a sum](#8-the-phrase-book-inside-the-trees-much-better-than-a-sum)
+- [9. A sudden change as an extra rule? Better not](#9-a-sudden-change-as-an-extra-rule-better-not)
+- [10. Round 4: a setback, and what fixed it](#10-round-4-a-setback-and-what-fixed-it)
+- [11. An AI it has never met, and two judges](#11-an-ai-it-has-never-met-and-two-judges)
+- [12. How much should my own bots count? (2026-12-28)](#12-how-much-should-my-own-bots-count-2026-12-28)
+- [13. Real people, cut like my lab bots](#13-real-people-cut-like-my-lab-bots)
+- [14. The candidate for the next detector (2026-12-28)](#14-the-candidate-for-the-next-detector-2026-12-28)
+- [15. The exam: round 5 (2026-12-28)](#15-the-exam-round-5-2026-12-28)
+- [16. A second exam: round 6 (2026-12-28)](#16-a-second-exam-round-6-2026-12-28)
+- [17. August: the candidate's real exam (2026-12-28)](#17-august-the-candidates-real-exam-2026-12-28)
+- [18. Building the next detector (2026-12-28)](#18-building-the-next-detector-2026-12-28)
+- [19. Who still gets away? (2026-12-28)](#19-who-still-gets-away-2026-12-28)
+- [20. What about their posts? (2026-12-28)](#20-what-about-their-posts-2026-12-28)
+- [21. Argus falls asleep in September (2026-12-28)](#21-argus-falls-asleep-in-september-2026-12-28)
+- [22. Second chance for Argus: learning from several months (2026-12-28)](#22-second-chance-for-argus-learning-from-several-months-2026-12-28)
+- [23. Do the others give a bot away? (2026-12-28)](#23-do-the-others-give-a-bot-away-2026-12-28)
+- [24. The same words in different accounts (2026-12-28)](#24-the-same-words-in-different-accounts-2026-12-28)
+- [25. Do the posts help with the old accounts? (2026-12-28)](#25-do-the-posts-help-with-the-old-accounts-2026-12-28)
+- [26. How sure is a verdict? (2026-12-28)](#26-how-sure-is-a-verdict-2026-12-28)
+- [27. The same account, three years earlier: the plan for July 2022 (2026-12-28)](#27-the-same-account-three-years-earlier-the-plan-for-july-2022-2026-12-28)
+- [28. JULY! The big exam (2026-12-28)](#28-july-the-big-exam-2026-12-28)
+- [29. Argus with limits that are fixed beforehand (2026-12-28)](#29-argus-with-limits-that-are-fixed-beforehand-2026-12-28)
+- [30. Why was Argus too strict? (2026-12-28)](#30-why-was-argus-too-strict-2026-12-28)
+- [31. Argus, measured the clean way (2026-12-28)](#31-argus-measured-the-clean-way-2026-12-28)
+- [32. Deckard moves in (2026-12-28)](#32-deckard-moves-in-2026-12-28)
+- [33. What do they post about? A phrase book of the titles (2026-12-28)](#33-what-do-they-post-about-a-phrase-book-of-the-titles-2026-12-28)
+- [34. Do I miss bots that weren't bots yet? (2026-12-28)](#34-do-i-miss-bots-that-werent-bots-yet-2026-12-28)
+- [35. More than one month of an account (2026-12-28)](#35-more-than-one-month-of-an-account-2026-12-28)
+- [36. Would more months make Argus better? (2026-12-28)](#36-would-more-months-make-argus-better-2026-12-28)
+- [37. The places where an account comments (2026-12-28)](#37-the-places-where-an-account-comments-2026-12-28)
+- [38. July 2022 opens its box (2026-12-28)](#38-july-2022-opens-its-box-2026-12-28)
+- [39. Teach with the sure ones only? (2026-12-28)](#39-teach-with-the-sure-ones-only-2026-12-28)
+- [40. June opens its box (2026-12-29)](#40-june-opens-its-box-2026-12-29)
+- [41. Argus who reads inside the complete detector (2026-12-29)](#41-argus-who-reads-inside-the-complete-detector-2026-12-29)
+- [42. Argus listens to the hand rules (2026-12-29)](#42-argus-listens-to-the-hand-rules-2026-12-29)
+
+</details>
 
 ## 1. How it's built
 
@@ -1269,3 +1316,7 @@ Up to 4,000 banned and 4,000 random accounts ([output](results/2025-06/argus_alo
 Argus alone minus now: -0.5 points of the banned accounts (-1.6 to +0.7), -0.2 of the random ones (-0.8 to +0.5). **So in June he's as good as everything else together, and only a quarter as many real heavy posters get flagged. But he doesn't find more.**
 
 **The nice find is the third line.** When both agree, only 0.9 of 100 random people are hit, and an account is 19 times as often from the ban list. That fits perfectly to what I want: not accuse, but say how sure it is. Both: "almost surely". Only one of them: "maybe".
+
+---
+
+<sub>← [Can Another AI Spot the Bots Just by Reading?](21_Can_an_AI_Spot_the_Bots.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [What Others Already Published, and What It's Worth Here](23_Data_From_Others.md) →</sub>

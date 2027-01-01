@@ -1,21 +1,35 @@
 # Where It Stands
 
-$`\color{#ff4500}{\large\mathsf{where\ am\ I\ right\ now,\ and\ what\ comes\ next}}`$
+<samp>where am I right now, and what comes next</samp>
 
 So this is the page to start with. If I come back after a few days and forgot everything, I read this one and I know where I am, what is done, what is still bugging me and what comes next.
 
 Last updated: 2027-01-01. The old plans that used to stand here are in the diary now ([docs/08](08_V1_Audit_and_V2_Research_Log.md), section 8).
 
-> [!NOTE]
 > **Abstract.** This document summarises the current state of the study. The detection problem is considered closed for the data at hand: the best detector, Rhadamanthys, identifies 59.9% of banned accounts at a false positive rate of 1.19% on a month outside its training period. The prevalence of automated accounts has been estimated once and remains the subject of ongoing work.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [The two questions](#the-two-questions)
+- [How far the detector has come](#how-far-the-detector-has-come)
+- [What still bugs me](#what-still-bugs-me)
+- [What's next](#whats-next)
+- [What I want, always](#what-i-want-always)
+- [Decisions in force](#decisions-in-force)
+- [What is not in the repository](#what-is-not-in-the-repository)
+- [The names](#the-names)
+- [How to check that all is well](#how-to-check-that-all-is-well)
+
+</details>
 
 ---
 
 ## The two questions
 
-| $`\color{#2aa84a}{\Huge\mathbf{60\ of\ 100}}`$ | $`\color{#ff4500}{\Huge\mathbf{1.2\ of\ 100}}`$ | $`\color{#a06bff}{\Huge\mathbf{1.7\%}}`$ |
+| $`\Huge\mathbf{60\ of\ 100}`$ | $`\Huge\mathbf{1.2\ of\ 100}`$ | $`\Huge\mathbf{1.7\%}`$ |
 |:---:|:---:|:---:|
-| $`\color{#7a8096}{\large\mathsf{banned\ bots\ found}}`$ | $`\color{#7a8096}{\large\mathsf{random\ accounts\ hit}}`$ | $`\color{#7a8096}{\large\mathsf{of\ comments\ by\ hidden\ bots}}`$ |
+| banned bots found | random accounts hit | of comments by hidden bots |
 
 | | Answer so far | Where |
 |---|---|---|
@@ -25,6 +39,20 @@ Last updated: 2027-01-01. The old plans that used to stand here are in the diary
 **Question 1 is finished with the data I have.** Sixteen ideas in a row brought nothing new from the comments of a single account. Question 2 goes on next.
 
 ## How far the detector has come
+
+```text
+BANNED ACCOUNTS FOUND, "ALMOST SURELY"             January 2026, a month no detector learned from
+
+Basanos        ██████████████████████░░░░░░░░░░░░░░░░░░   54.1%
+Rhadamanthys   ████████████████████████░░░░░░░░░░░░░░░░   59.9%
+  with maybe   ███████████████████████████████░░░░░░░░░   76.6%
+
+RANDOM ACCOUNTS HIT, WHICH SHOULD STAY SHORT
+
+Basanos        ▏                                           1.2%
+Rhadamanthys   ▏                                           1.2%
+  with maybe   ██                                          6.2%
+```
 
 | When | Detector | Banned accounts found | Random accounts hit | Month |
 |---|---|---|---|---|
@@ -131,3 +159,7 @@ BOUNCER_LIST=bouncer_list_2026 .venv/bin/python scripts/check_strict.py FOLDER n
 ```
 
 After a restart, New Volume has to be connected first (click it in the file manager). Heavy jobs only run through `scripts/keep_cool.py`, one after the other (docs/26). Nothing starts by itself.
+
+---
+
+<sub>[All pages](../README.md#read-more) &nbsp;·&nbsp; [V1 Audit and V2 Research Diary](08_V1_Audit_and_V2_Research_Log.md) →</sub>

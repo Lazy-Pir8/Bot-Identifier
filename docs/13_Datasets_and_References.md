@@ -1,10 +1,9 @@
 # Datasets and References
 
-$`\color{#a06bff}{\large\mathsf{who\ collected\ all\ of\ this\ before\ me}}`$
+<samp>who collected all of this before me</samp>
 
 Nothing here would work without the people who collected all this data before me and just shared it for free. So this page lists every archive, dataset and bot list that I used or checked, where it's from, which version, and how its labels were made. Earlier studies are in [docs/11](11_Research_Evidence.md), section 4. A new source goes in here *before* it gets used.
 
-> [!NOTE]
 > **Abstract.** All external resources are listed with source, version, licence and labelling procedure. Versions refer to the Git commits seen on 2026-12-24 unless stated otherwise. "No licence" indicates that the authors published none; such data are referenced but not redistributed.
 
 ---
@@ -177,3 +176,7 @@ So about 44 GB have to be saved somewhere. Kaggle allows 200 GB of private datas
   (These three were already used in docs/15, docs/18 and docs/22, section 16, and were only missing in this list. Added on 2026-12-28.) Now also for the plan in docs/22, section 27.
 
 **All papers behind single ideas, and how closely each one was read, are in [docs/28](28_Every_Idea.md)** (added 2026-12-31). The clean exam uses the "BotBouncer 2026" set of section 2: only the names and labels, with their comments of January 2026 from my own data.
+
+---
+
+<sub>← [Signals and Weights](12_Signals_and_Weights.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Label Check](14_Label_Check.md) →</sub>

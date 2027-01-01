@@ -1,14 +1,13 @@
 # The Project in Numbers
 
-$`\color{#24a0ed}{\large\mathsf{2.8\ billion\ comments}}`$
+<samp>2.8 billion comments</samp>
 
 Sometimes it's just nice to stop and look at how much this already is. So here are all the big numbers in one place, counted on 2027-01-01 from the logs, the files and Git.
 
-| $`\color{#24a0ed}{\Huge\mathbf{2.8\ billion}}`$ | $`\color{#e86f00}{\Huge\mathbf{342\ GB}}`$ | $`\color{#a06bff}{\Huge\mathbf{824}}`$ |
+| $`\Huge\mathbf{2.8\ billion}`$ | $`\Huge\mathbf{342\ GB}`$ | $`\Huge\mathbf{824}`$ |
 |:---:|:---:|:---:|
-| $`\color{#7a8096}{\large\mathsf{comments\ read}}`$ | $`\color{#7a8096}{\large\mathsf{downloaded}}`$ | $`\color{#7a8096}{\large\mathsf{bots\ made}}`$ |
+| comments read | downloaded | bots made |
 
-> [!NOTE]
 > **Abstract.** The scale of the study is summarised: data processed, synthetic accounts generated, software written and principal results. The results stem from different test sets and are not directly comparable with one another.
 
 ## The data
@@ -69,3 +68,7 @@ The 342 GB don't include what was read twice after a stop, the posts, the ban li
 | **Comments written by bots I can recognise, known and hidden** | **about 2 to 3 of 100** (docs/10, sections 10 and 12) |
 
 These numbers come from different tests, so they can't be compared with each other. The details are in docs/18, 22, 23 and 27.
+
+---
+
+<sub>← [The Work Plan](24_Work_Plan.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Methods in Detail](26_Methods_in_Detail.md) →</sub>

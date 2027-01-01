@@ -1,6 +1,6 @@
 # From Argus to Rhadamanthys: My Best Detector
 
-$`\color{#a06bff}{\large\mathsf{one\ strict\ judge,\ and\ nobody\ beside\ him}}`$
+<samp>one strict judge, and nobody beside him</samp>
 
 So this page is the whole way to my best detector. First there were many judges who all know different things: the hand rules know the old school bots, Argus knows the bots of 2025, and another one knows the bots made with GPT-2. I put them together as a team, that was **Basanos** (sections 1 to 4). Then came a lot of ideas that failed, one after the other. And in the end it turned out that one judge alone is better than the team, if you just ask him *how* sure he is. That one is **Rhadamanthys** (sections 16 to 18).
 
@@ -10,12 +10,35 @@ Started 2026-12-29. In sections 16 and 17 Rhadamanthys is still called "the cand
 
 **Published first.** [Sayyadiharikandeh et al. (2020)](https://arxiv.org/abs/2006.06867), the people behind Botometer, did this for Twitter: one judge per kind of bot, and the most suspicious one decides. On accounts from unknown collections their F1 was 56% better on average. What they warn about, and I saw it myself in docs/22, section 41: the wrong alarms of all judges add up. The count of the crowd is planned in docs/24, point 23.
 
-| $`\color{#2aa84a}{\Huge\mathbf{59.9\%}}`$ | $`\color{#ff4500}{\Huge\mathbf{1.19\%}}`$ | $`\color{#24a0ed}{\Huge\mathbf{76.6\%}}`$ |
+| $`\Huge\mathbf{59.9\%}`$ | $`\Huge\mathbf{1.19\%}`$ | $`\Huge\mathbf{76.6\%}`$ |
 |:---:|:---:|:---:|
-| $`\color{#7a8096}{\large\mathsf{banned\ accounts,\ almost\ surely}}`$ | $`\color{#7a8096}{\large\mathsf{random\ accounts\ hit}}`$ | $`\color{#7a8096}{\large\mathsf{banned\ accounts,\ with\ maybe}}`$ |
+| banned accounts, almost surely | random accounts hit | banned accounts, with maybe |
 
-> [!NOTE]
 > **Abstract.** An ensemble detector, Basanos, and its successor, Rhadamanthys, are developed and evaluated under criteria fixed in advance. On January 2026 (19,980 banned and 7,341 random accounts) Rhadamanthys identifies 59.9% of banned accounts at a false positive rate of 1.19%, and 76.6% at 6.17% when the weaker verdict is included; Basanos attains 54.1% at 1.16% and 72.9% at 5.82%. Among random accounts that do not occur in the 2025 data the false positive rate is 2.27%. Sixteen further ideas yielded no reliable improvement, which suggests that the information contained in the comments of a single account is largely exhausted.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. The plan, fixed before any number (2026-12-29)](#1-the-plan-fixed-before-any-number-2026-12-29)
+- [2. Results](#2-results)
+- [3. The final version](#3-the-final-version)
+- [4. The big proof: January 2026 (rules fixed on 2026-12-29, before one account of it was read)](#4-the-big-proof-january-2026-rules-fixed-on-2026-12-29-before-one-account-of-it-was-read)
+- [5. What Basanos can't see (2026-12-29)](#5-what-basanos-cant-see-2026-12-29)
+- [6. Where everything is](#6-where-everything-is)
+- [7. Hunting the stitching Markov bots, and how many are there at all? (2026-12-29, evening)](#7-hunting-the-stitching-markov-bots-and-how-many-are-there-at-all-2026-12-29-evening)
+- [8. One more try at the hard Markov bots, and who is really invisible (2026-12-29, evening)](#8-one-more-try-at-the-hard-markov-bots-and-who-is-really-invisible-2026-12-29-evening)
+- [9. The name, once more (2026-12-29, evening)](#9-the-name-once-more-2026-12-29-evening)
+- [10. The biggest hole: old accounts that write normally (2026-12-29)](#10-the-biggest-hole-old-accounts-that-write-normally-2026-12-29)
+- [11. How many old accounts get bought or automated later? (2026-12-29, evening)](#11-how-many-old-accounts-get-bought-or-automated-later-2026-12-29-evening)
+- [12. Accounts that write little: the conclusion (2026-12-29, evening)](#12-accounts-that-write-little-the-conclusion-2026-12-29-evening)
+- [13. The final run (started 2026-12-29, about 20:40)](#13-the-final-run-started-2026-12-29-about-2040)
+- [14. New clues before the count (plan written on 2026-12-31, 13:05, before any number)](#14-new-clues-before-the-count-plan-written-on-2026-12-31-1305-before-any-number)
+- [15. The final version (2026-12-31)](#15-the-final-version-2026-12-31)
+- [16. What did I miss? A search through everything (2026-12-31, 18:25)](#16-what-did-i-miss-a-search-through-everything-2026-12-31-1825)
+- [17. February 2026, and the last idea (plan written on 2027-01-01, 12:15, before any number)](#17-february-2026-and-the-last-idea-plan-written-on-2027-01-01-1215-before-any-number)
+- [18. Rhadamanthys, and a second look at his exam (2027-01-01, afternoon)](#18-rhadamanthys-and-a-second-look-at-his-exam-2027-01-01-afternoon)
+
+</details>
 
 ## 1. The plan, fixed before any number (2026-12-29)
 
@@ -918,3 +941,7 @@ His exam went fast, maybe too fast for something this important. So everything g
 **And how untouched was January?** Nobody had looked at Rhadamanthys there before the exam. But Basanos's result, the one of Argus alone at his normal limit (64.8% / 3.3%) and the count were known. Section 16 says that only a new month can really prove him. I moved that exam to January for speed, so it's a fair test, but not as clean as a month nobody had opened. February would still be that month.
 
 **Verdict:** made correctly, and better than Basanos wherever there are enough accounts to tell. He stays.
+
+---
+
+<sub>← [Methods in Detail](26_Methods_in_Detail.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Every Idea](28_Every_Idea.md) →</sub>

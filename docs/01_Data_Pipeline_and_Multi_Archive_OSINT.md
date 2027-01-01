@@ -1,6 +1,6 @@
 # Getting the Data, Even When It's Hidden
 
-$`\color{#7a8096}{\large\mathsf{getting\ the\ data,\ even\ when\ it\textsf{'}s\ hidden}}`$
+<samp>getting the data, even when it's hidden</samp>
 
 > **V1 document.** Kept as a record of the V1 design. Some behaviour has changed since. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 
@@ -150,7 +150,6 @@ It shouldn't crash, and it shouldn't call somebody a bot just for being new. So 
 
 ---
 
-> [!NOTE]
 > Setting a profile to private doesn't erase what public archives already hold. For catching bots that's a gift. For real people it's a reason to be careful with what gets published.
 
 ---

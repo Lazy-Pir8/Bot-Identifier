@@ -1,6 +1,6 @@
 # The Story of the Open Record
 
-$`\color{#a06bff}{\large\mathsf{from\ 1980\ to\ now}}`$
+<samp>from 1980 to now</samp>
 
 This one is not about my detector at all. It's the story of people who saved the internet while everybody else was just using it, from 1980 till now, and how close a lot of it came to being lost. It's long and made to be read from beginning to end. The short one with tables is [docs/19](19_Open_Archives_and_Why_They_Matter.md).
 
@@ -8,8 +8,21 @@ Written 2026-12-27.
 
 **How to read the sources:** links with ● were opened and the sentence was found there. Links with ○ are known only from search results and must be opened before the paper cites them. Wikipedia is fine for reading, but the paper should cite what stands behind it.
 
-> [!NOTE]
 > **Abstract.** A narrative history of the preservation of online conversation is given, from Usenet to the restriction of platform interfaces between 2023 and 2026. It provides the historical background for the argument in docs/19 that independent verification of online discourse requires archives outside the control of the platforms.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [Why I wanted this written](#why-i-wanted-this-written)
+- [Part 1: People begin to talk (1980 to 2005)](#part-1-people-begin-to-talk-1980-to-2005)
+- [Part 2: The first great losses, and those who ran into the fire (2009 to 2020)](#part-2-the-first-great-losses-and-those-who-ran-into-the-fire-2009-to-2020)
+- [Part 3: The machines learn to talk (2018 to 2025)](#part-3-the-machines-learn-to-talk-2018-to-2025)
+- [Part 4: The doors close (2023 to 2026)](#part-4-the-doors-close-2023-to-2026)
+- [Part 5: What the story teaches](#part-5-what-the-story-teaches)
+- [What can be done](#what-can-be-done)
+- [What this story does not show](#what-this-story-does-not-show)
+
+</details>
 
 ---
 
@@ -128,3 +141,7 @@ These are **conclusions of this project**, not quotes and not measurements.
 - That platforms close their data *in order to* hide bots. They give other reasons, and there is no evidence here against them.
 - It is told mostly from the USA and in English. Other countries have their own losses and their own rescuers.
 - It was written by Claude, made by Anthropic, which builds such language models and was sued by Reddit over its data in 2025. Readers should know that.
+
+---
+
+<sub>← [Open Archives, and Why This Project Needs Them](19_Open_Archives_and_Why_They_Matter.md) &nbsp;·&nbsp; [All pages](../README.md#read-more) &nbsp;·&nbsp; [Can Another AI Spot the Bots Just by Reading?](21_Can_an_AI_Spot_the_Bots.md) →</sub>
