@@ -838,3 +838,15 @@ My bots stand against 347 real people cut in the same way. All 275 together: the
 - I had asked for 0.55. **Closed, so step c) doesn't run.** That's idea number 16 in a row that adds nothing from the comments of a single account.
 
 **Settings:** Qwen2.5-1.5B-Instruct `989aa77`, half precision, 48 newest comments, 300 characters each, oldest first, first 1,024 tokens, links cut out, an empty line between comments (not counted). Alone: the same tokens, each comment after a fresh start mark. 200 shuffles inside the groups.
+
+### A change of plan: the candidate's exam on January (written on 2027-01-01, about 13:45, before its number was seen)
+
+February is 60 GB, and it takes the whole day. I wanted it faster. January 2026 is already here, complete. Until now I had a rule: January belongs to the frozen Basanos alone, and only a *new* month may decide about the candidate. **I'm changing that rule, and this is why it's still fair:**
+- The candidate was frozen on 2026-12-31 at 19:35 (`f8ba495b…`). Its limits come from June to December 2025 only. Neither its judges nor its limits ever saw January, and nobody ever looked at what it does there.
+- The idea was found on July to December 2025, not on January.
+
+**What is less clean than February:** I knew Basanos's own January result before the candidate existed. So January isn't untouched, only untouched *by the candidate*. That stays written next to the result.
+
+**The rules are the four of section 16, word for word,** same script, same seed, run once. All four hold: the candidate replaces Basanos. One fails: Basanos stays. Whatever comes out, nothing gets adjusted afterwards, and January is used up for the candidate too.
+
+**I expect** +4 to +7 points, and about 1.2% random accounts.
