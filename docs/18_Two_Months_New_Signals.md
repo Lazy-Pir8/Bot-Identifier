@@ -61,7 +61,7 @@ Started 2026-12-26 with October and December 2025 together. November was still d
 `python scripts/build_months.py FOLDER` makes one table per month: all banned accounts, and the fair one in five of the random ones, with 10 or more comments.
 
 | | Banned | Random |
-|---|---|---|
+|---|:---:|:---:|
 | October 2025 | 19,367 | 2,950 |
 | December 2025 | 24,781 | 3,050 |
 
@@ -81,7 +81,7 @@ Accounts with under 60 words had the same problem in every language.
 AUC in half A and half B of each month (0.5 = no difference). Full list: [new_signals_single.txt](results/2025-12/new_signals_single.txt).
 
 | Signal | October A, B | December A, B | Banned, median | Random, median |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Spread of the middle half of lengths | 0.35, 0.35 | 0.31, 0.31 | 0.96 | 1.33 |
 | Different shapes (words replaced by "w") | 0.36, 0.35 | 0.32, 0.32 | 0.82 | 0.94 |
 | Hours of the day used | 0.36, 0.35 | 0.36, 0.37 | 1.94 | 2.21 |
@@ -98,7 +98,7 @@ Also added: share of English words, letters outside ASCII, three words used agai
 **What each group adds to the 46 old habits** (half B, banned found when 3% of random accounts are flagged, [full table](results/2025-12/new_signals_groups.txt)):
 
 | Added | October | December |
-|---|---|---|
+|---|:---:|:---:|
 | Nothing | 49.8% | 63.6% |
 | Language | 48.7% | 63.9% |
 | Hours and days | 51.3% | 64.0% |
@@ -118,7 +118,7 @@ These limits are set on half B itself, with about 1,470 random accounts a month.
 300 trees over 64 habits, trained on half A of both months and the 104 lab bots (`python scripts/train_months.py test`, then `final`). Output: [train_months.txt](results/2025-12/train_months.txt).
 
 | Limit in training | Banned, half B | Random, half B |
-|---|---|---|
+|---|:---:|:---:|
 | 1% | 30.8% | 0.6% |
 | 2% | 42.7% | 1.7% |
 | **3%, for BOT** | **47.4%** | **2.1%** |
@@ -141,7 +141,7 @@ All choices were made on half A ([support_study.txt](results/2025-12/support_stu
 Half B, banned / random called BOT:
 
 | | Before | Now |
-|---|---|---|
+|---|:---:|:---:|
 | **All** | 42.5% / 2.8% | **51.7% / 3.3%** |
 | Other language | 48.5% / 4.7% | 40.0% / **1.4%** |
 | Under 60 words | 34.5% / 4.5% | 37.1% / 5.5% |
@@ -165,7 +165,7 @@ The first new model was excellent on both months. Then it met the 2014 benchmark
 ## 7. The older test sets
 
 | Set | Bots before | Bots now | People called BOT, before | Now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | The 2014 benchmark | 84 of 96 | 83 of 96 | 0 of 209 | 1 of 209 |
 | June 2014 | 94 of 106 | 92 of 106 | 0 of 120 | 0 of 120 |
 | Palmer 2020 | 232 of 315 | 232 of 315 | 3 of 109 | 2 of 109 |
@@ -187,7 +187,7 @@ New signals from 2025 don't help on these sets. They keep them where they were.
 The detector was frozen and pushed (`54a8bd8`) before any November result was read. November had stopped after 11.6 days, because the disk was full (of course it was). Used are accounts seen in no other month and in no training data: 3,207 banned and 697 random. The old version (`d1b1fd9`) and the new one judge exactly the same accounts: `python scripts/compare_versions.py`, output in [results/2025-11](results/2025-11/compare_versions.txt).
 
 | | Banned: before | Banned: now | Random: before | Random: now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **All** | **56.4%** | **47.8%** | 6.0% | 6.3% |
 | Only r/Catnames (561 banned) | 97.3% | 2.7% | none | none |
 | **Without r/Catnames** | 47.7% | **57.4%** | 6.0% | 6.3% |
@@ -216,7 +216,7 @@ I asked for the calculations to be checked properly, because remarkable results 
 **Real detector against the study.** The numbers for half B in section 5 came from a study that imitated the detector. So both real versions were run on half B: up to 4,000 banned accounts per month, and all 2,937 random ones (`compare_versions.py run ... half`, output in [compare_half_b.txt](results/2025-12/compare_half_b.txt)).
 
 | BOT | Banned: before | Banned: now | Random: before | Random: now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | October, half B | 42.0% | 46.3% | 3.3% | 3.8% |
 | December, half B | 47.4% | 56.6% | 3.1% | 3.3% |
 
@@ -235,7 +235,7 @@ It started with a question about a field called author fullname. Reddit numbers 
 **First test**, accounts of October and December whose number is known from the first hours of November: 12% of the banned, 16% of the random ones.
 
 | Age | Banned | Random |
-|---|---|---|
+|---|:---:|:---:|
 | under 30 days | 6.8% | 1.0% |
 | 30 to 90 days | 19.1% | 2.3% |
 | 90 to 180 days | 17.9% | 3.2% |
@@ -266,7 +266,7 @@ For every subreddit, **everybody** who wrote there is counted: how many accounts
 First test on 16 pieces (8 hours of November: 2.2 million rows, 1.3 million accounts, 14% made since April 2025), 5,040 banned and 12,672 random accounts (`python scripts/crowd_test.py`):
 
 | | AUC, all | among old accounts | among young ones |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Young accounts in its places | **0.708** | 0.649 | 0.587 |
 | Young short writers in its places | 0.683 | 0.641 | 0.577 |
 | Short writers in its places | 0.650 | 0.621 | 0.591 |
@@ -285,7 +285,7 @@ On October and December, with the places counted in November: 0.74 in both halve
 The first two days of November, read with account numbers: 2,481 banned and 3,960 random accounts with 10 comments or more. The age is known for all of them, the crowd for 93% and 98%. Trees never saw the subreddits they are tested on (`python scripts/age_full_test.py FOLDER`, [output](results/2025-11/age_full_first_days.txt)). At 3% false flags:
 
 | | AUC | Banned found | Random young flagged (555) | Random old flagged |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Without both | 0.838 | 35.8% | 5.0% | 2.7% |
 | With the crowd | 0.846 | 36.0% | 5.6% | 2.6% |
 | With age | 0.851 | 42.3% | 10.5% | 1.8% |
@@ -296,7 +296,7 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 **But newcomers pay for most of it.** "Young" is under 180 days: 48% of the banned and 14% of the random accounts. When young and old random accounts must be flagged equally often:
 
 | Equal limits | Without both | With both | Gain |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | 3% of each | 32.3% | 33.9% | +1.6 |
 | 5% of each | 38.3% | 43.9% | +5.6 |
 
@@ -312,7 +312,7 @@ The gain is 7.8 points (6.2 to 9.3, whole subreddits drawn again).
 **A batch** is at least N accounts of one hour in one subreddit, and at least 10 times what you'd expect. "Expected" is the larger of two: what the ages of all Reddit accounts give, and the 72 hours before and after in the same subreddit. So a place that just attracts new people is not a batch. Scripts: `scripts/batches.py FOLDER [chance]`, `scripts/batch_test.py`. Output: [against the list](results/2025-11/batches_against_list.txt), [chance](results/2025-11/batches_chance.txt).
 
 | | Accounts | On BotBouncer's list | Explained by chance |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | All accounts | 4,162,101 | 0.39% | |
 | Made in the last 180 days | | 1.75% | |
 | Batch of 4 or more | 3,215 | 14.1% | 45% |
@@ -359,7 +359,7 @@ So the plan: give it a few more days, same way, and see how far it goes.
 1 to 10 November 2025, accounts made since October 2024 (1.8 million). Scripts: `batches.py`, `batch_look.py`, `factories.py`. Output: [against the list](results/2025-11/batches_ten_days.txt), [chance](results/2025-11/batches_chance_ten_days.txt), [a closer look](results/2025-11/batch_look_ten_days.txt), [factories](results/2025-11/factories_ten_days.txt).
 
 | Batch | Accounts | On the list | Explained by chance |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | 5 or more | 2,825 | 19.9% | 11% |
 | 5 or more, 30 times the expected | 1,050 | 20.2% | 0% |
 | 8 or more | 1,036 | 18.8% | 0% |
@@ -389,7 +389,7 @@ Accounts that share the hour of creation, the places, the number of comments and
 **Method.** For each batch three habits are taken: comments per account, characters per comment, share of answers to posts. Then comes the comparison: how much do they spread inside the batch, against 1,000 sets of the same size, drawn from up to 300 other young accounts of the same subreddit (made up to 30 days before or after, in no batch). For length and answers the drawn accounts have about the same number of comments. The three chances become one score: strangers reach 12.6 in 5% of cases, 16.8 in 1%, 22.5 in 0.1%. This takes the three habits as independent, which is only roughly true. No name, text or label is used. Script: `scripts/batch_alike.py`. [Output](results/2025-11/batch_alike_28_days.txt), 1 to 28 November.
 
 | Size of the batch | Not alike (under 12.6): on the list | Very alike (22.5 or more): batches | strangers would give | on the list |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | 3 | 2.6% | 243 | 20 | 27.5% |
 | 4 | 5.2% | 263 | 3 | 29.2% |
 | 5 to 7 | 8.8% | 508 | 1 | 28.1% |
@@ -414,7 +414,7 @@ Output: [the rule](results/2025-11/batch_alike.txt), [against the detector](resu
 - The rule marks **6,754 accounts** made since October 2024. 24.3% are on the list. They are 4.7% of all listed accounts of that age. Of the random 1 in 100 that are not listed it marks 0.14%.
 
 | Accounts with enough comments to be judged | Banned (23,131) | Random (15,000) |
-|---|---|---|
+|---|:---:|:---:|
 | BOT by the detector | 50.6% | 3.36% |
 | In an alike batch | 5.0% | 0.05% |
 | BOT with both together | **51.3%** | 3.38% |
@@ -447,7 +447,7 @@ The first training on October, November and December looked better than ever (AU
 **What helps the model** (`scripts/what_helps.py`, [output](results/2025-11/what_helps.txt)). Every version is asked about the same accounts of half B, each month alone, with one limit that flags 3% of the random accounts of that month.
 
 | Trained on | October | November | December |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | all months, with account age | 56.0% | 65.5% | 67.2% |
 | all months, no age | 51.5% | 60.8% | 68.8% |
 | without November, with age | 55.4% | 61.6% | 66.8% |
@@ -459,7 +459,7 @@ The first training on October, November and December looked better than ever (AU
 **What the limits cost** (`scripts/limit_costs.py`, [3%](results/2025-11/limit_costs.txt), [2%](results/2025-11/limit_costs_2.txt)). Until now every group (short comments, 12 or more comments a day, accounts under 180 days, other languages) had to be flagged no more often than everybody else. Limits set on half A for 3% of all random accounts, counted on half B, every month with the same weight:
 
 | Limits | Banned found | Random flagged | random: short | busy | new | other language |
-|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | every group equal | 41.1% | 3.1% | 2.9% | 4.0% | 1.0% | 1.4% |
 | a group up to 1.5 times | 49.9% | 3.0% | 4.7% | 4.9% | 2.3% | 1.9% |
 | **a group up to 2 times** | **56.9%** | **2.8%** | 6.8% | 6.9% | 3.9% | 2.1% |
@@ -481,7 +481,7 @@ The first training on October, November and December looked better than ever (AU
 **Whole detector, old and new, on the same accounts of half B** (`scripts/compare_versions.py`; [October](results/2025-10/half_b_cap2.txt), [November](results/2025-11/half_b_cap2.txt), [December](results/2025-12/half_b_cap2.txt)). 4,000 banned and about 1,450 random accounts per month. The ages of October and December are not known here, only those of November.
 
 | Month | Banned: BOT before | now | Random: BOT before | now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | October | 46.3% | **60.6%** | 3.8% | 5.8% |
 | November | 50.0% | **59.9%** | 2.7% | 2.9% |
 | December | 56.6% | **69.2%** | 3.3% | 4.3% |
@@ -493,7 +493,7 @@ The first training on October, November and December looked better than ever (AU
 **Older test sets** (new model with all limits, before batches):
 
 | Set | Bots found, before | now | People called BOT, before | now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Benchmark 2014 | 83 of 96 | 83 | 0 of 209 | 1 |
 | June 2014 | 92 of 106 | 91 | 0 of 120 | 0 |
 | Palmer 2020 | 232 of 315 | 235 | 2 of 109 | 3 |
@@ -512,7 +512,7 @@ No gain there. These accounts have no known age, and most are from other years. 
 **The same comparison again, now with all changes** (`scripts/compare_versions.py`; [October](results/2025-10/half_b_frozen.txt), [November](results/2025-11/half_b_frozen.txt), [December](results/2025-12/half_b_frozen.txt)). Half B, 4,000 banned and about 1,450 random accounts a month:
 
 | Month | Banned: BOT before | now | Random: BOT before | now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | October | 46.3% | **59.7%** | 3.8% | 5.4% |
 | November | 50.0% | **59.1%** | 2.7% | 3.4% |
 | December | 56.6% | **68.4%** | 3.3% | 4.1% |
@@ -524,7 +524,7 @@ It held! Against section 21 it finds about 1 point less, that's what the stricte
 **Who flags the short writers?** Random accounts that mostly write under 40 characters are called BOT in 10.3% of cases (106 of 1,030), all random accounts in 4.3% (189 of 4,373). That's 2.4 times as often, and I was aiming for at most 2. Is it the text rules? Mostly not (`scripts/who_flags.py`, [output](results/2025-12/who_flags.txt)):
 
 | Random accounts with short comments | Whole detector | Learned model alone | Only the rules |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | October (316) | 13.9% | 10.8% | 3.2% |
 | November (354) | 8.2% | 6.2% | 2.0% |
 | December (360) | 9.2% | 7.5% | 1.7% |
@@ -544,7 +544,7 @@ The moment I was waiting for. The detector was frozen before anybody looked at S
 **Accounts of September that appear in no other month I have** ([output](results/2025-09/frozen_test.txt)):
 
 | | Accounts | Called BOT, old version | **Called BOT, frozen version** |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Banned | 2,476 | 35.2% (33.4 to 37.2) | **45.1% (43.1 to 47.1)** |
 | Random | 720 | 6.9% (5.1 to 8.8) | **6.9% (5.3 to 9.0)** |
 
@@ -553,7 +553,7 @@ Ten points more bots than the old version, for the same number of flagged random
 **Half B, the same measure as in section 22** ([September](results/2025-09/half_b_frozen.txt)):
 
 | Month | Banned, old | Banned, frozen | Random, old | Random, frozen |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **September (never seen)** | 36.0% | **43.4%** | 4.0% | **4.4%** |
 | October | 46.3% | 59.7% | 3.8% | 5.4% |
 | November | 50.0% | 59.1% | 2.7% | 3.4% |
@@ -584,7 +584,7 @@ I wanted to know whether the banned accounts of September were already bots in S
 That means every bot that was reported and banned in September itself was missing from the test. What was left are the ones that went on for weeks or months without being noticed, so probably the harder ones, and maybe some that weren't bots yet. In October to December the list covers the same months as the comments. So the drop from December to September is partly my own doing.
 
 | First reported in | Accounts (half B) | Called BOT in September |
-|---|---|---|
+|---|:---:|:---:|
 | October | 1,609 | 45.3% (±2.4) |
 | November | 1,378 | 44.8% (±2.6) |
 | December | 1,010 | 38.1% (±3.0) |
@@ -608,7 +608,7 @@ Counting more habits of one single account brings nothing new (docs/23, section 
 **They do meet more often.** Part of an account's threads with at least one known bot, mean of half B:
 
 | | October | November | December | September |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Banned | 25% | 27% | 24% | 18% |
 | Random | 13% | 13% | 13% | 12% |
 
@@ -617,7 +617,7 @@ Counting more habits of one single account brings nothing new (docs/23, section 
 **In the trees,** three runs each, limits from October to December. Banned found / random flagged:
 
 | | October | November | December | September | September, equally strict (3%) |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | Habits | 51.0 / 3.5% | 54.9 / 2.9% | 60.0 / 3.2% | 39.6 / 3.6% | 36.1% (35.4 to 36.9) |
 | **Habits and company** | 52.8 / 3.4% | **58.8 / 3.0%** | 62.5 / 2.9% | 35.8 / 2.7% | **36.5% (34.7 to 37.6)** |
 
@@ -632,7 +632,7 @@ If an account gets sold, its habits should jump. One month is too short to see t
 Accounts of November and December that were also there in an earlier month from October on. 11,392 banned and 2,118 random ones to learn from, 11,370 and 1,984 in half B. Three runs, 3% of random accounts flagged:
 
 | | Banned found | Over a year old: banned found | Over a year old: random flagged |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Habits of this month | 50.9% (50.6 to 51.2) | 23.0% | 1.1% |
 | **And the change of all 65 habits** | 51.2% (50.7 to 51.7) | 23.0% | 1.2% |
 | And the habits of the month before | 49.5% (49.2 to 49.7) | 23.5% | 1.2% |
@@ -659,7 +659,7 @@ Section 26 showed that old bots are the blind spot. So what if every age gets it
 **The result** ([output](results/text_net/age_limits.txt)), candidate with phrase book, three runs, 3% of random accounts flagged in total. Every cell is banned found / random flagged, on unseen September:
 
 | | All banned | Under 3 months | 3 to 12 months | 1 to 5 years | Over 5 years |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | **One limit** | **41.3%** | 65% / 8.8% | 53% / 4.2% | 26% / 2.8% | 11% / 1.7% |
 | Same share for every age | 31.5% | 39% / 3.3% | 49% / 3.0% | 27% / 2.9% | 13% / 3.0% |
 | Best shares, at most twice the total | 39.8% | 61% / 6.9% | 59% / 6.7% | 28% / 3.5% | 5% / 0.5% |
@@ -683,7 +683,7 @@ Section 26 showed that old bots are the blind spot. So what if every age gets it
 All three fingerprints still matched right before the test. 39,164 accounts were analysed.
 
 | | Accounts | BOT, old version | **BOT, frozen version** | What I expected |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **Seen in no other month:** banned | 4,000 | 41.0% (39.5 to 42.5) | **46.1% (44.5 to 47.6)** | 48% |
 | Seen in no other month: random | 695 | 4.9% (3.3 to 6.5) | **5.9% (4.2 to 7.8)** | |
 | **Half B:** banned | 4,000 | 35.4% (34.0 to 36.9) | **40.0% (38.5 to 41.5)** | 47% |
@@ -697,7 +697,7 @@ Output: [seen in no other month](results/2025-08/frozen_test.txt), [half B](resu
 **When were they reported?** (`scripts/report_dates.py`, [output](results/2025-08/report_dates.txt)) This time the list is complete, and it makes a huge difference:
 
 | First reported in | Half B: accounts | Called BOT in August | Seen in no other month: accounts | Called BOT |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **August** | 1,411 | **56.3% (±2.6)** | 2,416 | **57.2% (±2.0)** |
 | September | 515 | 40.6% (±4.2) | 881 | 38.9% (±3.2) |
 | October | 633 | 22.7% (±3.3) | 120 | 25.0% (±7.7) |
@@ -719,7 +719,7 @@ Output: [seen in no other month](results/2025-08/frozen_test.txt), [half B](resu
 I thought I was hunting a wave in August, and found something much more useful. The banned accounts that slip past everything are **old**, about three years in the median. The ones Deckard finds are one or two months old. So I counted it properly: half B, 3% of the random accounts flagged, Deckard as frozen (`scripts/found_by_age.py`, [output](results/2025-08/found_by_age.txt)). Deckard doesn't get to see the age.
 
 | Age of the account | Share of all banned (August / September) | Banned found | Random flagged |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Under 1 month | 23% / 16% | **69.5% / 76.9%** | 7.0% / 11.9% |
 | 1 to 6 months | 23% / 30% | 62.4% / 74.6% | 6.5% / 7.0% |
 | 6 months to 2 years | 15% / 15% | 39.0% / 37.3% | 3.7% / 3.8% |
@@ -730,7 +730,7 @@ I thought I was hunting a wave in August, and found something much more useful. 
 **Are they old account farms?** For a moment it looked like it: about a quarter of the missed ones seemed to be made on just five days. I got excited, and it was nothing (`scripts/birthdays.py`, [output](results/2025-08/birthdays.txt)). Everything from before July 2018 gets the same date in my table, and January 1st, 2023 is a jump in Reddit's own numbering, which random accounts have too. Without those:
 
 | Accounts made in an hour with at least 4 others of the same group | August | September | November |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Banned, under 180 days old | **51.1%** | **31.6%** | **61.2%** |
 | Random, under 180 days old | 0.8% | 1.1% | 0.3% |
 | Banned, over 2 years old | 1.5% | 1.7% | 1.7% |

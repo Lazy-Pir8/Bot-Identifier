@@ -1120,6 +1120,12 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **Tidied up:** status page rewritten (its old text is in section 8 below), numbers counted again (2.8 billion comments), sources and settings of the last days added, eight scripts and one result named that no page knew. The four pages from the very beginning live in `docs/early` now.
 - **Backup:** everything that existed only on the laptop has a tested copy on New Volume.
 
+### Entry 132: 2027-01-01, no colours, and the data moves out
+
+- **The look.** First there were banners, then coloured text, and I liked neither. Now it's only typography: a typewriter line under every title, large serif numerals, quiet abstracts, contents to fold out, and links to the page before and after. The numbers in 289 tables are centred. docs/21 was rewritten completely, and docs/09, 10, 14, 17, 19 and 25 in their important passages. A script compared all digits before and after, so that no result could change.
+- **The data.** The upload to Kaggle began, private and encrypted (docs/13, "The move to Kaggle"). Measured speed of my connection: about 2.5 MB per second.
+- **A find on the way:** about 32 of the 42 GB of months are `crowd_*` files, of which question 2 needs one number per community. `scripts/month_places.py` keeps exactly that, and `scripts/both_ends.py` reads it.
+
 ## 8. Old notes from the status page (moved here on 2027-01-01)
 
 The status page had grown into a pile of plans from ten days, most of them done long ago. It's rewritten now. What stood there is kept here word for word, so **nothing below is a current plan.**
@@ -1131,7 +1137,7 @@ This is the table I like to look at when things feel slow. The first three rows 
 All the big numbers of the project, from gigabytes to bots, are in [docs/25](25_The_Project_in_Numbers.md).
 
 | Test | Early version | Now |
-|---|---|---|
+|---|:---:|---|
 | Accounts banned in 2025 and 2026, 20+ comments (BotBouncer 2026) | 0 of 202 | 84 of 202 |
 | Openly automated bots of 2014, names hidden | 58 of 94 | 79 of 94 |
 | People in the 2014 benchmark called BOT | 2 of 209 | 0 of 209 |

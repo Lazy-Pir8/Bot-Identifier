@@ -55,7 +55,7 @@ Rhadamanthys   ▏                                           1.2%
 ```
 
 | When | Detector | Banned accounts found | Random accounts hit | Month |
-|---|---|---|---|---|
+|---|---|:---:|:---:|---|
 | 2026-12-25 | The very first try on modern bots | 8.9% | 1.8% | October 2025, four days |
 | 2026-12-28 | The detector before, in the extension today | 45.1% | 6.9% | September 2025, unseen |
 | 2026-12-31 | The detector before, the same one | 62.3% | 3.7% | January 2026, unseen |

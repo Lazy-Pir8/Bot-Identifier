@@ -19,7 +19,7 @@ Many labels in this project were not made by a person. They were made by a langu
 ## What is in it
 
 | Model's label | Accounts |
-|---|---|
+|---|:---:|
 | Bot | 20 |
 | Looks like a person | 25 |
 | Unclear | 5 |
@@ -38,7 +38,7 @@ In July 2022 I found that the old banned accounts Deckard misses still write lik
 So I read them myself. `python scripts/old_accounts_page.py FOLDER next_1 2022-07` makes `data/external/old_accounts.html`:
 
 | Group (hidden while reading) | Accounts |
-|---|---|
+|---|:---:|
 | Banned, missed by Deckard | 14 |
 | Banned, found by Deckard | 8 |
 | Random people | 10 |
@@ -54,19 +54,19 @@ All 32 were already writing in July 2022, and all are from half B. Each one show
 ### I've read them all: not one looks like a bot to me (2026-12-29)
 
 | Group (I didn't know it while reading) | Accounts | Bot | Person | Person who advertises or spams | Cannot tell |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | Banned, missed by Deckard | 14 | **0** | 12 | 0 | 2 |
 | Banned, **found** by Deckard | 8 | **0** | 7 | 1 | 0 |
 | Random people | 10 | 0 | 9 | 0 | 1 |
 
 Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. But I also expected at most 3 persons among the 8 that Deckard *found*, and it's all 8! I called nobody a bot at all, in the whole pile of 32.
 
-**So two things are possible, and this check alone can't tell them apart:**
+**So two explanations are possible, and this check alone cannot discriminate between them:**
 
 1. **They really are people.** Then the ban list is wrong about many old accounts, and Deckard, who learned from that list, repeats some of its mistakes. With 0 of 22 banned accounts, chance alone would allow at most about 15% bots among accounts of this kind.
 2. **I can't see modern bots just by reading.** That wouldn't be a shame, studies say that people are bad at this (docs/11). Then "looks like a person" proves nothing.
 
-**The mistake was in the check, not in the reading:** there was no account in the pile that is *surely* a bot. Without that nobody knows how good my eyes are. I should have thought of it before.
+**The mistake was in the check, not in the reading:** the design lacked a positive control, so there was no account in the pile that is *surely* a bot. Without that nobody knows how good my eyes are. I should have thought of it before.
 
 ### The control (prepared 2026-12-29)
 
@@ -83,7 +83,7 @@ Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. But I
 ### The control: I spot half of the sure bots (2026-12-29)
 
 | Group (hidden while reading) | Accounts | Bot | Person | Cannot tell |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **Lab bots, surely bots** | 10 | **5** | 5 | 0 |
 | Young banned accounts, reported in the same month | 10 | **5** | 4 | 1 |
 | Random people | 10 | 2 | 7 | 1 |
@@ -91,13 +91,17 @@ Woah. I expected at least 9 persons among the 14 missed ones, and it's 12. But I
 **5 of 10. By the rule I fixed beforehand that's exactly in the middle, so the question stays open.** My guess of 4 or 5 was right. But the details fascinate me:
 
 | Written by | Spotted |
-|---|---|
+|---|:---:|
 | Ministral 3 3B | 3 of 3 |
 | Qwen 2.5 1.5B | 2 of 2 |
 | **Qwen 3.5 4B** | **0 of 2** |
 | **Claude Opus 5.6** | **0 of 3** |
 
-My eyes see the weak AIs, all of them, and the good ones not at all. It's the same order as in the detector as it is now (24, 24, 13 and 13 of 40, docs/15, section 20)! Only that Deckard finds every kind of these four much more often than I do. **A good modern bot can't be recognised by reading nine comments.** Not by me anyway. And I called 2 of 10 random accounts a bot who were never reported.
+My eyes see the weak AIs, all of them, and the good ones not at all. It's the same order as in the detector as it is now (24, 24, 13 and 13 of 40, docs/15, section 20)! Only that Deckard finds every kind of these four much more often than I do. 
+
+> **A good modern bot can't be recognised by reading nine comments.** Not by me anyway.
+
+And I called 2 of 10 random accounts a bot who were never reported.
 
 **What it says about the old accounts** ([output](results/without_doubtful.txt)), looked at afterwards, so it's a strong hint and no proof:
 
@@ -111,7 +115,7 @@ My eyes see the weak AIs, all of them, and the good ones not at all. It's the sa
 - **The old banned accounts that already wrote in July 2022 are called "doubtful" from now on, and every result gets a second number without them.** Deckard, frozen limits:
 
 | Month | All banned | Without the doubtful ones | Only the doubtful ones |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | July | 33.7% | 36.7% | 7.3% of 785 |
 | August | 43.6% | 47.0% | 7.9% of 353 |
 | September | 45.8% | 50.0% | 7.1% of 394 |
@@ -119,7 +123,7 @@ My eyes see the weak AIs, all of them, and the good ones not at all. It's the sa
 | November | 58.7% | 61.0% | 10.9% of 183 |
 | December | 62.8% | 64.8% | 12.5% of 152 |
 
-So it's 2 to 4 points, no revolution. Both numbers will always stand side by side, because leaving out accounts that are hard to find makes any detector look better.
+So it's 2 to 4 points, no revolution. Both numbers will always be reported side by side, since the exclusion of difficult cases inflates the apparent performance of any detector.
 
 (One reader, 62 accounts. For a paper others have to read them too.)
 
@@ -147,9 +151,10 @@ I *knew* that there were bots in the pile. I had time. I had nine comments of ea
 So what does it mean?
 
 - **"I would notice" isn't true.** I tried, and I didn't.
+- **Selection bias in every list.** What people report is what people are able to see.
 - **Asking people "is this a bot?" can't measure how many there are.** Reports, ban lists and gut feeling mostly catch the weak ones. The good ones are missing in every list, in mine too.
 - **It goes wrong the other way as well:** I called 2 of 10 random accounts bots that nobody ever reported.
-- **A program sees what I can't.** It doesn't read better than I do. It compares hundreds of comments with thousands of other accounts, and no human can do that.
+- **A program sees what I can't.** It doesn't read better than I do. Its advantage is statistical: it compares hundreds of comments with thousands of other accounts, and no human can do that.
 
 (One reader, ten bots, nine comments each. It's a small test, and a bigger one with more readers would be worth doing.)
 

@@ -81,9 +81,9 @@ By "free will" I mean the account: every account should speak for one independen
 | A person types their own thoughts | HUMAN |
 | A person spams by hand | HUMAN |
 
-**The line, in one sentence:** a bot creates the false impression that an independent human is there, speaking for themselves.
+> **The line, in one sentence:** a bot creates the false impression that an independent human is there, speaking for themselves.
 
-**This is wider than the usual meaning.** Normally "bot" just means software. Here it also covers people who aren't expressing their own will. So that my results can still be compared with other studies, the reason gets noted too:
+**This is wider than the usual meaning.** Normally "bot" just means software. The present definition additionally covers people who aren't expressing their own will. To preserve comparability with other studies, the reason gets noted too:
 
 - **Automated:** software writes or posts.
 - **Directed:** people post for somebody else, under false identities.
@@ -94,7 +94,7 @@ The 96 benchmark bots are all *automated*. The 2018 influence accounts are treat
 
 ### Known limit
 
-- **You can't see a motive in the data.** You see text, timing and coordination. So any rule about motive needs some visible sign that stands in for it.
+- **You can't see a motive in the data.** Only text, timing and coordination are observable, so any rule about motive requires some visible proxy that stands in for it.
 
 ---
 
@@ -128,7 +128,7 @@ The 96 benchmark bots are all *automated*. The 2018 influence accounts are treat
 | Comments written by known bots | 0.85% (0.74% if deleted authors are included) |
 | Replies to a comment where at least one side is a known bot | 0.41% |
 
-These are **minimums**. The list misses other bots (`BuildAPC4MeBot`, for example), and hidden ones aren't counted. The rest can't simply be called human.
+These are **lower bounds**. The list misses other bots (`BuildAPC4MeBot`, for example), and hidden ones aren't counted. So the rest can't simply be called human.
 
 The reply figure covers the 6.66 million replies whose parent comment is also in those days.
 
@@ -138,7 +138,7 @@ The reply figure covers the 6.66 million replies whose parent comment is also in
 
 From 60 random flagged accounts, 3 comments each were read. **Only 4 of the 60 were clear bots (7%, 95% CI 3 to 16), 54 were human and 2 were unclear.** Most of the humans quote before they reply, use tip commands, or write "added" in trading subreddits. Totally normal people.
 
-Bots are rare, so even a 1% error rate on humans gives more false alarms than real bots. Two things follow:
+This is the base rate problem: bots are rare, so even a 1% error rate on humans gives more false alarms than real bots. Two things follow:
 
 - The benchmark alone can't judge a detector. Precision must be checked on random real accounts too.
 - Repetition alone can't be the basis of the new scoring.
@@ -150,13 +150,13 @@ The full detector hasn't been checked this way yet.
 Run with `python scripts/influence_accounts.py`. The data has 940 distinct accounts, and 608 of them have no comments or posts.
 
 | Result | Accounts |
-|---|---|
+|---|:---:|
 | BOT | 2 |
 | SUSPECT | 4 |
 | HUMAN | 219 |
 | UNKNOWN (under 5 items) | 715 |
 
-Of 225 accounts with enough data, 6 were flagged. The detector looks for automation, and these accounts behave like people, because behind them there were people.
+Of 225 accounts with enough data, 6 were flagged. The detector is sensitive to automation, and these accounts behave like people, because well, behind them there were people.
 
 **By my answer to question 1 they count as BOT.** So the detector finds 2.7% of them (95% CI 1.2 to 5.7), counting SUSPECT. Reddit only *suspected* these accounts, so the labels are strong but not certain. This is the biggest gap in the detector.
 
@@ -165,7 +165,7 @@ Of 225 accounts with enough data, 6 were flagged. The detector looks for automat
 I expected real people to be active in all kinds of places, different subs, different topics. So it was tested on each account's newest 20 comments or posts (`python scripts/variety.py`).
 
 | Group | Accounts | Median subreddits | Only 1 subreddit | Median share in top subreddit | Median days covered |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | Automated bots, 2014 | 96 | 1 | 52% | 100% | 0.9 |
 | Humans, 2014 | 209 | 6 | 12% | 55% | 4.2 |
 | Influence accounts, to 2018 | 113 | 6 | 2% | 45% | 32.2 |
@@ -180,7 +180,7 @@ I expected real people to be active in all kinds of places, different subs, diff
 What about a real person who just writes like ChatGPT? The 209 benchmark humans had their writing signals forced to look like AI text, while timing, name and subreddits stayed real (`python scripts/ai_writing_stress.py`).
 
 | Writing signals | BOT | SUSPECT | HUMAN |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Real | 2 | 6 | 201 |
 | AI tone and even readability forced | 9 | 6 | 194 |
 | Same, plus AI-style phrases | 9 | 10 | 190 |
@@ -222,25 +222,25 @@ One at a time, each with the reason.
 
 ## 7. A first, careful number: how many accounts are bots? (2026-12-28)
 
-This is the question I really want to answer one day. I don't have the answer yet, but I have a first piece of it.
+So this is the question I really want to answer one day, and here is the first piece of it. (The later and better answer is in sections 10 and 12.)
 
 **Who is counted:** accounts that wrote 10 or more comments in the month. My sample is 1 in 100 of all accounts, chosen by a fixed rule, so about 45,000 of these per month (`scripts/share_of_bots.py`, [output](results/goal2/share_of_bots.txt)).
 
 **1. The known ones.** How many of them are on the ban list of BotBouncer?
 
 | Month | Banned accounts in the sample | Share of accounts | Share of these accounts' comments |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | September 2025 | 206 | 0.45% (±0.06) | 0.58% |
 | October | 202 | 0.44% (±0.06) | 0.54% |
 | November | 237 | 0.53% (±0.07) | 0.65% |
 | December | 255 | 0.55% (±0.07) | 0.69% |
 
-So about **1 in 200** of these accounts was reported and banned between August and December 2025. That's the floor: at least that many.
+So about **1 in 200** of these accounts was reported and banned between August and December 2025. That constitutes the lower bound, at least that many.
 
-**2. The hidden ones, as far as they look like the known ones.** Researchers have a way to estimate this when only some of the bots are labelled (learning from positive and unlabelled examples; for instance PULSNAR, <https://arxiv.org/abs/2303.08269>). The idea is simple. If a very strict line catches 33% of the known bots, it should also catch about 33% of the hidden ones. In November it catches only 0.24% of the ordinary accounts. So at most about 0.8% of them can be hidden bots of that kind.
+**2. The hidden ones, as far as they look like the known ones.** Researchers have a way to estimate this when only some of the bots are labelled (learning from positive and unlabelled examples; for instance PULSNAR, <https://arxiv.org/abs/2303.08269>). The idea is simple, like if a very strict line catches 33% of the known bots, it should also catch about 33% of the hidden ones. In November it catches only 0.24% of the ordinary accounts. So at most about 0.8% of them can be hidden bots of that kind.
 
 | Month | At most, of the other accounts | 95% of the draws |
-|---|---|---|
+|---|:---:|:---:|
 | October | 0.7% | 0.0 to 2.4% |
 | November | 0.8% | 0.3 to 1.3% |
 | December | 0.9% | 0.0 to 2.3% |
@@ -284,7 +284,7 @@ June 2025 isn't touched.
 First round ([output](results/goal2/measure_crowd_test_first.txt)): the means were great, but at 0% true bots the interval held the truth in only 13 of 20 mixtures. It liked to claim "a little above zero", and by my rule that fails. So the interval now also uses the mirrored redraws (basic bootstrap) and takes the wider side of both. New draws, and a harder case with it ([output](results/goal2/measure_crowd_test.txt)):
 
 | True share of bots | Same bots in ruler and crowd (November) | Interval holds the truth | Ruler with bots of July, crowd with bots of December | Holds the truth |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | 0% | 0.13% | 18 of 20 | 0.28% | 19 of 20 |
 | 1% | 1.01% | 20 of 20 | 2.12% | 16 of 20 |
 | 2% | 1.92% | 19 of 20 | 4.04% | 5 of 20 |
@@ -300,7 +300,7 @@ Woah. No verdict on anybody, a detector that misses half of the bots, and it sti
 Hidden bots among the accounts with 10 or more comments a month, that is, bots nobody has reported yet ([output](results/goal2/measure_crowd.txt)). From the lowest to the highest ruler:
 
 | Month | Accounts | People = July 2022 | People = old accounts of the same month | Control: only the old accounts |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | July 2025 | 7,340 | 0.6 to 2.1% | 1.4 to 4.2% | 0.0% |
 | August | 3,992 | 0.8 to 2.9% | 3.0 to 6.1% | 0.0 to 0.6% |
 | September | 3,988 | 1.6 to 4.6% | 3.4 to 6.7% | 0.0 to 0.2% |
@@ -344,7 +344,7 @@ The main number is the share of the **comments** written by bots (docs/24, point
 People: 4,000 random accounts of July 2022 (of 7,524; only those were asked by the detector before). 2,000 in the ruler, 2,000 in the crowd. Bots: up to 19,980 banned accounts of January 2026.
 
 | Bots among the accounts | True share of the comments | Measured, mean of 20 | Lowest to highest | Interval holds the truth | Width of the interval |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | 0% | 0.00% | 0.86% | 0.02 to 2.17% | 20 of 20 | 3.7 |
 | 1% | 1.23% | 1.25% | 0.28 to 2.31% | 20 of 20 | 4.3 |
 | 2% | 2.42% | 2.68% | 0.75 to 5.95% | 20 of 20 | 6.3 |
@@ -377,7 +377,7 @@ Everything before this was only there to make this possible. `python scripts/cou
 I've been working towards this number the whole time. **Hidden bots beyond July 2022**, that is, bots nobody reported, in accounts with 10 or more comments a month:
 
 | Month | Random accounts | **Share of the comments** (95%) | Lowest to highest ruler | Without the busiest 1% | Share of the accounts (95%) | Control, about 0 |
-|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | June 2025 | 4,000 | 5.1% (1.8 to 8.5) | 0.8 to 5.1% | 5.2% | 6.3% (2.8 to 9.8) | 0.7% |
 | July | 4,000 | 2.0% (0.0 to 5.2) | 0.5 to 4.4% | 2.2% | 1.5% (0.0 to 3.4) | 0.3% |
 | August | 3,992 | 2.8% (0.0 to 8.4) | 0.5 to 6.3% | 3.0% | 2.1% (0.0 to 4.1) | 0.1% |
@@ -390,7 +390,7 @@ I've been working towards this number the whole time. **Hidden bots beyond July 
 **All months together** (`scripts/count_together.py`, [output](results/goal2/THE_COUNT_together.txt); added after I had seen the single months, an account is always redrawn with all its months):
 
 | | Banned accounts of the same month as ruler | Confirmed bots as ruler (older, harder to see) |
-|---|---|---|
+|---|:---:|:---:|
 | **Share of the comments** | **2.75% (0.06 to 5.43)** | 5.5% (0.0 to 11.9) |
 | Share of the accounts | **2.3% (1.1 to 3.6)** | 5.2% (0.9 to 9.5) |
 
@@ -457,7 +457,7 @@ Section 10 counted comments. But "humans talking to humans" needs two people. So
 No mixture here, only counting ([whole output](results/goal2/both_ends_known.txt), [partners and posts](results/goal2/both_ends_partners.txt), [size of communities](results/goal2/known_by_size.txt)). Everything is a **lower limit**, because only banned bots are in it.
 
 | Month | Comments by known bots | Replies by others that answer one | Posts by known bots | Known bots' own replies that answer a known bot |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | June 2025 | 0.30% | 0.24% | 1.3% (0.7 to 2.2) | 0.25% |
 | July | 0.38% | 0.30% | 2.8% (1.8 to 4.0) | 0.97% |
 | August | 0.51% | 0.39% | 3.6% (2.4 to 4.8) | 1.94% |
@@ -524,7 +524,7 @@ The names of single communities are left out of the public output on purpose: I 
 40 new crowds for each step, run once, both methods on the same crowds:
 
 | Bots among the accounts | True share of the comments | New method | Holds the truth | Width | Old method | Holds the truth | Width |
-|---|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 0% | 0.00% | 0.12% | 40 of 40 | 1.5 | 0.88% | 40 of 40 | 3.5 |
 | 1% | 1.16% | 1.08% | 40 of 40 | 3.5 | 1.52% | 40 of 40 | 5.3 |
 | 2% | 2.39% | 2.69% | 39 of 40 | 4.8 | 2.82% | 40 of 40 | 6.2 |
@@ -540,7 +540,7 @@ The intervals are 32% narrower, and still hold the truth 193 times of 200 (96.5%
 Hidden bots beyond July 2022, mean of June 2025 to January 2026, accounts with 10 or more comments a month:
 
 | | Sharper method (this section) | Old method (section 10) |
-|---|---|---|
+|---|:---:|:---:|
 | **Share of the comments** | **1.7% (0.9 to 2.6)** | 2.75% (0.06 to 5.43) |
 | Share of the accounts | **1.6% (1.1 to 2.3)** | 2.3% (1.1 to 3.6) |
 | Comments, without June | 1.5% (0.7 to 2.4) | 2.4% (0.0 to 5.4) |

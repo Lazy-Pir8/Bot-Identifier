@@ -25,6 +25,14 @@ def db():
     return con
 
 
+def places(con, d: Path) -> None:
+    """Comments per community, from the small table (scripts/month_places.py) if the large crowd files are only on Kaggle."""
+    if (d / "places.parquet").exists():
+        con.execute("CREATE OR REPLACE TABLE place AS SELECT s, n FROM read_parquet(?)", [str(d / "places.parquet")])
+    else:
+        con.execute("CREATE OR REPLACE TABLE place AS SELECT lower(subreddit) AS s, sum(comments) AS n FROM read_parquet(?) GROUP BY 1", [str(d / "crowd_[0-9]*.parquet")])
+
+
 def weights(folder: Path) -> None:
     con = db()
     for m in ("2022-07", *C.MONTHS):
@@ -36,8 +44,8 @@ def weights(folder: Path) -> None:
         got = {"replies": con.execute("SELECT o.author, count(DISTINCT r.id) FROM read_parquet(?) r JOIN own o ON r.parent_id = 't1_' || o.id WHERE r.author <> o.author GROUP BY 1", [str(d / "replies_kept.parquet")]).fetchall()}
         got["posts"] = con.execute("SELECT author, count(DISTINCT id) FROM read_parquet(?) JOIN w USING (author) GROUP BY 1", [str(d / "posts.parquet")]).fetchall()
         got["under"] = con.execute("SELECT author, sum(coalesce(num_comments, 0)) FROM read_parquet(?) JOIN w USING (author) GROUP BY 1", [str(d / "posts.parquet")]).fetchall()
-        if list(d.glob("crowd_[0-9]*.parquet")):
-            con.execute("CREATE OR REPLACE TABLE place AS SELECT lower(subreddit) AS s, sum(comments) AS n FROM read_parquet(?) GROUP BY 1", [str(d / "crowd_[0-9]*.parquet")])
+        if (d / "places.parquet").exists() or list(d.glob("crowd_[0-9]*.parquet")):
+            places(con, d)
             for k, (a, b) in PLACES.items():
                 got[k] = con.execute("SELECT author, count(*) FROM own JOIN place ON s = lower(subreddit) WHERE n >= ? AND n < ? GROUP BY 1", [a, b]).fetchall()
         np.savez(folder / f"ends_{m}.npz", who=np.array(who), **{k: np.array([at.get(a, 0) for a in who], float) for k, v in got.items() for at in [dict(v)]})
@@ -159,9 +167,9 @@ def known(months: list[str]) -> None:
         a, b, auto = con.execute("SELECT count(*), count(*) FILTER (p.author IN (SELECT author FROM banned)), count(*) FILTER (p.author = 'AutoModerator') FROM o JOIN read_parquet(?) p ON 't1_' || p.id = o.parent_id WHERE NOT bot AND p.author <> '[deleted]'", [str(d / "parents_kept.parquet")]).fetchone()
         c, e = con.execute("SELECT count(*), count(*) FILTER (o.link_id IN (SELECT 't3_' || id FROM read_parquet(?) WHERE author IN (SELECT author FROM banned))) FROM o WHERE NOT bot", [str(d / "posts.parquet")]).fetchone()
         print(f"{m}: known bots wrote {k / n:.2%} of the comments; {b / a:.2%} of {a:,} replies by others answer one of them (AutoModerator {auto / a:.2%}); {e / c:.2%} of {c:,} comments by others stand under a post of one of them", flush=True)
-        if not list(d.glob("crowd_[0-9]*.parquet")):
+        if not (d / "places.parquet").exists() and not list(d.glob("crowd_[0-9]*.parquet")):
             continue
-        con.execute("CREATE OR REPLACE TABLE place AS SELECT lower(subreddit) AS s, sum(comments) AS n FROM read_parquet(?) GROUP BY 1", [str(d / "crowd_[0-9]*.parquet")])
+        places(con, d)
         con.execute(f"CREATE OR REPLACE TABLE share_{m.replace('-', '_')} AS SELECT s, n, coalesce(k, 0) / n AS share FROM place LEFT JOIN (SELECT lower(subreddit) AS s, count(*) AS k FROM o WHERE bot GROUP BY 1) USING (s) WHERE n >= 10000")
         t = f"share_{m.replace('-', '_')}"
         q = con.execute(f"SELECT count(*), sum(n * share) / sum(n), quantile_cont(share, [.1, .5, .9, .99]), avg((share = 0)::INT), avg((share >= .02)::INT), avg((share >= .05)::INT), avg((share >= .1)::INT), max(share) FROM {t}").fetchone()

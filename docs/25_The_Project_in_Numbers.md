@@ -19,7 +19,7 @@ Sometimes it's just nice to stop and look at how much this already is. So here a
 | Accounts reported to BotBouncer on my list | 254,873, of which 229,599 were banned |
 
 | Month | Downloaded | Comments |
-|---|---|---|
+|---|:---:|:---:|
 | July 2022 | 26.2 GB | 220 million |
 | June 2025 | 38.0 GB | 310 million |
 | July | 39.7 GB | 323 million |
@@ -31,7 +31,7 @@ Sometimes it's just nice to stop and look at how much this already is. So here a
 | January 2026 | 42.0 GB | 341 million |
 | February, the first days | 6.9 GB | 48 million |
 
-**Reading one comment every second, without ever sleeping, would take a person 88 years.** My laptop needs about 4 hours for a month.
+> **Reading one comment every second, without ever sleeping, would take a person 88 years.** My laptop needs about 4 hours for a month.
 
 The 342 GB don't include what was read twice after a stop, the posts, the ban lists, 11 days of June 2014 and the published datasets of others (docs/13).
 
@@ -46,12 +46,12 @@ The 342 GB don't include what was read twice after a stop, the posts, the ban li
 ## The work
 
 | | |
-|---|---|
+|---|:---:|
 | First commit | 18 October 2026. The research version began on 23 December |
 | Lines of Python | about 24,100 |
-| Study scripts | 214 |
+| Study scripts | 215 |
 | Automatic tests | 172, all passing |
-| Diary entries | 131 |
+| Diary entries | 132 |
 | Raw result files anybody can check | 268 |
 
 ## How far it has come
@@ -67,7 +67,7 @@ The 342 GB don't include what was read twice after a stop, the posts, the ban li
 | **The same accounts, by Rhadamanthys** | **59.9%**, and 1.2% of random accounts |
 | **Comments written by bots I can recognise, known and hidden** | **about 2 to 3 of 100** (docs/10, sections 10 and 12) |
 
-These numbers come from different tests, so they can't be compared with each other. The details are in docs/18, 22, 23 and 27.
+Careful though, these numbers originate from different test sets and are therefore not comparable with one another. The details are in docs/18, 22, 23 and 27.
 
 ---
 

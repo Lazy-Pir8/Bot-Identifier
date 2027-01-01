@@ -73,7 +73,7 @@ The files are ordered chronologically and not by user. Retrieving a single accou
 ## 3. Bot lists
 
 | List | Names | Notes |
-|---|---|---|
+|---|:---:|---|
 | [lanapalmer/Reddit_Bot_Classifier](https://github.com/lanapalmer/Reddit_Bot_Classifier) | 366 | Taken from the r/autowikibot bot wiki. No licence |
 | [almayor/reddit-mods-dataset](https://github.com/almayor/reddit-mods-dataset) | 1,495 | Moderators picked mostly by name, so candidates only |
 | Davis-3450/RedditBotList | 22 | Moderation bots |
@@ -98,7 +98,7 @@ Merged, that gives 1,864 names in `data/bot_candidates.csv`:
 - **History:** all comments per account since 2026-12-24, before that the newest 100. Minimum 20.
 
 | Category | Accounts | Chosen how |
-|---|---|---|
+|---|:---:|---|
 | `bot_not_declared` | 75 | On a bot list, comments read. Not detected as declaring itself in its comments |
 | `bot_self_declared` | 21 | Same, and it repeatedly says it is a bot (a clear disclaimer in 20% or more of its comments, or shorter wording in half) |
 | `random_human` | 200 | Random accounts not on any list, sample of comments read |
@@ -116,7 +116,7 @@ Merged, that gives 1,864 names in `data/bot_candidates.csv`:
 Watchlist off, all 305 accounts. Ranges are 95% confidence intervals.
 
 | | Normal | Blind |
-|---|---|---|
+|---|:---:|:---:|
 | Bots found (BOT) | 87.5% (79.4 to 92.7) | 61.7% (51.6 to 70.9) |
 | Bots found (BOT or SUSPECT) | 96.9% (91.2 to 98.9) | 84.0% (75.3 to 90.1) |
 | Humans called BOT | 1.0% (0.3 to 3.4) | 0.0% (0.0 to 1.8) |
@@ -132,7 +132,7 @@ Of the 9 humans with bot-like names, 2 were called BOT, and none in blind mode. 
 Run `python scripts/baselines.py`. Balanced accuracy is the average of bots found and humans cleared.
 
 | Method | Bots found | Humans flagged | Balanced accuracy |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Full detector (BOT) | 87.5% | 1.0% | 93.3% |
 | Full detector (BOT), blind | 61.7% | 0.0% | 80.8% |
 | Username contains "bot" | 76.0% | 4.3% | 85.9% |
@@ -150,7 +150,7 @@ The 30% cut-off was tried on the same accounts, so its figure is slightly optimi
 Both versions, watchlist off. In the 5 and 1 comment rows, the newest comment is also the one visible on the page, as when the extension scans a page. V1 also received an estimated account age and karma, as its collector did.
 
 | History given | Accounts | V1 | V2 |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Up to 100 comments | 209 humans | 2 BOT, 6 SUSPECT | 2 BOT, 6 SUSPECT |
 | Up to 100 comments | 96 bots | 84 BOT | 84 BOT |
 | 5 comments | 209 humans | **6 BOT, 1 SUSPECT** | 0 flagged |

@@ -22,10 +22,10 @@ Written 2026-12-27. The long version, as a story, is [docs/20](20_The_Story_of_t
 
 ## 1. The point
 
-**Finding modern bots depends on history, and access to history is closing.**
+> **Finding modern bots depends on history, and access to history is closing.**
 
-- One comment by a language model says little. What gives bots away is many comments together: times, lengths, places, the age of the account, other accounts made in the same hour. The detector finds about 60 to 69% of banned accounts this way ([docs/18](18_Two_Months_New_Signals.md), section 21, still to be confirmed), and needs at least 10 comments to use its learned model. Batches need *everybody's* comments, not only those of one account.
-- At first I thought checking history was pretty much dead. It's the other way round: **it is what works.** What's dying is the outsider's access to it. Without open archives only the platform itself could check how many of its users are people, and nobody could check the platform.
+- A single comment by a language model carries hardly any diagnostic information. What gives bots away is many comments together: times, lengths, places, the age of the account, other accounts made in the same hour. The detector finds about 60 to 69% of banned accounts this way ([docs/18](18_Two_Months_New_Signals.md), section 21, still to be confirmed), and needs at least 10 comments to use its learned model. Batches need *everybody's* comments, not only those of one account.
+- At first I thought checking history was pretty much dead. It's the other way round: **it is what works.** What's dying is the outsider's access to it. Without open archives, independent verification becomes impossible: only the platform itself could check how many of its users are people, and nobody could check the platform.
 
 ## 2. The long story: three lines that meet
 
@@ -58,7 +58,7 @@ The whole motive in one paragraph: **bots became good at sounding like people. A
 | 2026-06 | In 25 million comments, accusing others of being AI grows fast, but the signs that really separate AI text do not predict who is accused. **So people are also hurt by wrong suspicion** | ["That's AI Slop, You Bot!"](https://arxiv.org/abs/2606.12073) | Abstract |
 | 2026-12 | Data of this study: a strong language model that reads the same accounts blind is about as good as this detector, not better. The best single signs are habits over many comments | docs/18, docs/12 | Measured here, the comparison is not complete yet |
 
-**What this means for method:** look at behaviour over time and across accounts, not at single texts. The bot of 2020 was already caught that way.
+**Methodological consequence:** the unit of analysis has to be behaviour over time and across accounts, not the single text. The bot of 2020 was already caught that way.
 
 ### Line 3: the public record is closed or lost
 
@@ -80,7 +80,7 @@ The whole motive in one paragraph: **bots became good at sounding like people. A
 1. Language models were trained on open conversation between people.
 2. They now write into the same places, and nobody can tell from one comment.
 3. To protect the data from AI companies, platforms close it to everybody, also to archives and researchers.
-4. So the public loses the means to measure how much of the conversation is still human, at the very moment when it matters most.
+4. So the public is deprived of the means to measure how much of the conversation is still human, at the very moment when it matters most.
 
 That's why I'm doing this. **It is an argument, not a finding:** nothing here shows that bots drive people away, or that closing the data was done to hide bots.
 
@@ -106,7 +106,7 @@ That's why I'm doing this. **It is an argument, not a finding:** nothing here sh
 
 ## 4. How many bots are on Reddit? Nobody outside knows
 
-There has to be something for that! I went looking, and this is all there is:
+Like there has to be something for that, right? I went looking, and this is all there is:
 
 | Number | What it really says | Source |
 |---|---|---|
@@ -118,7 +118,7 @@ No number for **hidden** bots was found, and no Reddit report that gives their s
 
 **A number to avoid:** a search summary said that AI text on Reddit rose to 24% in 2026. The abstract of [that study](https://arxiv.org/abs/2606.12073) is about how people *accuse* others of using AI, not about how much AI text there is.
 
-**How it can be measured.** This is the cool part: the detector doesn't have to be perfect. If its mistakes are known, they can be corrected for:
+**How it can be measured.** This is the cool part: the detector doesn't have to be perfect. Provided that its error rates are known, the observed share can be corrected for them:
 
 > share of bots = (share flagged − share of people flagged by mistake) / (share of bots found − share of people flagged by mistake)
 

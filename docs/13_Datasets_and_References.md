@@ -75,7 +75,7 @@ Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learn
 ### Lists of names
 
 | List | Names used | Licence, version | Reference |
-|---|---|---|---|
+|---|:---:|---|---|
 | r/autowikibot wiki, through Palmer 2020 | 366 | None | <https://www.reddit.com/r/autowikibot/wiki/redditbots> |
 | reddit-mods-dataset | 1,495 | "other", `2d37f07b01` | almayor (2024). <https://github.com/almayor/reddit-mods-dataset>. Picked mostly by name, not proof |
 | RedditBotList | 22 | None, `24ec5d0e9b` | Davis-3450 (2025). <https://github.com/Davis-3450/RedditBotList> |
@@ -97,7 +97,7 @@ Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learn
 ### Homemade: the bot lab
 
 | Set | Size | Made by | Where |
-|---|---|---|---|
+|---|:---:|---|---|
 | Lab bots, Claude | 64 accounts, 5,393 comments | Claude Opus 5.6 (Anthropic), 2026-12-26 | `data/external/bot_lab/`, not public, since it holds the real posts that are answered |
 | Lab bots, Gemini | 40 accounts, 3,072 comments | "Gemini Helium (High)", as it names itself, in Antigravity, 2026-12-26 | `data/external/other_ai/`, not public |
 
@@ -140,14 +140,14 @@ The data itself stays out of this repository, because it holds real people's nam
 
 The repository links to the months from `data/external`, so all scripts work as before: `BIG_DISK=<folder>/months sh scripts/read_months.sh MONTH ...`. October and December 2025 were read before this and hold only a fifth of the random accounts. They have to be read again to be complete.
 
-**Plan:** upload the collection to Kaggle, so it never gets lost and can be used any time. Then the copy on the disk can go. Nothing has been uploaded yet.
+**Plan:** upload the collection to Kaggle, so it never gets lost and can be used any time. Then the copy on the disk can go. The upload began on 2027-01-01, see "The move to Kaggle" below.
 
 ### How much there is, and what I really need (measured on 2027-01-01)
 
 63 GB lie on the second disk, and I can't keep that forever. So what of it would really be lost?
 
 | What | Size | Can I get it back? | Plan |
-|---|---|---|---|
+|---|:---:|---|---|
 | The months (comments, posts, ban labels) | 40 GB | **Hardly.** About 342 GB would have to be read again, and the archive with the ban lists is closed | Keep, this is the treasure |
 | Scores, writing styles and frozen detectors (`pytorch/net`) | 3.5 GB | Only from the months, with days of computing | Keep |
 | Bot lab, ban lists, work scripts (copy of the laptop) | 0.2 GB | No | Keep |
@@ -157,6 +157,23 @@ The repository links to the months from `data/external`, so all scripts work as 
 
 So about 44 GB have to be saved somewhere. Kaggle allows 200 GB of private datasets for free ([docs](https://www.kaggle.com/docs/datasets), seen only as a search result on 2027-01-01, so to be checked again on the day of the upload).
 
+### The move to Kaggle (began on 2027-01-01)
+
+So whatever I don't need right now moves to Kaggle, and my laptop keeps only what question 2 needs. If something is missing later, I download it from there again.
+
+**Procedure.** Fifteen private datasets, `scripts/to_kaggle.sh`, Kaggle CLI 2.2.6. Every part is packed (tar, zstd), encrypted (age), cut into pieces of 1,900 MB, uploaded, **downloaded again and compared by SHA-256** ([checksums](results/backup)). The encryption is there because the months hold names and words of real people, so not even Kaggle can read them. A first part of 800 files was unpacked again completely and was identical. Kaggle gives 214.75 GB of private space, read on my own account page on 2027-01-01.
+
+| Stays here for question 2 | Lives on Kaggle |
+|---|---|
+| Comments of the sample, replies, parents, posts and measurements of every month | A copy of all that, plus the `crowd_*` files: who wrote how much and where, over everybody, without names. About 32 GB |
+| One small table per month with the comments of every community (`places.parquet`) | Free language models, llama.cpp, GPT-2, LUAR and the sets made by others |
+| The frozen detectors with their scores, and PyTorch | A copy of the detectors. PyTorch isn't uploaded, it can be downloaded by anybody |
+| The ban lists, the bot lab and the survey | A copy of the whole project folder |
+
+**Why the crowd files can go.** Question 2 takes a single quantity from them, the number of comments per community. `scripts/month_places.py` computes it once per month and checks that no comment is lost ([output](results/goal2/places_per_month.txt)). For July 2022 the small table (3.9 MB) and the original files (2.8 GB) were compared community by community: 314,058 communities, 0 differences. Only the search for bot factories (docs/18, sections 14 to 18) needs the originals.
+
+**Nothing is deleted here before its copy has passed the comparison.**
+
 ### Before an upload
 
 1. **Private first.** The months hold real user names, their words, and the label "banned as a bot", which isn't proof. In public that could hurt people, and comments they deleted since would stay online. A private Kaggle dataset does what's needed: a backup.
@@ -164,6 +181,8 @@ So about 44 GB have to be saved somewhere. Kaggle allows 200 GB of private datas
 3. **Sets made by others are not mine to publish.** Several have no licence (see the tables above). I link to them.
 4. **Check** Kaggle's size limits and rules, and Reddit's terms for data, on the day of the upload.
 5. **Test the copy:** download it again and compare, before anything gets deleted here.
+
+### More papers, found along the way
 
 - **"That's AI Slop, You Bot!"** (University of Oslo and American University of Sharjah, about 25 million comments of Hacker News and 18 subreddits, January 2023 to May 2026, data of Arctic Shift): accusations of being an AI rose tenfold, and work more as a way to keep people out than to recognise AI. By Jason Miklian and John E. Katsos, arXiv 2606.12073, June 2026. I know the abstract and a [report](https://www.unite.ai/the-rise-of-ai-slop-accusations-is-becoming-a-new-form-of-gatekeeping/), the full text is still to be read. Used as a warning in docs/22, section 23.
 - **Detecting Changed-Hands Online Review Accounts** ([arXiv 2106.15352](https://arxiv.org/pdf/2106.15352)): accounts of reviewers that got sold, found by one point in time where the behaviour changes. The closest thing to bought Reddit accounts that I know of.

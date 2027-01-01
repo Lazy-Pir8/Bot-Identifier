@@ -66,7 +66,7 @@ Started 2026-12-29. In sections 16 and 17 Rhadamanthys is still called "the cand
 Up to 4,000 banned and 4,000 random accounts per month, limits always from the other months ([output](results/team.txt)). Mean of July to December:
 
 | | Banned found | Random flagged |
-|---|---|---|
+|---|:---:|:---:|
 | Detector of now | 50.5% | 3.8% |
 | Argus, no rule for newcomers | 56.4% | 2.9% |
 | **Argus, fair to newcomers too** | **52.9%** | **2.9%** |
@@ -76,7 +76,7 @@ Up to 4,000 banned and 4,000 random accounts per month, limits always from the o
 Real people wrongly flagged, four months where I know the age (July, August, September, November):
 
 | | Heavy posters | Over 18 | Under 30 days | Under 90 days |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Detector of now | 16 to 27% | 8 to 11% | 8 to 14% | 6 to 10% |
 | Argus, fair to newcomers too | 2 to 7% | 3 to 5% | **2 to 6%** | **3 to 5%** |
 | Both say BOT | 2 to 6% | 1 to 3% | 2 to 4% | 2 to 3% |
@@ -94,7 +94,7 @@ The mean over earlier months: **-1.8 points** (-2.3 to -1.4), worse in 6 of 6 ([
 How much better GPT-2 guesses the next word when it knows everything before it, and not only the last four tokens (median per account, [output](results/memory_old.txt)):
 
 | | Long memory helps |
-|---|---|
+|---|:---:|
 | 1,000 random people of July 2022 | **+1.00** |
 | Real GPT-2 bots | +1.00 |
 | Real Markov bots | **+0.07** |
@@ -103,7 +103,7 @@ How much better GPT-2 guesses the next word when it knows everything before it, 
 A Markov bot has no memory, and you can simply measure it. This one number separates the 28 Markov bots of the exam from the people with an AUC of 0.999. The judge got half of the real GPT-2 and Markov bots as teachers and 1,000 random accounts, limit 1% of the 1,000 others:
 
 | Exam, never seen | Surprise only | Memory only | **Both** |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Real GPT-2 bots (51) | 98.0% | 80.4% | **98.0%** |
 | Real Markov bots (28) | 96.4% | 85.7% | **100%** |
 | My own GPT-2 bots (20) | 100% | 100% | 100% |
@@ -162,7 +162,7 @@ A month that no part of the team has ever seen, later than anything it learned f
 I waited for this one! A month nobody had looked at, 19,980 banned and 7,341 random accounts of half B, the frozen file (fingerprint checked by the script itself), nothing adjusted. [Output](results/2026-01/basanos.txt), run by `data/external/work/january_exam.sh`, `scripts/proof.py` with seed 1 and 2,000 redraws.
 
 | Goal, fixed before | Result | |
-|---|---|---|
+|---|:---:|---|
 | 1. "Almost surely" hits at most 1.5% of random accounts, upper end | 1.40% | passed |
 | 2. At least 20 times as often banned | 46.7 times | passed |
 | 3. Argus flags 2 to 4% of random accounts | 3.31% | passed |
@@ -170,7 +170,7 @@ I waited for this one! A month nobody had looked at, 19,980 banned and 7,341 ran
 | 5. Finds more than the detector before, interval above zero | +10.7 points, lower end +10.3 | passed |
 
 | Share flagged (95% interval) | Banned accounts | Random accounts |
-|---|---|---|
+|---|:---:|:---:|
 | Almost surely | **54.1%** (53.4 to 54.8) | **1.2%** (0.9 to 1.4) |
 | Maybe | 18.8% (18.3 to 19.4) | 4.7% (4.2 to 5.2) |
 | Both together | **72.9%** (72.3 to 73.6) | 5.8% (5.3 to 6.3) |
@@ -242,7 +242,7 @@ What I still haven't found is the use of a language model's long memory against 
 **Accounts that write little** (`scripts/how_much_short.py`, [output](results/how_much_short.txt)), 168,282 random accounts:
 
 | | Accounts | Comments | Written characters |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Fewer than 10 comments, never judged | **73.7%** | 11.8% | 11.5% |
 | 10 or more, mostly under 40 characters | 6.2% | **19.5%** | 5.3% |
 | 10 or more, longer ones | 20.1% | 68.8% | **83.2%** |
@@ -256,7 +256,7 @@ What I still haven't found is the use of a language model's long memory against 
 2,750 accounts, limit 1% of 700 random people who taught nothing ([output](results/memory_jumps.txt)):
 
 | Exam, never seen | Four numbers as in section 2, new teachers | With the jumps |
-|---|---|---|
+|---|:---:|:---:|
 | Real Markov bots (28) | 100% | **100%** |
 | My old 20, who stitch | 65% | **75%** (25% in section 2) |
 | New chains, memory of 1 word (30) | 96.7% | 96.7% |
@@ -280,7 +280,7 @@ Of 500 banned accounts five have the strict sign: advertisers with garbled texts
 **Correction to sections 5 and 7: accounts with short comments are no blind spot** (`scripts/short_ones.py`, [output](results/short_ones.txt)). Mean over July to December 2025, banned accounts found / random accounts hit:
 
 | | "Almost surely" | "Almost surely" or "maybe" |
-|---|---|---|
+|---|:---:|:---:|
 | Short comments | 37.9% / 1.9% | **67.1%** / 9.2% |
 | Longer comments | 44.4% / 0.7% | 57.5% / 4.5% |
 | Short, over two years old | 20.0% / 0.9% | 46.1% / 6.3% |
@@ -298,7 +298,7 @@ So short writers get found like the others, but real people among them get hit t
 **First result, the two cheap signs, without any AI** (medians and AUC against 700 people):
 
 | | Real Markov bots | One word | Two words | Three words | My old 20 | People |
-|---|---|---|---|---|---|---|
+|---|---|:---:|:---:|:---:|:---:|---|
 | Lost brackets or quotes, share of comments | 8.3% (0.974) | 10.4% (0.980) | 6.2% (0.879) | 2.1% (0.706) | 4.3% (0.897) | 0% |
 | Repeats itself | AUC 0.398 | 0.374 | 0.632 | 0.526 | 0.436 | - |
 
@@ -324,7 +324,7 @@ In section 7 one copied comment was 19 times as common among banned accounts. Do
 **Result: failed, it doesn't go in** ([output](results/copied_clue.txt)). Mean over the months:
 
 | | Clue fires, banned / random | Banned found | Random hit |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | All, copied from somebody unmarked (main test) | 0.92% / 0.22% | 62.6 -> 62.8% (**+0.18**) | +0.19 |
 | All, copied from anybody | 2.93% / 0.29% | 62.6 -> 62.9% (+0.32) | +0.24 |
 | Old accounts, longer comments, unmarked | 1.57% / 0.30% | 24.8 -> 25.3% (+0.49) | +0.30 |
@@ -376,7 +376,7 @@ My worry: old accounts that were human once and got sold, or whose owners let an
 **Second way: who wakes up?** A sold account often sleeps first. Over two years old, 10 or more comments this month, not a single one in three earlier months (`scripts/woke_up.py`, [output](results/woke_up.txt)):
 
 | | Random accounts woke up | Banned accounts woke up |
-|---|---|---|
+|---|---|:---:|
 | September 2025 | 4.1% (2.0% of these accounts' comments) | 7.6% |
 | November 2025 | 5.9% (3.7% of these accounts' comments) | **25.6%** |
 
@@ -398,7 +398,7 @@ Normal people take breaks too, so waking up proves nothing. But it's an upper en
 74% of all accounts write fewer than 10 comments a month, too few to judge. Counting comments shrinks that to 11.8% of the comments (section 7). **And half of the rest can be judged as well, if I put several months together** (`scripts/few_comments.py`, [output](results/few_comments.txt)), random accounts of November 2025:
 
 | | Accounts | Comments |
-|---|---|---|
+|---|:---:|:---:|
 | 10 or more comments in November alone | 26.3% | 88.2% |
 | Fewer, but 10 or more together with June to September | 27.0% | 6.2% |
 | **Still fewer than 10** | 46.7% | **5.6%** |
@@ -424,7 +424,7 @@ What stays open: many accounts with one or two comments each could be one operat
 **Result: waking up FAILED, it doesn't go in** ([output](results/woke_clue.txt)). And it nearly fooled me:
 
 | Banned found / random hit, change in points | September | November |
-|---|---|---|
+|---|:---:|:---:|
 | With the clue, first look | **+2.02** / +0.10 | **+5.58** / +0.03 |
 | Control: the mark "woke up" shuffled | +1.82 / +0.08 | +5.83 / +0.19 |
 | Without the protected crowds, with the clue | +0.71 / +0.15 | -0.80 / +0.15 |
@@ -456,7 +456,7 @@ What stays open: many accounts with one or two comments each could be one operat
 **The fresh Markov exam: FAILED by one person, the old judge stays** (2026-12-30, 00:36, [output](results/markov_fresh.txt); `markov_judge_2.joblib`, sha256 `c01dd3086d6d…`, kept but not used):
 
 | Never seen before | Judge of section 7 | New: more text + brackets |
-|---|---|---|
+|---|:---:|:---:|
 | 40 chains, one word | 95.0% | 100% |
 | 40 chains, two words | 85.0% | 92.5% |
 | 40 chains, three words | 10.0% | **27.5%** |
@@ -472,7 +472,7 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 **Result: quiet accounts, NOT passed for verdicts** (2026-12-31, 13:41; [quiet](results/quiet/basanos_quiet.txt), [normal accounts of November](results/quiet/basanos_2025-11.txt), same frozen file, same limits, half B):
 
 | | Quiet accounts, five months in one | Normal accounts, November | Rule |
-|---|---|---|---|
+|---|:---:|:---:|---|
 | Accounts | 3,292 banned, 3,994 random | 3,997 banned, 3,998 random | |
 | Random, "almost surely" | 0.4% (0.2 to 0.6) | 1.0% | at most 1.5%: held |
 | Random, "almost surely or maybe" | 3.3% (2.8 to 3.8) | 5.8% | at most 2 points more: held |
@@ -488,7 +488,7 @@ Three of four goals passed. The new one finds more of every kind and hits exactl
 **Result: the second Markov exam FAILED too, the old judge stays for good** (2026-12-31, 14:37, [output](results/markov_second.txt)). Bigger and fairer than the first one, and clearer:
 
 | Never seen before | Old judge | New: more text + brackets |
-|---|---|---|
+|---|:---:|:---:|
 | 100 chains, one word | 92.0% | 98.0% |
 | 100 chains, two words | 78.0% | 85.0% |
 | 100 chains, three words | 8.0% | 17.0% |
@@ -561,7 +561,7 @@ Basanos passed January, and before I count I want to know if there's anything le
 **Result A, the reader, first test: FAILED** (2026-12-31, 18:04, [output](results/clue_reader.txt)). Trained in three rounds (loss 0.577, about 0.52, 0.463), done at 17:56. Alone, on accounts and months it never saw, by text only, at 3% of the random accounts:
 
 | | September | October | November | December |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | AUC | 0.802 | 0.866 | 0.877 | 0.891 |
 | Banned found | 43.6% | 54.4% | 58.5% | 59.4% |
 
@@ -577,7 +577,7 @@ Beside Argus: +0.06 points against the shuffled answers (-0.35 to +0.51). Goal m
 **The test tools, tested with made-up clues** (18:07, `scripts/test_new_clue.py`, seed 5, [output](results/clue_tool_made_up.txt)). November, change in banned accounts found against Argus alone, in points:
 
 | Made-up clue | First tool (trees) | Second tool (logistic) |
-|---|---|---|
+|---|:---:|:---:|
 | Useless | **-3.83** | -0.80 |
 | Weak but true (half a standard deviation) | **-2.00** | +6.00 |
 | Good (one standard deviation) | +6.43 | +10.16 |
@@ -589,7 +589,7 @@ Random accounts moved by at most 0.35 points. So it's certain now: the first too
 The second tool passed its blind check with real accounts: shuffled answers move Argus by +0.15 (September) and -0.44 points (November), random accounts by at most 0.08 ([output](results/clue_tool_check.txt)). Then the real clues, mean of September and November, in points of banned accounts found, with 95% interval:
 
 | Clue | Against shuffled | Against Argus alone | |
-|---|---|---|---|
+|---|:---:|:---:|---|
 | A. The reader ([output](results/clue_reader_2.txt)) | +0.17 (-0.11 to +0.47) | +0.03 (-0.30 to +0.35) | FAILED |
 | B2. Flairs compared with the place ([output](results/clue_places_2.txt)) | -0.26 (-0.48 to -0.04) | -0.84 (-1.10 to -0.59) | FAILED |
 | C. Cleaner teaching ([output](results/clue_teachers.txt)) | -0.40 (-0.65 to -0.14) | +0.19 (-0.13 to +0.51) | FAILED |
@@ -619,7 +619,7 @@ The second tool passed its blind check with real accounts: shuffled answers move
 **How good is he?**
 
 | | Banned accounts found | Random accounts flagged |
-|---|---|---|
+|---|:---:|:---:|
 | January 2026, never seen, "almost surely" | 54.1% (53.4 to 54.8) | 1.2% (0.9 to 1.4) |
 | January 2026, with "maybe" | 72.9% (72.3 to 73.6) | 5.8% (5.3 to 6.3) |
 | Accounts that write little, five months together, "almost surely" | 20.8% | 0.4% |
@@ -688,7 +688,7 @@ The people in my ruler are from July 2022. But people write differently today, a
 ### G, the result: I was wrong about the labels (2026-12-31, 18:49, [output](results/clean/basanos_clean.txt), [by age](results/clean/why.txt))
 
 | | 126 confirmed bots found | 286 checked people flagged | January's whole ban list, for comparison |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Almost surely | **28.6%** (20.6 to 36.5) | **0.7%** (2 people) | 54.1% / 1.2% |
 | With "maybe" | **41.3%** (33.3 to 50.0) | 6.6% (19 people) | 72.9% / 5.8% |
 
@@ -697,7 +697,7 @@ I had expected 60 to 75%, and even wrote that Basanos might be better than his n
 **Why so few?** (`scripts/clean_why.py`, looked at afterwards.) These bots are *old*: 81 of 126 (64%) have an account over two years old, on the ban list it's 24%. And old accounts are his weakest spot:
 
 | Age of the account | Confirmed bots, almost surely / with maybe | Ban list of January, the same |
-|---|---|---|
+|---|:---:|:---:|
 | Under 90 days (18) | 50.0% / 77.8% | 70.0% / 85.6% |
 | 90 days to one year (22) | 72.7% / 86.4% | 58.1% / 78.6% |
 | 1 to 2 years (4) | 0 of 4 / 1 of 4 | 36.6% / 61.9% |
@@ -724,7 +724,7 @@ The first start broke off on a wrong call, the second one stopped itself at the 
 So: is the ruler blind, or is such a clue worth so little? With made-up clues I know the best possible use exactly (`scripts/test_last_clues.py`, 8 seeds, [output](results/last_clues_tool.txt)). Points gained, mean of both strengths and both months:
 
 | Made-up clue: distance between bots and people | My ruler | Best possible |
-|---|---|---|
+|---|:---:|:---:|
 | 0 (useless) | -0.02 | 0.00 |
 | 0.5 (weak) | +0.97 | **+1.68** |
 | 1 | +4.14 | +4.81 |
@@ -737,7 +737,7 @@ So: is the ruler blind, or is such a clue worth so little? With made-up clues I 
 The tool check passed this time: useless -0.02, true +3.96 points. Mean of September and November and of both strengths, 99% intervals:
 
 | Idea | Against the common score without it | Against itself shuffled | |
-|---|---|---|---|
+|---|:---:|:---:|---|
 | J. Disagreement as a clue | -0.14 (-0.92 to +0.37) | | FAILED |
 | P. A judge that only knows people | +0.01 (-0.12 to +0.09) | +0.03 | FAILED |
 | S. Specialists | +0.31 (-0.51 to +0.98) | +0.30 | FAILED |
@@ -763,7 +763,7 @@ None comes near 2 points, not even as a "second look". The judge that only knows
 ### N, first half: huge on paper, gone in real life? (19:20, [output](results/common_score.txt))
 
 | "Almost surely", mean of July to December | Banned found | Random flagged |
-|---|---|---|
+|---|---|:---:|
 | Basanos | 40.8% | 1.01% |
 | Argus alone, as strict as Basanos in every crowd | **50.6%** (+9.73, 99%: 7.76 to 13.24, 6 of 6 months) | 1.01% |
 | Argus alone, limits from the other months | **37.0%** | 1.21% |
@@ -781,7 +781,7 @@ So the detector before isn't even needed for it: shuffled answers do as well (+9
 Limits only from the other five months, as strict in every crowd as Basanos was there. "Almost surely", points more than Basanos:
 
 | | July | August | September | October | November | December | Mean | Random accounts, mean |
-|---|---|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **N1. Argus alone** | +5.7 | +8.5 | +2.5 | +6.6 | +6.3 | +5.9 | **+5.91** | **-0.03** |
 | N2. Common score of both | +4.2 | +7.8 | +3.5 | +5.3 | +5.9 | +3.9 | +5.06 | +0.06 |
 | N2 with shuffled answers | +5.2 | +8.8 | +3.0 | +5.8 | +4.5 | +5.4 | +5.44 | -0.03 |
@@ -845,7 +845,7 @@ The four rules of section 16 stay word for word. Added, before one account of Fe
 AUC of "how likely the words are" (1 = always likelier for bots, 0.5 = guessing, under 0.5 = upside down):
 
 | Writer | Accounts | Joined | Alone |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | GPT-4o-mini (BotSim-24, against its people) | 129 | 0.95 | 0.94 |
 | Qwen 2.5 1.5B (the reader itself) | 13 | 0.93 | 0.99 |
 | Qwen 3.5 4B | 14 | 0.73 | 0.76 |
@@ -890,7 +890,7 @@ February is 60 GB, and it takes the whole day. I wanted it faster. January 2026 
 January 2026, 19,980 banned and 7,341 random accounts of half B, both versions on the same accounts, nothing adjusted:
 
 | Share flagged | Basanos: banned / random | **The new one: banned / random** |
-|---|---|---|
+|---|:---:|:---:|
 | Almost surely | 54.1% / 1.16% | **59.9% / 1.19%** |
 | Almost surely or maybe | 72.9% / 5.82% | **76.6% / 6.17%** |
 | Almost surely, accounts over two years old | 25.0% / 0.53% | 30.4% / 0.61% |
@@ -899,7 +899,7 @@ January 2026, 19,980 banned and 7,341 random accounts of half B, both versions o
 | Almost surely, under 90 days | 70.0% / 3.59% | 74.3% / 3.90% |
 
 | Rule, fixed on 2026-12-31 | Result | |
-|---|---|---|
+|---|:---:|---|
 | 1. At least 2 points more "almost surely" | +5.80 (5.36 to 6.25) | passed |
 | 2. At most 1.5% of random accounts, upper end | 1.19%, upper end 1.44% | passed |
 | 3. With "maybe" not fewer, at most 0.5 points more random | +3.64, random +0.35 | passed |

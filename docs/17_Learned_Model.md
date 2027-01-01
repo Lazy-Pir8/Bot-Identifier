@@ -8,7 +8,7 @@ Date: 2026-12-26. This is the first version of the model (October only, 46 habit
 
 > **Abstract.** The manually weighted rules are supplemented by a model that learns the weights from 36,000 real accounts. Recall on banned accounts unseen during training rises from 16.9% to 32.1%, while the share of random accounts flagged rises from 1.9% to 2.9%. Accounts with very short comments constitute 54% of the banned accounts as against 22% of the random ones, and remain difficult to classify individually.
 
-**In short**
+### In short
 
 - **Over half of the banned accounts write very short comments:** 54%, against 22% of random accounts.
 - **They are not easy to catch one by one.** The rules found 9.5% of them. Now 28.3% are found.
@@ -41,7 +41,7 @@ Date: 2026-12-26. This is the first version of the model (October only, 46 habit
 **Types,** half B (`python scripts/short_types.py`). An account counts for the first type that fits:
 
 | Type | Banned | Share of banned | Share of random | Found by the old rules | **Found now** | Random flagged |
-|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | Invents names for pictures | 221 | 7.3% | 0.9% | 21.3% | **67.9%** | 3.8% |
 | Asks for contact ("dm me") | 355 | 11.7% | 7.2% | 3.9% | 16.6% | 3.2% |
 | Mostly in adult subreddits | 726 | 24.0% | 13.9% | 11.2% | 28.4% | 4.7% |
@@ -51,16 +51,18 @@ Date: 2026-12-26. This is the first version of the model (October only, 46 habit
 | **All short** | 3,022 | | | 9.5% | **28.3%** | 3.0% |
 | All others | 2,317 | | | 20.4% | **42.8%** | 2.3% |
 
-Random accounts that only write emoji are flagged too often (12.9% of 70). A known weak spot.
+Random accounts that only write emoji are flagged disproportionately often (12.9% of 70). That's a known weak spot and I don't have a fix for it.
 
-**A bot factory!** This one blew my mind a little. In r/BossFights people invent funny names for pictures. There, 301 banned accounts wrote 5 or more comments, and 270 of them wrote mostly there. Of the random accounts, only 10 did, although there are more than twice as many of them. And 89 of the 301 write names whose first letters are cut off, as if someone wrote "ragon King" for "Dragon King" (invented example). That looks like a faulty program that removes a list number or a quote mark and takes the first letter with it. A bug in their bot gave them away! The same accounts also turn up in other subreddits for naming things. It's the perfect job for a language model: two or three words, no context needed, and nobody expects a conversation.
+### A bot factory!
+
+This one blew my mind a little. In r/BossFights people invent funny names for pictures. There, 301 banned accounts wrote 5 or more comments, and 270 of them wrote mostly there. Of the random accounts, only 10 did, although there are more than twice as many of them. And 89 of the 301 write names whose first letters are cut off, as if someone wrote "ragon King" for "Dragon King" (invented example). That looks like a faulty program that removes a list number or a quote mark and takes the first letter with it. A bug in their bot gave them away! The same accounts also turn up in other subreddits for naming things. And if you think about it, it's the perfect job for a language model: two or three words, no contextual understanding required, and nobody expects a conversation.
 
 ## 2. What separates them
 
 AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts with the same main subreddit, so the topic can't help (`python scripts/short_accounts.py look`):
 
 | Sign, short accounts | A / B | Same place | Random, banned (median) |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Comments less than 60 seconds apart | 0.70 / 0.68 | 0.62 | 9%, 24% |
 | Usual gap within a session | 0.31 / 0.33 | 0.39 | 205 s, 96 s |
 | Median length | 0.33 / 0.35 | 0.42 | 26, 17 characters |
@@ -72,7 +74,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 
 - **Speed is the best new sign,** and it also works within the same subreddits.
 - **Useless:** how soon after a post an account comments (0.50 / 0.51), edited comments (0.50), links.
-- **No sign is enough alone.** Real people write "nice" too. That's why the next step weighs them all together.
+- **No sign is sufficient in isolation.** Real people write "nice" too. That's why the next step evaluates them jointly.
 - "Answers under its own posts" isn't in the model, because the live sources don't deliver it.
 
 ## 3. The learned model
@@ -91,14 +93,14 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 
 **In the detector:** over the first limit it lifts the score just over the BOT line, like the rule for even length. Between the limits it gives SUSPECT. Every verdict names the three habits that mattered most, with the usual value, because "the computer says so" is not an explanation.
 
-**The four layer weights are unchanged.** The model stands next to them and does most of the work on modern bots.
+**The four layer weights are unchanged.** The model operates alongside them, and on modern bots it does most of the work.
 
 ## 4. Results
 
 **Model and text rules, half B** (`python scripts/train_trees.py final`):
 
 | Set | Accounts | Old text rules | Learned model | **Either** |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **Banned** | 5,339 | 14.2% | 31.6% | **34.5%** |
 | Random | 12,486 | 1.9% | 0.9% | 2.5% |
 | Verified people: BotBouncer 2026, June 2014, Palmer 2020 | 587 | 1 | **0** | 1 |
@@ -110,7 +112,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 **The whole detector,** half B, 1,500 banned and 1,972 random accounts:
 
 | | Banned: BOT | Random: BOT | Banned: HUMAN |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Before | 16.9% | 1.9% | 3.3% |
 | **Now** | **32.1%** | 2.9% | 2.9% |
 
@@ -119,7 +121,7 @@ AUC on half A / half B. 0.50 is useless. "Same place" compares only accounts wit
 **Accounts that came later** (`python scripts/later_accounts.py FOLDER`). None of them was in the training data, and only comments of 22 to 24 October were read:
 
 | | Accounts | Learned model | Text rules | Either |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Banned | 282 | **43.3%** | 27.7% | 45.7% |
 | Random | 223 | **1.3%** | 5.8% | 5.8% |
 
@@ -127,7 +129,7 @@ These accounts wrote 15 or more comments in two days, so they aren't typical.
 
 **Nothing old got worse:** benchmark 84 of 96 bots and 0 of 209 people, June 2014 0 of 120 experts, 2014 threads 104 of 117 bots and 0 of 531 people. One of 47 people with a verified tag is called BOT in the October data.
 
-**It isn't just "old against new".** The model finds nearly no simulated bots of BotSim-24 and few old bots. It knows the kinds it has seen. The old rules are still needed.
+**It isn't just "old against new".** The model generalises poorly to classes absent from its training data: it finds nearly no simulated bots of BotSim-24 and few old bots. It knows the kinds it has seen, and that's it. So the old rules are still needed.
 
 ## 5. My questions, tested
 
@@ -136,21 +138,21 @@ These accounts wrote 15 or more comments in two days, so they aren't typical.
 Trained on a part of half A, tested on half B, at 2% of random accounts:
 
 | Banned accounts in training | 159 | 533 | 1,599 | 5,332 |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **Found** | 23.5% | 32.3% | 37.1% | 39.9% |
 
-**Yes, but less each time.** Three times the data gave 9, then 5, then 3 points. Three more months may give a few points. New *kinds* of signs would give more.
+**Yes, but with diminishing returns.** Three times the data gave 9, then 5, then 3 points. Three more months may give a few points, but new *kinds* of signs would give more.
 
 ### Does it help to make my own bots?
 
 104 lab bots (docs/15) added to the training with a weight of 3. Tested only on kinds or models that were left out:
 
 | Training | Claude, kinds never seen | Gemini, never seen | Banned, half B | Random, half B |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Real accounts only | 4 of 64 | 16 of 40 | 30.1% | 1.0% |
 | **With my own bots** | **31 of 64** | **23 of 40** | 31.6% | 0.9% |
 
-**Yes!** They teach the model about well-made AI accounts, which are rare among banned accounts, probably because nobody notices them. It costs nothing on real accounts. A higher weight of 10 found more lab bots and fewer banned accounts (30.4% against 33.3%, before the stricter limit), so 3 is used.
+**Yes!** They supply examples of well-made AI accounts, a class that is underrepresented among banned accounts, probably because nobody notices them. And it costs nothing on real accounts. A higher weight of 10 found more lab bots and fewer banned accounts (30.4% against 33.3%, before the stricter limit), so 3 is used.
 
 **How to use homemade bots from here**
 
@@ -160,14 +162,14 @@ Trained on a part of half A, tested on half B, at 2% of random accounts:
 4. **More authors, not more accounts.** Style doesn't carry over between models (docs/15, section 7). Ten accounts by a new cheap model teach more than a hundred more by Claude.
 5. **For groups.** Several bots that support each other, since there are no labelled groups anywhere.
 
-**What they can't do:** replace real data. They have no real times, and their share of the model must stay small.
+**What they can't do:** replace real data. Their timestamps are borrowed and not genuine, so their share of the model must stay small.
 
 ### Is it unfair to anyone?
 
 Random accounts flagged, half B:
 
 | | Accounts | Old text rules | Learned model |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Mostly English | 11,241 | 1.5% | 0.9% |
 | **Mostly another language** | 587 | **6.1%** | 0.9% |
 | Mainly in adult subreddits | 708 | 6.4% | 2.4% |
@@ -176,7 +178,7 @@ Random accounts flagged, half B:
 - **The old rules were unfair to people who don't write English,** because the "human words" are English. The agreeing rule and the plain rule now leave accounts in other languages alone. The rule "never answers anyone" uses the same words and hasn't been changed yet. Even length still counts in every language.
 - **Adult subreddits are still flagged more often,** but some of those accounts are unreported spam.
 
-**Wrongly flagged?** 34 random accounts that an earlier version flagged were read. About ten look like spam or bots, for example one that repeats the same request about a website and one with an advertising link in most comments. So the true error is lower than the numbers say, but nobody can say by how much.
+**Wrongly flagged?** 34 random accounts that an earlier version flagged were read. About ten look like spam or bots, for example one that repeats the same request about a website and one with an advertising link in most comments. So the reported rate is an upper bound on the true error, but nobody can say by how much.
 
 ## 6. Mistakes and repairs
 
@@ -207,7 +209,7 @@ Random accounts flagged, half B:
 **Method** (`python scripts/talk_model.py FOLDER`, output in [results/2025-10/talk_model.txt](results/2025-10/talk_model.txt)). Only accounts with both the 46 habits and the conversation signals: 5,332 banned and 4,256 random ones in half A, 5,339 and 4,102 in half B. Same trees and settings as the model in force. Limits set inside half A, on accounts the trees had not seen. Lab bots are left out: they have no real conversations, so "not measured" would come to mean "bot". The number of comments is left out too, because it isn't a habit.
 
 | Trees see | AUC, half B | Limit 1%: banned / random | Limit 2%: banned / random |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | 46 habits | 0.857 | 30.3% / 1.1% | 38.8% / 2.6% |
 | Conversations only | 0.824 | 21.3% / 1.1% | 27.7% / 1.9% |
 | Habits and conversations | 0.862 | 28.4% / 1.2% | 39.8% / 2.5% |
@@ -216,11 +218,11 @@ Random accounts flagged, half B:
 
 Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% interval -2.6 to -1.2), +1.0 point at the 2% limit (+0.3 to +1.8).
 
-**Result: no real gain, not adopted.** A bit of a letdown. The habits already hold most of what conversations tell. "Everything" finds more at the 2% limit, but not at the 1% limit, so that isn't firm either. The expectation was simply wrong.
+**Result: no real gain, not adopted.** A bit of a letdown. The information carried by conversations is largely redundant given the habits. "Everything" finds more at the 2% limit, but not at the 1% limit, so that isn't firm either. So my expectation was simply wrong.
 
 **Limits.** The 1% limit rests on only about 43 random accounts of half A, so it moves by chance, and the intervals above don't include that. Habits were measured up to 22 October, conversations on the whole month. Half B has been used before. Conversations could be measured for 66.5% of banned and 86.7% of random accounts.
 
-**What it means.** Weighing the same measurements better is close to its end with this method. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of homemade bots.
+**What it means.** Reweighting the same measurements has reached the limit of what this method can extract. More likely to help: new kinds of signs (groups of accounts working together, where an account writes), more months, and more kinds of homemade bots.
 
 ## Added later: where an account writes, only as support
 
@@ -229,7 +231,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 **Method** (`python scripts/place_support.py`, output in [results/2025-10/place_support.txt](results/2025-10/place_support.txt)). A "bot place" is a subreddit where, in half A, 5 or more banned accounts write mostly, and at least 5 times more banned than random accounts than usual. There are 69. An account there becomes BOT if the learned model is also over a looser limit. Tested on half B: 5,339 banned, 12,486 random. "Now" is the model or the text rules, not the whole detector.
 
 | Rule | Banned found | Random flagged |
-|---|---|---|
+|---|:---:|:---:|
 | Now | 34.5% | 2.47% |
 | **Bot place and model over the 5% limit** | **37.5%** | **2.60%** |
 | Bot place and model over the 20% limit | 40.1% | 2.96% |
@@ -254,7 +256,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 **Each option** (`python scripts/limits_study.py FOLDER`, output in [results/2025-10/limits_study.txt](results/2025-10/limits_study.txt)), model or text rules:
 
 | Limit | Half A: banned / random | Half B: banned / random | Extra banned per extra random, half A / B |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | 1% (before) | 35.0% / 1.94% | 34.5% / 2.47% | |
 | 2%, "a bit looser" | 42.1% / 2.60% | 40.8% / 3.13% | 10.8 / 9.5 |
 | **3%, "looser"** | 45.8% / 3.34% | 44.4% / 3.72% | **5.0 / 6.1** |
@@ -267,12 +269,12 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 - **SUSPECT: 5%.** It passes. 8% would also pass, but more than one random account in 20 would then carry a mark.
 - **Chance:** with other draws of half A, the 3% limit finds 42.9% to 46.5% of banned accounts, and flags 3.56% to 3.99% of random ones.
 
-**Another way was tested and rejected: one score for everybody.** Today short writers and others have their own limit. One common limit finds more: 54.0% instead of 44.4% at 3%, for 4.32% instead of 3.72% of random accounts. But it flags 11.1% of random people who write short comments, against 2.1% of others. It mostly learns "short writers are often banned". It also finds fewer bots of every other dataset (BotBouncer 2026: 23.1% instead of 33.6%). So it's unfair, and worse on new kinds of bots.
+**Another way was tested and rejected: one score for everybody.** Today short writers and others have their own limit. One common limit finds more: 54.0% instead of 44.4% at 3%, for 4.32% instead of 3.72% of random accounts. But it flags 11.1% of random people who write short comments, against 2.1% of others. It mostly learns "short writers are often banned", which is a correlation and not a reason. It also finds fewer bots of every other dataset (BotBouncer 2026: 23.1% instead of 33.6%). So it's unfair, and worse on new kinds of bots.
 
 **The whole detector, before and after.** Run again on accounts of half B that the trees were not trained on: 1,500 banned ones and a fair sample of 1,440 random ones. With the old limits it gives exactly the old answers for all 2,940, so the difference comes only from the limits. Output: [results/2025-10/limits_detector.txt](results/2025-10/limits_detector.txt).
 
 | | Banned, before | Banned, now | Random, before | Random, now |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|---|
 | BOT | 35.2% | **42.7%** | 2.4% | **3.3%** (48 accounts, 95% interval 2.5% to 4.4%) |
 | SUSPECT | 7.2% | 6.5% | 1.5% | 2.0% |
 | HUMAN | 1.7% | 1.7% | 11.0% | 11.0% |
@@ -282,7 +284,7 @@ Gain from conversations on banned accounts: -1.9 points at the 1% limit (95% int
 **All other test sets, called BOT:**
 
 | Set | Before | Now |
-|---|---|---|
+|---|:---:|:---:|
 | Benchmark, names visible: bots / people | 84 of 96 / 0 of 209 | 84 of 96 / 0 of 209 (2 people SUSPECT, 1 before) |
 | Benchmark, names hidden | 79 of 94 / 0 | 79 of 94 / 0 |
 | June 2014: bots / experts | 93 of 106 / 0 of 120 | 94 of 106 / 0 of 120 |
@@ -311,7 +313,7 @@ The first test on a month nobody had looked at. This is the moment where you fin
 The detector was frozen: trees from October half A, limits 3% and 5% chosen before any December result. December has 47,159 accounts with 10 or more comments (38.2 GB, 1,393 pieces). The 11,820 accounts in the model's data are left out. `python scripts/later_month_test.py FOLDER` and `later_month_more.py FOLDER`, output in [results/2025-12](results/2025-12). Ranges are 95%, by chance alone.
 
 | Accounts the model never saw | Banned (19,601) | Random (9,066) |
-|---|---|---|
+|---|:---:|:---:|
 | BOT, old limits (1%) | 40.5% | 3.2% |
 | **BOT, limits now (3%)** | **49.4%** (48.7 to 50.0) | **4.2%** (3.8 to 4.7) |
 | BOT or SUSPECT | 57.6% | 6.8% |
@@ -321,7 +323,7 @@ The detector was frozen: trees from October half A, limits 3% and 5% chosen befo
 **It holds on an unseen month!** With the old limits, the same kind of accounts gave 30.6% banned and 2.4% random in October. So December finds more, but also flags more random accounts. The 42.7% and 3.3% of October are half B, another kind of selection, and shouldn't be compared directly. Why both rose is not known.
 
 | Kind of account | Banned called BOT | Random called BOT |
-|---|---|---|
+|---|:---:|:---:|
 | Median comment under 40 characters | 50.7% | 6.8% |
 | 40 characters and over | 70.6% | 4.5% |
 | Too few comments for the model (under 15 usable) | 24.1% of 5,299 | 2.4% |
@@ -340,14 +342,14 @@ The detector was frozen: trees from October half A, limits 3% and 5% chosen befo
 **Place as support, with the list made on October half A.** Random: the fair fifth, 1,868 accounts.
 
 | Rule | More banned found | More random flagged |
-|---|---|---|
+|---|:---:|:---:|
 | 5 times more banned than expected, model over the 10% limit | 276 (+1.4 points) | 3 (+0.16 points) |
 | 10 times, 10% limit | 157 (+0.8 points) | 0 |
 | No place, 10% limit | 2,174 (+11.1 points) | 62 (+3.3 points) |
 
 It holds, but the gain is smaller than in October (3.0 points), because the looser limits already find part of these accounts. Per extra random account it's still better than a looser limit. It is not in the detector yet.
 
-**What this test doesn't show.** "Banned" means banned by BotBouncer, in the places where it works. December is two months after the training month, so ageing over a longer time is unknown.
+**What this test doesn't show.** The label is a proxy: "banned" means banned by BotBouncer, in the places where it works. December is two months after the training month, so ageing over a longer time is unknown.
 
 ---
 

@@ -116,7 +116,7 @@ Written on 2026-12-31. How to read "checked": *read* means the page itself was r
 All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and it was checked with made-up clues first.
 
 | Idea | Points gained | |
-|---|---|---|
+|---|:---:|---|
 | J. Disagreement as a clue | -0.14 | out |
 | P. A judge that only knows people | +0.01 | out |
 | S. Specialists | +0.31 | out |

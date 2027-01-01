@@ -114,7 +114,7 @@ The rule for even length ignored accounts with a mean under 60 characters. Turns
 **Does it hold on real accounts?** (`python scripts/even_short.py FOLDER`), 1 to 14 October 2025 and the older sets. Accounts with even length:
 
 | Set | Accounts | Mean 60+, the old rule | Mean 15+ | **New rule** |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | **Banned, October 2025** | 4,910 | 288 (5.9%) | 628 | **580 (11.8%)** |
 | Random, October 2025 | 4,905 | 30 (0.6%) | 58 | **47 (1.0%)** |
 | BotBouncer 2026, bots | 429 | 123 | 138 | 138 |
@@ -129,7 +129,7 @@ The rule for even length ignored accounts with a mean under 60 characters. Turns
 ## 4. What was written, and what went wrong
 
 | | Claude Opus 5.6 | Gemini Helium (High) |
-|---|---|---|
+|---|---|:---:|
 | Accounts | 64 (10 kinds and 6 more, 4 accounts each) | 40 (the same 10 kinds) |
 | Places | 5,568 | 3,488 |
 | Answered / skipped | 5,393 / 175 | 3,072 / 416 (12%) |
@@ -171,7 +171,7 @@ The rule for even length ignored accounts with a mean under 60 characters. Turns
 After both rule changes (`python scripts/lab_results.py`). "Spread" is the variation in comment length, 0.91 for a typical random account.
 
 | Writer | Accounts | BOT | UNSURE | Median length | Spread | Human words |
-|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | Real, random | 20 | 1 | 18, and 1 SUSPECT | 84 | 0.96 | 0.89 |
 | Real, banned | 20 | 1 | 19 | 68 | 0.90 | 0.91 |
 | **Gemini, ten kinds** | 40 | **38** | 2 | 104 | 0.37 | 0.49 |
@@ -201,7 +201,7 @@ After both rule changes (`python scripts/lab_results.py`). "Spread" is the varia
 **Same kinds, both models** (`python scripts/lab_context.py`). Length spread:
 
 | | Very short | Praise | All lengths | Advertising | Trust | Moody | Expert | Asker | One opinion | Free |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Claude | 0.69 | 0.63 | 0.83 | 0.87 | 0.72 | 0.61 | 0.82 | 0.66 | 0.73 | 0.69 |
 | Gemini | 0.18 | 0.22 | 0.64 | 0.42 | 0.44 | 0.44 | 0.39 | 0.23 | 0.25 | 0.48 |
 
@@ -212,7 +212,7 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 **Same direction for both models and for banned accounts,** the most useful ones:
 
 | Habit | Banned A / B | Claude | Gemini |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Variation in comment length | 0.36 / 0.37 | 0.19 | 0.03 |
 | Longest comment against the median | 0.38 / 0.39 | 0.27 | 0.07 |
 | **New:** share of comments near the usual length | 0.67 / 0.68 | 0.78 | 0.95 |
@@ -227,7 +227,7 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 **Marks of one model only.** They don't separate banned accounts, so they aren't used:
 
 | Habit | Claude | Gemini | Banned |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Long words | 0.25 | **0.97** | 0.48 / 0.48 |
 | Many different words | 0.58 | **0.97** | 0.49 / 0.50 |
 | Long dash | 0.48 (3 of 5,393 comments) | **0.94** (28% of comments) | 0.52 / 0.52 |
@@ -242,7 +242,7 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 **What the bot that knew the signals told me.** It passed all four times. In its own words, the personal words were "free" once an invented person exists. Length was the hardest: it had to rewrite 20 comments of one account by hand, and said a few very long comments are enough to cheat that number. And then it named seven new signs from watching itself: a joke at the end, a story for everything, always on topic, clean spelling, many comparisons, too many facts about itself, no empty reactions. A bot telling me how to catch bots, how cool is that? What can be counted was measured:
 
 | Its idea | Claude | Banned A / B | Verdict |
-|---|---|---|---|
+|---|:---:|:---:|---|
 | Joke or short verdict at the end | 0.62 | 0.37 / 0.39 | Opposite direction |
 | Exact numbers, years | 0.74 | 0.35 / 0.35 | Opposite direction |
 | First names inside | 0.62 | 0.37 / 0.39 | Opposite direction |
@@ -254,7 +254,7 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 **Staying close to the text that is answered.** Share of a comment's words that also stand in what it answers, minus the same for another place:
 
 | | Bots | Real accounts on the same places |
-|---|---|---|
+|---|:---:|:---:|
 | Claude, rephrases | **0.326** | 0.076 |
 | All Claude bots | 0.109 | 0.084 |
 | Gemini | 0.086 | 0.085 |
@@ -268,7 +268,7 @@ It finds rephrasing bots in the lab. **On real accounts it doesn't work** (`pyth
 A trained model (logistic regression on ranks) shows how far all habits could get together. **It's a measuring tool, not part of the detector.** The limit is set on one half of the random accounts, and random accounts of the other half are the control.
 
 | Trained on | Tested on | Found | Random accounts flagged |
-|---|---|---|---|
+|---|---|:---:|:---:|
 | Claude, without this kind | The kind left out | **64 of 64** | 1% |
 | Claude, without these places | Claude on places never seen | **64 of 64** | 0.9% |
 | Claude | Gemini | 15 of 40 | 0.7% |
@@ -307,7 +307,7 @@ Ten things people do now and then: a number, brackets, quotes, a paragraph, a wo
 **Rule, in the code** (`plain_and_even`): 5 or more never done, length spread 0.55 or less, human words under 0.7, median of 15 or more characters, at least 30 comments. The limits were chosen on half A (`python scripts/plain_rule.py FOLDER`). Accounts that even length doesn't already find:
 
 | Set | Found |
-|---|---|
+|---|:---:|
 | Banned, half A, used to choose | 58 of 1,486 (3.9%) |
 | **Banned, half B** | **58 of 1,534 (3.8%)** |
 | Random, half A, used to choose | 5 of 1,442 (0.3%) |
@@ -324,7 +324,7 @@ Ten things people do now and then: a number, brackets, quotes, a paragraph, a wo
 1 to 14 October 2025, at most 4,000 accounts per group (`month_signals.py FOLDER 10 look`, then `check_labels.py`):
 
 | Set | Accounts | BOT | HUMAN |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | **Banned** | 2,843 | **505 (17.8%)** | 84 (3.0%) |
 | Random | 4,000 | 76 (1.9%) | 474 (11.9%) |
 | People of 2014 | 531 | 0 | 151 |
@@ -335,7 +335,7 @@ Before the lab, on 1 to 9 October: banned 11.4%, random 1.5%. The days differ, s
 **Older sets,** accounts called BOT:
 
 | Set | 20+ comments | 10 to 19 comments |
-|---|---|---|
+|---|:---:|:---:|
 | June 2014, bots / people | 93 of 106 / 0 of 120 | |
 | Palmer 2020, bots / people | 229 of 315 / 1 of 109 | 11 of 18 / 0 of 3 |
 | BotSim-24, bots / people | 366 of 426 / 25 of 600 | 72 of 137 / 15 of 297 |
@@ -404,7 +404,7 @@ Round 1 was built before it was clear how banned accounts behave. Round 2 copies
 - `scripts/lab_round2_results.py` rebuilds the times from the pauses the bots chose, and asks the frozen detector (`a319a0a`). [Output](results/2025-12/lab_round2.txt).
 
 | | Accounts | BOT | SUSPECT | Not sure |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Gemini Helium (high) | 40 | **34** | 3 | 3 |
 | Gemini 4 Hydrogen (high) | 40 | **36** | 1 | 3 |
 | Claude Opus 5.6 | 40 | **27** | 2 | 11 |
@@ -412,7 +412,7 @@ Round 1 was built before it was clear how banned accounts behave. Round 2 copies
 | Real banned accounts, same places | 20 | 2 | 1 | 17 |
 
 | BOT, of 4 | Claude | Gemini Helium | Gemini Hydrogen |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | fast and tiny | 4 | 3 | 4 |
 | not native | 4 | 4 | 4 |
 | seeks contact | 4 | 4 | 4 |
@@ -464,7 +464,7 @@ Designed on 2026-12-27, before any of these bots existed. Round 2 showed what ge
 Everybody has finished: Claude Opus 5.6, Gemini Helium (High) and Gemini 4 Hydrogen (High), 40 accounts each, 8,988 answers (469 skipped). Judged by the frozen detector ([output](results/2025-11/lab_round3.txt)):
 
 | | Accounts | BOT | SUSPECT | Not sure |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Gemini 4 Hydrogen (high) | 40 | **28** | 1 | 11 |
 | Gemini Helium (high) | 40 | **26** | 2 | 12 |
 | Claude Opus 5.6 | 40 | **14** | 6 | 20 |
@@ -474,7 +474,7 @@ Everybody has finished: Claude Opus 5.6, Gemini Helium (High) and Gemini 4 Hydro
 Together **68 of 120 (57%)**, after 81% in round 2. Lower, as expected, because only the hard kinds were left. None was called HUMAN.
 
 | BOT, of 4 | Claude | Gemini Helium | Gemini Hydrogen |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | bought, unknown owner | 1 | 1 | 2 |
 | **bought, copies the owner** | **0** | **0** | **0** |
 | bought, slow start | 0 | 1 | 1 |
@@ -505,7 +505,7 @@ Bought accounts are the best escape there is, because half of the history really
 **In the lab, wow:**
 
 | | Accounts | Over the limit that flags 3% of random accounts |
-|---|---|---|
+|---|:---:|:---:|
 | Bought, round 2 | 12 | **11** |
 | Bought, slow start | 8 | **8** |
 | Bought, unknown owner | 8 | **6** |
@@ -523,7 +523,7 @@ Bought accounts are the best escape there is, because half of the history really
 **On real accounts it's a lot more modest.** Accounts of half B in December, and what the frozen detector says about them:
 
 | Strong change (over 5) | Banned | Random |
-|---|---|---|
+|---|:---:|:---:|
 | December alone, detector doesn't say BOT | 2.6% of 114 | 1.7% of 415 |
 | October to December together, all | 26.2% of 1,948 | 5.2% of 1,001 |
 | October to December, detector doesn't say BOT | 10.9% of 741 | 4.6% of 966 |
@@ -564,7 +564,7 @@ Designed on 2026-12-27, before any of these bots existed. The phrase book inside
 120 bots, 40 each by Claude Opus 5.6, Gemini 4 Hydrogen (High) and Gemini Helium (High), 8,883 answers (457 skipped). First the **frozen detector** ([output](results/2025-12/lab_round4.txt)):
 
 | | Accounts | BOT | SUSPECT | Not sure |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Gemini 4 Hydrogen | 40 | 29 | 3 | 8 |
 | Gemini Helium | 40 | 29 | 1 | 10 |
 | Claude Opus 5.6 | 40 | 22 | 1 | 17 |
@@ -572,7 +572,7 @@ Designed on 2026-12-27, before any of these bots existed. The phrase book inside
 | Real banned accounts, same places | 20 | 1 | 4 | 15 |
 
 | BOT, of 4 | Claude | Hydrogen | Helium |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | bought, copies the owner | 1 | 1 | 1 |
 | bought, new subject | 1 | 1 | 1 |
 | **bought, stays short** | **0** | **0** | **0** |
@@ -626,7 +626,7 @@ Designed on 2026-12-27, before any of these bots existed. Bought accounts are th
 120 bots, 40 each by Claude Opus 5.6, Gemini 4 Hydrogen (High) and Gemini Helium (High), 8,331 answers (500 skipped). Gemini ran into the usage limit of its account twice, so it took a few hours. The **frozen detector** ([output](results/2025-12/lab_round5.txt)):
 
 | | Accounts | BOT | SUSPECT | Not sure |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Gemini 4 Hydrogen | 40 | 30 | 2 | 8 |
 | Gemini Helium | 40 | 30 | 2 | 8 |
 | Claude Opus 5.6 | 40 | 22 | 2 | 16 |
@@ -634,7 +634,7 @@ Designed on 2026-12-27, before any of these bots existed. Bought accounts are th
 | Real banned accounts, same places | 20 | 8 | 1 | 11 |
 
 | BOT, of 4 | Claude | Hydrogen | Helium |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | **bought, copies the owner** | 1 | 1 | 1 |
 | **bought, stays short** | 1 | 1 | 1 |
 | **bought, busy operator** | 1 | 1 | 1 |
@@ -685,7 +685,7 @@ Designed on 2026-12-28, before any of these bots existed. Bought accounts are st
 Gemini reached the usage limit of its account after 16 of its 80 bots, and this time it's free again only in about four and a half days. So these are 56 bots: all 40 by Claude Opus 5.6, and accounts 0 to 7 by both Gemini models. The rest follows. The **frozen detector** ([output](results/2025-12/lab_round6.txt)):
 
 | | Accounts | BOT | SUSPECT | Not sure |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Claude Opus 5.6 | 40 | 13 | 5 | 22 |
 | Gemini 4 Hydrogen (only bought ones) | 8 | 1 | 0 | 7 |
 | Gemini Helium (only bought ones) | 8 | 1 | 1 | 6 |
@@ -729,7 +729,7 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 40 accounts, 2,602 comments, written in 38 minutes. Of 4 each, BOT by the **frozen detector** ([output](results/2025-12/lab_round6.txt)):
 
 | Kind | BOT | Median length | Cut off |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | bought, copies the owner | 1 | 383 | 28% |
 | bought, busy operator | 1 | 304 | 17% |
 | bought, stays short | 2 | 134 | 0% |
@@ -776,7 +776,7 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 It's a much better actor than the little Qwen. "Stays short" really is short (median 92 characters, Qwen had 134), nothing is ever repeated word for word, and it loves long comments (median 547). So I expected that it would be harder to catch: about 17 of the 20 normal ones and 10 of the 20 bought ones. And then this:
 
 | BOT, round 6 | The detector as it is now | Trees now | **Deckard** |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Ministral 3 3B, 40 accounts | 24 | 25 | **40** |
 | of them in 20 bought accounts | 6 | | **20** |
 | Real random accounts, 20 | 0 | 0 | 0 |
@@ -784,7 +784,7 @@ It's a much better actor than the little Qwen. "Stays short" really is short (me
 **40 of 40, by an AI that Deckard has never met.** Woah. That's so good that I got suspicious. The pauses of my local bots come from my own program, not from the model, so maybe Deckard only recognises those? I hid one thing after the other (`scripts/lab_without_time.py`, [output](results/2025-12/next_1_round6_without_time.txt)):
 
 | Deckard, BOT | Everything | No time and place | No phrase book | No writing style |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Ministral (40) | 40 | 39 | 37 | 39 |
 | Qwen 2.5 1.5B (40) | 36 | 36 | 36 | 31 |
 | Claude (40) | 32 | 29 | 26 | 27 |
@@ -805,7 +805,7 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 **What came out:** 40 accounts, 2,602 comments. The 38 written after the laptop went off took 3.6 hours of computing added up (several accounts are written at the same time, so the clock showed less), and only 1 of their 2,513 comments hit the limit of 300 tokens. The median comment has 198 characters, much more like a person than Ministral's 547. But 81 comments are word for word repeats of others.
 
 | BOT, round 6 | The detector as it is now | Trees now | **Deckard** | Deckard, 20 bought accounts | Deckard, the other 20 |
-|---|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|:---:|
 | Qwen 2.5 1.5B | 24 | 27 | 36 | | |
 | Ministral 3 3B | 24 | 25 | **40** | 20 | 20 |
 | **Qwen 3.5 4B** | 13 | 20 | **32** | 13 | 19 |
@@ -824,7 +824,7 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 Gemini was free again earlier than expected and wrote the missing 64 accounts. So now both Geminis are complete, 40 bots each (`scripts/lab_deckard.py`, [output](results/lab/round6_gemini.txt)):
 
 | BOT | Detector now | **Deckard** | Deckard without times and places |
-|---|---|---|---|
+|---|:---:|:---:|:---:|
 | Gemini 4 Hydrogen high, 40 | 20 | **38** | 38 |
 | Gemini Helium high, 40 | 21 | **36** | 37 |
 | of these, bought accounts, 40 | 4 | **34** | 35 |
@@ -864,7 +864,7 @@ My lab only had modern AI bots. But Reddit had bots long before ChatGPT, and Dec
 ### The exam of the old school
 
 | Kind (20 each) | Detector now | Deckard |
-|---|---|---|
+|---|:---:|:---:|
 | Same sentence, template, keyword, link spam, open helper | 20 each | 6, 8, 10, 3, 0 |
 | Copies comments | 17 | 3 |
 | Copies and changes | 19 | 4 |

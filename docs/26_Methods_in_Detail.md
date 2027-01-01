@@ -117,7 +117,7 @@ Batches: `data/batches.json` (`cc92b3528426`), 979 places, from one month. The h
 The prompts of round 1 are in docs/16. Those of rounds 2 to 6 are in `scripts/lab_round2.py`: `LAB_ROUND=5 python scripts/lab_round2.py prompt 7` shows the exact prompt of an account, with the private data of the lab at hand.
 
 | Round | Written on | Claude Opus 5.6 | Gemini | Accounts at once (Gemini) |
-|---|---|---|---|---|
+|---|---|---|---|:---:|
 | 1 | December 25 and 26 | one instance per kind of 4 accounts | "Gemini Helium (High)", one long conversation in Antigravity | - |
 | 2 | December 26 | 10 instances, 4 accounts each | `gemini-helium-high`, `gemini-4-hydrogen-high` | 4 |
 | 3 and 4 | December 27 | 10 instances, 4 accounts each | the same two | 4 |
