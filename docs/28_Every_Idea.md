@@ -1,6 +1,6 @@
 # Every Idea: What's In, What's Out, and Why
 
-$\color{#ff4500}{\textsf{all of it on one page}}$
+$`\color{#ff4500}{\large\mathsf{all\ of\ it\ on\ one\ page}}`$
 
 I tried so many things in such a short time that I lost the overview myself. So here is all of it on one page: **each concept, where it comes from, whether my detector uses it, and why or why not.**
 

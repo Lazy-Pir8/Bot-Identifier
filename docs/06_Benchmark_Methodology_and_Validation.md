@@ -1,6 +1,6 @@
 # The V1 Benchmark, and Its 100% That Wasn't
 
-$\color{#7a8096}{\textsf{the 100\% that wasn’t}}$
+$`\color{#7a8096}{\large\mathsf{the\ 100\%\ that\ wasn\textsf{'}t}}`$
 
 > **V1 document.** Kept as a record of the V1 design. **The 100% figures below are not valid:** the watchlist already contained every benchmark account. See [docs/08](08_V1_Audit_and_V2_Research_Log.md) and [docs/09](09_Data_Sources_and_Benchmark_V2.md).
 

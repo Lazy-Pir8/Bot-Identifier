@@ -1,14 +1,14 @@
 # Can Another AI Spot the Bots Just by Reading?
 
-$\color{#ff4500}{\textsf{Gemini against my detector}}$
+$`\color{#ff4500}{\large\mathsf{Gemini\ against\ my\ detector}}`$
 
 My detector never really reads, it counts: gaps, lengths, places, words. So what if I just give the comments to a strong AI and ask it, is this a bot? Does it see something that the counting misses? I was really curious about this one, and it ended almost in a tie.
 
 2026-12-27. Script: `scripts/judge_accounts.py`. Raw output: [judge_gemini.txt](results/2025-12/judge_gemini.txt).
 
-| $\color{#24a0ed}{\Large\textbf{0.877}}$ | $\color{#e86f00}{\Large\textbf{0.849}}$ | $\color{#2aa84a}{\Large\textbf{0.886}}$ |
+| $`\color{#24a0ed}{\Huge\mathbf{0.877}}`$ | $`\color{#e86f00}{\Huge\mathbf{0.849}}`$ | $`\color{#2aa84a}{\Huge\mathbf{0.886}}`$ |
 |:---:|:---:|:---:|
-| $\color{#7a8096}{\textsf{my detector}}$ | $\color{#7a8096}{\textsf{Gemini}}$ | $\color{#7a8096}{\textsf{both together}}$ |
+| $`\color{#7a8096}{\large\mathsf{my\ detector}}`$ | $`\color{#7a8096}{\large\mathsf{Gemini}}`$ | $`\color{#7a8096}{\large\mathsf{both\ together}}`$ |
 
 > [!NOTE]
 > **Abstract.** A large language model (Gemini) is compared with the learned model on 304 identical accounts. Reading alone attains an AUC of 0.849, the learned model 0.877, and their combination 0.886. The differences are not statistically distinguishable at this sample size. Both approaches detect, and miss, largely the same accounts.

@@ -1,14 +1,14 @@
 # Whole Months of Reddit: New Signals, a New Model, and Bot Factories
 
-$\color{#24a0ed}{\textsf{300 million comments a month}}$
+$`\color{#24a0ed}{\large\mathsf{300\ million\ comments\ a\ month}}`$
 
 Till here I only had small pieces of Reddit. Now whole months came in, around 300 million comments each, and with so much data you suddenly see things you can't see in one account. Like hundreds of accounts that were all made in the same hour and all behave the same, so basically a bot factory.
 
 Started 2026-12-26 with October and December 2025 together. November was still downloading and nobody looked at it, so it could be the fair test of everything here.
 
-| $\color{#ff4500}{\Large\textbf{35.2\%}}$ | $\color{#2aa84a}{\Large\textbf{45.1\%}}$ |
+| $`\color{#ff4500}{\Huge\mathbf{35.2\%}}`$ | $`\color{#2aa84a}{\Huge\mathbf{45.1\%}}`$ |
 |:---:|:---:|
-| $\color{#7a8096}{\textsf{found before}}$ | $\color{#7a8096}{\textsf{found after}}$ |
+| $`\color{#7a8096}{\large\mathsf{found\ before}}`$ | $`\color{#7a8096}{\large\mathsf{found\ after}}`$ |
 
 > [!NOTE]
 > **Abstract.** The learned model is extended by 18 signals and trained on complete months of Reddit data. A coordination signal is introduced that groups accounts by hour of creation and similarity of behaviour, and exposes large clusters of related accounts. On September 2025, a month withheld from development, the resulting detector finds 45.1% of banned accounts, compared with 35.2% for its predecessor on the same accounts. Accounts older than two years remain the principal weakness.

@@ -1,6 +1,6 @@
 # Label Check: Can a Person See the Bots?
 
-$\color{#ff4500}{\textsf{I tried to spot them myself, and I couldn’t}}$
+$`\color{#ff4500}{\large\mathsf{I\ tried\ to\ spot\ them\ myself,\ and\ I\ couldn\textsf{'}t}}`$
 
 Many labels in this project were not made by a person. They were made by a language model, **Claude Opus 5.6**, which read comments with the names hidden. So an AI decides who is a bot, and somebody should check that. Then I did something else too, I sat down and tried to spot the bots myself, just by reading. The weak ones I could see, the good ones not at all.
 

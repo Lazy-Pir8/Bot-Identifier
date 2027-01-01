@@ -1,6 +1,6 @@
 # V1 Audit and V2 Research Diary
 
-$\color{#e86f00}{\textsf{everything that was wrong, and everything I tried after}}$
+$`\color{#e86f00}{\large\mathsf{everything\ that\ was\ wrong,\ and\ everything\ I\ tried\ after}}`$
 
 So this is where V1 ends and V2 begins. Everything up to commit `1c59998` is V1, and from there on every experiment, decision and result is written down here, also the ones that totally failed. It's a diary, so it's long, and some older entries say things that later turned out to be wrong. I left them like that, because that's how it really went.
 

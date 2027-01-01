@@ -1,6 +1,6 @@
 # What Others Already Published, and What It's Worth Here
 
-$\color{#c98a00}{\textsf{why make everything myself}}$
+$`\color{#c98a00}{\large\mathsf{why\ make\ everything\ myself}}`$
 
 Why should I make everything myself if others already collected so much? So I searched for lists of typical AI words, AI-written Reddit texts, real AI accounts and ready-made detectors, and tried all of it on my own accounts. A lot of it works great at home and is useless here. But one thing was really good: a model that knows how a person writes, like handwriting.
 

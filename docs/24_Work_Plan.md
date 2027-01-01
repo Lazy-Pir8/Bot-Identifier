@@ -1,6 +1,6 @@
 # The Work Plan: How This Gets Better
 
-$\color{#2aa84a}{\textsf{how one round of work goes}}$
+$`\color{#2aa84a}{\large\mathsf{how\ one\ round\ of\ work\ goes}}`$
 
 > **Done on 2027-01-01.** The detector part of this plan is finished: Rhadamanthys is my best one, and sixteen ideas in a row brought nothing new (docs/27, sections 16 to 18). The crowd is measured (docs/10, sections 10 to 12). Still to come from this page: the survey (point 19), the extension that only gives hints (point 21), and the big run over all months (point 15). Nothing starts by itself any more, the last log entry is at the end.
 
