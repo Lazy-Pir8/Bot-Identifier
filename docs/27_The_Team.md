@@ -771,3 +771,33 @@ With "maybe" N1 finds 4.27 points more, and flags 0.35 points fewer random accou
 It needs about 7.5 GB (January's size) and 6.5 are free, so space comes first. It's also my decision whether to do it before or after the count.
 
 **The count doesn't depend on it.** It never uses the limits, only Argus's score itself and the answer of the detector before (docs/10, section 9).
+
+## 17. February 2026, and the last idea (plan written on 2027-01-01, 12:15, before any number)
+
+### The exam of the candidate: what is still open in the rules
+
+The four rules of section 16 stay word for word. Added, before one account of February is read:
+- **The comments:** `RC_2026-02.zst`, 42,543,698,410 bytes, from the same server as January (`seed.pullpush.io`, named in the torrents of Arctic Shift).
+- **The posts:** the archive I used until now (open-index/arctic on Hugging Face) is closed since my last visit: it asks for a login. I don't go around that. The posts come from `RS_2026-02.zst`, 17,833,456,376 bytes, same server as the comments (`scripts/stream_posts.py`). Same fields.
+- **The ban list:** July 2025 to the end of February 2026, which I had already read for January. January had one more month of reports after it, February has none. So a few more bots are hidden among the "random" accounts, and rule 2 gets a little harder. For both versions alike.
+- **Who:** all banned and all random accounts of half B with 10 or more comments, at most 20,000 banned ones, like in January. Seed 1, 2,000 redraws of accounts, both versions on the same redrawn accounts.
+- **Protected crowds of rule 4:** heavy posters (20 or more posts), mostly over 18, under 90 days, "almost surely", measured values. Crowds with fewer than 30 accounts don't count.
+- **The script** (`scripts/february_exam.py`) is tried out on September 2025 first, where the answer is known. Not on January: that belongs to the frozen Basanos.
+- **I expect:** +3 to +6 points, random accounts about 1.1%, passed. The one I worry about is rule 2.
+
+### T: all comments of an account as one long text
+
+**Published first:** Li, Kang and De Bie 2026 (docs/28, section 6): an AI-text judge that guesses on single short comments gets 0.894 when the 50 comments of an account are joined. On made-up bots of one model. My GPT-2 test (docs/23, section 19) read every comment alone.
+
+`scripts/joined.py`. The newest 48 comments of an account, 300 characters each, no links, oldest first, with an empty line between them. The reader is Qwen2.5-1.5B-Instruct, which is already here, much newer than GPT-2, and reads far more at once. It reads at most the first 1,024 tokens. Binoculars itself needs two big models and doesn't fit on my card, so I use its cousin Fast-DetectGPT, which needs one.
+
+1. **Joined:** how likely the words are, how unsure the model is, likelier than its own choice would be, first choice, top 10.
+2. **Alone:** the same words, but every comment read by itself. So length can't be the difference, because both see the same words.
+3. **The gain** between both: how much does it help to know what the account wrote before? That's new, I found nobody who measured it. A bot that repeats its own pattern should help the model more.
+
+**Three steps, each only if the one before worked:**
+- **a) Does the tool work?** My own AI bots against random accounts: AUC of the joined score at least 0.70.
+- **b) Does it know anything Argus doesn't?** 1,000 banned and 1,000 random accounts of half B, October 2025 (not a test month). Inside five groups with about the same score of Argus, the best of the numbers needs a mean AUC of at least 0.55 (or at most 0.45). Shuffled for comparison.
+- **c) The real test:** all accounts of September to December, like the reader of section 14 (`scripts/new_clue.py`): at least 2 points more in the mean of September and November against shuffled, both months better.
+
+**I expect:** a) yes. b) just about, the gain more than the rest. c) under 2 points, like 15 ideas before it.
