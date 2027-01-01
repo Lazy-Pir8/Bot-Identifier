@@ -35,7 +35,7 @@ Written on 2026-12-27, from everything tried so far. This is the page to follow 
 
 ## 1. One round of the loop
 
-No step gets skipped. If one isn't possible (no internet, no battery), that gets written down and made up for later.
+The sequence is mandatory, no step gets skipped. If one isn't possible (no internet, no battery), that gets written down and made up for later.
 
 | Step | What to do | Done when |
 |---|---|---|
@@ -54,7 +54,7 @@ No step gets skipped. If one isn't possible (no internet, no battery), that gets
 
 ## 2. The rules of a fair test
 
-Most of these I learned the hard way.
+Most of these I learned the hard way, each one corresponds to a mistake that is documented somewhere in these pages.
 
 1. **Half A teaches, half B tests.** An account always belongs to the same half, in every month.
 2. **One month stays untouched** until a frozen version has been tested on it. That number is the honest one. Known months look 10 to 25 points better (docs/18, section 23).
@@ -88,7 +88,7 @@ Most of these I learned the hard way.
 | Sudden change of style | a good hint for bought accounts, too many mistakes alone | docs/15, section 15 |
 | **Habits carry over to strangers** | 20 of 23 AI accounts of the CMV experiment, 1 of 134 real debaters | docs/23, section 4 |
 
-**What they have in common:** each brought a new *kind* of information, or new examples. None was only a cleverer way to count the same thing.
+**What they have in common:** each contributed a new *kind* of information, or new examples. None was only a cleverer way to count the same thing.
 
 ---
 

@@ -68,7 +68,7 @@ Claude Code dug up these stories, checked the sources and wrote them down for th
 
 **What it adds up to.** In 2024 the Pew Research Center counted: of the web pages that existed in 2013, **38% were gone** ten years later. Even of pages from 2021 about one in five was gone after two years ([● Pew](https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/)).
 
-So far this was mostly carelessness, which almost makes it sadder. The words had no value to the companies any more. In the next part they suddenly have a great deal of value, and that turned out to be worse.
+So far this was mostly carelessness, which almost makes it sadder. The words had no economic value to the companies any more. In the next part they suddenly have a great deal of it, and that turned out to be worse.
 
 ---
 
@@ -92,7 +92,7 @@ So far this was mostly carelessness, which almost makes it sadder. The words had
 
 ## Part 4: The doors close (2023 to 2026)
 
-The language models had learned from public conversation. So this conversation, long treated as worthless, was suddenly worth money. The companies that held it locked it up, against the AI firms, and with them against everybody.
+The language models had learned from public conversation. So this conversation, long treated as worthless, was suddenly worth money. The companies that held it restricted access, against the AI firms, and with them against everybody.
 
 **Twitter, February 2023.** Free access for researchers ended. In a survey, over 100 research projects were cancelled, stopped or moved. Among the losses was **Botometer, a well-known detector of Twitter bots**. Where did the researchers want to go? By far most often: **to Reddit** ([● Columbia Journalism Review](https://cjr.org/tow_center/qa-what-happened-to-academic-research-on-twitter.php)).
 
@@ -137,10 +137,10 @@ These are **conclusions of this project**, not quotes and not measurements.
 
 ## What this story does not show
 
-- That bots drive people away from the internet. It feels likely, but it was not measured here.
-- That platforms close their data *in order to* hide bots. They give other reasons, and there is no evidence here against them.
-- It is told mostly from the USA and in English. Other countries have their own losses and their own rescuers.
-- It was written by Claude, made by Anthropic, which builds such language models and was sued by Reddit over its data in 2025. Readers should know that.
+- **No causal claim.** It feels likely that bots drive people away from the internet, but it was not measured here.
+- **No claim about motives.** That platforms close their data *in order to* hide bots is not supported by any evidence here. They give other reasons.
+- **A regional bias.** It is told mostly from the USA and in English. Other countries have their own losses and their own rescuers.
+- **Conflict of interest.** It was written by Claude, made by Anthropic, which builds such language models and was sued by Reddit over its data in 2025. Readers should know that.
 
 ---
 

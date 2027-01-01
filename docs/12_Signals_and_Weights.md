@@ -62,13 +62,13 @@ Measured on the `dev` half: 49 automated bots and 105 humans (`python scripts/si
 | Bot phrase list | 0.44 | Slightly the wrong way |
 | Short generic comments | 0.12 | **Clearly the wrong way.** People write short comments more often than bots |
 
-**Couldn't be tested:** account age, karma, dormancy and most network signals. Their data is missing or needs other accounts, so a 0.50 there means no information, not a bad signal.
+**Not testable here:** account age, karma, dormancy and most network signals. Their data is missing or needs other accounts, so a 0.50 there means no information, not a bad signal.
 
-**Limits**
+**Limitations**
 
-- Easy, automated bots from 2014 only. Nothing here applies to directed accounts or language-model bots.
-- Only 49 bots, so small differences between signals mean little.
-- These are the same accounts used for tuning. The final test needs new ones.
+- **Scope.** Easy, automated bots from 2014 only. Nothing here applies to directed accounts or language-model bots.
+- **Sample size.** Only 49 bots, so small differences between signals mean little.
+- **No independence.** These are the same accounts used for tuning. The final test needs new ones.
 
 ---
 
@@ -88,16 +88,16 @@ Measured on the `dev` half: 49 automated bots and 105 humans (`python scripts/si
 
 **Review of the 23:** 17 bots, 5 people who had erased their comments, 1 unclear (`data/review_identical_rule.csv`).
 
-- **The time limit matters most.** People trading in game subreddits type "added" many times, but over a few days.
-- **Erased comments are the trap.** Some people overwrite old comments with ".", "[deleted]" or a joke, so the archive shows the same text every time. The replies they received answer real statements on many topics, which shows the original text was different.
+- **Duration is the decisive parameter.** People trading in game subreddits type "added" many times, but over a few days.
+- **Erased comments are the trap.** Some people overwrite old comments with ".", "[deleted]" or a joke, so the archive shows the same text every time. The replies they received answer real statements on many topics, which demonstrates that the original text was different.
 - **How to avoid it:** erased comments are ignored (question 11, section 4). The archive copy used here has no field saying a comment was edited.
 
-**Limits**
+**Limitations**
 
-- One reviewer, who also saw the names and the text.
-- The numbers 20, 90% and 7 were chosen after seeing this data. They need a test on another month.
-- The window is 11 days, so "a long time" couldn't be tested beyond that.
-- The rule is narrow. It catches 7 of the 96 benchmark bots, so other signals must find the rest.
+- **One reviewer,** who also saw the names and the text, so the labels are not blind.
+- **Post hoc limits.** The numbers 20, 90% and 7 were chosen after seeing this data. They need a test on another month.
+- **Observation window.** It covers 11 days, so "a long time" couldn't be tested beyond that.
+- **Low coverage.** The rule is narrow. It catches 7 of the 96 benchmark bots, so other signals must find the rest.
 
 ### In the detector
 
@@ -136,10 +136,10 @@ It's kinda strange, people deleting their old comments. Why would anybody do tha
 | Length of the replies, in characters | 39 | 94 | 90 |
 | Share of replies that say "bot" | 17% | 0% | 0% |
 
-- At least 5% of replies say "bot": 25 of 30 bots, 3 of 104 humans, 0 of 5 people who erased. Only accounts with 5 or more replies are counted, which leaves out 19 of the 49 bots.
+- **Discrimination.** At least 5% of replies say "bot": 25 of 30 bots, 3 of 104 humans, 0 of 5 people who erased. Only accounts with 5 or more replies are counted, which leaves out 19 of the 49 bots.
 - **The idea works for open bots!** The five people who erased look like people.
 - **It fails for bots that hide.** The four in section 6 received 957 replies, and 4 of them say "bot". People believed them. So human-looking replies must not clear an account by themselves.
-- Many of these bots have "bot" in their name, which makes people say it.
+- **A confound:** many of these bots have "bot" in their name, which makes people say it.
 
 ### Why people erase, and when
 
@@ -152,7 +152,7 @@ It's kinda strange, people deleting their old comments. Why would anybody do tha
 | Many users erased their histories during the June 2023 protest over API prices. Some said Reddit restored them | Forum posts only, not confirmed |
 | Bad actors delete too. On Twitter some accounts deleted in bulk to post over 26,000 tweets a day and avoid limits | [Torres-Lugo et al. 2022](https://arxiv.org/abs/2203.13893) |
 
-So erasing is no evidence of a bot by itself: ordinary people do it often. My guess, hiding one's identity, is one of the real reasons, but not the most common one in the survey.
+So erasing is no evidence of a bot by itself: ordinary people do it often. My guess, hiding one's identity, is one of the real reasons, but in the survey it is not the most common one.
 
 **To study when newer data arrives:** how often people and bots erase, how soon after posting, all at once or a little at a time, and what sets it off. Arctic Shift files from November 2023 on check every comment again after 36 hours and mark `is_edited` and `was_deleted_later`. Erasing after those 36 hours won't show.
 
@@ -160,7 +160,7 @@ So erasing is no evidence of a bot by itself: ordinary people do it often. My gu
 
 ## 5. Signal: never sleeps
 
-Everybody has to sleep. Bots don't. It's the most intuitive signal of all, so the question was only: how long is too long?
+Everybody has to sleep. Bots don't. It's the most intuitive signal of all, so the only open parameter is: how long is too long?
 
 **Test:** the longest stretch without a single 5-hour pause, for all 138,553 accounts with 20 or more comments (`python scripts/never_sleeps.py`).
 
@@ -177,8 +177,8 @@ The human median is 8 hours and the longest is 21.
 
 - **24 hours is too short.** Hundreds of accounts reach it, most of them unreviewed, and people do stay up for a day.
 - **The two who look like people** went 93 and 86 hours. They may sleep under 5 hours, share the account, or be automated.
-- Quiet bots are missed: a bot that rarely posts leaves long pauses.
-- The limits were chosen on this data, by one reviewer who saw the names.
+- **Quiet bots are missed:** a bot that rarely posts leaves long pauses.
+- **Limitation.** The limits were chosen on this data, by one reviewer who saw the names.
 
 **Hard rule (2026-12-24):** 72 hours without a 5-hour pause is definitely a BOT. 24 hours is not a hard rule, just so no person gets called a bot for one crazy night.
 
@@ -196,11 +196,11 @@ The human median is 8 hours and the longest is 21.
 - The benchmark humans didn't show this: none of the 209 reached 48 hours. Only the full population did.
 - The 48-hour, 3-hour version was accepted (question 13), and then replaced by the best fit below.
 
-**Are the hard rules enough alone?** No. The identical-comment rule and the last row of the table together find 45 of 96 benchmark bots (25 of 49 dev, 20 of 47 test) and flag 0 of 209 humans. They miss 51 bots, so weighted signals are still needed for the rest.
+**Are the hard rules sufficient alone?** No. The identical-comment rule and the last row of the table together find 45 of 96 benchmark bots (25 of 49 dev, 20 of 47 test) and flag 0 of 209 humans. They miss 51 bots, so weighted signals are still needed for the rest.
 
 ### Best fit
 
-I wanted the best fit, not a guess: shorter and longer breaks, more and fewer hours, whatever works best and still flags nobody wrongly (question 13). So all combinations of 11 break lengths, from 1 to 8 hours, were tried on 138,553 accounts (`python scripts/fit_sleep_rule.py`). Another 154 accounts near the limits were labelled with **names and hours hidden** (`data/review_sleep_blind.csv`): 146 look like people, 7 are bots, 1 is unclear. That gives 141 known bots.
+I wanted the best fit, not a guess: shorter and longer breaks, more and fewer hours, whatever works best and still flags nobody wrongly (question 13). So an exhaustive search was run over all combinations of 11 break lengths, from 1 to 8 hours, on 138,553 accounts (`python scripts/fit_sleep_rule.py`). Another 154 accounts near the limits were labelled blind, with **names and hours hidden** (`data/review_sleep_blind.csv`): 146 look like people, 7 are bots, 1 is unclear. That gives 141 known bots.
 
 | Break | Longest any likely person lasted | Bots above that |
 |---|:---:|:---:|
@@ -222,9 +222,9 @@ I wanted the best fit, not a guess: shorter and longer breaks, more and fewer ho
 
 - **Under 36 hours is never safe,** whatever the break. Someone kept going for 35 hours without even a 1-hour break.
 - **72 hours became 96** for the 5-hour break, because two likely people reached 86 and 93 hours.
-- **Check on unused accounts:** limits chosen on a random half were tested on the other half, 200 times. With no safety margin, the 3-hour break flagged 0.58 likely people on average. With 15% added it flagged none. For the 5-hour break it was 0.87, and 0.46 with 15% added.
+- **Validation on unused accounts:** limits chosen on a random half were tested on the other half, 200 times. With no safety margin, the 3-hour break flagged 0.58 likely people on average. With 15% added it flagged none. For the 5-hour break it was 0.87, and 0.46 with 15% added.
 - **So the margins are thin.** Both limits sit only 3 hours above the longest likely person. On a bigger dataset someone will probably pass them, the 96-hour one first. Fit them again on newer data.
-- "Likely person" is one reviewer's judgement from five comments. The account that reached 45 and 93 hours never took a 6-hour break in ten days, so it may be a bot or a shared account.
+- **Label quality.** "Likely person" is one reviewer's judgement from five comments. The account that reached 45 and 93 hours never took a 6-hour break in ten days, so it may be a bot or a shared account.
 
 ### Full month: raise the limits or not?
 
@@ -304,7 +304,7 @@ It never decides alone. Its weight is set together with the others.
 | A week | 0.8 | **0.19** |
 | A day | 1 | **0.54** |
 
-**There is no best limit.** At 3 times N or more there are 9 bots and 15 likely people. Above 10.8 times N one bot remains. No speed separates the two groups, so the burst stays a small signal.
+**There is no best limit.** At 3 times N or more there are 9 bots and 15 likely people. Above 10.8 times N one bot remains. The two distributions overlap at every speed, so the burst stays a small signal.
 
 **First formula (replaced)**
 
@@ -322,7 +322,7 @@ It never decides alone. Its weight is set together with the others.
 
 With this first formula, 1,000 comments spread over a month score 0, over a week about 0.8, and in one day 1.
 
-**Bursts are weak evidence.** Surprise: the fastest accounts are mostly people (`python scripts/fast_posters.py`). 78 fast accounts were labelled with names hidden: 70 look like people, 5 are bots, 3 are unclear (`data/review_fast_posters.csv`).
+**Bursts are weak evidence.** Contrary to what one would think, the fastest accounts are mostly people (`python scripts/fast_posters.py`). 78 fast accounts were labelled with names hidden: 70 look like people, 5 are bots, 3 are unclear (`data/review_fast_posters.csv`).
 
 | Burst score | Accounts | Bots | Likely people | Unclear | Not reviewed |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -355,7 +355,7 @@ The old signal counted which hours of the day were ever used. The new one is the
 | Bots called BOT | 87 of 96 | **75 of 96** | 70 of 94 |
 | People called BOT | 2 of 209 | **0 of 209** | 0 of 209 |
 
-With names visible, 12 bots were lost. 15 of the 21 missed bots have a bot-like name. The rule "bot-like name plus some odd timing" had been met by almost everyone, because the old timing signal was noisy, so the name alone was deciding. What a name should count for was question 15.
+With names visible, 12 bots were lost. 15 of the 21 missed bots have a bot-like name. The rule "bot-like name plus some odd timing" had been met by almost everyone, because the old timing signal was noisy, so in effect the name alone was deciding. What a name should count for was question 15.
 
 **After decision 15 (names count little) and the second burst formula:** 74 of 96 bots with names visible, 70 of 94 with names hidden, and 0 of 209 people in both. Names can never be enough. People are creative, and somebody hiding a bot would never give it a bot name.
 
@@ -373,7 +373,7 @@ This gave me goosebumps. Found while reviewing section 5: `poslime`, `neutlime`,
 
 Several comments talk about a video ("I've watched this video so many times now"), so they were probably copied from YouTube. That's a guess, not checked.
 
-**Why this matters:** these are the first bots in the study that pass as people. In 2014! They also show that the "human" group may contain hidden bots.
+**Why this matters:** these are the first bots in the study that pass as people. In 2014! They also demonstrate that the "human" group may contain hidden bots.
 
 ---
 
@@ -393,7 +393,7 @@ Several comments talk about a video ("I've watched this video so many times now"
 - **The idea works.** Counting ordinary comments in the moderator's own subreddit too finds more of them, because many moderators talk there as well.
 - **It isn't proof.** `AutoModerator` passes because it posts many kinds of message. One other account passes because it has a few human-sounding comments among 1,704 removals, and it never sleeps.
 - **It must not cancel a hard rule.** The hidden bots in section 6 also write varied comments everywhere.
-- The 80 were not checked one by one. The samples shown look like people.
+- **Limitation.** The 80 were not checked one by one. The samples shown look like people.
 
 **Use:** varied ordinary comments lower the template signal. They don't lower the sleep rule.
 
@@ -401,7 +401,7 @@ Several comments talk about a video ("I've watched this video so many times now"
 
 ## 8. Wait, how can anybody even know who is a bot?
 
-I asked this right in the middle of everything, because it's the question the whole study stands on. The honest answer: there is no answer key. Reddit doesn't say which accounts are bots, so every "bot" or "likely person" here is a judgement by the reviewer (Claude), from reading comments.
+I asked this right in the middle of everything, because it's the question the whole study stands on. The answer: no ground truth exists. Reddit doesn't say which accounts are bots, so every "bot" or "likely person" here is a judgement by the reviewer (Claude), from reading comments.
 
 | Points to a bot | Points to a person |
 |---|---|
@@ -418,7 +418,7 @@ I asked this right in the middle of everything, because it's the question the wh
 | 78 fast accounts | Five comments each, names hidden | Medium |
 | 7 accounts that set the sleep limits | Read again, nine comments each with the comment they answered. All still look like people | Higher |
 
-**Weak points**
+**Consequences for validity**
 
 - **A bot that writes like a person would be labelled a person.** The four hidden bots looked human until their timing was checked.
 - So "0 likely people flagged" means none that *look* like people. It doesn't prove that no person was flagged, or that everyone else is human.
@@ -442,9 +442,9 @@ I asked this right in the middle of everything, because it's the question the wh
 | Bots, Palmer dataset | A public bot list, comments collected by that author. Newest comments from 2010 to 2020 | 315 |
 | People, Palmer dataset | The author read their posts. Mostly 2020 | 110, of which 109 could be tested |
 
-- The June test uses only days **after** the 11-day window on which the rules were fitted.
-- Some bots are in both datasets and in the benchmark, so the bot groups are not independent.
-- Experts and well-known users aren't typical people. Moderators and heavy posters are harder, see below.
+- **Separation in time.** The June test uses only days **after** the 11-day window on which the rules were fitted.
+- **Overlap.** Some bots are in both datasets and in the benchmark, so the bot groups are not independent.
+- **Selection.** Experts and well-known users aren't typical people. Moderators and heavy posters are harder, see below.
 
 ### Detector results
 
@@ -457,15 +457,15 @@ I asked this right in the middle of everything, because it's the question the wh
 | Palmer bots | 194 of 315 (61.6%) | 160 of 315 (50.8%) |
 | Palmer bots that are not in the benchmark | 132 of 222 (59.5%) | 109 of 222 (49.1%) |
 
-- **No person was even SUSPECT.** The detector is safe, but it misses many bots.
-- The benchmark gave 77%, so it was too kind. On bots that aren't in it, it finds 57% (June) and 60% (Palmer) with names visible, and 39% and 49% with names hidden.
-- `python scripts/outside_labels.py`, `python scripts/palmer_test.py`
+- **No person was even SUSPECT.** The detector is safe, but its sensitivity is low.
+- **The benchmark was too kind.** It gave 77%. On bots that aren't in it, the detector finds 57% (June) and 60% (Palmer) with names visible, and 39% and 49% with names hidden.
+- **Scripts:** `python scripts/outside_labels.py`, `python scripts/palmer_test.py`
 
 ### The lists contain mistakes
 
 - **New June bots:** 10 were missed. Five of them write like ordinary people and have "bot" in their name. A sixth is unclear.
 - **Palmer bots:** 121 were missed. A random 40 were read: 32 bots, 3 ordinary people, 5 unclear.
-- So a list is good evidence, but not certain. The labels are in `data/review_listed_bots.csv`.
+- **Conclusion.** A list is good evidence, but it contains label noise. The labels are in `data/review_listed_bots.csv`.
 
 ### Which behaviour separates them
 
@@ -498,9 +498,9 @@ Claude's labels, which include moderators, fast posters and people who rarely sl
 | 0.70 | 50 | 3 |
 | 0.80 | 40 | 3 |
 
-- The three people at 0.80 or more repeat one word or phrase, or paste tip messages. The next ones count in r/counting or paste moderation notes.
-- So resemblance is a strong signal, but not a hard rule alone. (At that point it was **not in the code yet**, see below.)
-- The limits above were looked at on the same accounts, so the final one must be confirmed on newer data.
+- **Who scores high without being a bot?** The three people at 0.80 or more repeat one word or phrase, or paste tip messages. The next ones count in r/counting or paste moderation notes.
+- **Conclusion.** Resemblance is a strong signal, but not a hard rule alone. (At that point it was **not in the code yet**, see below.)
+- **Limitation.** The limits above were looked at on the same accounts, so the final one must be confirmed on newer data.
 
 ---
 
@@ -515,8 +515,8 @@ The same test on accounts from after ChatGPT (sources in [docs/13](13_Datasets_a
 | BotSim-24, simulated | **0 of 426** | 2 of 600 |
 | BotBouncer 2026 | **0 of 202** | 1 of 290 |
 
-- **Resemblance finds simple bots and misses modern ones.** Modern bots write every comment new, and score like people (0.38 and 0.39, people 0.36 and 0.37). This is where it got real: old bots are a solved game, modern ones aren't.
-- It's still safe: 4 of 1,120 people. One of them is `PoliticsModeratorBot`, a bot that BotSim-24 lists as a person.
+- **Resemblance finds simple bots and misses modern ones.** Modern bots write every comment new, and their distribution coincides with that of people (0.38 and 0.39, people 0.36 and 0.37). This is where it got real: old bots are a solved game, modern ones aren't.
+- **It's still safe:** 4 of 1,120 people. One of them is `PoliticsModeratorBot`, a bot that BotSim-24 lists as a person.
 
 ### Resemblance in the detector
 
@@ -556,9 +556,9 @@ Finally something! Bots write comments that are all about the same length. Peopl
 | 0.45 | **66** | **0** | 13 |
 | 0.50 | 77 | 0 | 21 |
 
-- No other behaviour measured is above 0.72 on both modern sets.
-- The 13 BotSim people had not been read at this point. They may be real people or wrong labels.
-- It started as a second sign only. Question 17 asked whether it should count on its own, see below.
+- **Comparison.** No other behaviour measured is above 0.72 on both modern sets.
+- **Unchecked labels.** The 13 BotSim people had not been read at this point. They may be real people or wrong labels.
+- **Role.** It started as a second sign only. Question 17 asked whether it should count on its own, see below.
 
 ### Even length in the detector
 
@@ -592,9 +592,9 @@ Finally something! Bots write comments that are all about the same length. Peopl
 
 - **Together: 123 of 429 modern banned accounts (29%), and 0 of 458 verified people.**
 - **It doesn't find bots written by GPT-4o-mini in BotSim-24.** Their lengths vary more.
-- The limits were chosen while looking at these same sets, so the result must be confirmed on new data.
+- **No independent confirmation yet.** The limits were chosen while looking at these same sets, so the result must be confirmed on new data.
 - **Easy to avoid.** A bot that varies its length escapes. The signal needs others beside it.
-- Nobody knows how many of the banned accounts are programs. Some may be human spammers.
+- **Label uncertainty.** Nobody knows how many of the banned accounts are programs. Some may be human spammers.
 
 ---
 
@@ -618,9 +618,9 @@ Finally something! Bots write comments that are all about the same length. Peopl
 
 - **The hunch holds in both sets,** but is weak alone.
 - **Rarely speaking of oneself is the strongest habit.** Modern bots say "I" in 8% and 19% of comments, people in 25% and 33%. Makes sense if you think about it: there is no "I" there.
-- Swearing and using numbers also lean the same way in both sets. They became part of the human words below.
-- Long dashes, full stops and questions point different ways in the two sets, so they aren't safe signs.
-- On the older sets these habits don't work. Simple bots don't write like this.
+- **Same direction in both sets:** swearing and using numbers. They became part of the human words below.
+- **Inconsistent, so not usable:** long dashes, full stops and questions point different ways in the two sets.
+- **No effect on the older sets.** Simple bots don't write like this.
 
 **First version of the rule** (question 18, changed by question 21 below): it never decides alone. It supports comments of *fairly* even length (spread 0.70 or less) when all of this holds:
 
@@ -635,8 +635,8 @@ Finally something! Bots write comments that are all about the same length. Peopl
 | BotSim-24 | 130 of 279 | 2 of 452 | 135 of 284 | 7 of 445 |
 | BotBouncer 2026 | 10 of 218 | 0 of 237 | 15 of 211 | 2 of 221 |
 
-- Both halves and the cost below were seen before settling on 0.70, so half B is not a clean test. A wider limit found more bots, but more people too.
-- Without the agreeing part, the best version found 92 bots for 9 people in half B. With it, a version of about the same strength found 88 for 3.
+- **Selection bias.** Both halves and the cost below were seen before settling on 0.70, so half B is not a clean test. A wider limit found more bots, but more people too.
+- **Contribution of agreeing.** Without that part, the best version found 92 bots for 9 people in half B. With it, a version of about the same strength found 88 for 3.
 
 **What it costs:** 39 of 46,343 random accounts from June 2014 (0.8 in 1,000), nearly all ordinary people (`python scripts/agreeable.py`). In the modern sets, 11 people were newly called BOT. All 11 were read, and all look like ordinary people writing short political comments.
 
@@ -652,9 +652,9 @@ Finally something! Bots write comments that are all about the same length. Peopl
 | Palmer 2020 | 227 of 315 | 227 of 315 | 1 of 109 |
 | Claude's labels, hard cases | 58 of 64 | 58 of 64 | 6 of 231 |
 
-- Of the 27 BotSim people, 13 were read before (ten news outlets, one bot, two that paste news) and 9 now (ordinary people). Five were not read.
+- **Who the people are.** Of the 27 BotSim people, 13 were read before (ten news outlets, one bot, two that paste news) and 9 now (ordinary people). Five were not read.
 - **Most of the gain is on simulated bots.** They were all written by one model with one kind of instruction, so they share a style. On real banned accounts the gain is smaller, 25 of 429.
-- Most of these comments are about news and politics. Other topics may differ.
+- **Topic.** Most of these comments are about news and politics. Generalisation to other topics is untested.
 
 ### Human words: protecting people
 
@@ -662,9 +662,9 @@ Finally something! Bots write comments that are all about the same length. Peopl
 
 **Test** (`python scripts/word_analysis.py`): 3,473 words, word pairs and symbols, counted per 100 words so that long comments get no advantage. Links are left out. A sign had to point the same way in both modern sets, on half A of the accounts. Half B then checked it.
 
-- **230 signs point to people, only 5 to bots.** On half B, 228 and 5 point the same way.
-- So words can recognise a person much better than a bot. The idea to use them only as protection fits perfectly.
-- The five of bots are "this", "just", "real", "how" and the curly apostrophe. They are not used.
+- **230 signs point to people, only 5 to bots.** On half B, 228 and 5 point the same way, so the result replicates.
+- **Interpretation.** Words can recognise a person much better than a bot. The idea to use them only as protection fits perfectly.
+- **The five of bots** are "this", "just", "real", "how" and the curly apostrophe. They are not used.
 
 | Group | Signs used | A typical person, per 100 words |
 |---|---|:---:|
@@ -723,12 +723,12 @@ Words about a topic, such as "year" or "the US", were left out by hand.
 
 The benchmark, June 2014, Palmer 2020 and Claude's labels did not change.
 
-**Limits**
+**Limitations**
 
 - **On real banned accounts it finds almost no new bots,** one more. The gain there is that no person is called BOT any more. The gain in bots is on simulated ones, which all come from one model.
-- The groups were chosen on half A, but the limits 0.6, 0.80 and 25% after seeing all the data.
-- English only. Other languages have none of these words, so those people are not protected.
-- A bot can be told to write "I" and "was". This will age.
+- **Selection bias.** The groups were chosen on half A, but the limits 0.6, 0.80 and 25% after seeing all the data.
+- **English only.** Other languages have none of these words, so those people are not protected.
+- **It will age.** A bot can be told to write "I" and "was".
 
 ### Behaviour in conversations: first test, on 2014
 
@@ -799,7 +799,7 @@ Preliminary, about 23 hours of Reddit, accounts with 10 or more comments in that
 | Minutes before answering, median | 77 | 60 |
 | Answers within 30 seconds | 0% | 0% |
 
-So "ignores replies" and "answers in seconds", which were so strong in 2014, may not work on modern bots. They are **not** in the detector as signs of their own. More days are needed.
+So "ignores replies" and "answers in seconds", which were so strong in 2014, may not generalise to modern bots. They are **not** in the detector as signs of their own. More days are needed.
 
 **2. Games write comments in a person's name.** The rule for never answering fired on 28 of 2,097 random accounts (`python scripts/never_answers.py FOLDER --read`). Claude Opus 5.6 read them: 15 are players of one Reddit game, which posts "New mission discovered by ..." from the player's own account. Others are open tools (removal messages, votes, job advertisements, news summaries), and at least two look like hidden advertising or AI advice. How to treat game messages was question 24, answered below.
 
@@ -821,9 +821,9 @@ The 14 people score 0.20 or less on everything else.
 
 **Result on these 2014 accounts:** 103 of 117 bots are found, from 97. People called BOT: 0 of 531, as before. The limits were chosen on the same accounts.
 
-- It needs whole threads. The live collectors don't have them, so today it works only on data read by `scripts/stream_month.py`.
+- **Data requirement.** It needs whole threads. The live collectors don't have them, so today it works only on data read by `scripts/stream_month.py`.
 - **You'd expect modern bots to answer faster than people. In this data they don't!** First five days of October 2025: median 85 minutes for 58 banned accounts, 72 for 141 people. One of the 58 gave half of its answers within 2 minutes.
-- Of 8,426 random accounts of 2025, 3 gave 80% or more of their answers within 30 seconds, and all 3 look automated. At 50%, most look like people chatting live.
+- **Specificity:** of 8,426 random accounts of 2025, 3 gave 80% or more of their answers within 30 seconds, and all 3 look automated. At 50%, most look like people chatting live.
 
 ### Messages of games and apps
 
@@ -870,7 +870,7 @@ The 14 people score 0.20 or less on everything else.
 | Length spread | 0.41 / 0.38 | 0.75 | 0.85 |
 | Minutes before answering | 0.54 / 0.56 | 49 | 38 |
 
-So modern banned bots do reply less than random accounts, only much less clearly than old bots.
+So modern banned bots do reply less than random accounts, but the effect is far smaller than for old bots.
 
 **All signals together,** fitted on half A and tested on half B:
 
@@ -884,7 +884,7 @@ So modern banned bots do reply less than random accounts, only much less clearly
 
 - **Conversations are the best group of signals on modern bots.**
 - **The same measurements, weighed better, would find more than twice as many** at about the same cost. This is the case for new weights, later, on more data.
-- No single signal is strong on modern bots.
+- **No single signal is strong on modern bots.** Discrimination arises only from the combination.
 
 ### Who are the people? Can a human be recognised for sure?
 
@@ -913,10 +913,10 @@ So modern banned bots do reply less than random accounts, only much less clearly
 | **Most human 25%** | **5.9%** | 28.3% |
 | Most human 50% | 15.2% | 58.5% |
 
-- So a group of rather sure humans can be made, but only a part of all people can be recognised that way. The others stay "not sure".
-- More comments did not help here: with 30 or more, 5.9% slip in at 25% as well. This is a few days per account. Longer histories are not tested yet.
+- **Result.** A group of rather sure humans can be made, but only a part of all people can be recognised that way. The others stay "not sure".
+- **More comments did not help here:** with 30 or more, 5.9% slip in at 25% as well. This is a few days per account. Longer histories are not tested yet.
 
-**3. Danger: a circle.** If humans are picked by a signal and the same signal is then tested on them, it always looks good. So humans are picked with some groups of signals, and another group is tested on them:
+**3. Danger: circular reasoning.** If humans are picked by a signal and the same signal is then tested on them, it always looks good. So humans are picked with some groups of signals, and another group is tested on them:
 
 | Humans picked by | Banned that slip in, at 25% |
 |---|:---:|
@@ -940,10 +940,10 @@ Even one group alone is good enough to clean the random accounts. The final test
 | The first rule, and 40%+ of its answers continue a conversation | 8.0% | 19.2% | 29.9% |
 
 - **Nope! Variety alone doesn't show a human.** Banned accounts write in 8 subreddits (median), random ones in 7. Nearly all their messages are different too (99%).
-- The opposite is still useful: the same message again and again is a sign of a bot.
+- **The converse is still useful:** the same message again and again is a sign of a bot.
 - **Best simple rule:** the comments don't resemble each other (under 0.33), and the account answers 20% or more of the people who reply to it. Chosen on half A. On half B 4.3% of banned, 15.9% of random and 18.2% of checked people pass. A looser one (0.36) lets 8.0%, 25.6% and 27.3% pass.
-- All signals together do a little better: 6.0% of banned at 25% of random accounts.
-- One week per account at most. Whole histories may give a clearer picture.
+- **All signals together** do a little better: 6.0% of banned at 25% of random accounts.
+- **Limitation.** One week per account at most. Whole histories may give a clearer picture.
 
 **Decision (2026-12-26, question 28):** the middle rule, about 4% of banned accounts and 16% of random ones. It is now in the detector (`surely_human` in `src/features/conversation_analyzer.py`):
 
@@ -972,9 +972,9 @@ Even one group alone is good enough to clean the random accounts. The final test
 | **2014, bots** | 117 | 104 | 3 | 10 | **0** |
 | **2014, people** | 531 | 0 | 1 | 379 | **151 (28%)** |
 
-- The limits were chosen on half A. Half B gives nearly the same.
+- **Validation.** The limits were chosen on half A. Half B gives nearly the same.
 - **Without whole threads nobody is called HUMAN.** This is so for the browser extension, the live scan and the benchmark. They can say BOT, SUSPECT or UNSURE.
-- **Circle:** people picked by this rule must not be used to test resemblance or answering.
+- **Circularity:** people picked by this rule must not be used to test resemblance or answering.
 
 
 ### All of October 2025
@@ -1006,7 +1006,7 @@ The first whole month of Reddit! 37.8 GB read in 1,386 pieces in 228 minutes, th
 | Replies received per comment | 0.34 / 0.34 | 0.26 | 0.41 |
 | Length spread | 0.35 / 0.35 | 0.73 | 0.90 |
 
-Both halves agree to within 0.01, so a month is enough data for single signals. **With whole histories, conversations separate better than in the first look** (0.35 then, 0.30 now).
+The two halves agree to within 0.01, so a month is enough data for single signals. **With whole histories, conversations separate better than in the first look** (0.35 then, 0.30 now).
 
 **All signals together,** fitted on half A and tested on half B. Found when 1%, 2% and 5% of random accounts are flagged:
 
@@ -1041,7 +1041,7 @@ All four also need 95% different messages. The last one would call many more peo
 | Banned, all | 24,813 | 48.1% | 7.9% | 42.5% | 1.3% | 0.1% |
 | Random, all | 15,000 | 3.6% | 2.2% | 83.6% | 10.6% | 0.0% |
 
-**The single signals keep their order,** which is reassuring. AUC, October then December: answers that continue a conversation 0.30, 0.25. Answers those who reply 0.31, 0.27. Resemblance 0.70, 0.70. Human words 0.33, 0.33. Next comment within 60 seconds 0.66, 0.68. Length spread 0.35, 0.31.
+**The ranking of the single signals is stable,** which is reassuring. AUC, October then December: answers that continue a conversation 0.30, 0.25. Answers those who reply 0.31, 0.27. Resemblance 0.70, 0.70. Human words 0.33, 0.33. Next comment within 60 seconds 0.66, 0.68. Length spread 0.35, 0.31.
 
 | Signals used (simple regression) | AUC October | AUC December | Found at 1% / 2% / 5% of random, December |
 |---|:---:|:---:|:---:|
@@ -1061,9 +1061,9 @@ All four also need 95% different messages. The last one would call many more peo
 | Palmer 2020, 20+ comments | 227 of 315 (72%) | 1 of 109 |
 | **Banned accounts, October 2025** | **310 of 2,727 (11%)** | not known. 1.5% of random accounts |
 
-- Some limits were chosen on the older groups, so new old bots may be found a little less often.
-- It isn't certain that good language models are the only reason. A ban doesn't tell how an account was run. Among 16 missed accounts that were read, some wrote only a few words, some traded upvotes or hid advertising, and some talked normally.
-- Bots that repeat themselves are found. Bots that vary their text or write very little are missed.
+- **Possible bias.** Some limits were chosen on the older groups, so new old bots may be found a little less often.
+- **The cause is not established.** It isn't certain that good language models are the only reason. A ban doesn't tell how an account was run. Among 16 missed accounts that were read, some wrote only a few words, some traded upvotes or hid advertising, and some talked normally.
+- **In short:** bots that repeat themselves are found. Bots that vary their text or write very little are missed.
 
 ### My own bots, written by a language model
 
@@ -1095,9 +1095,9 @@ All four also need 95% different messages. The last one would call many more peo
 | **3. With hidden advertising** | **0 of 8** | 0.49 | 1% | 80% |
 
 - **All three levels write comments of too even length,** hardly ever very short or very long ones. That's what betrays them: AUC 0.97 or more against the real accounts. So even the smartest bot has a tell!
-- Resemblance is no help. These bots score as low as people (0.28 to 0.30, real accounts 0.31), so the first sign of "surely human" doesn't stop a good model. The second one, answering people, was not tested.
-- Human words work on level 1 only (0.62 against 0.81).
-- All 120 comments per level were written in one go, which may make them more even than those of a real bot.
+- **Resemblance is no help.** These bots score as low as people (0.28 to 0.30, real accounts 0.31), so the first sign of "surely human" doesn't stop a good model. The second one, answering people, was not tested.
+- **Human words** work on level 1 only (0.62 against 0.81).
+- **A confound:** all 120 comments per level were written in one go, which may make them more even than those of a real bot.
 
 **Does it hold for real banned accounts?** (`python scripts/own_bots_check.py FOLDER`), 15 or more comments, 1 to 11 October 2025:
 
@@ -1110,7 +1110,7 @@ All four also need 95% different messages. The last one would call many more peo
 | Length spread | 0.78 | 0.90 | 0.25 / 0.35 / 0.49 | 0.38 / 0.37 |
 
 - **Most banned accounts don't write like my bots.** They write very short comments, half as long as those of random accounts. Accounts with even, medium length comments are only 4 to 8% of the banned ones.
-- So the modern bots that get missed are mostly not talkative language models. A model can be told to write briefly, so this doesn't prove that they don't use one.
+- **Interpretation.** The modern bots that get missed are mostly not talkative language models. A model can be told to write briefly, so this doesn't prove that they don't use one.
 - **Writing very short comments is one of the best single signs so far.** It can't decide alone, since many people write briefly too.
 - **A looser limit for even length was not adopted.** From 0.45 to 0.50 it finds 7.1% of banned accounts, from 6.0%, but also 1.8% of random ones, from 1.1%.
 

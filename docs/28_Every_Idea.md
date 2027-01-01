@@ -95,7 +95,7 @@ Written on 2026-12-31. How to read "checked": *read* means the page itself was r
 
 **The rhythm.** RSC, Ferraz Costa et al. 2015, [read in part](https://repositorio.usp.br/bitstream/handle/BDPI/49186/2711098.pdf?sequence=1&isAllowed=y), and it was even made with Reddit data! The gaps between a person's comments have two humps (about 100 seconds and about 10,000), a spike every 24 hours, heavy tails, and long gaps tend to follow long ones. **Tested as "R".**
 
-**Doubt your teachers.** Confident learning, Northcutt, Jiang, Chuang 2021, [found](https://arxiv.org/abs/1911.00068): find the labels that are probably wrong and leave them out. **Tested as "L".**
+**Doubt your teachers.** Confident learning, Northcutt, Jiang, Chuang 2021, [found](https://arxiv.org/abs/1911.00068): identify the labels that are probably wrong and leave them out. **Tested as "L".**
 
 **Bots change.** Alzahrani, Beale, Hendley 2025, [abstract](https://arxiv.org/abs/2512.17067): in 2,615 advertising bots on Twitter all ten measured habits changed over the years. So every detector gets old, mine too. MGDIL, Qiao et al. 2026, [read in part](https://arxiv.org/html/2603.27928), tries to learn only what stays the same everywhere, with a large language model that summarises each account. **Not tested:** it needs many data sets from different sites, and far more computer than I have.
 
@@ -126,9 +126,9 @@ All in docs/27, section 16. The ruler was Basanos himself, not only Argus, and i
 | Z. All together | +0.09 | out |
 | **N. Argus alone, with stricter limits, instead of "both must agree"** | **+5.91, in 6 of 6 months** | **passed January 2026 with +5.80, in use since 2027-01-01** |
 
-**So can I say that nothing more can be added?** Almost, and I want to say it exactly:
-- **From the comments and posts of one account in one month: yes, I've reached the end.** Fifteen new ideas since the evening of 2026-12-29 (waking up, fitting answers, the reader, flairs, cleaner teachers, behaviour words, all of those together, the reader mixed in, and the seven here) and not one brought 2 points. A language network that only reads, and habits that are only counted, end up at the same bots.
-- **From better use of what he already knows: no, there was still something,** and I only found it by accident. That's why I don't write "perfect" here.
+**So can I say that nothing more can be added?** Almost, and the exact statement is this:
+- **From the comments and posts of one account in one month: yes, the information is exhausted.** Fifteen new ideas since the evening of 2026-12-29 (waking up, fitting answers, the reader, flairs, cleaner teachers, behaviour words, all of those together, the reader mixed in, and the seven here) and not one brought 2 points. A language network that only reads, and habits that are only counted, converge on the same bots.
+- **From better use of what the detector already knows: no, there was still something,** and I only found it by accident. That's why I don't write "perfect" here.
 - **From new kinds of data: probably a lot.** Whole networks, and better labels (section 4).
 - **The hole that stays:** old accounts. Of 81 confirmed bots over two years old, 11 are found "almost surely".
 

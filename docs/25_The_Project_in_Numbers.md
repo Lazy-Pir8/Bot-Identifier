@@ -51,7 +51,7 @@ The 342 GB don't include what was read twice after a stop, the posts, the ban li
 | Lines of Python | about 24,100 |
 | Study scripts | 215 |
 | Automatic tests | 172, all passing |
-| Diary entries | 132 |
+| Diary entries | 133 |
 | Raw result files anybody can check | 268 |
 
 ## How far it has come

@@ -1126,6 +1126,12 @@ New entries go at the bottom. Each says what the goal was, what was done, what c
 - **The data.** The upload to Kaggle began, private and encrypted (docs/13, "The move to Kaggle"). Measured speed of my connection: about 2.5 MB per second.
 - **A find on the way:** about 32 of the 42 GB of months are `crowd_*` files, of which question 2 needs one number per community. `scripts/month_places.py` keeps exactly that, and `scripts/both_ends.py` reads it.
 
+### Entry 133: 2027-01-01, every page like page 21
+
+- **The language.** I liked docs/21 the most, so the other long pages follow it now: docs/10, 12, 15, 18, 22, 23, 26, 27 and 28, about 400 passages. Casual where I tell something, the language of a paper where something is measured or concluded. What was written before a test (expectations, rules, goals) stays word for word, and so do this diary, the prompts in docs/16 and the pages in `docs/early`. The same script as in entry 132 refused every passage in which a digit, a link or a file name had changed.
+- **Deleting, with a second lock.** The upload check only proved that Kaggle has the same package as I have. It didn't prove that the package holds the same files as the originals. So now every package is opened again and compared byte by byte, before one original may go (docs/13, "The move to Kaggle").
+- **A mistake:** my script was too impatient and began to send 3 GB twice. Found after a few minutes, fixed, nothing lost.
+
 ## 8. Old notes from the status page (moved here on 2027-01-01)
 
 The status page had grown into a pile of plans from ten days, most of them done long ago. It's rewritten now. What stood there is kept here word for word, so **nothing below is a current plan.**

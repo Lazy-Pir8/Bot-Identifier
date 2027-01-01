@@ -166,13 +166,24 @@ So whatever I don't need right now moves to Kaggle, and my laptop keeps only wha
 | Stays here for question 2 | Lives on Kaggle |
 |---|---|
 | Comments of the sample, replies, parents, posts and measurements of every month | A copy of all that, plus the `crowd_*` files: who wrote how much and where, over everybody, without names. About 32 GB |
-| One small table per month with the comments of every community (`places.parquet`) | Free language models, llama.cpp, GPT-2, LUAR and the sets made by others |
+| One small table per month with the comments of every community (`places.parquet`) | Free language models, llama.cpp, GPT-2 and the sets made by others |
+| LUAR, because the detector needs it for every new month, and all of February 2026, because reading it can only go on with these files | A copy of both |
 | The frozen detectors with their scores, and PyTorch | A copy of the detectors. PyTorch isn't uploaded, it can be downloaded by anybody |
 | The ban lists, the bot lab and the survey | A copy of the whole project folder |
 
 **Why the crowd files can go.** Question 2 takes a single quantity from them, the number of comments per community. `scripts/month_places.py` computes it once per month and checks that no comment is lost ([output](results/goal2/places_per_month.txt)). For July 2022 the small table (3.9 MB) and the original files (2.8 GB) were compared community by community: 314,058 communities, 0 differences. Only the search for bot factories (docs/18, sections 14 to 18) needs the originals.
 
-**Nothing is deleted here before its copy has passed the comparison.**
+**When a file may be deleted here.** Three conditions, and a small program checks them for every single file:
+
+1. It belongs to the groups I allowed on 2027-01-01: the `crowd_*` files of finished months, the free models and sets by others (without LUAR), and the old August list.
+2. The packed copy was opened again and is identical to the original, byte by byte.
+3. The copy downloaded from Kaggle has the same SHA-256 as the packed one.
+
+A file that changed since the packing stays. The program was tried on made-up folders first, and the comparison on a damaged copy, which it rejected.
+
+**Speed:** 1 to 3.5 MB/s, so several hours for everything. It may be interrupted at any time: finished parts are skipped after a restart, and only the running one may have to start again.
+
+**A mistake on the way:** after an upload, Kaggle needs a moment until it shows the new dataset. My script asked after 20 seconds, took "not there" for a failure, and began to send 3 GB a second time. Now it waits at least five minutes.
 
 ### Before an upload
 

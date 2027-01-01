@@ -135,7 +135,7 @@ The prompts of round 1 are in docs/16. Those of rounds 2 to 6 are in `scripts/la
 - **What stands behind "Gemini Helium (High)" in round 1.** It's the name the model gave itself.
 - **The versions of the Python libraries on earlier days.** They weren't written down. The environment was made on December 25, and I know of no change to scikit-learn since, but I can't prove it.
 - **A third Gemini in round 2:** `gemini-helium-low` was in the queue too, and the run was stopped before it. No answers of it exist, and no result used it.
-- **The hidden settings of Claude and Gemini** (temperature, system prompts). The companies don't show them. So the bots can't be made again word for word, only in the same way. The answers themselves are kept on my disk.
+- **The hidden settings of Claude and Gemini** (temperature, system prompts). The companies don't disclose them. So the bots are reproducible in procedure, but not word for word. The answers themselves are kept on my disk.
 
 ## Keeping the laptop cool (2026-12-29)
 
@@ -147,7 +147,7 @@ My fans never stopped, so I had it checked: 97 to 99 °C, and the limit is 100. 
 
 - Only one heavy job runs at a time, the next one waits in line (a file lock). The first version only looked whether a job was still running, and two jobs once slipped through and filled the graphics card. A job's helper programs are paused with it.
 
-The results are the same, it only takes longer. **Learned on the way:** a program that starts with 12 threads must not be squeezed onto 4 cores afterwards. The zipper test crawled for ten minutes that way, and with two threads the same step took 9 seconds.
+The results are unaffected, it only takes longer. **Learned on the way:** a program that starts with 12 threads must not be squeezed onto 4 cores afterwards. The zipper test crawled for ten minutes that way, and with two threads the same step took 9 seconds.
 
 **Full speed since 2026-12-29, 13:00.** I want to get this done today, so the pauses are off: as long as the file `data/external/FULL_SPEED` exists, `keep_cool.py` doesn't pause anything, gives a job all cores and 8 threads instead of 2, and still lets only one heavy job run at a time (15 GB of memory, 4 GB on the graphics card). Without the file everything is calm again.
 

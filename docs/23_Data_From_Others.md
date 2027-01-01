@@ -522,7 +522,7 @@ The zipper test mixed all places, so it couldn't see one thing. A real person is
 
 (AUC alone, under 0.5 means that banned accounts do it less. [Output](results/chameleon.txt).)
 
-**Mean gain +0.19 points (95% interval +0.02 to +0.36).** By my own rules that counts: three months gain, and the interval is above zero. But 0.19 is tiny, and a dry run with pure random numbers in August had already "gained" 0.10. So a counter-test runs: the same numbers, shuffled between the accounts, three times. If nonsense gains as much, the clue is worth nothing.
+**Mean gain +0.19 points (95% interval +0.02 to +0.36).** By my own rules that counts: three months gain, and the interval is above zero. But an effect of 0.19 is tiny, and a dry run with pure random numbers in August had already "gained" 0.10. So a permutation test runs as a control: the same numbers, shuffled between the accounts, three times. If nonsense gains as much, the clue is worth nothing.
 
 The direction is what I guessed: bots **fit in less** (0.36 to 0.49) and **change less** from place to place (0.41 to 0.46). They really are less of a chameleon! But coverage is low: only 14 to 34% of the accounts write enough in a place where I know the tone, and only 2 to 10% in two of them. There's too little to see it in.
 

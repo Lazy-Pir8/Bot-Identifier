@@ -36,7 +36,7 @@ Last updated: 2027-01-01. The old plans that used to stand here are in the diary
 | **1. Can a bot be told from a human on Reddit, and how accurately?** | **Yes, often, but far from always.** My best detector, Rhadamanthys, says "almost surely" for 60 of 100 banned accounts and for 1.2 of 100 random ones. With "maybe" it's 77 and 6.2. In January 2026, a month he never learned from | [docs/27](27_The_Team.md), sections 17 and 18 |
 | **2. How much of Reddit is humans talking to humans?** | **First answer: most of it, by what I can see.** Hidden bots write about 1.7% of the comments (0.9 to 2.6), known ones about 0.6% more. If the hidden ones are mostly old accounts, it could be up to 10%. An AI that nobody has ever caught isn't in there | [docs/10](10_Definition_and_Dead_Internet_Plan.md), sections 10 to 12 |
 
-**Question 1 is finished with the data I have.** Sixteen ideas in a row brought nothing new from the comments of a single account. Question 2 goes on next.
+**Question 1 is finished with the data I have.** Sixteen ideas in a row yielded no further improvement from the comments of a single account. Question 2 goes on next.
 
 ## How far the detector has come
 
@@ -79,7 +79,7 @@ Different months are differently hard, so only lines with the same month can be 
 1. **Knowing all of this by heart.** Going through the project page by page, until I can answer any question on it, and my own words get into the texts on the way.
 2. **Question 2:** go on with the dead internet, when I say so.
 3. **The survey:** three sealed lists are ready ([docs/14](14_Label_Check.md)). I give them to people myself. Answers go into `data/external/survey/answers`, then `scripts/survey.py read`. Under 20 readers there's no conclusion.
-4. **Later:** the big run over all months, maybe a light version for the extension that only gives hints (or I discontinue it), whole networks instead of 1 in 100 accounts, and the private copy of the data on Kaggle.
+4. **Later:** the big run over all months, maybe a light version for the extension that only gives hints (or I discontinue it), and whole networks instead of 1 in 100 accounts. The private copy of the data on Kaggle is being made right now ([docs/13](13_Datasets_and_References.md)).
 
 **Open ends, on purpose:** February 2026 is read up to 6.9 of 42.5 GB and can go on (docs/27, section 17). The archive with the ban lists now asks for a login, so I have no labels for months after February 2026.
 
