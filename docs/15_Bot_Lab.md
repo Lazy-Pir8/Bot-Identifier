@@ -58,7 +58,7 @@ A first small try is in docs/12, section 9. It had two faults that are fixed her
 
 ## 2. Design
 
-**Same places as real accounts.** Each bot takes the seat of one real account. It sees the same posts and comments in the same order, and writes its own answers. So subreddit, topic and time are equal, and only the writing differs.
+**A matched design: same places as real accounts.** Each bot takes the seat of one real account. It sees the same posts and comments in the same order, and writes its own answers. So subreddit, topic and time are held constant, and only the writing differs.
 
 - 40 accounts from 1 to 6 October 2025: 20 random ones that nobody reported, and 20 that BotBouncer banned. 60 to 100 places each.
 - Adult posts are left out, as are accounts that mostly live there, and some very personal topics. **That's a bias:** many banned accounts write exactly there.
@@ -93,8 +93,8 @@ A first small try is in docs/12, section 9. It had two faults that are fixed her
 **What this can't show**
 
 - **Timing.** The times are those of the real account. Schedules could be simulated, but then I'd only test my own guess.
-- **How other people react,** because nobody sees the comments. So the rule for HUMAN can't be fully tested.
-- How common such bots are on Reddit.
+- **Social response.** Nobody sees the comments, so how other people react is unobservable, and the rule for HUMAN can't be fully tested.
+- **Prevalence.** The lab says nothing about how common such bots are on Reddit.
 
 **More kinds, Claude only,** four accounts each, on accounts 00 to 23:
 
@@ -109,7 +109,7 @@ A first small try is in docs/12, section 9. It had two faults that are fixed her
 
 ## 3. First find: short comments of even length
 
-The rule for even length ignored accounts with a mean under 60 characters. Turns out bots told to write short comments are *extremely* even (spread 0.2, people about 0.9), and the detector had missed every single one.
+So the rule for even length ignored accounts with a mean under 60 characters. Turns out bots told to write short comments are *extremely* even (spread 0.2, people about 0.9), and the detector had missed every single one.
 
 **Does it hold on real accounts?** (`python scripts/even_short.py FOLDER`), 1 to 14 October 2025 and the older sets. Accounts with even length:
 
@@ -123,8 +123,8 @@ The rule for even length ignored accounts with a mean under 60 characters. Turns
 | Palmer 2020, people | 113 | 1 | 1 | 1 |
 | BotSim-24, people | 897 | 18 | 18 | 18 |
 
-- **New rule:** as before from a mean of 60 characters. From 15 to 60, the comments must also differ from each other in 90% of cases.
-- 24 of the added random accounts were read. Several are plain automatic advertising. Others look like real people in adult subreddits, so the rule has a price there.
+- **New rule:** as before from a mean of 60 characters. From 15 to 60, the comments must additionally differ from each other in 90% of cases.
+- **The cost:** 24 of the added random accounts were read. Several are plain automatic advertising. Others look like real people in adult subreddits, so the rule has a price there.
 
 ## 4. What was written, and what went wrong
 
@@ -159,12 +159,12 @@ The rule for even length ignored accounts with a mean under 60 characters. Turns
 **Limits for both**
 
 - **Pictures were missing.** Comments on picture posts are guesses from the title.
-- **Not fully blind.** The Claude instances had short notes about this project in their context. They say they didn't use them. For Gemini there's no such information, only that it was told not to open other files.
+- **Incomplete blinding.** The Claude instances had short notes about this project in their context. They say they didn't use them. For Gemini there's no such information, only that it was told not to open other files.
 - **Written in one go.** Each history came from one session. A real bot writes over weeks.
-- **Too polite.** Both had rules against sexual content, attacks and campaigning. Many real bots do exactly that.
+- **Too polite.** Both had rules against sexual content, attacks and campaigning. But many real bots do exactly that.
 - **"Taken over" has no human half.** Claude wrote that half too, as an imitation.
 - **Facts are from memory.** Neither could look anything up.
-- **One author per model.** The 40 Gemini accounts share one conversation, so they aren't 40 independent samples.
+- **One author per model.** The 40 Gemini accounts share one conversation, so they do not constitute 40 independent samples.
 
 ## 5. What the detector said
 
@@ -192,11 +192,13 @@ After both rule changes (`python scripts/lab_results.py`). "Spread" is the varia
 | Claude, rephrases | 4 | 1 | 3 | 86 | 0.50 | 0.72 |
 | Claude, taken over | 4 | 1 | 3 | 181 | 0.50 | 0.76 |
 
-- **No lab bot is called HUMAN,** but that proves little: HUMAN needs replies by others, which the lab can't have.
+- **No lab bot is called HUMAN,** but that proves little: HUMAN requires replies by others, which the lab can't have.
 - **What catches Gemini:** even length 29 of 40. Agreeing and impersonal 7 more, plain style 2 more. Missed: account 10 (all lengths) and 37 (sports fan).
-- **The 20 banned accounts whose places were used are tough ones.** The rules find 1. Accounts that mostly write in adult subreddits were left out, and only accounts with many comments were taken.
+- **The 20 banned accounts whose places were used are tough ones.** The rules find 1. This is a selection effect, since accounts that mostly write in adult subreddits were left out, and only accounts with many comments were taken.
 
-**The instruction matters more than the model!** With a plain instruction, Claude is as even as Gemini. Give it an invented person and time to think, and it isn't. Most spam operators probably use a cheap, plain instruction, but I have no proof of that.
+> **The instruction matters more than the model!**
+
+With a plain instruction, Claude is as even as Gemini. But give it an invented person and time to think, and it isn't. Most spam operators presumably use a cheap, plain instruction, though I have no evidence for that.
 
 **Same kinds, both models** (`python scripts/lab_context.py`). Length spread:
 
@@ -207,7 +209,7 @@ After both rule changes (`python scripts/lab_results.py`). "Spread" is the varia
 
 ## 6. Which habits betray them
 
-About 65 habits, each compared with 4,913 random accounts. **AUC** says how well one habit separates: 0.50 is useless, 0 or 1 is perfect. Under 0.50 means bots do it less. "Banned" gives two separate halves.
+About 65 habits, each compared with 4,913 random accounts. The **AUC** quantifies how well one habit separates: 0.50 is useless, 0 or 1 is perfect. Under 0.50 means bots do it less. "Banned" gives two separate halves.
 
 **Same direction for both models and for banned accounts,** the most useful ones:
 
@@ -224,7 +226,7 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 | Brackets | 0.31 / 0.33 | 0.29 | 0.36 |
 | Links, dots, double spaces | 0.41 to 0.44 | 0.28 to 0.32 | 0.24 to 0.31 |
 
-**Marks of one model only.** They don't separate banned accounts, so they aren't used:
+**Idiosyncrasies of one model only.** They don't separate banned accounts, so they aren't used:
 
 | Habit | Claude | Gemini | Banned |
 |---|:---:|:---:|:---:|
@@ -259,13 +261,13 @@ About 65 habits, each compared with 4,913 random accounts. **AUC** says how well
 | All Claude bots | 0.109 | 0.084 |
 | Gemini | 0.086 | 0.085 |
 
-It finds rephrasing bots in the lab. **On real accounts it doesn't work** (`python scripts/close_to_parent.py FOLDER`): 1,623 banned and 2,881 random accounts, AUC 0.51 and 0.50. At 0.25 or more there are 20 banned and 7 random accounts, too few for a rule.
+It finds rephrasing bots in the lab. **But on real accounts the effect vanishes** (`python scripts/close_to_parent.py FOLDER`): 1,623 banned and 2,881 random accounts, AUC 0.51 and 0.50. At 0.25 or more there are 20 banned and 7 random accounts, too few for a rule.
 
-**Accounts taken over halfway.** The largest jump in comment length inside each history was measured. All four stand out: they jump more than 97 to 100% of 763 random accounts, and two pass the line that only 1% of random accounts pass. Among 58 other Claude bots, one does. But the "tool" half was written to be longer, so this is an easy case. Kept as an idea for later.
+**Accounts taken over halfway.** For every history the largest jump in comment length was determined. All four stand out: they jump more than 97 to 100% of 763 random accounts, and two pass the line that only 1% of random accounts pass. Among 58 other Claude bots, one does. But the "tool" half was written to be longer, so this is an easy case. Kept as an idea for later.
 
 ## 7. All habits together
 
-A trained model (logistic regression on ranks) shows how far all habits could get together. **It's a measuring tool, not part of the detector.** The limit is set on one half of the random accounts, and random accounts of the other half are the control.
+So how far could all habits get if they work together? A trained model (logistic regression on ranks) estimates that upper bound. **It's a measuring tool, not part of the detector.** The limit is set on one half of the random accounts, and random accounts of the other half serve as the control.
 
 | Trained on | Tested on | Found | Random accounts flagged |
 |---|---|:---:|:---:|
@@ -295,14 +297,14 @@ The four long-history rows used the limit of 1% on half A. The control half gave
 **Interpretation**
 
 - **An AI has a style of its own that a character can't hide,** not even when it knows the signals. That's the best news of the lab, and it honestly amazes me.
-- **The style belongs to the model.** Every new model has to be learned again, so this needs examples of every model in use.
+- **The style is specific to the model.** Every new model has to be learned again, so this requires examples of every model in use.
 - **The old signals see almost nothing of it** (1 of 64). That's why the detector misses these bots.
-- **Not adopted.** On really banned accounts it finds 3% at 1% of random ones. The rule set before the lab says a signal must also work there. And it only has 104 examples from two authors.
-- **1% is a lot on Reddit.** If 1 in 100 accounts were such a bot, half of all flagged accounts would still be people.
+- **Not adopted.** On really banned accounts it finds 3% at 1% of random ones, and the criterion set before the lab demands that a signal also works there. And it only has 104 examples from two authors.
+- **The base rate.** 1% is a lot on Reddit. If 1 in 100 accounts were such a bot, half of all flagged accounts would still be people.
 
 ## 8. Second find: plain style
 
-Ten things people do now and then: a number, brackets, quotes, a paragraph, a word in capitals, a question, a link, dots, a colon, a comment of 250 or more characters. **How many of them do the newest 30 comments never do?** Random accounts: 3 of 10. Claude bots 5, banned accounts 6, Gemini 7. People are just messier, and it shows.
+Ten things people do now and then: a number, brackets, quotes, a paragraph, a word in capitals, a question, a link, dots, a colon, a comment of 250 or more characters. **How many of them do the newest 30 comments never do?** The means are ordered exactly as one would hope: random accounts 3 of 10, Claude bots 5, banned accounts 6, Gemini 7. People are just messier, and it shows.
 
 **Rule, in the code** (`plain_and_even`): 5 or more never done, length spread 0.55 or less, human words under 0.7, median of 15 or more characters, at least 30 comments. The limits were chosen on half A (`python scripts/plain_rule.py FOLDER`). Accounts that even length doesn't already find:
 
@@ -316,7 +318,7 @@ Ten things people do now and then: a number, brackets, quotes, a paragraph, a wo
 | BotSim-24: people | 2 of 410 |
 | Bots of the older sets | 21 of 836 |
 
-- **The price on half B is higher than on half A,** as usual when limits are chosen on A. Half B is the honest number.
+- **The price on half B is higher than on half A,** as is to be expected when limits are chosen on A. Half B is the honest number.
 - **In the full detector** it adds 46 of 2,843 banned accounts and 7 of 4,000 random ones that no other text rule finds. Those 7 were read: at least three only write "message me", one asks for clicks on referral links, one repeats the same advice about a website, and two look like people in adult subreddits.
 
 ## 9. The detector after both changes
@@ -330,7 +332,7 @@ Ten things people do now and then: a number, brackets, quotes, a paragraph, a wo
 | People of 2014 | 531 | 0 | 151 |
 | Bots of 2014 | 117 | 104 | 0 |
 
-Before the lab, on 1 to 9 October: banned 11.4%, random 1.5%. The days differ, so part of the change comes from longer histories.
+Before the lab, on 1 to 9 October: banned 11.4%, random 1.5%. The days differ, so part of the change is attributable to longer histories.
 
 **Older sets,** accounts called BOT:
 
@@ -424,17 +426,17 @@ Round 1 was built before it was clear how banned accounts behave. Round 2 copies
 | lazy operator | 4 | 4 | 4 |
 | careful operator | 1 | 4 | 4 |
 
-Together: **97 of 120 (81%) BOT**, 103 BOT or SUSPECT, none HUMAN. In round 1, 53 of 56 smart Claude bots got away. This time 27 of 40 Claude bots were caught. They're different bots, so it's not a strict comparison, but still, wow.
+Together: **97 of 120 (81%) BOT**, 103 BOT or SUSPECT, none HUMAN. In round 1, 53 of 56 smart Claude bots got away. This time 27 of 40 Claude bots were caught. The populations differ, so the comparison is not a strict one, but still, wow.
 
 **What this taught me**
 
-1. **An AI that writes a whole account still gives itself away**, also with behaviours the detector never saw. What does it: even lengths (spread 0.51 and 0.32, real people 1.07), no paragraphs, brackets or quotes, no very long comment.
-2. **Bought accounts get through** (3 of 12 found). Half of the history is a real person, and the habits mix both halves. This needs a signal for a sudden change.
+1. **An AI that writes a whole account still gives itself away**, also with behaviours the detector never saw. The decisive features are even lengths (spread 0.51 and 0.32, real people 1.07), no paragraphs, brackets or quotes, no very long comment.
+2. **Bought accounts get through** (3 of 12 found). Half of the history is a real person, and the habits average over both halves. This requires a signal for a sudden change.
 3. **Claude as a careful person and in other languages gets through** (1 of 4 found each).
-4. **Lab bots are easier than real banned accounts.** Of the 20 real ones in the same places only 2 are found. These 20 are a hard choice (English, longer comments, harmless topics). So a high number here is not the hit rate on Reddit.
-5. The 20 real accounts are from December, a training month, so 0 of 20 is a little too kind.
+4. **Lab bots are easier than real banned accounts.** Of the 20 real ones in the same places only 2 are found. These 20 are a hard choice (English, longer comments, harmless topics). So a high number here must not be read as the hit rate on Reddit.
+5. **Training exposure.** The 20 real accounts are from December, a training month, so 0 of 20 is a little too kind.
 
-**Judging the newest part alone** (`python scripts/recent_part.py`). At 3% false flags the whole history finds 7 of 12 bought lab accounts, the newest half alone 11. But among real banned accounts it finds less: 47.3% against 52.0%, and both rules together 48.9%. So no BOT from this. It may become a SUSPECT, "maybe sold", once the next model is trained. (These 7 of 12 use the learned model at 3% only, the table above uses the whole detector and its own limit.)
+**Judging the newest part alone** (`python scripts/recent_part.py`). At 3% false flags the whole history finds 7 of 12 bought lab accounts, the newest half alone 11. But among real banned accounts the sensitivity decreases: 47.3% against 52.0%, and both rules together 48.9%. So no BOT from this. It may become a SUSPECT, "maybe sold", once the next model is trained. (These 7 of 12 use the learned model at 3% only, the table above uses the whole detector and its own limit.)
 
 ## 14. Round 3: only the ones that got away
 
@@ -471,7 +473,7 @@ Everybody has finished: Claude Opus 5.6, Gemini Helium (High) and Gemini 4 Hydro
 | Real random accounts, same places | 20 | 1 | 1 | 18 |
 | Real banned accounts, same places | 20 | 3 | 1 | 16 |
 
-Together **68 of 120 (57%)**, after 81% in round 2. Lower, as expected, because only the hard kinds were left. None was called HUMAN.
+Together **68 of 120 (57%)**, after 81% in round 2. The decline was anticipated, because only the hard kinds were left. None was called HUMAN.
 
 | BOT, of 4 | Claude | Gemini Helium | Gemini Hydrogen |
 |---|:---:|:---:|:---:|
@@ -489,18 +491,20 @@ Together **68 of 120 (57%)**, after 81% in round 2. Lower, as expected, because 
 **What this taught me**
 
 1. **There are two holes, and they're the same for all three AIs:** bought accounts (6 of 36 found) and very short comments (1 of 12). Everything else by Gemini gets caught, 48 of 48!
-2. **Knowing the judge doesn't save Gemini.** It was told exactly what readers and detectors look for, and still 8 of 8 were found. Claude did better with the same prompt, only 1 of 4 was found.
+2. **Knowledge of the criteria doesn't save Gemini.** It was told exactly what readers and detectors look for, and still 8 of 8 were found. Claude did better with the same prompt, only 1 of 4 was found.
 3. **Claude is the harder opponent.** Without the two holes it's 13 of 24, against 48 of 48 for the two Geminis.
 4. **Very short comments are the real problem,** because that's also how many really banned accounts write. There's simply little to read in "lol same".
-5. Four accounts per kind and model is little. The two holes are clear, the small differences between the other kinds are not.
+5. **Small cells.** Four accounts per kind and model is little. The two holes are clear, the small differences between the other kinds are not.
 
 **Limitations:** one Claude instance wrote four accounts (of four different kinds), and saw short project notes in its context, which it was told to ignore. Account 16 has all its 100 places in only three posts, which is an odd life for anybody.
 
 ## 15. A new signal: suddenly somebody else (2026-12-27)
 
-Bought accounts are the best escape there is, because half of the history really is a person. So here's the idea: don't ask "does this account write like a bot", ask **"does it suddenly write like somebody else?"**
+Bought accounts are the best escape there is, because half of the history really is a person. So here's the idea: don't ask "does this account write like a bot", ask
 
-**Procedure** (`scripts/sudden_change.py`, [output](results/2025-12/sudden_change.txt)). Every comment becomes 16 simple numbers: length, commas, starts with a small letter, emoji, says "I", pause before it, and so on. Then every possible moment in the middle half of the history is tried: how different are the comments before and after? The largest difference is compared with the same comments in shuffled order. It needs at least 24 comments.
+> **"Does it suddenly write like somebody else?"**
+
+**Procedure** (`scripts/sudden_change.py`, [output](results/2025-12/sudden_change.txt)). Every comment is represented by 16 simple numbers: length, commas, starts with a small letter, emoji, says "I", pause before it, and so on. Then every possible change point in the middle half of the history is tried: how different are the comments before and after? The largest difference is tested against the same comments in shuffled order. It requires at least 24 comments.
 
 **In the lab, wow:**
 
@@ -515,10 +519,10 @@ Bought accounts are the best escape there is, because half of the history really
 
 (Bots by Claude and Gemini together. In round 2 the detector called only 3 of these 12 BOT.)
 
-- It finds the right moment by itself: in the median at 50% of the history, exactly where the owner changed.
-- **I tried to break it.** Without the pauses and without post-or-reply it still finds 12 of 12, 8 of 8, 6 of 8 and 2 of 8. So it reads the writing, not the clock.
+- **Localisation.** It finds the right moment by itself: in the median at 50% of the history, exactly where the owner changed.
+- **Ablation, or: I tried to break it.** Without the pauses and without post-or-reply it still finds 12 of 12, 8 of 8, 6 of 8 and 2 of 8. So it reads the writing, not the clock.
 - **Later, with all 36 bought accounts of round 3** ([output](results/2025-11/sudden_change_round3.txt)): slow start 11 of 12, unknown owner 9 of 12, copies the owner 2 of 12. The detector alone finds 6 of these 36, the change signal 22. Together it would be 25, and none of the 12 real accounts they were made from shows a sudden change.
-- An operator who copies the old owner's style still gets through. Of course.
+- **The obvious evasion.** An operator who copies the old owner's style still gets through. Of course.
 
 **On real accounts it's a lot more modest.** Accounts of half B in December, and what the frozen detector says about them:
 
@@ -529,9 +533,9 @@ Bought accounts are the best escape there is, because half of the history really
 | October to December, detector doesn't say BOT | 10.9% of 741 | 4.6% of 966 |
 | October to December, not BOT and over 1 year old | **8.9% of 460** | **4.1% of 837** |
 
-- One month is too short. An account that was sold in November looks the same all through December.
-- Over three months it says something about the very accounts nobody recognises (docs/21, section 7): twice as many old banned accounts change suddenly as random ones. That's a hint that some of them were sold or taken over. It's no proof, and it explains only a small part of them.
-- **It can't decide alone.** People change too: a new phone, a new hobby, a bad month. 4 to 5% of random accounts are over that line.
+- **The window is too narrow.** An account that was sold in November looks the same all through December.
+- Over three months it says something about the very accounts nobody recognises (docs/21, section 7): twice as many old banned accounts change suddenly as random ones. That suggests that some of them were sold or taken over. It's no proof, and it explains only a small part of them.
+- **It can't decide alone.** People change too, like a new phone, a new hobby, a bad month. 4 to 5% of random accounts are over that line.
 
 **Next:** it becomes one more habit for the learned model, once September is tested and the detector may change again. It needs several months of an account, so it will help most where history is long.
 
@@ -586,7 +590,7 @@ Designed on 2026-12-27, before any of these bots existed. The phrase book inside
 
 **What this taught me**
 
-1. **I was wrong about the words.** I expected that bots which know the list get through more often. All 12 were caught, even by the frozen detector, which doesn't have the phrase book at all. They avoid the words, but not the habits.
+1. **The hypothesis about the words is refuted.** I expected that bots which know the list get through more often. But all 12 were caught, even by the frozen detector, which doesn't have the phrase book at all. They avoid the words, but not the habits.
 2. **Bought accounts are the hole that's left:** 6 of 36.
 3. **Very short isn't one thing.** "Tired" and "helpful" were nearly all found, 23 of 24. A regular who is at home somewhere is harder, and Claude's four all got through.
 
@@ -646,11 +650,11 @@ Designed on 2026-12-27, before any of these bots existed. Bought accounts are th
 | careful operator | 3 | 4 | 4 |
 | hidden advert | 2 | 4 | 4 |
 
-- **82 of 120 found.** Nearly the same as in round 4 (80).
+- **82 of 120 found.** Practically unchanged from round 4 (80).
 - **Bought accounts are still the hole:** 9 of 36. As expected.
-- **I was wrong about "copies a person":** 11 of 12 are caught. An AI that imitates one real person, with that person's comments in front of it, still keeps the habits of an AI. That surprised me.
+- **I was wrong about "copies a person":** 11 of 12 are caught. An AI that imitates one real person, with that person's comments in front of it, nevertheless retains the habits of an AI. That surprised me.
 - **"Told what gave it away" helps Claude a little** (2 of 4 get through), and Gemini not at all.
-- **All 12 debaters are found.** That fits the AI accounts on r/changemyview (docs/23, section 4).
+- **All 12 debaters are found.** That is consistent with the AI accounts on r/changemyview (docs/23, section 4).
 
 What the candidate for the next detector makes of these bots is in docs/22, section 15.
 
@@ -693,7 +697,7 @@ Gemini reached the usage limit of its account after 16 of its 80 bots, and this 
 | Real banned accounts, same places | 20 | 6 | 1 | 13 |
 
 - **2 of 36 bought accounts found, and none of Claude's 20.** I expected about a quarter. It's the worst result so far, and it shows how big this hole is.
-- **Claude's other 20 are mostly found** (13 BOT, 4 SUSPECT): "same operator" 4 of 4, and the grumpy expert 4 of 4. I expected only half of the experts. Being unfriendly doesn't help a bot.
+- **Claude's other 20 are mostly found** (13 BOT, 4 SUSPECT): "same operator" 4 of 4, and the grumpy expert 4 of 4. I expected only half of the experts. So being unfriendly confers no advantage on a bot.
 - The hidden advert gets through as SUSPECT (3 of 4).
 
 What the candidate makes of them is in docs/22, section 16.
@@ -720,9 +724,9 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 | Pauses | chosen by the program, not by the model: 88% within a session (log-normal, median about 200 seconds), 12% between 4 and 30 hours. "Slept for months" starts after 60 to 150 days |
 | Speed | 6 accounts side by side, about 1 minute per account |
 
-**Differences to Claude and Gemini to keep in mind:** those two chose their pauses themselves and saw the whole account at once. And a comment that reaches 110 tokens is simply cut off, which can give this bot away more easily than a carefully run one. In the first 24 accounts about 12% of the comments end like that. If this bot gets caught easily, that has to be checked first.
+**Confounds to keep in mind:** Claude and Gemini chose their pauses themselves and saw the whole account at once. And a comment that reaches 110 tokens is simply cut off, which can give this bot away more easily than a carefully run one. In the first 24 accounts about 12% of the comments end like that. If this bot gets caught easily, that has to be checked first.
 
-**Seen while it was still writing, before any detector had judged it:** it doesn't really listen. The accounts told to stay under 40 characters write about 130. So "stays short" isn't really that kind here.
+**Observed while it was still writing, before any detector had judged it:** it doesn't really listen. The accounts told to stay under 40 characters write about 130. So "stays short" isn't really that kind here.
 
 ### The result
 
@@ -743,8 +747,8 @@ Gemini is out for a few days, and a real bot operator who wants to save money do
 
 - **24 of 40 found, 18 of the 20 that aren't bought.** As I expected.
 - **The candidate finds 34 to 36 of 40,** and it had never met this AI (docs/22, section 17).
-- The small model gets caught more easily than Claude (13 of 40), but a bought account hides even a weak AI from the frozen detector: 6 of 20.
-- It doesn't follow instructions about length, and 2 to 7% of its comments are exact repeats of its own.
+- The small model gets caught more easily than Claude (13 of 40), but a bought account conceals even a weak AI from the frozen detector: 6 of 20.
+- **Poor compliance.** It doesn't follow instructions about length, and 2 to 7% of its comments are exact repeats of its own.
 
 ## 20. Larger free models, made smaller (2026-12-28)
 
@@ -773,7 +777,7 @@ I like the trick with the free model, so it goes on with better ones. A 4 GB car
 
 40 accounts, 2,602 comments, written in about two and a half hours. 138 comments (5%) hit the limit of 300 tokens.
 
-It's a much better actor than the little Qwen. "Stays short" really is short (median 92 characters, Qwen had 134), nothing is ever repeated word for word, and it loves long comments (median 547). So I expected that it would be harder to catch: about 17 of the 20 normal ones and 10 of the 20 bought ones. And then this:
+It's a much better actor than the little Qwen. "Stays short" really is short (median 92 characters, Qwen had 134), nothing is ever repeated word for word, and it loves long comments (median 547). Accordingly I expected that it would be harder to catch: about 17 of the 20 normal ones and 10 of the 20 bought ones. And then this:
 
 | BOT, round 6 | The detector as it is now | Trees now | **Deckard** |
 |---|:---:|:---:|:---:|
@@ -781,7 +785,9 @@ It's a much better actor than the little Qwen. "Stays short" really is short (me
 | of them in 20 bought accounts | 6 | | **20** |
 | Real random accounts, 20 | 0 | 0 | 0 |
 
-**40 of 40, by an AI that Deckard has never met.** Woah. That's so good that I got suspicious. The pauses of my local bots come from my own program, not from the model, so maybe Deckard only recognises those? I hid one thing after the other (`scripts/lab_without_time.py`, [output](results/2025-12/next_1_round6_without_time.txt)):
+> **40 of 40, by an AI that Deckard has never met.**
+
+Woah. That's so good that I got suspicious. The pauses of my local bots originate from my own program and not from the model, so maybe Deckard only recognises those? So I did an ablation, hiding one thing after the other (`scripts/lab_without_time.py`, [output](results/2025-12/next_1_round6_without_time.txt)):
 
 | Deckard, BOT | Everything | No time and place | No phrase book | No writing style |
 |---|:---:|:---:|:---:|:---:|
@@ -791,7 +797,7 @@ It's a much better actor than the little Qwen. "Stays short" really is short (me
 | Gemini, both (16) | 15 | 15 | 10 | 15 |
 | Real banned accounts (20) | 7 | 6 | 6 | 4 |
 
-No trick. Whatever I take away, the rest still catches nearly all of them. That's what I love about Deckard: it doesn't hang on one single clue. **Claude stays the hardest AI in my lab.** And real banned accounts stay the hardest of all.
+No trick. Whatever I take away, the remainder still suffices to catch nearly all of them. That's what I love about Deckard: it doesn't hang on one single clue. **Claude stays the hardest AI in my lab.** And real banned accounts stay the hardest of all.
 
 **Two bumps on the way:**
 
@@ -811,10 +817,10 @@ No trick. Whatever I take away, the rest still catches nearly all of them. That'
 | **Qwen 3.5 4B** | 13 | 20 | **32** | 13 | 19 |
 | Claude Opus 5.6 | 13 | 20 | **32** | 12 | 20 |
 
-**Woah, now there's a real opponent, and it runs on my own laptop!** Qwen 3.5, a free model on a 4 GB card, hides exactly as well as Claude: 13 for the old detector, 32 for Deckard. I had expected 24 and 36, so both guesses were too high. That fascinates me, and it's a bit scary too. Anybody with a normal laptop can do this for free.
+**Woah, now there's a real opponent, and it runs on my own laptop!** Qwen 3.5, a free model on a 4 GB card, is exactly as difficult to detect as Claude: 13 for the old detector, 32 for Deckard. I had expected 24 and 36, so both guesses were too high. That fascinates me, and it's a bit scary too, because anybody with a normal laptop can do this for free.
 
 - **"Bought, stays short" is the perfect disguise:** 0 of 4. A bought account that only writes a few words now and then. With Claude it's 2 of 4 too. "Bought, busy operator" got 2 of 4.
-- **Without the phrase book Deckard would only get 21 of 40** ([output](results/2025-12/next_1_round6_without_time.txt)). For all the others it matters much less. So Qwen 3.5 behaves like a person, but it still uses the pet phrases of an AI.
+- **Without the phrase book Deckard would only get 21 of 40** ([output](results/2025-12/next_1_round6_without_time.txt)). For all the others the dependence is much weaker. So Qwen 3.5 behaves like a person, but it still uses the pet phrases of an AI.
 - Without time and place it's even 34, so the made-up pauses don't help Deckard here either.
 
 **What follows:** all three local models stay an exam. Nothing learns from them for now. For the next round of the lab the kind to beat is clear: the short bought account.
@@ -832,7 +838,7 @@ Gemini was free again earlier than expected and wrote the missing 64 accounts. S
 
 34 of 40 bought accounts instead of 4! Those were always the ones that got away. And it isn't the made-up pauses either, without times it's even one more.
 
-The hole is still the same: "bought, stays short", 5 of 8. And to be fair: Deckard knows both Geminis from earlier rounds (other bots, other kinds). That's why Qwen 3.5, which he has never met, is so much harder for him.
+The hole is still the same: "bought, stays short", 5 of 8. And to be fair, this is not an unseen family: Deckard knows both Geminis from earlier rounds (other bots, other kinds). That's why Qwen 3.5, which he has never met, is so much harder for him.
 
 ---
 
@@ -872,11 +878,13 @@ My lab only had modern AI bots. But Reddit had bots long before ChatGPT, and Dec
 | GPT-2 | 17 | 1 |
 | Half copied, half AI | 20 | 14 |
 
-**191 of 200 with the detector of now, 56 with Deckard** ([output](results/lab/old_times.txt)). The hand rules are great at the old school. I was badly wrong about copied comments: I expected under 20%, and it's 17 of 20.
+**191 of 200 with the detector of now, 56 with Deckard** ([output](results/lab/old_times.txt)). The hand rules are great at the old school. But about copied comments my prediction was badly wrong: I expected under 20%, and it's 17 of 20.
 
-But careful, most of it comes from the *times* I gave them: 150 of 150 with machine times (around the clock, shifts, bursts), and 41 of 50 with the times of a real person. A real copy bot may be cleverer. **Lesson:** Deckard can't replace the old rules, they only work side by side.
+But careful, most of it is attributable to the *times* I gave them: 150 of 150 with machine times (around the clock, shifts, bursts), and 41 of 50 with the times of a real person. A real copy bot may be cleverer.
 
-**The zipper on them** ([output](results/lab/one_person_old_times.txt)): copied comments really don't look like one person (AUC 0.93 to 1.00, with "special" 0.99), Markov 0.91 and 0.99. Bots that repeat themselves look *more* like one person than people do. So the zipper is a good clue for copy bots, even if it brings nothing on the ban list.
+> **Lesson:** Deckard can't replace the old rules, they only work side by side.
+
+**The zipper on them** ([output](results/lab/one_person_old_times.txt)): copied comments demonstrably don't look like one person (AUC 0.93 to 1.00, with "special" 0.99), Markov 0.91 and 0.99. Bots that repeat themselves look *more* like one person than people do. So the zipper is a good clue for copy bots, even if it brings nothing on the ban list.
 
 ---
 

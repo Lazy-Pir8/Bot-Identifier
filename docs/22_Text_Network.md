@@ -65,7 +65,7 @@ Started 2026-12-27. Scripts: `scripts/text_net.py` and `scripts/phrase_book.py`.
 - **Test:** half B, 33,462 banned and 10,325 random histories. Neither the network nor the learned model trained on them.
 - **Both together:** a simple weighted sum. The weights come from a tenth of half A that neither was trained on (that tenth also picked the network's best round).
 
-**Trap test first:** with random numbers in place of the network, the sum gains between -0.1% and +0.1%. So the comparison doesn't hand out presents.
+**Negative control first:** with random numbers in place of the network, the sum gains between -0.1% and +0.1%. So the comparison doesn't hand out presents.
 
 ## 2. The result: it loses alone, but it helps
 
@@ -79,7 +79,7 @@ Banned accounts found when 3% of the random accounts of the same group are flagg
 | Short comments, all months | 45.8% (0.887) | 34.3% (0.835) | **47.7%** (0.891) |
 | Longer comments, all months | 66.3% (0.884) | 61.6% (0.847) | **67.7%** (0.885) |
 
-These are the scores of the learned model alone, without the hand rules and batches of the whole detector. So they aren't the numbers of docs/18.
+These are the scores of the learned model alone, without the hand rules and batches of the whole detector. So they are not comparable with the numbers of docs/18.
 
 **Is the gain real?** Both minus learned model, with 1,000 draws of whole accounts:
 
@@ -90,16 +90,16 @@ These are the scores of the learned model alone, without the hand rules and batc
 | December | +1.9% | -0.3% to +5.7% |
 | **Mean of the three** | **+1.5%** | **+0.3% to +3.0%** |
 
-**A second training,** with another random start: +1.9% (+0.4% to +3.3%). The mean of both networks: +1.7% (+0.5% to +3.3%). So the gain isn't luck, and training more of them doesn't bring much.
+**Replication with a second training,** from another random start: +1.9% (+0.4% to +3.3%). The mean of both networks: +1.7% (+0.5% to +3.3%). So the gain isn't luck, and training more of them doesn't bring much.
 
 ## 3. What this taught me
 
-1. **Counting beats reading.** 300 small trees on 65 habits that I can explain are better than a network that gets the raw text. I didn't expect it to be this clear.
-2. **But the network does see something of its own.** Small, about one and a half more bots in every hundred. No single month proves it, only the three together.
+1. **Counting beats reading.** 300 small trees on 65 interpretable habits outperform a network that gets the raw text. I didn't expect it to be this clear.
+2. **But the network does see something of its own.** The effect is small, about one and a half more bots in every hundred. No single month proves it, only the three together.
 3. **It isn't the answer for short comments.** I hoped for the most there, and it's the network's weakest place. There's really little to read in "lol same", for a network too.
-4. **It's the same picture as with Gemini** (docs/21): a completely different way of looking finds mostly the same bots. The ones left over are hard for everybody.
+4. **It's the same picture as with Gemini** (docs/21): a completely different method converges on mostly the same bots. The ones left over are hard for everybody.
 
-**What it can't tell yet:** it learned from the same three months it's tested on (other accounts, but the same time). Whether it keeps its value in a month it has never seen will show in September.
+**Limitation:** it learned from the same three months it's tested on (other accounts, but the same time). Whether it generalises to a month it has never seen will show in September.
 
 ## 4. The phrase book: simpler, and better
 
@@ -113,9 +113,9 @@ After that I tried the simplest reader I could think of. No letters, no attentio
 | Short comments, all months | 45.8% | 40.9% | **51.8%** |
 | Longer comments, all months | 66.3% | 64.5% | **68.4%** |
 
-**The gain is +3.2% on average (95% interval +1.5% to +4.7%),** and this time every single month is clear alone. Wow, I really thought the network would win.
+**The gain is +3.2% on average (95% interval +1.5% to +4.7%),** and this time it is significant in every single month alone. Wow, I really thought the network would win.
 
-**I tried to break it:**
+**Robustness, or: I tried to break it.**
 
 1. **A month it has never seen.** Trained on October and November only, it still adds +3.9% in December (+0.7% to +7.9%). Alone it falls from 66.4% to 62.0% there, so phrases do get old. The learned model beside it did know December, so the real test is still September.
 2. **Does it need its size?** No. With 5,000 pieces instead of 288,000 the gain is +2.7%, with 20,000 it's +3.1%. That fits into a browser extension.
@@ -133,11 +133,11 @@ After that I tried the simplest reader I could think of. No letters, no attentio
 | comment starts with "dm" | 13% | 5% |
 | ends with 🥰 | 10% | 2% |
 
-That's the friendly, slightly polished voice of a language model, next to old-fashioned "dm me" advertising. The signs for a person are mostly small words, brackets, slashes and full stops: people who write longer and messier things.
+That's the friendly, slightly polished voice of a language model, next to old-fashioned "dm me" advertising. The features indicative of a person are mostly small words, brackets, slashes and full stops: people who write longer and messier things.
 
-**Careful with this one:** each of these words is completely normal, and plenty of people say "honestly". Only many of them together mean something. And whoever knows the list can avoid it.
+**Careful with this one:** each of these words is completely normal, and plenty of people say "honestly". Evidence only arises from many of them together. And whoever knows the list can avoid it.
 
-I also tried several versions here on the same half B, so the best number is probably a bit too good. September decides.
+I also tried several versions here on the same half B, so the best number is probably subject to a mild selection bias, a bit too good in other words. September decides.
 
 ## 5. What happens with it
 
@@ -154,7 +154,7 @@ Trees, phrase book and network added up (`scripts/three_together.py`, [output](r
 | **+ phrase book** | **66.0%** |
 | + both | 66.0% |
 
-Once the phrase book is there, the network adds nothing (95% interval -0.5% to +0.6%). They read the same thing in the same text. So the plan is **trees and phrase book**, and the network stays a study.
+Once the phrase book is there, the network contributes nothing further (95% interval -0.5% to +0.6%). They read the same thing in the same text. So the plan is **trees and phrase book**, and the network stays a study.
 
 ## 7. And my own bots?
 
@@ -167,18 +167,18 @@ The bot lab (docs/15) is the other half of the truth: bots by strong language mo
 | Round 3, Claude (40) | 16 | **0** | 13 | 6 | 18 |
 | Round 3, the two Geminis (80) | 55 | 56 | 57 | 57 | 54 |
 
-**An honest disappointment:** on lab bots the phrase book adds nothing worth mentioning. What it's good at is the bots that really get banned.
+**A disappointment:** on lab bots the phrase book adds nothing worth mentioning. Its strength is confined to the bots that really get banned.
 
 1. **It didn't recognise a single one of Claude's 40 bots** in round 3. After it learned from the 104 bots of round 1, as the trees did, it finds 6. On real accounts that costs nothing: the gain there stays (+3.3%, 95% interval +1.7% to +4.8%). So lab bots belong in its training.
-2. **It's blind in other languages.** Of 24 bots writing in other languages in round 3 it finds none, and added up it even pulls the trees down (21 found by the trees, 14 together). So outside of English the trees should decide alone.
-3. **It sees something in the two holes** of round 3 that the trees don't: 23 of 36 bought accounts instead of 9, and 4 of 12 very short writers instead of 0. But a simple sum loses most of that again (14 and 1). Maybe a better way of combining keeps it. Careful, these are small numbers, and nearly all of them are Gemini's.
-4. The real random accounts in the lab: 1 of 40 flagged by the sum, 2 of 40 by the trees.
+2. **It's blind in other languages.** Of 24 bots writing in other languages in round 3 it finds none, and added up it even degrades the trees (21 found by the trees, 14 together). So outside of English the trees should decide alone.
+3. **It sees something in the two holes** of round 3 that the trees don't: 23 of 36 bought accounts instead of 9, and 4 of 12 very short writers instead of 0. But a simple sum loses most of that again (14 and 1). Maybe a better way of combining keeps it. These are small samples, and nearly all of them are Gemini's.
+4. **The control group,** the real random accounts in the lab: 1 of 40 flagged by the sum, 2 of 40 by the trees.
 
 ## 8. The phrase book inside the trees: much better than a sum
 
-A sum treats every account the same. But the book is great for some accounts and useless for others. So here the book's score became **one more habit of the trees** (the 66th), and they find out by themselves when to trust it (`scripts/stack_book.py`, [output](results/text_net/stack_book.txt)).
+A sum treats every account the same. But the book is informative for some accounts and useless for others. So here the book's score became **one more habit of the trees** (the 66th), and they determine by themselves when to trust it (`scripts/stack_book.py`, [output](results/text_net/stack_book.txt)).
 
-Two things matter for that. Every account of half A gets its score from a book that never read it, or the trees would trust the book far too much. And outside of English the plain trees decide alone, with their own limit from half A, because the book is blind there ("mixed" in the output).
+Two conditions are essential for that. Every account of half A gets its score from a book that never read it, or the trees would trust the book far too much. And outside of English the plain trees decide alone, with their own limit from half A, because the book is blind there ("mixed" in the output).
 
 | Half B, 3% of random accounts flagged | Trees | Sum | **Book inside the trees** |
 |---|:---:|:---:|:---:|
@@ -206,7 +206,7 @@ The biggest hole, bought accounts, is more than half closed, and not one more re
 
 **What's left:** Claude. 18 of 40 is hardly more than the trees alone. And very short comments, 8 of 12 still get through.
 
-**Careful:** this is the model alone, not yet the whole detector. I looked at half B several times today while choosing between versions, so expect a bit less on new data. September and August will tell.
+**Limitation:** this is the model alone, not yet the whole detector. I looked at half B several times today while choosing between versions, so expect a bit less on new data. September and August will tell.
 
 ## 9. A sudden change as an extra rule? Better not
 
@@ -219,7 +219,7 @@ The signal for bought accounts (docs/15, section 15) beside the new model: BOT i
 | Model at 2%, or change over 5 | 83% | 60.3% | 4.1% |
 | Model at 2.5%, or change over 7 | 58% | 61.7% | 3.4% |
 
-It's great against bought accounts from my lab, but it costs too many real people. At the same share of flagged people (3.4%) the model alone finds more banned accounts. So it doesn't become a rule. It may still be a good **hint** in the extension: "the way of writing changed in the middle of the history".
+It's great against bought accounts from my lab, but the cost in real people is too high. At the same share of flagged people (3.4%) the model alone finds more banned accounts. So it doesn't become a rule. It may still be a good **hint** in the extension: "the way of writing changed in the middle of the history".
 
 ## 10. Round 4: a setback, and what fixed it
 
@@ -230,7 +230,7 @@ Round 4 of the bot lab (docs/15, section 16) came after all of this, with 120 bo
 | All 120, learned from round 1 only | 73 | 75 | **70** |
 | of these, Claude (40) | 18 | 15 | **8** |
 
-Why? The trees had learned to trust the book, and the book had only ever seen 104 AI bots. When a bot talked like nobody in the book, it counted as a person.
+Why? The trees had learned to trust the book, and the book had only ever seen 104 AI bots. Consequently, a bot that talked like nobody in the book was counted as a person.
 
 **So I gave it more of my own bots:** 192 from rounds 2 and 3, without the kinds that never train ([output](results/text_net/stack_book_learned.txt)). Round 4 stayed completely unseen:
 
@@ -250,11 +250,11 @@ And on real accounts of half B it stays good: 66.7% of banned accounts found, ag
 
 **What I take from this**
 
-1. **My own bots are worth a lot.** 192 more examples changed everything: 70 to 93 with the book, 73 to 86 without. That's a bigger step than the phrase book itself.
+1. **My own bots are worth a lot.** 192 additional examples changed everything: 70 to 93 with the book, 73 to 86 without. That effect is larger than that of the phrase book itself.
 2. **A signal that shines in one test can fail in the next.** Without round 4 I would have built in something that's worse against Claude.
-3. **The book isn't better everywhere.** For Claude and for very short comments the trees alone are as good or better.
+3. **The book isn't uniformly better.** For Claude and for very short comments the trees alone are as good or better.
 
-**Careful:** the three AIs that wrote round 4 also wrote the bots it learned from, and some kinds came back (bought, careful operator, hidden advert). Whether it helps against an AI it has never met, I don't know yet. That's a test worth doing: leave one of them out completely.
+**Limitation:** the three AIs that wrote round 4 also wrote the bots it learned from, and some kinds came back (bought, careful operator, hidden advert). Whether it helps against an AI it has never met, I don't know yet. That's a test worth doing: leave one of them out completely.
 
 ## 11. An AI it has never met, and two judges
 
@@ -268,7 +268,7 @@ There are far more than three language models out there. So I took one family ou
 | Gemini, both models (80), never met | 57 | 67 |
 
 - **Gemini gets caught either way.** Its bots talk a lot like the ones that really get banned.
-- **Claude never met is a disaster for the phrase book:** 5 of 40. The habits alone still find 17. So habits carry over to a new AI much better than words do. Words have to be learned from each family.
+- **Claude never met is a disaster for the phrase book:** 5 of 40. The habits alone still find 17. So behavioural features generalise to a new AI much better than lexical ones do. Words have to be learned from each family.
 
 **The idea against it: two judges** (`scripts/two_judges.py`, [output](results/text_net/two_judges.txt)). The trees alone, and the trees with the book inside. One of them is enough for BOT, but both get stricter limits, so that together they still flag 3% of the random accounts.
 
@@ -278,13 +278,13 @@ There are far more than three language models out there. So I took one family ou
 | Book inside | 58.5% | 23 | 5 | 70 | 67 |
 | **Either of the two** | **58.4%** | **25** | **12** | **70** | **69** |
 
-(The banned numbers are lower than in section 8, because short writers have their own limit here, so that they aren't flagged more often than others. That's the fair way, and it costs about 8 points.)
+(The banned numbers are lower than in section 8, because short writers have their own limit here, so that they aren't flagged more often than others. That's the fair way, and its cost amounts to about 8 points.)
 
 It gives away 0.1 points on real accounts, and is nearly as good as the better judge everywhere. Against an unknown AI it's a safety net with holes, but much better than none. **This is my plan for the next detector.** And the lab needs more families: every AI that isn't in it is a blind spot.
 
 ## 12. How much should my own bots count? (2026-12-28)
 
-I found this by accident. In another test (docs/23, section 10) the trees learned from fewer real accounts than usual, and suddenly they caught many more of my lab bots. There are 296 lab bots in the training against 33,785 banned accounts, so maybe they just don't get heard. Each one has counted three times so far. I had set that number once and never questioned it.
+I found this by accident. In another test (docs/23, section 10) the trees learned from fewer real accounts than usual, and suddenly they caught many more of my lab bots. The classes are severely imbalanced: 296 lab bots in the training against 33,785 banned accounts, so maybe they just don't get heard. Each one has counted three times so far. I had set that number once and never questioned it.
 
 **The test** (`scripts/lab_weight.py`, [output](results/text_net/lab_weight.txt)): the same trees with five different weights, three runs each. They learn from rounds 1 to 3, so round 4 is new to them.
 
@@ -297,16 +297,16 @@ I found this by accident. In another test (docs/23, section 10) the trees learne
 | 25 | 23.3 | 32.3 | 72.0 | 54.7% | 38.9 / 3.4% | 2.7 |
 
 - **The bought accounts, my biggest hole, go from 13 to 20 of 36** just by listening more to my own bots. No new signal, no new model.
-- **It costs next to nothing** on real accounts: 0.1 points in the known months and 0.4 in September, both within what luck does.
-- **Over 6 it gets risky.** The gain is small, and more real people from the same lab places get flagged. With only 20 of them that's no proof, but it could mean that the trees start to learn how my lab is built, and not what a bot is.
+- **The cost is negligible** on real accounts: 0.1 points in the known months and 0.4 in September, both within random variation.
+- **Over 6 it gets risky.** The gain is small, and more real people from the same lab places get flagged. With only 20 of them that's no proof, but it may indicate that the trees start to learn how my lab is built, and not what a bot is.
 
-**Correction, an hour later: part of this gain isn't real.** I looked at the 60 real random accounts that sat in the places of my lab in rounds 2 to 4. In a smaller training set, where the lab bots count for even more, **15 of these 60 real people were flagged** (docs/23, section 11, first output). The trees partly learned what a history from my lab looks like (very busy accounts, 60 to 100 comments cut out of a few days), and a bought account is made from exactly such a history. So the higher weight must not go into the detector like this. The fix is in section 13.
+**Correction, an hour later: part of this gain isn't real.** I looked at the 60 real random accounts that sat in the places of my lab in rounds 2 to 4. In a smaller training set, where the lab bots count for even more, **15 of these 60 real people were flagged** (docs/23, section 11, first output). The model had partly learned an artefact of my design, that is, what a history from my lab looks like (very busy accounts, 60 to 100 comments cut out of a few days), and a bought account is made from exactly such a history. So the higher weight must not go into the detector like this. The fix is in section 13.
 
 **My choice: 6.** This was written down and pushed before round 5 was looked at. Round 5 (docs/15, section 17) is the confirmation: with 6, the trees should find more of its bought accounts and Claude bots than with 3, without flagging more of its real people.
 
 ## 13. Real people, cut like my lab bots
 
-Section 12 showed that the trees can learn what my lab looks like. So they need counterexamples: **real people whose history is cut exactly like that of a lab bot** (`scripts/lab_twins.py`). I call them twins. A twin is a random account with 90 to 600 comments in 6 days, of which only the first 60 to 100 are read. That gives 1,732 twins of 678 people. Those of half A teach as people, those of half B test. None was a place of my lab.
+Section 12 showed that the trees can learn what my lab looks like. What they lack is counterexamples, a matched control group: **real people whose history is cut exactly like that of a lab bot** (`scripts/lab_twins.py`). I call them twins. A twin is a random account with 90 to 600 comments in 6 days, of which only the first 60 to 100 are read. That gives 1,732 twins of 678 people. Those of half A teach as people, those of half B test. None was a place of my lab.
 
 Three runs each ([output](results/text_net/lab_twins.txt)):
 
@@ -319,9 +319,9 @@ Three runs each ([output](results/text_net/lab_twins.txt)):
 | **12** | **yes** | **6.6%** | 11.7 | 25.7 | 63.3 | 55.5% | 39.8 / 3.9% |
 | 25 | yes | 4.9% | 13.0 | 26.0 | 65.0 | 54.9% | 38.8 / 3.8% |
 
-- **So the gain of section 12 was mostly false.** With twins, the higher weight finds hardly more bought accounts than before (12 to 13 instead of 14). It hurts a bit to write that, but better now than in the detector.
+- **So the gain of section 12 was mostly spurious.** With twins, the higher weight finds hardly more bought accounts than before (12 to 13 instead of 14). It hurts a bit to write that, but better now than in the detector.
 - **The twins themselves are the real gain:** busy real people get flagged three times less, and nearly nothing is lost.
-- **All my numbers on lab bots were a bit too good,** in every round, because I had too few real people cut the same way to compare them with (20 per round).
+- **All my numbers on lab bots were a bit too good,** in every round, because there were too few real people cut the same way to compare them with (20 per round).
 
 **And the detector as it is now?** ([output](results/text_net/lab_twins_frozen.txt)) It has its own stricter limit for busy accounts, which the trees above don't have. It flags **10.0% of the twins, or 7.4% if every person counts once.** That's half of 20.9%, but still far more than the 3 to 4% of ordinary accounts. It matters in real life, because an account that gets looked at live often has only its newest comments read.
 
@@ -348,9 +348,9 @@ Now everything that held up goes together, block by block, and this time with **
 | **Two judges** | 24.3 | **28.0** | **75.7** | 0.0 |
 
 - **Five points more on the unseen month,** three in the known ones, and four times fewer busy real people flagged. All at once, and this time no block pays for another.
-- **Bought accounts: 13 to 25 of 36,** and here it isn't the cheat of section 12. With the twins alone it's 11.7, and not one of the 20 real accounts gets flagged.
-- **Each block does its own job.** The twins protect people. The same hand carries over to a new month. The phrase book helps most in the months it knows. The two judges keep an eye on unknown AIs.
-- "Now" isn't exactly the frozen detector. It has the same trees and training, but not its hand rules, batches and special limits. So these numbers can only be compared with each other, not with docs/18.
+- **Bought accounts: 13 to 25 of 36,** and here it isn't the artefact of section 12. With the twins alone it's 11.7, and not one of the 20 real accounts gets flagged.
+- **Each block has a distinct function.** The twins protect people. The same hand generalises to a new month. The phrase book helps most in the months it knows. The two judges keep an eye on unknown AIs.
+- **Comparability.** "Now" isn't exactly the frozen detector. It has the same trees and training, but not its hand rules, batches and special limits. So these numbers can only be compared with each other, not with docs/18.
 
 **My choice, before round 5 is looked at: two judges.** They give away about a point in September, but they find the most bots of the lab, and only they have a net for an AI nobody has met. Round 5 is the next exam, then August, once the frozen detector has been tested on it.
 
@@ -367,9 +367,9 @@ Round 5 (docs/15, section 17) was finished after I had chosen the version with t
 | **Two judges (my choice)** | **23.0** | **30.0** | **74.0** | **104.0** | **0.0** |
 
 - **Passed.** 104 instead of 92 of 120 bots, 23 instead of 13 of the bought accounts, and not one of the 20 real accounts flagged.
-- **"+ phrase book" alone is a bit better** here (106), as in September. The second judge is my insurance against an unknown AI. Round 5 has no unknown AI in it, so it can't show what the insurance is worth.
-- **The twins alone cost bots** (86.7), most of all bought ones. Together with the other blocks that's made up for several times over.
-- The other numbers of this run (known months, September) are the same as in section 14, within luck.
+- **"+ phrase book" alone is a bit better** here (106), as in September. The second judge is my insurance against an unknown AI. Round 5 contains no unknown AI, so it can't show what the insurance is worth.
+- **The twins alone cost bots** (86.7), most of all bought ones. Together with the other blocks that loss is compensated several times over.
+- **Consistency.** The other numbers of this run (known months, September) are the same as in section 14, within luck.
 
 **Next:** August. First the frozen detector, then this candidate. If it holds there too, it goes into the detector.
 
@@ -394,7 +394,7 @@ Round 6 (docs/15, section 18) is half bought accounts. The candidate has learned
 |---|:---:|:---:|:---:|:---:|
 | 4 | 2 | 2 | **0** | **0** |
 
-I thought "slowly somebody else" would be the hardest. It isn't. A careful AI that copies the owner from the first comment on, or one that hardly writes anything, stays invisible. Gemini copying the owner is caught 8 of 8 times.
+I thought "slowly somebody else" would be the hardest. It isn't. A careful AI that copies the owner from the first comment on, or one that hardly writes anything, remains undetected. Gemini copying the owner is caught 8 of 8 times.
 
 **Published work on this, looked up for the next idea:** Kumarage et al. ([arXiv 2303.03697](https://arxiv.org/abs/2303.03697)) look for the point in a Twitter timeline where a person's writing turns into an AI's, and there's a method that checks if new posts still have the old author ([arXiv 2206.03581](https://arxiv.org/abs/2206.03581)). Both need a clear break between before and after, and an AI that copies the owner is made to avoid exactly that.
 
@@ -412,12 +412,12 @@ This is the one I was nervous about. August was never used for anything in the c
 
 (The brackets behind August are the lowest and highest of the three runs. The intervals come from drawing all accounts again, 200 times.)
 
-**An honest look at it**
+**Interpretation**
 
-- **The version I had chosen gains only 2 points, not the 4 I expected.** In August alone that could even be luck.
+- **The version I had chosen gains only 2 points, not the 4 I expected.** In August alone that is not distinguishable from luck.
 - **The version with one judge, the phrase book inside, gains 5 points,** in August and in September alike. Two unseen months, the same step both times. Busy real people (twins) get flagged 4.4% of the time instead of 20.5%.
 - **But I hadn't chosen that one.** If I take it now because August likes it, August isn't an exam for it any more. So July has to confirm it, and nobody has looked at July.
-- With the limits from October to December, instead of its own, it finds 41.1% and flags 2.6%.
+- **Transfer of the limits.** With those from October to December, instead of its own, it finds 41.1% and flags 2.6%.
 
 **Was the second judge worth it? I really liked that idea, but the first real test says no.** The local model Qwen (docs/15, section 19) is an AI no version has ever met:
 
@@ -428,7 +428,7 @@ This is the one I was nervous about. August was never used for anything in the c
 | **+ phrase book** | **17.0** | **19.0** | **36.0** |
 | Two judges | 15.3 | 19.0 | 34.3 |
 
-I had written that the second judge should win here. An unknown AI isn't always far away from the known ones: this one writes so much like other bots that the phrase book knows it at once. **About 10% of its comments were cut off** at the length limit, so I checked if that gave it away: no, accounts with hardly any cut comments are found just as often (94 against 87%).
+I had written that the second judge should win here. The hypothesis is refuted: an unknown AI isn't always far away from the known ones, and this one writes so much like other bots that the phrase book knows it at once. **About 10% of its comments were cut off** at the length limit, so I checked if that gave it away: no, accounts with hardly any cut comments are found just as often (94 against 87%).
 
 But without Claude in the training the phrase book found only 5 of its 40 bots (section 11). So the danger is real, it just doesn't come from every AI.
 
@@ -472,8 +472,8 @@ It learned from 39,406 banned and 18,250 random accounts, 488 lab bots and 859 t
 
 - **The program works,** and it's a bit better than I expected (45 to 46%). The candidate, with fewer months, had 44.2%.
 - **8 points more than the trees now,** but the 95% interval goes from +0.1 to +12.1. That's wide, because only 1,435 random accounts set four limits.
-- **More months hardly help the habits** (+1.1, interval -3.6 to +2.7). The gain is in the words and the style.
-- August isn't untouched any more, so this isn't the proof yet.
+- **More months hardly help the habits** (+1.1, interval -3.6 to +2.7). The gain originates in the words and the style.
+- **Not independent evidence.** August isn't untouched any more, so this isn't the proof yet.
 
 **Decided before July:** the exam takes up to 4,000 random accounts of half B instead of one in five, because July keeps all of them too. That makes the limits steadier. Nothing else changes. The goal stays: at least 3 points more than the trees now.
 
@@ -485,7 +485,7 @@ It learned from 39,406 banned and 18,250 random accounts, 488 lab bots and 859 t
 | Habits, more months, twins, more lab bots | 38.8% | -3.6 to +2.2 |
 | **With the same hand and the phrase book** | **45.3%** | **+0.8 to +8.3** |
 
-So the 8 points from before were partly luck with a few random accounts. A bit sad, I liked the 8. But **4.6 points is the better number,** and I'd rather find that out myself than have somebody else tell me.
+So the 8 points from before were partly sampling error with a few random accounts. A bit sad, I liked the 8. But **4.6 points is the more reliable estimate,** and I'd rather find that out myself than have somebody else tell me.
 
 ### Meet Deckard (frozen on 2026-12-28, 15:16)
 
@@ -513,14 +513,14 @@ I write the fingerprint down before July is finished, so everybody can see that 
 | Real banned accounts | 20 | 5 | 7 | 0 |
 
 - **45 of 56 bought accounts, instead of 15. Woah.** They were my biggest hole for days, and most of it is closed now.
-- Hardest are "stays short" (5 of 8) and "slowly somebody else" (6 of 8).
-- **But, and it's a big but, real banned accounts are much harder than my own bots:** 7 of 20. A good score in my lab doesn't mean that I'd catch the real ones. And 20 random accounts are too few to say anything about false alarms. July will tell both.
+- **Hardest** are "stays short" (5 of 8) and "slowly somebody else" (6 of 8).
+- **But, and it's a big but, real banned accounts are much harder than my own bots:** 7 of 20. Performance in the lab does not transfer to real accounts. And 20 random accounts are too few to say anything about false alarms. July will tell both.
 
 **The exam in July, fixed now:** half B, up to 4,000 banned and 4,000 random accounts, equally strict. The goal is at least 3 points more than the trees now. Beside it I'll report the numbers with the frozen limits, and the partner rule.
 
 ## 19. Who still gets away? (2026-12-28)
 
-Deckard is great on my own bots, but more than half of the real banned accounts still walk right past. So who are they? I looked at August with the rehearsal version (it never learned from August, and August is no exam any more). Half B, 3,996 banned and 3,992 random accounts, equally strict: `scripts/what_is_missed.py`, [output](results/2025-08/what_is_missed.txt).
+Deckard is great on my own bots, but more than half of the real banned accounts still walk right past. So who are they? This is an error analysis on August with the rehearsal version (it never learned from August, and August is no exam any more). Half B, 3,996 banned and 3,992 random accounts, equally strict: `scripts/what_is_missed.py`, [output](results/2025-08/what_is_missed.txt).
 
 The banned accounts in five equal parts, from low to high. Banned found / random flagged:
 
@@ -532,16 +532,16 @@ The banned accounts in five equal parts, from low to high. Banned found / random
 | Common English words (0.29, 0.34, 0.37, 0.40) | 52% / 5.0% | 62% / 4.1% | 45% / 3.9% | 32% / 2.0% | 28% / 1.8% |
 
 - **The quiet ones get away.** Under one comment a day, only 23% are found.
-- **Having few comments isn't the problem,** and I had really expected that it would be. With 14 or fewer in the month it's 46%, as good as with many.
-- **Two fifths of the banned accounts look perfectly human to my old rules too,** and Deckard finds only 6 to 8% of them. Two completely different ways of looking, and both see nobody. Either these are really good, or they were banned for something that their comments don't show. Or some of them are simply people.
+- **Having few comments isn't the problem,** contrary to my expectation. With 14 or fewer in the month it's 46%, as good as with many.
+- **Two fifths of the banned accounts look perfectly human to my old rules too,** and Deckard finds only 6 to 8% of them. Two independent methods, and both see nobody. Three explanations remain: these are really good, or they were banned for something that their comments don't show, or some of them are simply people.
 - **They're spread out:** 1,582 different main subreddits, and the 20 biggest hold only 11% of them. For the ones I catch it's 34%. So no single hidden bot farm explains it.
-- **But they aren't invisible:** 42% of the missed ones look more suspicious than 80% of the random accounts, where pure chance would give 20%. There's something there, just not enough of it.
+- **But they aren't invisible:** 42% of the missed ones look more suspicious than 80% of the random accounts, where pure chance would give 20%. A weak signal exists, just not enough of it.
 
 **So what next?** Their comments alone won't do it. What I haven't used well for quiet accounts is **their posts,** and what they did in the months before. That's my next idea to test, on August first, then on a new month.
 
 ## 20. What about their posts? (2026-12-28)
 
-I can't believe I never used this. A Reddit account doesn't only comment, it also **posts**, and I had been ignoring that the whole time! For the quiet accounts from section 19 it could be exactly what's missing.
+I can't believe I never used this. A Reddit account doesn't only comment, it also **posts**, and I had been ignoring that the whole time! For the quiet accounts from section 19 submissions could constitute exactly the missing information.
 
 (I first wanted to compare them with their own earlier months as well. Then I looked it up, and I had already tried that: docs/18, section 26, no gain. Good thing it's all written down.)
 
@@ -571,9 +571,9 @@ I can't believe I never used this. A Reddit account doesn't only comment, it als
 | + all, but without the titles of known accounts | 50.0% | 29% |
 | Posts alone, without any comment | 35.3% | 25% |
 
-35% from the posts alone, and I had been ignoring them for the whole project! What gives them away: many posts (chance 0.67 that a banned account has more), short pauses between posts (0.74), nearly everything in one subreddit (0.72), few answers (0.65), 18+ content (0.71). And **the identical titles bring 1.4 points,** more than the half point I had guessed. Thank you, TrollMagnifier.
+35% from the posts alone, and I had been ignoring them for the whole project! The discriminative habits are: many posts (chance 0.67 that a banned account has more), short pauses between posts (0.74), nearly everything in one subreddit (0.72), few answers (0.65), 18+ content (0.71). And **the identical titles bring 1.4 points,** more than the half point I had guessed. Thank you, TrollMagnifier.
 
-**Then I looked at who pays for it, and that was ugly.**
+**Then I looked at who pays for it, so at the error rate of each group, and that was ugly.**
 
 | Random accounts flagged | Only the score | With all post habits |
 |---|:---:|:---:|
@@ -583,7 +583,7 @@ I can't believe I never used this. A Reddit account doesn't only comment, it als
 | **20 or more posts** | **17.0%** | **32.6%** |
 | Mostly 18+ | 12.2% | 18.7% |
 
-A third of everybody who posts a lot called a bot? Some of them may really be bots that nobody has reported, but I can't just assume that. And look at the left side: the detector had this problem already, only nobody had asked. (All of this is the rehearsal version, Deckard's little brother without August. Deckard itself comes in the exams.) So heavy posters and 18+ posters get their own limits now, at most twice as often as everybody, the same rule as for all other groups (question 32):
+A third of everybody who posts a lot called a bot? Some of them may really be bots that nobody has reported, but that cannot simply be assumed. And look at the left side: the detector had this problem already, only nobody had asked. (All of this is the rehearsal version, Deckard's little brother without August. Deckard itself comes in the exams.) So heavy posters and 18+ posters get their own limits now, at most twice as often as everybody, the same rule as for all other groups (question 32):
 
 | With fair limits | Banned found | Random flagged: all, heavy, 18+ |
 |---|:---:|:---:|
@@ -593,7 +593,7 @@ A third of everybody who posts a lot called a bot? Some of them may really be bo
 
 (The 18+ column is a bit over 6%, because heavy posters among them count in their own group.)
 
-**So the honest gain is 3.7 points over the detector itself.** Less than what made me jump, but still right inside the 3 to 5 I had expected, and this time nobody pays for it. My worry stays, though: BotBouncer often finds accounts because of their posts, so part of this could be how they got noticed.
+**So the corrected gain is 3.7 points over the detector itself.** Less than what made me jump, but still right inside the 3 to 5 I had expected, and this time nobody pays for it. One confound remains, though: BotBouncer often finds accounts because of their posts, so part of this could be how they got noticed.
 
 ### Its name is Argus
 
@@ -634,16 +634,16 @@ Well, that hurt. Argus learned from August, got frozen, and then met September (
 | August, fair limits | 42.1% | 46.3% | 44.5% |
 | September, fair limits | 41.8% | 42.1% | 42.6% |
 
-**Even when it learns from September itself, the posts bring next to nothing there.** So nothing is wrong with the learning. August is special. Look at the quietest fifth of the banned accounts: in August Deckard finds only 20% of them, and the posts lift that to 30%. In September Deckard finds 42% of them without any help. My best guess is that a wave of quiet accounts that mostly posted went through in August, and was gone a month later. (An hour later I checked: it wasn't one ring. The 366 accounts that the posts add in August are spread over many subreddits and creation days, about a year old, and mostly posting 18+ content. So "a wave" at most in the sense of "many of the same kind".)
+**Even when it learns from September itself, the posts bring next to nothing there.** So nothing is wrong with the learning, August is the exception. Look at the quietest fifth of the banned accounts: in August Deckard finds only 20% of them, and the posts lift that to 30%. In September Deckard finds 42% of them without any help. My best guess is that a wave of quiet accounts that mostly posted went through in August, and was gone a month later. (An hour later I checked: it wasn't one ring. The 366 accounts that the posts add in August are spread over many subreddits and creation days, about a year old, and mostly posting 18+ content. So "a wave" at most in the sense of "many of the same kind".)
 
 **What I take from it**
 
-- **Bots come in waves.** Something that works brilliantly in one month can be worthless in the next one. I find that kind of fascinating, and really annoying.
+- **Bots come in waves.** The value of a feature is not stable over time: something that works brilliantly in one month can be worthless in the next one. I find that kind of fascinating, and really annoying.
 - **One month is never enough to believe in a new clue.** From now on a new kind of clue has to help in at least two months before I freeze anything on it.
-- The posts aren't dead: they never cost much, and when such a wave comes back, they'd see it. But a judge of the posts has to learn from several months. I'm reading the posts of the other months now.
+- **The posts aren't dead:** they never cost much, and when such a wave comes back, they'd see it. But a judge of the posts requires several months of training data. I'm reading the posts of the other months now.
 - **Argus still takes its July exam,** exactly as frozen. I promised that before I knew this, so I don't get to back out now.
 
-**And a mistake:** the frozen judge is "the mean of 3 groups of trees", but nothing in these settings is random, so all three are exactly the same. The exam shows it: single runs 45.3% to 45.3%. It doesn't change any result, it just isn't three runs. In section 20 the runs do differ, because there the accounts are split differently each time.
+**And a mistake:** the frozen judge is "the mean of 3 groups of trees", but nothing in these settings is random, so all three are identical. The exam shows it: single runs 45.3% to 45.3%. It doesn't affect any result, it just isn't three runs. In section 20 the runs do differ, because there the accounts are split differently each time.
 
 ## 22. Second chance for Argus: learning from several months (2026-12-28)
 
@@ -663,13 +663,13 @@ Argus learned from August only, and August was special. So now the judge of the 
 | November | 1,321 / 1,362 | 64.7% | 71.0% | +6.3 | +2.7 to +10.3 |
 | December | 1,892 / 487 | 69.8% | 74.4% | +4.6 | -1.3 to +7.6 |
 
-**Five months out of five, 5 points in the mean!** I had hoped for 1 to 2. Even September says yes now, the month that broke my heart in section 21. Argus just needed to see more than one month.
+**Five months out of five, 5 points in the mean!** I had hoped for 1 to 2. Even September says yes now, the month that broke my heart in section 21. So the earlier failure was a matter of training data: Argus just needed to see more than one month.
 
-Slowly though, before I get carried away:
+Slowly though, before I get carried away. Three limitations:
 
-- In three of the five months the interval still touches zero, because there are few random accounts left. All five pointing up is the good sign, not one single month.
-- With one common limit for everybody, September has no gain (45.7 to 45.3%). So part of its gain comes from the fair limits.
-- Accounts that taught the judge are left out, so the accounts here are not the same mix as in the exams. The 47.5% can't be compared with the 43.6% from before.
+- **Statistical power.** In three of the five months the interval still touches zero, because there are few random accounts left. The evidence lies in all five pointing up, not in one single month.
+- **Dependence on the limits.** With one common limit for everybody, September has no gain (45.7 to 45.3%). So part of its gain comes from the fair limits.
+- **Selection.** Accounts that taught the judge are left out, so the accounts here are not the same mix as in the exams. The 47.5% can't be compared with the 43.6% from before.
 
 **So there is a new Argus, frozen on 2025's August to December** (19,976 banned and 14,910 random, counted per account and month, 20,844 accounts, three models, each from four fifths): `argus_of_next_1.joblib`, sha256 `f072e53c795ac018ef174f3b8c1b33039b1eaedfc308e427e4c5089b919cde00`. Frozen on 2026-12-28 at about 18:20, when July 2025 was still being downloaded. The first Argus takes the July exam too, for comparison.
 
@@ -677,7 +677,7 @@ Slowly though, before I get carried away:
 
 ## 23. Do the others give a bot away? (2026-12-28)
 
-So far I only looked at what an account does itself. But a conversation has two sides! What do people *answer* to a bot? Do they answer at all? And whom does a bot choose to talk to? A bot can fake its own comments as much as it wants, but it can't write everybody else's. That idea fascinates me.
+So far I only looked at what an account does itself. But a conversation has two sides! What do people *answer* to a bot? Do they answer at all? And whom does a bot choose to talk to? An operator has full control over the bot's own comments, but none over everybody else's. That idea fascinates me.
 
 I searched for published work first and found nobody who uses the replies to find bots on Reddit. There is a warning though: "That's AI Slop, You Bot!" looked at 25 million comments and says such accusations are more and more a way to keep people out, not a way to recognise AI ([report about it](https://www.unite.ai/the-rise-of-ai-slop-accusations-is-becoming-a-new-form-of-gatekeeping/), I haven't read the paper itself). So accusations get measured apart.
 
@@ -700,17 +700,17 @@ I searched for published work first and found nobody who uses the replies to fin
 | December | 73.5% | 74.0% | 72.9% | 72.5% |
 | **Mean gain** | | **+1.0, 5 of 5** | -0.1, 2 of 5 | +0.8, 4 of 5 |
 
-So people do react differently to banned accounts, and it's kind of touching to see: a banned account gets an answer to 20% of its comments, a random one to 29%. And the answers are shorter, 36 to 48 characters instead of about 80. Nobody really talks *with* them. But Deckard seems to know most of that already from the account's own comments. **One point is a crumb, not a feast.**
+So people do react differently to banned accounts, and it's kind of touching to see: a banned account gets an answer to 20% of its comments, a random one to 29%. And the answers are shorter, 36 to 48 characters instead of about 80. Nobody really talks *with* them. But this information is largely redundant, since Deckard already infers most of it from the account's own comments. **One point is a crumb, not a feast.**
 
-- **The phrase books of the others are useless.** What people write back looks the same for bots and for humans. Out.
-- **Accusations:** 0.8 to 1.7% of the answers to banned accounts talk about bots or AI, against 0.3 to 0.4% for random accounts. Two to six times as many! But so rare that it changes nothing: without them the gain is the same. That fits the warning of the paper.
+- **The phrase books of the others are useless.** What people write back is indistinguishable for bots and for humans. Out.
+- **Accusations:** 0.8 to 1.7% of the answers to banned accounts talk about bots or AI, against 0.3 to 0.4% for random accounts. Two to six times as many! But so rare that it changes nothing: without them the gain is the same. That is consistent with the warning of the paper.
 - **Old accounts:** 1.3 points in the three months where I know the age (August, September, November). I had hoped for 3.
-- **A trap that I nearly fell into:** in October and December 70% of the random accounts of half A have no replies in my data, an older reader didn't collect them. That touches only what the phrase books learned from. The trees and the asked accounts are complete (2% without any, as in the other months). To be safe I ran it with only the three complete months too: the numbers gain 0.4 points, 2 of 3 months ([output](results/what_others_say_three_months.txt)). They also learn from less there.
-- **Another weak spot:** comments that get removed also get fewer answers. A part of the clue may be the ban at work, and not the bot.
+- **Missing data, a trap that I nearly fell into:** in October and December 70% of the random accounts of half A have no replies in my data, an older reader didn't collect them. That affects only what the phrase books learned from. The trees and the asked accounts are complete (2% without any, as in the other months). To be safe I ran it with only the three complete months too: the numbers gain 0.4 points, 2 of 3 months ([output](results/what_others_say_three_months.txt)). They also learn from less there.
+- **A confound:** comments that get removed also get fewer answers. A part of the clue may be the ban at work, and not the bot.
 
 **What follows:** it's no reason for a new version. I keep the 16 numbers as a spice for the next Argus, if they still add something when the posts are already there.
 
-**On top of the posts nothing is left of it** ([output](results/what_others_say_posts.txt)): +0.1 points in the mean, 3 of 5 months, and both ways inside the spread of the runs. Once Argus sees the posts, the other side of the conversation tells it nothing new. So the 16 numbers stay out.
+**On top of the posts nothing is left of it** ([output](results/what_others_say_posts.txt)): +0.1 points in the mean, 3 of 5 months, and both ways inside the spread of the runs. Once Argus sees the posts, the other side of the conversation carries no additional information. So the 16 numbers stay out.
 
 ## 24. The same words in different accounts (2026-12-28)
 
@@ -730,11 +730,11 @@ Something like it exists. Pacheco et al. (2021) find coordinated accounts by ove
 | 3 or more | 530 (2.7%) | 45 (0.3%) | 28 | 44 |
 | 5 or more | 346 (1.7%) | 15 (0.1%) | 17 | 15 |
 
-- **Deckard already finds 864 of the 946, that's 91%!** And it has never looked at shared words. Of all banned accounts of these months it finds 53%, so the ones with a partner are really easy for it. Two completely different ways of looking, and they point at the same accounts. That makes me trust Deckard more than any single percent would.
+- **Deckard already finds 864 of the 946, that's 91%!** And it has never looked at shared words. Of all banned accounts of these months it finds 53%, so the ones with a partner are really easy for it. Two independent methods, and they converge on the same accounts. That makes me trust Deckard more than any single percent would.
 - **It can't be a rule of its own either.** Among the accounts Deckard lets go, there are more random ones (92) than banned ones (82) with a partner.
-- **Who are those 92?** Real people who quote the same song or copy the same joke? Or bots that nobody has reported yet? That matters for my second question, how much of Reddit is bots. They go on the list for the check by hand.
+- **Who are those 92?** Real people who quote the same song or copy the same joke? Or bots that nobody has reported yet? That is relevant to my second question, how much of Reddit is bots. They go on the list for the check by hand.
 
-So that's two failed ideas in one evening. The comments seem to be squeezed dry, nearly everything new I find in them is something Deckard knows already. New information has to come from somewhere else: the posts (they work!), and the earlier life of an account. That's what July 2022 is for.
+So that's two failed ideas in one evening. The comments seem to be squeezed dry: nearly every new feature derived from them is redundant with what Deckard knows already. New information has to come from somewhere else: the posts (they work!), and the earlier life of an account. That's what July 2022 is for.
 
 ## 25. Do the posts help with the old accounts? (2026-12-28)
 
@@ -753,17 +753,17 @@ The same way as section 22 (`scripts/posts_by_age.py`): learned from four months
 | 1 to 2 years | 34.9 → 46.7% | 20.4 → 26.5% | 53.1 → 59.7% | **+8.2** |
 | Over 2 years | 25.6 → 33.4% | 9.4 → 11.8% | 49.4 → 58.3% | **+6.4** |
 
-**Yes! The posts help most where Deckard is weakest.** And the best part: the random accounts over two years old don't pay for it, 1.3 to 2.2% of them get flagged, not more than before (1.5 to 2.6%). My guess was 7 against 3 points, it's 6.4 against 4.1. This is the first clue that gets into the hole of the old accounts at all.
+**Yes! The posts help most where Deckard is weakest.** And the best part: this is not paid for by the random accounts over two years old, 1.3 to 2.2% of them get flagged, not more than before (1.5 to 2.6%). My guess was 7 against 3 points, it's 6.4 against 4.1. This is the first clue that gets into the hole of the old accounts at all.
 
-But let me stay honest:
+**Limitations**
 
 - **September stays dark.** Of its old banned accounts even with posts only 12 of 100 are found. Whoever got banned there is of another kind, and I still don't know which. (I do now: section 34.)
-- **New accounts pay the price:** 5 to 8% of the random accounts under one month get flagged, against 1 to 2% of the old ones. It was like that before the posts too. A new account of a real person has it hard with my detector, and that isn't fair. Limits by age were tried once and cost too many bots (docs/18, section 27), so this stays open.
-- The groups are small: 81 banned accounts in the smallest one, and 93 to 797 random ones.
+- **New accounts pay the price:** 5 to 8% of the random accounts under one month get flagged, against 1 to 2% of the old ones. This disparity existed before the posts too. A new account of a real person has it hard with my detector, and that isn't fair. Limits by age were tried once and cost too many bots (docs/18, section 27), so this stays open.
+- **The groups are small:** 81 banned accounts in the smallest one, and 93 to 797 random ones.
 
 ## 26. How sure is a verdict? (2026-12-28)
 
-"BOT" is a hard word. "Accounts like this one are 40 times more common among the banned than among the random ones" is a much fairer one. It also shows where Deckard is really sure and where it only guesses, and I need exactly that for my second question, how much of Reddit is bots.
+"BOT" is a hard word. "Accounts like this one are 40 times more common among the banned than among the random ones" is a much fairer one, and it's a likelihood ratio, so it can be calculated with. It also shows where Deckard is really sure and where it only guesses, and I need exactly that for my second question, how much of Reddit is bots.
 
 So I cut Deckard's score into steps, by how many random accounts are above it (0.3%, 1%, 3%, 10%, 30%), and count in each step how many times more common banned accounts are (`scripts/how_sure.py`). The steps come from four months, the counting happens in the fifth, and that five times. Only half B.
 
@@ -782,11 +782,11 @@ So I cut Deckard's score into steps, by how many random accounts are above it (0
 
 **The order holds in all five months,** without a single slip. My guesses of 50 and 5 were nearly spot on, for once!
 
-What that means for a normal person is the important part. Let's say 5 of 100 accounts on Reddit are bots (nobody knows, I only need some number to calculate with). Then an account in the top step is a bot in about 7 of 10 cases, in the second step in 4 of 10, and just above my BOT limit in **only 2 of 10**. So one word for all three is unfair to the people in the last step!
+What that means for a normal person is the important part, and it depends on the base rate. Let's say 5 of 100 accounts on Reddit are bots (nobody knows, I only need some number to calculate with). Then an account in the top step is a bot in about 7 of 10 cases, in the second step in 4 of 10, and just above my BOT limit in **only 2 of 10**. So one word for all three is unfair to the people in the last step!
 
 - **For the finished detector I want three words instead of one:** something like "almost surely", "likely" and "maybe". The word BOT belongs to the top.
-- The numbers are a little too strict with Deckard, because some of the random accounts are bots that nobody has caught yet.
-- The top steps rest on few random accounts, 0 to 17 per month. July gets counted with the same steps.
+- **Direction of the bias.** The numbers are a little too strict with Deckard, because some of the random accounts are bots that nobody has caught yet.
+- **Precision.** The top steps rest on few random accounts, 0 to 17 per month. July gets counted with the same steps.
 
 ## 27. The same account, three years earlier: the plan for July 2022 (2026-12-28)
 
@@ -831,7 +831,7 @@ That's 4.8 points more, the interval goes from +1.6 to +7.7, and my goal was 3. 
 | First Argus (learned from August) | 2,263 / 1,436 | 40.6% | 50.0% | +0.6 to +14.4 |
 | **New Argus (learned from five months)** | 1,967 / 985 | 46.9% | **59.8%** | **+5.3 to +18.3** |
 
-I expected 3 to 5 points. It's **nearly 13**! Even the lower end of the interval is above what I had hoped for. I sat there and couldn't believe it, so I tried to break it (`scripts/july_check.py`, [output](results/2025-07/same_accounts.txt)), all on exactly the same accounts:
+I expected 3 to 5 points. It's **nearly 13**! Even the lower bound of the interval is above what I had hoped for. I sat there and couldn't believe it, so I tried to break it (`scripts/july_check.py`, [output](results/2025-07/same_accounts.txt)), all on exactly the same accounts:
 
 | Found / random flagged | Banned / random | The detector as it is now | Deckard | **Argus** | Argus without the title clue |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -867,7 +867,7 @@ In July the limits were set on July's own random accounts. A real detector can't
 
 I expected 57%, it's 43.7%. **Argus is too strict in July:** I wanted 3% flagged and got 1.8%. So right out of the box it finds as many as Deckard and flags half as many real people. That's nice, but it's not the 60% of section 28. Those only come with limits that fit the month.
 
-Is Argus itself worse than I thought? No. At every level of strictness it's ahead (no fair limits here, only equally strict):
+Is Argus itself worse than I thought? No. It dominates at every level of strictness (no fair limits here, only equally strict):
 
 | Random accounts flagged | Deckard | Argus | Gain, 95% interval | Argus without known titles |
 |---|:---:|:---:|:---:|:---:|
@@ -877,7 +877,7 @@ Is Argus itself worse than I thought? No. At every level of strictness it's ahea
 | 5% | 55.6% | 67.5% | +8.0 to +17.8 | 66.8% |
 | 10% | 63.9% | 74.3% | +8.2 to +13.8 | 73.0% |
 
-Think of it as good eyes with the glasses not adjusted yet. **The eyes are fine, the limit is the problem.** Heavy posters suffer most: Argus finds 34% of them with the fixed limit, Deckard 47%.
+Think of it as good eyes with the glasses not adjusted yet. **The ranking is sound, its calibration is the problem.** Heavy posters suffer most: Argus finds 34% of them with the fixed limit, Deckard 47%.
 
 **Why too strict?** Two guesses, neither tested yet: every month is a little different, and the limits come from judges that learned from four months, while the real one learned from five and gives other numbers.
 
@@ -910,9 +910,9 @@ Three suspects (`scripts/why_too_strict.py`): **the months differ** (then every 
 - **It isn't the judges, my guess was wrong.** The five judges with four months flag 1.7 to 2.5% in July, the one with five months 2.0%. No difference worth talking about.
 - **It isn't the known titles either.** Without them it's 35.8% and 2.4%.
 - **And limits fixed beforehand do work:** 2.6 to 3.6% flagged where I wanted 3. Argus is ahead of Deckard in five of five months, **4 points in the mean.**
-- **What's left is July itself, and a good part of that is luck.** 985 random accounts, so 3% are only 30 people. By pure chance that number jumps between about 19 and 41. And a limit that sits on 30 people moves the share of found bots a lot.
+- **What's left is July itself, and a good part of that is luck.** 985 random accounts, so 3% are only 30 people. By pure chance that number varies between about 19 and 41. And a limit that rests on 30 people moves the share of found bots a lot.
 
-So the honest size of Argus is **about 4 points with fixed limits**, and not 13. The 13 were real for July, but lucky. The most important lesson: **the next exam needs many more random accounts that nobody learned from.**
+So the corrected size of Argus is **about 4 points with fixed limits**, and not 13. The 13 were real for July, but lucky. The most important lesson: **the next exam needs many more random accounts that nobody learned from.**
 
 ### The same July with four times as many random accounts
 
@@ -930,7 +930,7 @@ My exam took at most 4,000 random accounts and only then sorted out those that h
 
 And Deckard's own exam on nearly twice as many accounts: 37.1 instead of 32.4%, interval +2.2 to +6.4.
 
-So Argus's gain is real, about 10 points here. But the limit is still too strict, 1.4% with four times the accounts. **I had called that luck, and that was wrong.** 118 people expected, 55 flagged, that's no luck any more.
+So Argus's gain is real, about 10 points here. But the limit is still too strict, 1.4% with four times the accounts. **I had called that luck, and that was wrong.** 118 people expected, 55 flagged, a deviation that chance does not explain any more.
 
 ### Found it: I had sorted out the wrong people
 
@@ -945,13 +945,13 @@ To be fair I always threw out the accounts that had taught Argus, and those are 
 | December | 4.3% | 1.8% | 62.8 / 72.1% |
 | July, all | 3.1% | 2.3% | 33.7 / 37.3% |
 
-Makes sense, once you see it: whoever appears for one month and then never again looks more like a bot, and maybe some of them are. **I had set Argus's limits on the most suspicious real people of all.** No wonder they were too strict. And there's a second consequence: all the "found" numbers of sections 22 to 29 are too high, for Deckard and Argus alike, because the leftover banned accounts are the easier ones. The *gains* are less affected, both were measured on the same people.
+Makes sense, once you see it: whoever appears for one month and then never again looks more like a bot, and maybe some of them are. This is a textbook selection bias, and **I had set Argus's limits on the most suspicious real people of all.** No wonder they were too strict. And there's a second consequence: all the "found" numbers of sections 22 to 29 are overestimates, for Deckard and Argus alike, because the leftover banned accounts are the easier ones. The *gains* are less affected, both were measured on the same people.
 
-So the bug was in my ruler, not in Argus. I'm really happy that this one is found.
+So the bug was in my ruler, in the evaluation and not in Argus. I'm really happy that this one is found.
 
 ## 31. Argus, measured the clean way (2026-12-28)
 
-Nobody gets thrown out any more. The accounts of half B are split into five parts by their name (`scripts/argus_folds.py`). Each part is judged by an Argus that learned from the other four parts, in August to December. All those scores together set the limits. Then July: every account is judged by the one Argus that has never seen it, with exactly these limits. That way all 7,340 random accounts of July count.
+Nobody gets thrown out any more. The accounts of half B are split into five parts by their name, so this is a cross-validation by account (`scripts/argus_folds.py`). Each part is judged by an Argus that learned from the other four parts, in August to December. All those scores together set the limits. Then July: every account is judged by the one Argus that has never seen it, with exactly these limits. That way all 7,340 random accounts of July count.
 
 (July has been looked at a lot by now, so this shows whether the way of measuring works. The real exam stays June 2025.)
 
@@ -969,8 +969,8 @@ Nobody gets thrown out any more. The accounts of half B are split into five part
 
 - **The limits work now.** 2.5% flagged where I wanted 3, and 2.5 to 3.3% in the other five months.
 - **Argus's gain is 6 points at equal strictness.** That's my real number. Not 13, and I'm fine with it, because this one I can trust.
-- **With the fair limits only 1.4 points are left** (+0.6 to +2.1). Where does the rest go? Deckard flags **14 of 100** real people who post a lot, and 8 of 100 in the over 18 corner. Argus gets that down to 5 and 3, and still finds a bit more bots in total. So I'm not paying with bots for being fair, and that's the part I like best.
-- My guess was 2.5 to 3.3% (right) and 5 points ahead (only right at equal strictness).
+- **With the fair limits only 1.4 points are left** (+0.6 to +2.1). Where does the rest go? Deckard flags **14 of 100** real people who post a lot, and 8 of 100 in the over 18 corner. Argus reduces that to 5 and 3, and still finds a bit more bots in total. So fairness isn't bought with bots here, and that's the part I like best.
+- **Against my prediction:** 2.5 to 3.3% (right) and 5 points ahead (only right at equal strictness).
 
 **For June 2025, fixed now:** this way of measuring, learned from all six months (August to December and July), every random account counted. The goals of section 29 were made with the wrong ruler, so here are the new ones, before anything of June is read: 2 to 4% of all random accounts flagged, at most 6% of the heavy and of the over 18 posters, and more banned accounts found than Deckard with an interval that stays above zero.
 
@@ -1000,9 +1000,9 @@ Deckard passed July, so it may go into the real detector (`src/models/deckard.py
 | Deckard, one limit for all | 34.5% | 12.5% | 3.1% | 5.1% | 20.0% |
 | Deckard, fair limits | 28.7% | 18.3% | 2.7% | 5.5% | 12.7% |
 
-**That's not the jump I was hoping for.** Deckard beats the old *trees* clearly, 37.1 against 32.4% at equal strictness. But the complete detector is more than its trees: the hand rules and the batches had already filled some of the gap. With one limit for all it's 1 point more bots, and that's within chance. With the fair limits it's kinder, but finds fewer.
+**That's not the jump I was hoping for.** Deckard beats the old *trees* clearly, 37.1 against 32.4% at equal strictness. But the complete detector is more than its trees: the hand rules and the batches had already filled some of the gap. With one limit for all it's 1 point more bots, which is not distinguishable from chance. With the fair limits it's kinder, but finds fewer.
 
-And look at the old detector: **one in four real heavy posters gets called BOT!** (14 of 55, a small group, but still.) That has been like that all the time, and I never saw it, because I never had the posts.
+And look at the old detector: **one in four real heavy posters gets called BOT!** (14 of 55, a small group, but still.) That error has existed all the time, and it remained invisible, because I never had the posts.
 
 **So I don't switch Deckard on alone.** He's built in, tested, and waits (`DECKARD_FOLDER` isn't set, so everything runs as before). Argus is what this needs: with the posts it gets both at once, 35.1% found with 2.5% flagged, fair limits already included (section 31). If Argus passes June, both get switched on together, and then the complete detector has to beat "before" in this same table.
 
@@ -1030,13 +1030,13 @@ I only know the general idea from published work: TrollMagnifier used equal titl
 | December | 71.0% | 73.1% | 74.9% | **75.8%** |
 | **Mean gain** | | +2.4, 5 of 6 | +3.3, 5 of 6 | **+4.4, 6 of 6** |
 
-**Six out of six! Argus has learned to read.** And my guesses were 2 to 3 for the titles and 4 for the subreddits, so I'm getting better at this too. After two evenings of ideas that brought nothing, this feels great. The posts really are where the new information is.
+**Six out of six! Argus has learned to read.** The effect exceeds my predictions in both cases (2 to 3 for the titles and 4 for the subreddits), so I'm getting better at this too. After two evenings of ideas that brought nothing, this feels great. The posts really are where the new information is.
 
-Where I'm careful:
+**Limitations**
 
-- **Subreddits are a favourite place, not a behaviour.** The ban list comes from people who report bots in certain corners of Reddit. A real person who loves the same corner looks a bit guilty for it. That's why the fair limits have to stay, and why I look at the titles alone too.
-- September hardly moves (+1.0), like always. It stays my difficult child.
-- Equal strictness in four groups, no fair limits yet. Those come with the exam.
+- **Subreddits are a favourite place, not a behaviour.** The ban list comes from people who report bots in certain corners of Reddit, so it carries a sampling bias. A real person who loves the same corner looks a bit guilty for it. That's why the fair limits have to stay, and why I look at the titles alone too.
+- **September hardly moves** (+1.0), like always. It stays my difficult child.
+- **Equal strictness in four groups,** no fair limits yet. Those come with the exam.
 
 **It takes the June exam too.** June hasn't been read, so I freeze this version now (`scripts/argus_reads.py`): the same trees and fair limits as in section 31, plus the two books. While learning and for the limits, every month is read by books that don't know that month, just like June will be.
 
@@ -1046,7 +1046,7 @@ Where I'm careful:
 
 ## 34. Do I miss bots that weren't bots yet? (2026-12-28)
 
-"Banned" in my data means: banned at some time between July and December 2025. An account that got reported in December also counts as a bot in July. But what if it was sold in October? Then in July a real person wrote there, Deckard says "no bot", and I count that as a miss! That would hit old accounts most, and old accounts are my biggest hole.
+"Banned" in my data means: banned at some time between July and December 2025. An account that got reported in December also counts as a bot in July. But what if it was sold in October? Then in July a real person wrote there, Deckard says "no bot", and I count that as a miss! Such label noise would affect old accounts most, and old accounts are my biggest hole.
 
 For September I looked at this once, with the old detector (docs/18, section 24). Now with Deckard, all six months and the age of the account (`scripts/report_delay.py`): the date of the first report to BotBouncer against the month in which I read the comments. Only half B, frozen limits.
 
@@ -1061,7 +1061,7 @@ For September I looked at this once, with the old detector (docs/18, section 24)
 | 2 months later | 39.2% of 3,328 | 13.9% of 1,156 | 58.3% of 1,486 |
 | 3 or more months later | 30.0% of 5,819 | **9.9%** of 3,096 | 52.7% of 2,722 |
 
-(The age is only known in four of the six months.) For young accounts the date hardly matters. For old ones it's everything: 41.5 against 9.9%!
+(The age is only known in four of the six months.) For young accounts the date hardly matters. For old ones it is decisive: 41.5 against 9.9%!
 
 **Two stories fit this.** Either these old accounts were still real people and got sold later. Or they get reported late *because* they look so human. Only the same account at two different times can tell. So: accounts of half B that I have both in the month of their report and in an earlier month (`scripts/before_and_after_report.py`). **What I expect, written before:** the old ones jump, from about 15% found in the earlier month to 35% in the month of the report. The young ones hardly move. If the old ones don't jump, the second story is true.
 
@@ -1075,15 +1075,15 @@ For September I looked at this once, with the old detector (docs/18, section 24)
 | Banned, under two years old, 1 month before | 1,640 | 62.1% | 66.1% | +4.0 (+2.1 to +5.8) |
 | Random, over two years old, first and last month | 3,541 | 1.8% | 1.7% | -0.1 (-0.6 to +0.4) |
 
-When I saw the 41.5 against 9.9% I thought I had solved the riddle of the old accounts. **The second story is mostly true: they get reported late because they look so human.** I had expected a jump from 15 to 35%, it's 16 to 22%, and the young ones move just as much.
+When I saw the 41.5 against 9.9% I thought I had solved the riddle of the old accounts. **The evidence favours the second story: they get reported late because they look so human.** I had expected a jump from 15 to 35%, it's 16 to 22%, and the young ones move just as much.
 
-What stays:
+**Conclusions**
 
 - **A small part does change.** Banned accounts look 3 to 6 points more like bots when their report comes, random ones don't move at all. So a few of my "misses" really weren't bots yet.
-- **An account that slept before it was sold can't show up here,** because I need its comments in both months. For those, July 2022 is the better test.
+- **A blind spot of this test.** An account that slept before it was sold can't show up here, because I need its comments in both months. For those, July 2022 is the better test.
 - **People and Deckard find the same accounts easy.** What gets reported at once, Deckard finds too. The late ones are hard for both.
 - **September explained once more:** it has no accounts reported in the same month at all, so it only has harder ones left. That's a gap in my data and no strange kind of bot, as I had written in section 25.
-- For the finished detector this means: the share of found bots depends a lot on *which* bots the list has. I'll always give the number for "reported in the same month" beside it: **58.9%** with Deckard, over these months.
+- **Reporting.** The share of found bots depends a lot on *which* bots the list has. So I'll always give the number for "reported in the same month" beside it: **58.9%** with Deckard, over these months.
 
 ## 35. More than one month of an account (2026-12-28)
 
@@ -1099,7 +1099,7 @@ So far every account is judged by a single month. In real life the detector sees
 | 3 or more | 2,237 / 3,004 | 47.0% | 49.3% (-0.1 to +4.4) | 50.4% (+0.6 to +5.9) |
 | 4 or more | 1,270 / 1,757 | 43.1% | 43.2% (-3.4 to +3.9) | 45.1% (-2.1 to +5.5) |
 
-About 1 to 3 points, and nearly every interval touches zero. **So more history helps only a little, if at all.** Deckard says pretty much the same about an account every month. In a way that's reassuring: he's steady, and one month is enough to judge somebody. It doesn't go into the detector. (I didn't look at old accounts apart, the gain is too small for that.)
+About 1 to 3 points, and nearly every interval touches zero. **So more history helps only a little, if at all.** Deckard says pretty much the same about an account every month. In a way that's reassuring: the score has a high test-retest reliability, and one month is enough to judge somebody. It doesn't go into the detector. (I didn't look at old accounts apart, the gain is too small for that.)
 
 ## 36. Would more months make Argus better? (2026-12-28)
 
@@ -1115,11 +1115,11 @@ Every month gets asked, with several choices of months to learn from, five parts
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | Found | 50.6% | 54.5% | 56.3% | 56.4% | 56.8% | 56.7% |
 
-**It's flat after two months.** I had expected three. So Argus has seen enough: more months of the same clues bring nothing, and I don't have to fill my disk with them. And one more nice thing: with only a single month to learn from, Argus already beats Deckard in all six asked months, and with five by 6 points in the mean.
+**The learning curve is flat after two months.** I had expected three. So Argus has seen enough: more months of the same clues bring nothing, and I don't have to fill my disk with them. And one more nice thing: with only a single month to learn from, Argus already beats Deckard in all six asked months, and with five by 6 points in the mean.
 
 - **What helps are new clues, not more data.** The titles brought 4.4 points in one evening (section 33), the last three months brought 0.4 together.
-- This is only true for the trees of Argus without the books. A phrase book knows more words with every month, so there more data may still help. That's worth its own test before I read more months for learning.
-- More months are still needed for two other things: as untouched exams, and for the big run over the years.
+- **Scope of this result.** It's only true for the trees of Argus without the books. The vocabulary of a phrase book grows with every month, so there more data may still help. That's worth its own test before I read more months for learning.
+- **More months are still needed** for two other things: as untouched exams, and for the big run over the years.
 
 (On the way I searched for new datasets of 2026 once more. The one I found, by batrnak on GitHub, with 1,240 bots and 704 people, is the source of my "BotBouncer 2026" set, docs/13.)
 
@@ -1141,9 +1141,9 @@ The subreddits of the *posts* helped a lot (section 33). But a quarter of the ba
 | December | 75.9% | 76.4% |
 | **Mean gain** | | **+0.2, 5 of 6** |
 
-**Not worth it, so it's out.** I had expected 2 points. Five small steps up and one bigger one down, in September. And I'm a bit relieved: judging people by where they hang out never felt fair. Where somebody *posts* says something about bots, where he *comments* hardly does.
+**Not worth it, so it's out.** I had expected 2 points. Five small steps up and one bigger one down, in September. And I'm a bit relieved: judging people by where they hang out never felt fair. Where somebody *posts* is informative about bots, where somebody *comments* hardly is.
 
-(The Argus that reads was run again from the start here and gives the same as in section 33, within half a point. Good, that means the test can be repeated.)
+(The Argus that reads was run again from the start here and gives the same as in section 33, within half a point. Good, that means the test is reproducible.)
 
 ## 38. July 2022 opens its box (2026-12-28)
 
@@ -1157,7 +1157,7 @@ The subreddits of the *posts* helped a lot (section 33). But a quarter of the ba
 |---|:---:|:---:|:---:|:---:|:---:|
 | Random accounts flagged | **1.7%** of 7,524 | 2.7% | 2.7% | 3.2% | 2.8% |
 
-I had expected 1 to 2%, and it's 1.7%. So Deckard is gentler with 2022 than with 2025. **A first tiny hint for my second question:** the same detector finds about one point more bot-like accounts in 2025. It's only a hint, because Deckard learned from 2025, and people write differently now.
+I had expected 1 to 2%, and it's 1.7%. So Deckard is gentler with 2022 than with 2025. **A first tiny hint for my second question:** the same detector finds about one point more bot-like accounts in 2025. It is no more than a hint, because Deckard learned from 2025, and people write differently now.
 
 **The text rules passed as well** ([output](results/2022-07/hand_rules.txt)): all hand rules together flag 1.0% of the random people of 2022, my limit was 2%. With that the calendar of docs/23, section 15 has passed both halves of its exam.
 
@@ -1172,18 +1172,18 @@ I had expected 1 to 2%, and it's 1.7%. So Deckard is gentler with 2022 than with
 | Banned, found by Deckard (half B) | 101 | **17.8%** | 9.9 to 25.3% |
 | **Banned, missed by Deckard (half B)** | 792 | **2.4%** | 1.4 to 3.7% |
 
-**Would the test notice another writer at all?** Yes, mostly ([output](results/2022-07/then_check.txt)): two different accounts are told apart in 71.5% of the cases, a real person of 2022 followed by a bot that Deckard finds in 70.5%, and two accounts with the same favourite subreddit in 42.4%.
+**Would the test notice another writer at all?** Its sensitivity was determined with known cases, and yes, mostly ([output](results/2022-07/then_check.txt)): two different accounts are told apart in 71.5% of the cases, a real person of 2022 followed by a bot that Deckard finds in 70.5%, and two accounts with the same favourite subreddit in 42.4%.
 
 **And now the part that keeps me awake.** I was sure the old accounts I miss were sold ones. 10% strangers I had written down. It's 2.4%, *not more than among normal people*. **The old banned accounts that Deckard misses write in 2025 just like they did in 2022.** Nobody took them over. And in 2022, before ChatGPT, Deckard flagged only 4.5% of the banned ones.
 
-So who are they? The simplest answer: **the same people as back then.** Real humans who got banned for something else, for advertising, for spam, or by mistake. That would mean a good part of my "biggest hole" isn't a hole in the detector at all. It's in the labels!
+So who are they? The most parsimonious answer: **the same people as back then.** Real humans who got banned for something else, for advertising, for spam, or by mistake. That would mean a good part of my "biggest hole" isn't a hole in the detector at all. It's in the labels!
 
-Where I have to be careful:
+**Limitations and alternative explanations**
 
-- "The same writer" could also be the same *bot* since 2022. But those would be old school bots, and hardly any of them got flagged back then.
-- An operator who lets an AI imitate the old owner perfectly wouldn't be noticed. My lab says that's hard (docs/15), but not impossible.
-- Only accounts that wrote enough in both years are in here.
-- My rule still says that all accounts banned by BotBouncer count as BOT (docs/10). I don't change that quietly. But from now on it belongs beside every number for old accounts.
+- **An old bot.** "The same writer" could also be the same *bot* since 2022. But those would be old school bots, and hardly any of them got flagged back then.
+- **A perfect imitation.** An operator who lets an AI imitate the old owner perfectly wouldn't be noticed. My lab says that's hard (docs/15), but not impossible.
+- **Selection.** Only accounts that wrote enough in both years are in here.
+- **The definition stays.** My rule still says that all accounts banned by BotBouncer count as BOT (docs/10). I don't change that quietly. But from now on it belongs beside every number for old accounts.
 
 **The next step:** look at a small number of them by hand. No program can tell me as much as reading 30 of these accounts.
 
@@ -1205,9 +1205,9 @@ If some "bots" in my list are people (section 38), they also teach Argus somethi
 | December | 71.0 / 71.2% | 77.2 / 77.6% |
 | **Mean gain** | **0.0** | +0.4 |
 
-**No change, as I expected.** The doubtful labels don't spoil the lessons: Argus learns the same with half of them left out. That's good news after the shock of section 38. **The problem is only in the counting, not in Argus itself.**
+**No change, as I expected.** The training is robust to the doubtful labels: Argus learns the same with half of them left out. That's good news after the shock of section 38. **The problem is only in the counting, not in Argus itself.**
 
-And look at the right column: **of the bots that people noticed in the same month, Argus finds 68 to 78%.** That's a much friendlier picture than 43 to 71%. Both are true. The first asks "how many obvious bots do you catch?", the second "how many of everything that ever landed on the list?".
+And look at the right column: **of the bots that people noticed in the same month, Argus finds 68 to 78%.** That's a much friendlier picture than 43 to 71%. Both are true, they answer different questions. The first asks "how many obvious bots do you catch?", the second "how many of everything that ever landed on the list?".
 
 ## 40. June opens its box (2026-12-29)
 
@@ -1238,7 +1238,7 @@ At equal strictness: learned model of now 22.8%, Deckard 24.7%, Argus 26.7%, Arg
 | 5 | 989 | 23.7% | 25.4% |
 | 6 | 892 | 15.7% | 14.9% |
 
-One month before the report it was 33.7 to 57.4% in the other months, so June's 43.4% fits in. The gap in the list explains a big part, but I can't prove that it explains everything.
+One month before the report it was 33.7 to 57.4% in the other months, so June's 43.4% is consistent with them. The gap in the list accounts for a big part, but I can't prove that it explains everything.
 
 **What follows:** my rule said both get switched on if Argus passes. The Argus of that rule didn't, so nothing gets switched on today. The candidate is now Argus who reads, and first he has to beat "before" inside the complete detector (section 32).
 
@@ -1261,9 +1261,9 @@ The last hurdle before anything is switched on. The same table as in section 32,
 
 Argus minus before: +0.9 points of the banned accounts (95% interval -0.8 to +2.8), -0.3 of the random ones (-1.3 to +0.7). The first interval had to be above zero, and it isn't. My guesses were 26 and 3%, so a bit too hopeful.
 
-He's better in every column except SUSPECT for random accounts, and for people who post a lot he's a different world: 3 of 62 instead of 14 of 62. But a rule is a rule, and I won't bend it after seeing the numbers.
+It's better in every column except SUSPECT for random accounts, and for people who post a lot the difference is enormous: 3 of 62 instead of 14 of 62. But a rule is a rule, and I won't bend it after seeing the numbers.
 
-**What it tells me:** beside the old trees the hand rules and batches fill the same gap that Argus fills, and here everything is just added up: whoever gets caught by one of them is a BOT, and every wrong alarm adds up too. **Next idea: let Argus know what the hand rules say, and let him weigh it.** This has to be learned on the other months, and it needs a new untouched month for its exam, because June is used up.
+**Interpretation:** beside the old trees the hand rules and batches fill the same gap that Argus fills, and here everything is just added up: whoever gets caught by one of them is a BOT, and every false positive adds up too. **Next idea: let Argus know what the hand rules say, and let it weigh that.** This has to be learned on the other months, and it needs a new untouched month for its exam, because June is used up.
 
 ## 42. Argus listens to the hand rules (2026-12-29)
 
@@ -1282,7 +1282,7 @@ He's better in every column except SUSPECT for random accounts, and for people w
 
 Learned from five months, tested on the sixth, as many random accounts flagged as the detector of now ([output](results/argus_listens.txt)). Mean of the six months:
 
-- **Listening to the hand rules: +0.0 points** (-0.1 to +0.2), better in 3 of 6 months. The idea failed. Argus knows it all already.
+- **Listening to the hand rules: +0.0 points** (-0.1 to +0.2), better in 3 of 6 months. The idea failed. Their information is fully redundant, Argus knows it all already.
 - **Argus alone against the whole detector of now: +17 points, in 6 of 6 months?!** I had expected 2 to 4. That's too good, so I went looking for the catch.
 
 **The catch:** that test had one limit for everybody. So who pays for it? (`scripts/who_pays.py`, [output](results/who_pays.txt), three months, up to 4,000 banned and 4,000 random accounts each)
@@ -1294,11 +1294,11 @@ Learned from five months, tested on the sixth, as many random accounts flagged a
 | **Argus, fair limits** | **25.6%** | **45.7%** | **66.1%** | **6, 6, 6%** |
 | Argus, as strict as now in each crowd | 29.9% | 53.3% | 76.0% | 21, 16, 23% |
 
-With one limit, Argus flags a third of the real people who post a lot. **The honest line is the fair one: +1.7, +10.5 and +7.8 points at the same share of flagged people,** and with far fewer heavy posters among them.
+With one limit, Argus flags a third of the real people who post a lot. **The appropriate comparison is the fair one: +1.7, +10.5 and +7.8 points at the same share of flagged people,** and with far fewer heavy posters among them.
 
-**Still not proven.** The limits were set on the tested month itself, and July and November helped with choosing Argus's design. June, the only month he had never met, has the smallest gain. With his truly frozen limits, on the same accounts, it's 23.4% / 3.0% against 23.9% / 3.2% now. So there he finds nothing more.
+**Still not proven.** The limits were set on the tested month itself, and July and November helped with choosing Argus's design, so neither is independent. June, the only month Argus had never met, has the smallest gain. With the truly frozen limits, on the same accounts, it's 23.4% / 3.0% against 23.9% / 3.2% now. So there Argus finds nothing more.
 
-**What I learn from it:** in section 41 I gave Argus a seat beside the hand rules, and their wrong alarms were added up. For modern accounts with 10 or more comments he may be better off **alone**. The hand rules stay for what they're great at: old bots (docs/15, section 21), and accounts Argus can't judge. To be checked first: which bots would be lost, and then a frozen exam on a new month.
+**Interpretation:** in section 41 I gave Argus a seat beside the hand rules, and their false positives were added up. For modern accounts with 10 or more comments Argus may be better off **alone**. The hand rules stay for what they're great at: old bots (docs/15, section 21), and accounts Argus can't judge. To be checked first: which bots would be lost, and then a frozen exam on a new month.
 
 ### Alone or beside? June again, with the frozen Argus
 
@@ -1313,9 +1313,9 @@ Up to 4,000 banned and 4,000 random accounts ([output](results/2025-06/argus_alo
 | Only the detector of now | 7.1% | 2.3% | 3.1x | 17% |
 | Only Argus | 6.7% | 2.1% | 3.1x | 1% |
 
-Argus alone minus now: -0.5 points of the banned accounts (-1.6 to +0.7), -0.2 of the random ones (-0.8 to +0.5). **So in June he's as good as everything else together, and only a quarter as many real heavy posters get flagged. But he doesn't find more.**
+Argus alone minus now: -0.5 points of the banned accounts (-1.6 to +0.7), -0.2 of the random ones (-0.8 to +0.5). **So in June Argus is statistically on a par with everything else together, and only a quarter as many real heavy posters get flagged. But it doesn't find more.**
 
-**The nice find is the third line.** When both agree, only 0.9 of 100 random people are hit, and an account is 19 times as often from the ban list. That fits perfectly to what I want: not accuse, but say how sure it is. Both: "almost surely". Only one of them: "maybe".
+**The nice find is the third line.** When both agree, only 0.9 of 100 random people are hit, and an account is 19 times as often from the ban list. That fits perfectly to what I want: not accuse, but quantify how sure it is. Both: "almost surely". Only one of them: "maybe".
 
 ---
 
