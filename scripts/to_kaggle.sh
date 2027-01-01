@@ -9,8 +9,8 @@ what=$1 name=$2 out="$STAGE/$2" sums="docs/results/backup/$2.sha256"
 case $what in
 pack)
   shift 2; from=$1; shift; mkdir -p docs/results/backup; mkdir "$out"
-  files=$(cd "$from" && find "$@" -type f | wc -l)
-  tar -C "$from" -c "$@" | zstd -q -3 -T2 | age -r "$(cat "$PUB")" | split -b 1900M - "$out/$name.tar.zst.age."
+  files=$(cd "$from" && find "$@" -name .venv -prune -o -type f -print | wc -l)
+  tar -C "$from" --exclude=.venv -c "$@" | zstd -q -3 -T2 | age -r "$(cat "$PUB")" | split -b 1900M - "$out/$name.tar.zst.age."
   (cd "$out" && sha256sum "$name".tar.zst.age.*) > "$sums"
   echo "$name: $files files, $(du -sh "$out" | cut -f1), $(wc -l < "$sums") pieces";;
 send)
