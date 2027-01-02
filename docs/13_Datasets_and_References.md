@@ -83,6 +83,8 @@ Kong, F. et al. (2025). *Enhancing LLM-Based Social Bot via an Adversarial Learn
 
 ### What to be careful about
 
+A label is only as good as the way it was made. So before any number gets believed, these are the known sources of label noise:
+
 - **How BotBouncer decides** (README and source code, version `10b56d778f`, read 2026-12-26). I wanted to know who is actually behind those bans. It's a program that moderators install in their subreddits, the follower of BotDefense. Accounts are reported by moderators, by users, or by the program itself. The README calls the decision "a mix of automated and human classification". In the code, some automatic checks may ban at once, and accounts that no such check bans stay pending. The data doesn't show which bans were made by a person.
 - **Its scope:** any bot that comments without being asked, and some accounts with fake promotion. Useful service bots are out, and so are people who promote something "in a human manner". Wrong bans can be appealed, and then the account is marked organic (human).
 - **The people of BotBouncer 2026 were not judged by BotBouncer.** They have a verified tag in subreddits such as r/science. Only the 134 "organic" accounts of the new list were judged human by it.
@@ -159,7 +161,7 @@ So about 44 GB have to be saved somewhere. Kaggle allows 200 GB of private datas
 
 ### The move to Kaggle (began on 2027-01-01)
 
-So whatever I don't need right now moves to Kaggle, and my laptop keeps only what question 2 needs. If something is missing later, I download it from there again.
+So whatever I don't need right now moves to Kaggle, and my laptop keeps only what question 2 needs. If something is missing later, I download it from there again. Redundancy comes first: no original is removed before its copy has been verified.
 
 **Procedure.** Fifteen private datasets, `scripts/to_kaggle.sh`, Kaggle CLI 2.2.6. Every part is packed (tar, zstd), encrypted (age), cut into pieces of 1,900 MB, uploaded, **downloaded again and compared by SHA-256** ([checksums](results/backup)). The encryption is there because the months hold names and words of real people, so not even Kaggle can read them. A first part of 800 files was unpacked again completely and was identical. Kaggle gives 214.75 GB of private space, read on my own account page on 2027-01-01.
 
@@ -181,7 +183,7 @@ So whatever I don't need right now moves to Kaggle, and my laptop keeps only wha
 
 A file that changed since the packing stays. The program was tried on made-up folders first, and the comparison on a damaged copy, which it rejected.
 
-**Speed:** 1 to 3.5 MB/s, so several hours for everything. It may be interrupted at any time: finished parts are skipped after a restart, and only the running one may have to start again.
+**Speed:** 1 to 3.5 MB/s, so several hours for everything. It may be interrupted at any time: finished parts are skipped after a restart, and only the running one may have to start again. This happened on 2027-01-01 after three of fifteen parts, and the upload went on the next day.
 
 **A mistake on the way:** after an upload, Kaggle needs a moment until it shows the new dataset. My script asked after 20 seconds, took "not there" for a failure, and began to send 3 GB a second time. Now it waits at least five minutes.
 

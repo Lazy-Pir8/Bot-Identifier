@@ -88,7 +88,7 @@ Started 2026-12-23.
 
 ## 3. Experiments
 
-Every single one, good or bad.
+Every single one, good or bad. Selective reporting of successes would be the easiest way to fool a reader, and myself too.
 
 | No. | Experiment | Main result | Reproduce |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Every single one, good or bad.
 | E68 | Do own bots help? | Kinds never seen: Claude 4 to 31 of 64, Gemini 16 to 23 of 40. Banned 30.1% to 31.6% | `python scripts/train_trees.py study` |
 | E69 | Unfairness by language | Old text rules flag 6.1% of random accounts in other languages, 1.5% in English. Learned model 0.9% both | `python scripts/train_trees.py study` |
 
-**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15. I'm keeping these on purpose. An idea that didn't work is still something learned.
+**Negative results worth reporting:** E1, E4, E7, E8, E9, E11, E58, E60, and the hidden bots in E13 and E15. I'm keeping these on purpose. An idea that didn't work is still something learned, and omitting it would constitute publication bias.
 
 ---
 
@@ -200,7 +200,7 @@ This is the closest thing to my dead internet question that anybody has done, so
 - **By community:** `askscience` peaked at 6.33% (July 2023), `malefashionadvice` at 7.69% (July 2023), `teenagers` at 8.46%, `funny` at 3.13% (May 2023), `politics` at no more than 1.28% (September 2023).
 - **Who:** about 2% of active users produced all of it.
 - **Engagement:** similar to human text, and sometimes higher.
-- **How mine is different:** they measure AI-written *text*, not bots. A person who pastes AI text counts, and a template bot may not. They also don't measure humans replying to humans.
+- **How mine is different:** the unit of measurement. They measure AI-written *text*, not bots. A person who pastes AI text counts, and a template bot may not. They also don't measure humans replying to humans.
 
 ---
 
@@ -219,13 +219,13 @@ This is the closest thing to my dead internet question that anybody has done, so
 | 2027-01 to 03 | Public Reddit API access reported to end | [Arctic Shift issue](https://github.com/ArthurHeitmann/arctic_shift/issues/76) | Not confirmed with Reddit |
 | 2025-06 to 2026-12 | Hidden profiles, the Internet Archive limited, comment numbers out of order, Arctic Shift stopped on 2026-12-17 | [docs/19](19_Open_Archives_and_Why_They_Matter.md), sections 2 and 3 | See there |
 
-The Zurich accounts would be real language-model bots on real Reddit, which is super rare to have. A full list of them is nowhere to be found so far.
+The Zurich accounts would be real language-model bots on real Reddit, which is super rare to have. A full list of them was nowhere to be found when this was written. Comments of 33 such accounts were published later and serve as a test set only ([docs/13](13_Datasets_and_References.md), section 2).
 
 ---
 
 ## 6. Points a reviewer will raise
 
-Better to say them myself first.
+Better to say them myself first. These are the principal threats to validity, as far as I can see them.
 
 1. **My definition is wider than usual.** Coordinated people typing by hand count as bots here. Im et al. treat such trolls as different from software bots. The paper must give the definition early and report the two kinds separately.
 2. **Labels come from one reviewer.** Claude Opus 5.6 read samples. A second person should label the same accounts so agreement can be reported.
