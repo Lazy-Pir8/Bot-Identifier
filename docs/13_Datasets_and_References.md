@@ -185,6 +185,10 @@ A file that changed since the packing stays. The program was tried on made-up fo
 
 **Speed:** 1 to 3.5 MB/s, so several hours for everything. It may be interrupted at any time: finished parts are skipped after a restart, and only the running one may have to start again. This happened on 2027-01-01 after three of fifteen parts, and the upload went on the next day.
 
+**Where the limit is** (measured on 2027-01-02, 22:25). I wanted it faster, so the cause was examined first. One connection sent 0.8 MB/s, and three additional ones at the same time raised the total only to 0.9 MB/s. The router answered in 3 ms, a server on the internet in about 900 ms. So the bottleneck is the internet line behind the router, and neither the Wi-Fi nor Kaggle. More connections don't help. In the afternoon the day before it was up to 4.4 MB/s, so the speed varies a lot.
+
+**What did improve:** Kaggle's program remembers how far a file has got, but in `/tmp`, which is emptied at every shutdown. Now that note lies in a permanent folder (`TMPDIR`), so a half-sent piece should survive a shutdown too, for up to six days. Tested with a stop and a restart of the upload, not yet with a shutdown: it went on at about 1,200 of 1,992 MB.
+
 **A mistake on the way:** after an upload, Kaggle needs a moment until it shows the new dataset. My script asked after 20 seconds, took "not there" for a failure, and began to send 3 GB a second time. Now it waits at least five minutes.
 
 ### Before an upload
